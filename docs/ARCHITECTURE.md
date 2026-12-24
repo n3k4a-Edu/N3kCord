@@ -14,6 +14,14 @@ One repository and one app. N3kCord's app and its engine for Phoenix are written
 
 Two lines in `scripts/build/` differ from Vencord, so that its build also reads `src/forkplugins/`.
 
+```mermaid
+flowchart LR
+    V[Official Vencord source] --> B
+    P[Your plugins folder] --> B
+    B[N3kCord builds them on your computer] --> D[Discord]
+    E[N3kCord's own engine and 108 plugins] --> X[Discord Phoenix, experimental]
+```
+
 ## Versions
 
 A version starts with the Vencord version it contains: `1.15.23-n3k.1` is the first N3kCord on Vencord 1.15.23. A build made on someone's computer adds the official commit if it is newer, and `.custom` if it has their own plugins.
