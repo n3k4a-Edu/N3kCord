@@ -11,10 +11,11 @@ import { deserialize, serialize } from "node:v8";
 import { CACHE_EVENTS, createCache } from "./cache.ts";
 import { parseCommand, privateMessages, problemWith, SENT_MESSAGES } from "./commands.ts";
 import { copyTerm, withBigintIds } from "./etf.ts";
+import { type Answered, type Asked, asUser, byItself, clock, createRequestGuard, LIMITS, noteRefusal } from "./requests.ts";
 import type { About, Answer, Command, CommandMessage, Context, Frame, OverlayItem, PhoenixPlugin, RestReply, RestRequest, RestResponse, Settings } from "./types.ts";
 
 /** Calls Discord's API with the headers of the client that is connected now. */
-export type Caller = (method: string, route: string, body?: unknown) => Promise<RestReply>;
+export type Caller = (method: string, route: string, body?: unknown) => Promise<Answered>;
 /** Names the account that a token belongs to, without keeping the token. */
 export const ownerOf = (token: string) => createHash("sha256").update(token).digest("base64");
 /** The two ends of a gateway connection. */
@@ -54,12 +55,21 @@ interface Account {
     /** Also those of plugins that stopped, for messages that wait while the client signs in anew. */
     contexts: Map<Plugin, Context<any>>;
     caller: Caller | null;
+    /** Whose token `caller` uses, by `ownerOf`. */
+    callerOwner: string | null;
+    /** The one that Discord no longer accepts. */
+    refusedOwner: string | null;
     callerArrived: PromiseWithResolvers<void>;
     expiry?: NodeJS.Timeout;
     /** The client's own presence. It lasts until the next one, so it is sent again when plugins would now change it differently. */
     presence: unknown;
     /** The presence that Discord has. */
     shown: unknown;
+    /** When plugins last sent one by themselves, and what sends the next one. */
+    presenceAt: number;
+    presenceTimer?: NodeJS.Timeout;
+    /** When plugins asked for members in the last minute. */
+    memberTimes: number[];
     learned: ReturnType<typeof createCache>;
     /** Whether ids are numbers on its gateway connection, as they are in ETF. */
     usesBigints: boolean;
@@ -70,6 +80,9 @@ interface Account {
 const IDENTIFY = 2;
 const PRESENCE = 3;
 const RESUME = 6;
+const REQUEST_GUILD_MEMBERS = 8;
+/** What a person does, for which plugins may ask Discord something: sending a message and joining a server. */
+const BY_PERSON = /^(?:POST \/(?:channels\/\d+\/messages|invites\/[^/]+)|PUT \/guilds\/\d+\/members\/@me)$/;
 const MAX_FAILURES = 3;
 const RESUMABLE_MS = 5 * 60_000;
 /** How long a REST message waits for the promises of plugins. */
@@ -129,7 +142,7 @@ function restore(message: Message, packed: Buffer) {
  * Runs the plugins on what passes between the client and Discord. A plugin has one context for each signed-in account,
  * which it keeps when the client resumes its gateway session on another connection.
  */
-export function createHub({ plugins, read, notify, log, overlay, files, about = {}, setEnabled }: {
+export function createHub({ plugins, read, notify, log, overlay, files, about = {}, setEnabled, limits = LIMITS }: {
     plugins: Plugin[];
     read(): Stored;
     notify(title: string, body: string): void;
@@ -140,7 +153,10 @@ export function createHub({ plugins, read, notify, log, overlay, files, about = 
     about?: About;
     /** Saves the switch of a plugin and calls `reload`. */
     setEnabled?(plugin: string, enabled: boolean): void;
+    /** Tests set others. */
+    limits?: typeof LIMITS;
 }) {
+    const requests = createRequestGuard({ log, notify, limits });
     const accounts = new Set<Account>();
     const enabled = new Set<Plugin>();
     const values = new Map<Plugin, Record<string, unknown>>();
@@ -236,15 +252,32 @@ export function createHub({ plugins, read, notify, log, overlay, files, about = 
                 if (!isRunning()) return;
                 // All plugins are shown the presence once more at the end, and Discord allows only a few
                 if (isReloading && op === PRESENCE && plugin.sends?.includes(PRESENCE) && account.presence !== null) return;
-                if (account.isSignedIn) sendTo(account, { op, d });
-                else account.waiting.push({ op, d });
+                if (op !== PRESENCE && op !== REQUEST_GUILD_MEMBERS) return log(`${plugin.name} may not send gateway message ${op}`);
+                if (account.isSignedIn) return sendTo(account, { op, d });
+                keep(account, { op, d });
             },
             dispatch(t, d) {
                 if (isRunning()) show(account, t, d);
             },
             async rest(method, route, body) {
+                if (account.refusedOwner !== null) {
+                    noteRefusal("Discord no longer accepts this session. Restart Discord, or sign in again.");
+                    throw new Error("Discord no longer accepts this session");
+                }
                 if (!account.caller) await account.callerArrived.promise;
-                return account.caller!(method, route, body);
+                return requests.send(plugin.name, method, route, () => {
+                    const { caller, callerOwner } = account;
+                    if (!isRunning() || !account.link || !caller) return null;
+                    return caller(method, route, body).then(answer => {
+                        // One with a code only asks for a second factor
+                        if (answer.status === 401 && !answer.body?.code && account.caller === caller) {
+                            account.caller = null;
+                            account.refusedOwner = callerOwner ?? "";
+                            account.callerArrived = Promise.withResolvers();
+                        }
+                        return answer;
+                    });
+                });
             },
             notify(title, body) {
                 if (isRunning()) notify(title, body);
@@ -253,7 +286,7 @@ export function createHub({ plugins, read, notify, log, overlay, files, about = 
                 if (!isRunning()) return () => { };
                 const timer = setTimeout(() => {
                     timers.delete(timer);
-                    guard(plugin, run);
+                    byItself(() => guard(plugin, run));
                 }, Math.min(ms, MAX_TIMEOUT_MS));
                 timers.add(timer);
                 return () => {
@@ -265,7 +298,7 @@ export function createHub({ plugins, read, notify, log, overlay, files, about = 
         };
         account.contexts.set(plugin, context);
         account.runners.set(plugin, { context, timers, items });
-        guard(plugin, () => plugin.start?.(context));
+        byItself(() => guard(plugin, () => plugin.start?.(context)));
     }
 
     function stop(account: Account, plugin: Plugin) {
@@ -285,7 +318,8 @@ export function createHub({ plugins, read, notify, log, overlay, files, about = 
     function addAccount(link: Link | null) {
         const account: Account = {
             owners: new Set(), selfId: null, sessionId: null, link, isSignedIn: false, waiting: [],
-            runners: new Map(), contexts: new Map(), caller: null, callerArrived: Promise.withResolvers(), presence: null, shown: null,
+            runners: new Map(), contexts: new Map(), caller: null, callerOwner: null, refusedOwner: null, callerArrived: Promise.withResolvers(),
+            presence: null, shown: null, presenceAt: 0, memberTimes: [],
             learned: createCache(), usesBigints: false, queues: new Map()
         };
         accounts.add(account);
@@ -296,6 +330,8 @@ export function createHub({ plugins, read, notify, log, overlay, files, about = 
     function removeAccount(account: Account) {
         clearTimeout(account.expiry);
         for (const plugin of plugins) stop(account, plugin);
+        // A plugin may have sent one while it stopped
+        clearTimeout(account.presenceTimer);
         accounts.delete(account);
         // Its connection may be seen to end only now, which must not start the wait for a resume
         account.link = null;
@@ -340,7 +376,7 @@ export function createHub({ plugins, read, notify, log, overlay, files, about = 
     function handle(account: Account, wanted: Plugin[], handler: Handler, message: Message): Verdict | Promise<Verdict> {
         if (!wanted.length) return "pass";
         const canWait = handler === "onRequest" || handler === "onResponse";
-        const end = Date.now() + MAX_WAIT_MS;
+        const end = clock() + MAX_WAIT_MS;
         // A plugin that took too long may still change what it was given, so that is not the message itself
         let own = canWait ? { ...message } : message;
         let before = pack(own);
@@ -365,7 +401,7 @@ export function createHub({ plugins, read, notify, log, overlay, files, about = 
 
         async function wait(plugin: Plugin, work: Promise<unknown>, next: number): Promise<Verdict> {
             try {
-                const result = await inTime(work, Math.max(end - Date.now(), 0));
+                const result = await inTime(work, Math.max(end - clock(), 0));
                 if (result === LATE) {
                     log(`${plugin.name} took too long`);
                     undo();
@@ -420,9 +456,17 @@ export function createHub({ plugins, read, notify, log, overlay, files, about = 
             return verdict === "drop" ? { status: 204, body: null } : context.rest(method, route, sent.body);
         }
 
+        const started: Asked = {};
         const toGateway = (shown: object) => ({ ...shown, ...guildId && { guild_id: guildId } });
+        /** Adds why Discord was not asked, unless the plugin said so. */
+        function withRefusal(answer: Exclude<Answer, false>): Exclude<Answer, false> {
+            const { content = "", embeds = [] } = typeof answer === "string" ? { content: answer } : answer, { refusal } = started;
+            if (!refusal || [content, ...embeds.map(({ description }) => description)].some(text => text?.includes(refusal))) return answer;
+            const text = `${content}\n-# ${refusal}`.trim();
+            return typeof answer === "string" ? text : { ...answer, content: text };
+        }
         function messagesOf(answer: Answer) {
-            const text = answer === false ? problemWith(command, "--help", null)! : answer;
+            const text = withRefusal(answer === false ? problemWith(command, "--help", null)! : answer);
             const [first, ...others] = privateMessages(channelId, text);
             others.forEach(other => show(account, "MESSAGE_CREATE", toGateway(other)));
             return first;
@@ -437,7 +481,7 @@ export function createHub({ plugins, read, notify, log, overlay, files, about = 
         const problem = problemWith(command, message.text, message.replyTo);
         if (problem !== null) return reply(messagesOf(problem));
         try {
-            const answer = command.run(parsed.args, account.runners.get(plugin)!.context, message);
+            const answer = asUser(() => command.run(parsed.args, account.runners.get(plugin)!.context, message), started);
             if (!(answer instanceof Promise)) return reply(messagesOf(answer));
             const work = answer.then(messagesOf).catch(broken);
             return inTime(work, COMMAND_WAIT_MS).then(first => {
@@ -451,34 +495,56 @@ export function createHub({ plugins, read, notify, log, overlay, files, about = 
         }
     }
 
+    /** Keeps a message until the client is signed in. Discord only needs the newest presence. */
+    function keep(account: Account, frame: Frame) {
+        if (frame.op === PRESENCE) account.waiting = account.waiting.filter(({ op }) => op !== PRESENCE);
+        account.waiting.push(frame);
+    }
+
     function sendTo(account: Account, frame: Frame) {
-        if (frame.op === PRESENCE) account.shown = copyTerm(frame.d);
-        account.link?.send(frame);
+        const now = clock();
+        if (frame.op === REQUEST_GUILD_MEMBERS) {
+            account.memberTimes = account.memberTimes.filter(at => at > now - 60_000);
+            if (account.memberTimes.length >= limits.memberRequests) return log("Plugins asked for members often enough for now");
+            account.memberTimes.push(now);
+            account.link?.send(frame);
+            return;
+        }
+        clearTimeout(account.presenceTimer);
+        const send = () => {
+            if (!account.isSignedIn) return keep(account, frame);
+            account.presenceAt = clock();
+            account.shown = copyTerm(frame.d);
+            account.link?.send(frame);
+        };
+        const left = account.presenceAt + limits.presenceGap - now;
+        if (left > 0) account.presenceTimer = setTimeout(send, left);
+        else send();
     }
 
     /** Shows the client's presence to the plugins that run now. Returns what they made of it. */
     function handlePresence(account: Account, frame: Frame) {
-        const outcome = handle(account, wantingSend(account, PRESENCE), "onSend", frame);
-        const isSame = outcome === "drop" || isDeepStrictEqual(account.shown, frame.d);
-        if (!isSame) account.shown = copyTerm(frame.d);
-        return { outcome: outcome as "pass" | "changed" | "drop", isSame };
+        const outcome = handle(account, wantingSend(account, PRESENCE), "onSend", frame) as "pass" | "changed" | "drop";
+        if (outcome !== "drop") account.shown = copyTerm(frame.d);
+        return outcome;
     }
 
     /** For when plugins were started, stopped or changed. Without it a status they set would stay until the client's next one. */
     function refreshPresence(account: Account) {
         if (!account.isSignedIn || !account.link || account.presence === null) return;
         const frame: Frame = { op: PRESENCE, d: copyTerm(account.presence) };
-        if (!handlePresence(account, frame).isSame) account.link.send(frame);
+        if (handle(account, wantingSend(account, PRESENCE), "onSend", frame) === "drop") return;
+        clearTimeout(account.presenceTimer);
+        if (!isDeepStrictEqual(account.shown, frame.d)) sendTo(account, frame);
     }
 
     function handleRest(handler: "onRequest" | "onResponse", message: RestRequest | RestResponse, from?: Account | string | null) {
         const wanted = wantingRest(handler, message.method, message.route, from);
         if (!wanted.length) return "pass";
         const account = accountOf(from);
-        if (handler === "onResponse" || message.method === "GET") return handle(account, wanted, handler, message);
-
         const { queues } = account, kind = `${message.method} ${message.route}`;
-        const run = () => handle(account, wanted, handler, message);
+        const work = () => handle(account, wanted, handler, message), run = () => BY_PERSON.test(kind) ? asUser(work) : work();
+        if (handler === "onResponse" || message.method === "GET") return run();
         const result = queues.get(kind)?.then(run) ?? run();
         if (result instanceof Promise) {
             const done = result.then(() => {
@@ -493,6 +559,9 @@ export function createHub({ plugins, read, notify, log, overlay, files, about = 
         const account = findAccount(owner);
         // Before the sign-in there is no session to call with
         if (owner === null || !account || !account.link && account.sessionId === null) return;
+        if (account.refusedOwner !== null && owner === account.refusedOwner) return;
+        account.refusedOwner = null;
+        account.callerOwner = owner ?? null;
         account.caller = call;
         account.callerArrived.resolve();
     }
@@ -618,7 +687,7 @@ export function createHub({ plugins, read, notify, log, overlay, files, about = 
                 if (typeof d?.presence?.status !== "string" || d.presence.status === "unknown") return "pass";
                 account.presence = copyTerm(d.presence);
                 const frame: Frame = { op: PRESENCE, d: d.presence };
-                const { outcome } = handlePresence(account, frame);
+                const outcome = handlePresence(account, frame);
                 d.presence = outcome === "drop" ? undefined : frame.d;
                 return outcome === "pass" ? "pass" : "changed";
             }
@@ -654,8 +723,12 @@ export function createHub({ plugins, read, notify, log, overlay, files, about = 
                     if (frame.op === IDENTIFY) return identify(frame.d);
                     if (frame.op === RESUME) resume(frame.d?.session_id);
                     if (frame.op === PRESENCE) {
+                        const { presenceTimer } = account;
                         account.presence = copyTerm(frame.d);
-                        return handlePresence(account, frame).outcome;
+                        const outcome = handlePresence(account, frame);
+                        // This one is newer than what plugins still wanted to send
+                        if (outcome !== "drop") clearTimeout(presenceTimer);
+                        return outcome;
                     }
                     return handle(account, wantingSend(account, frame.op), "onSend", frame) as "pass" | "changed" | "drop";
                 },
@@ -681,6 +754,8 @@ export function createHub({ plugins, read, notify, log, overlay, files, about = 
                 }
             };
         },
+        /** For when Discord asks the client itself to wait. */
+        pause: requests.pause,
         /** Applies changed settings, and starts and stops plugins. */
         reload,
         close() {

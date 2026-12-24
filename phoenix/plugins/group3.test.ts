@@ -238,12 +238,12 @@ describe("people", () => {
         // Signed out there, so nothing about it is kept
         t.answers["GET /auth/sessions"] = { user_sessions: [session("one")] };
         await t.command(".sessions");
-        assert.deepEqual(t.saved.BetterSessions, { [`sessions of ${ME}`]: { one: { name: "My PC at home", isNew: false } } });
+        assert.deepEqual(t.saved.BetterSessions, { [`last check of ${ME}`]: NOW, [`sessions of ${ME}`]: { one: { name: "My PC at home", isNew: false } } });
         await t.command(".sessionname 1");
         assert.match((await t.command(".sessions"))!.content, /^1\. \*\*Windows/);
         t.answers["GET /auth/sessions"] = { user_sessions: [null, { id_hash: "odd" }] };
         assert.match((await t.command(".sessions"))!.content, /did not give your devices/);
-        assert.ok(t.saved.BetterSessions[`sessions of ${ME}`].one);
+        assert.ok((t.saved.BetterSessions[`sessions of ${ME}`] as any).one);
         t.answers["GET /auth/sessions"] = 401;
         assert.match((await t.command(".sessions"))!.content, /did not give your devices/);
         assert.deepEqual(t.logs, []);
@@ -258,6 +258,28 @@ describe("people", () => {
         t.dispatch("AUTH_SESSION_CHANGE", {});
         await t.pass(HOUR);
         assert.equal(t.calls.length, 1);
+    });
+
+    test("BetterSessions does not look again at each sign-in, but does when a login changes", async () => {
+        const t = start(betterSessions);
+        function again() {
+            signIn(t);
+            // Plugins ask with the session of the client's own requests
+            t.request("GET", "/users/@me");
+        }
+        await t.pass();
+        assert.equal(t.calls.length, 1);
+        again();
+        await t.pass(HOUR - 1);
+        again();
+        await t.pass(1);
+        assert.equal(t.calls.length, 1);
+        t.dispatch("AUTH_SESSION_CHANGE", {});
+        await t.pass(HOUR);
+        assert.equal(t.calls.length, 2);
+        again();
+        await t.pass();
+        assert.equal(t.calls.length, 3);
     });
 
     inBoth("BiggerStreamPreview shows the preview of a stream in a server or a call", async isEtf => {

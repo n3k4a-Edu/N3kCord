@@ -23,8 +23,9 @@ interface State {
     /** The newest message in each server channel, where it is newer than what the channel says. */
     latest: Map<string, string>;
     version?: number;
+    isRunning: boolean;
 }
-const stateOf = perAccount<State>(() => ({ read: null, isPartial: false, latest: new Map() }));
+const stateOf = perAccount<State>(() => ({ read: null, isPartial: false, latest: new Map(), isRunning: false }));
 
 function start(state: State, d: any) {
     const { read_state: states } = d, entries = Array.isArray(states) ? states : states?.entries ?? [];
@@ -98,20 +99,26 @@ export default definePhoenixPlugin({
         async run(_args, context) {
             const state = stateOf(context);
             if (!state.read) return "This plugin was switched on after Discord connected, so it does not know yet what you read. Restart Discord first.";
-            const { unread, unknown } = unreadChannels(context);
-            const count = (channels: number) => `${channels} channel${channels === 1 ? "" : "s"}`;
-            for (let at = 0; at < unread.length; at += MAX_PER_CALL) {
-                if (at) await wait(context, PAUSE_MS);
-                const part = unread.slice(at, at + MAX_PER_CALL);
-                const refusal = refusalOf(await context.rest("POST", BULK_ACK, { read_states: part }));
-                if (refusal) return `${refusal}\n${count(at)} of ${unread.length} were marked as read.`;
-                for (const { channel_id, message_id } of part) {
-                    state.read.set(channel_id, message_id);
-                    context.dispatch("MESSAGE_ACK", { channel_id, message_id, ...state.version !== undefined && { version: state.version } });
+            if (state.isRunning) return "This is still running.";
+            state.isRunning = true;
+            try {
+                const { unread, unknown } = unreadChannels(context);
+                const count = (channels: number) => `${channels} channel${channels === 1 ? "" : "s"}`;
+                for (let at = 0; at < unread.length; at += MAX_PER_CALL) {
+                    if (at) await wait(context, PAUSE_MS);
+                    const part = unread.slice(at, at + MAX_PER_CALL);
+                    const refusal = refusalOf(await context.rest("POST", BULK_ACK, { read_states: part }));
+                    if (refusal) return `${refusal}\n${count(at)} of ${unread.length} were marked as read.`;
+                    for (const { channel_id, message_id } of part) {
+                        state.read.set(channel_id, message_id);
+                        context.dispatch("MESSAGE_ACK", { channel_id, message_id, ...state.version !== undefined && { version: state.version } });
+                    }
                 }
+                const left = unknown ? `\n-# Discord did not say whether you read ${count(unknown)}, so nothing was done there.` : "";
+                return `${unread.length ? `Marked ${count(unread.length)} as read.` : "There is nothing unread in your servers."}${left}`;
+            } finally {
+                state.isRunning = false;
             }
-            const left = unknown ? `\n-# Discord did not say whether you read ${count(unknown)}, so nothing was done there.` : "";
-            return `${unread.length ? `Marked ${count(unread.length)} as read.` : "There is nothing unread in your servers."}${left}`;
         }
     }]
 });

@@ -1001,7 +1001,7 @@ describe("ValidUser", () => {
         assert.equal(t.calls.length, 1);
         t.response("GET", MESSAGES, Array.from({ length: 30 }, (_, i) => message({ id: id(300 + i), content: `<@${id(200 + i)}>` })));
         await t.pass();
-        assert.deepEqual([t.calls.length, t.dispatched], [10, []]);
+        assert.deepEqual([t.calls.length, t.dispatched], [5, []]);
     });
 });
 
@@ -1059,9 +1059,17 @@ describe("WhoReacted", () => {
         t.answers[`${REACTIONS}/cat%3A40?limit=100&type=0`] = [user(1)];
         t.answers[`${REACTIONS}/cat%3A40?limit=100&type=1`] = [user(3)];
         const { embeds: [{ description }], mentions } = await list(t);
-        assert.deepEqual(description.split("\n"), [`👍 <@${id(1)}> <@${id(2)}> and 1 more`, `<a:cat:40> <@${id(1)}> <@${id(3)}>`, "🎉 Discord did not say who."]);
+        assert.deepEqual(description.split("\n"), [`👍 <@${id(1)}> <@${id(2)}> and 1 more`, `<a:cat:40> <@${id(1)}> <@${id(3)}>`, "Discord refused this: error 404"]);
         assert.deepEqual(mentions, [user(1), user(2), user(3)]);
         assert.equal(t.calls.length, 5);
+    });
+
+    test("stops at the first refusal", async () => {
+        const t = start(whoReacted, {}, message({ reactions: Array.from({ length: 8 }, (_, i) => reaction(`e${i}`, 1)) }));
+        t.answers[`${REACTIONS}/e0?limit=100&type=0`] = [user(1)];
+        t.answers[`${REACTIONS}/e1?limit=100&type=0`] = 429;
+        assert.match((await list(t)).embeds[0].description, /^e0 <@\d+>\nDiscord asks you to wait/);
+        assert.equal(t.calls.length, 3);
     });
 
     test("keeps to its limits", async () => {

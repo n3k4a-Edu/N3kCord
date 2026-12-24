@@ -294,6 +294,7 @@ export default definePhoenixPlugin({
     description: "Rich Presence for Last.FM/Listenbrainz. Unlike in Vencord, Last.fm only works with an API key",
     authors: ["n3k4a-Edu", "rini", "V", "angelcube", "RuiNtD", "blahaj.zip", "archer_uwu"],
     vencord: "MusicRichPresence",
+    automatic: "Changes your status with each track and registers its cover with Discord",
     settings,
     sends: [PRESENCE],
 

@@ -5,7 +5,7 @@
  */
 
 import { definePhoenixPlugin } from "../engine/types.ts";
-import { get, wait } from "./_shared.ts";
+import { refusalOf, wait } from "./_shared.ts";
 import { loadMessage, NOT_LOADED } from "./shared/messages.ts";
 
 const NORMAL = 0;
@@ -34,7 +34,7 @@ export default definePhoenixPlugin({
             if (!reactions.length) return "Nobody reacted to this message.";
 
             const lines: string[] = [], people = new Map<string, any>();
-            let isFirst = true;
+            let isFirst = true, refusal: string | null = null;
             for (const { emoji, count, count_details } of reactions.slice(0, reactionLimit)) {
                 const label = emoji.id ? `<${emoji.animated ? "a" : ""}:${emoji.name}:${emoji.id}>` : emoji.name;
                 if (reactorLimit && count > reactorLimit) {
@@ -42,21 +42,24 @@ export default definePhoenixPlugin({
                     continue;
                 }
                 const users = new Map<string, any>();
-                let isMissing = false;
                 for (const type of [NORMAL, SUPER]) {
                     if (type === SUPER ? !count_details?.burst : count_details?.normal === 0) continue;
                     if (!isFirst) await wait(context, PAUSE_MS);
                     isFirst = false;
                     const name = encodeURIComponent(emoji.id ? `${emoji.name}:${emoji.id}` : emoji.name);
-                    const found = await get(context, `/channels/${channelId}/messages/${replyTo}/reactions/${name}?limit=${MAX_USERS}&type=${type}`);
-                    if (!Array.isArray(found)) isMissing = true;
-                    else for (const user of found) users.set(String(user.id), user);
+                    const reply = await context.rest("GET", `/channels/${channelId}/messages/${replyTo}/reactions/${name}?limit=${MAX_USERS}&type=${type}`);
+                    refusal = refusalOf(reply);
+                    if (refusal) break;
+                    for (const user of reply.body) users.set(String(user.id), user);
+                }
+                // Discord would refuse the others too
+                if (refusal) {
+                    lines.push(refusal);
+                    break;
                 }
                 for (const [id, user] of users) people.set(id, user);
                 const rest = count - users.size;
-                lines.push(isMissing && !users.size
-                    ? `${label} Discord did not say who.`
-                    : `${label} ${[...users.keys()].map(id => `<@${id}>`).join(" ")}${rest > 0 ? ` and ${rest} more` : ""}`);
+                lines.push(`${label} ${[...users.keys()].map(id => `<@${id}>`).join(" ")}${rest > 0 ? ` and ${rest} more` : ""}`);
             }
             if (reactions.length > reactionLimit) lines.push(`-# ${reactions.length - reactionLimit} more reactions are not listed.`);
             // An embed takes a longer text than a message. The client needs the users to draw their names

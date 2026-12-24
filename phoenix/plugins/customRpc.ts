@@ -12,7 +12,7 @@ import { perAccount } from "./_shared.ts";
 const PRESENCE = 3;
 const TYPING_PAUSE_MS = 1000;
 const FIRST_RETRY_MS = 10_000;
-const MAX_RETRY_DOUBLINGS = 6;
+const MAX_RETRIES = 5;
 
 const TYPES: Record<string, number> = { playing: 0, streaming: 1, listening: 2, watching: 3, competing: 5 };
 
@@ -122,7 +122,7 @@ const isInvalid = (values: RpcSettings, key: TextKey) => values[key] !== "" && !
 /** The body of an answer, or null if Discord refused. Throws if it is worth another try. */
 async function answer(reply: Promise<RestReply>) {
     const { status, body } = await reply;
-    if (status === 401 || status === 429 || status >= 500) throw new Error(`Discord answered ${status}`);
+    if (status === 429 || status >= 500) throw new Error(`Discord answered ${status}`);
     return status === 200 ? body : null;
 }
 
@@ -222,10 +222,8 @@ async function update(context: RpcContext) {
 
     const { activity, isComplete } = await createActivity(context, account.appliedAt);
     if (revision !== account.revision) return;
-    if (!isComplete) {
-        const wait = FIRST_RETRY_MS << Math.min(account.failures++, MAX_RETRY_DOUBLINGS);
-        account.cancelTimer = context.after(wait, () => update(context));
-    }
+    // After the last one it waits for changed settings or the next sign-in
+    if (!isComplete && account.failures < MAX_RETRIES) account.cancelTimer = context.after(FIRST_RETRY_MS << account.failures++, () => update(context));
     show(context, activity);
 }
 
@@ -248,6 +246,7 @@ export default definePhoenixPlugin({
     description: "Add a fully customisable Rich Presence (Game status) to your Discord profile",
     authors: ["n3k4a-Edu", "Captain", "AutumnVN", "nin0dev", "c0nnorgg"],
     vencord: "CustomRPC",
+    automatic: "Sets your status and registers its images with Discord",
     settings,
     sends: [PRESENCE],
 

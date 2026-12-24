@@ -160,7 +160,7 @@ export function startProxy({ authority, hub, connect }: { authority: Pick<Author
             raw.destroy();
             throw new Error("The answer is too big");
         }
-        return { status: response.statusCode!, body: decode(raw, response.headers)?.value ?? null };
+        return { status: response.statusCode!, body: decode(raw, response.headers)?.value ?? null, headers: response.headers };
     };
 
     async function relay(req: IncomingMessage, res: ServerResponse) {
@@ -228,6 +228,11 @@ export function startProxy({ authority, hub, connect }: { authority: Pick<Author
         let answer: Readable = response;
         const status = response.statusCode!;
         res.statusMessage = response.statusMessage!;
+        // Other ones are about one route, like a slow mode
+        if (status === 429 && prefix && (response.headers["x-ratelimit-global"] || !isJson(response.headers))) {
+            // Without JSON it is not from Discord's API but from what protects it
+            hub.pause(Math.max(Number(response.headers["retry-after"]) || 0, isJson(response.headers) ? 60 : 3600) * 1000, "Discord asked the client to wait");
+        }
 
         const empty = status === 204 || response.headers["content-length"] === "0";
         // A 304 and the answer to HEAD have no body, but are about one that the client has or could get

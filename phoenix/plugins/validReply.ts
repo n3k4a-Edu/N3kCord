@@ -40,6 +40,7 @@ export default definePhoenixPlugin({
     description: "Loads the message of a reply that says \"Message could not be loaded\". It happens by itself instead of when you hover over it, and for up to 10 in a minute",
     authors: ["n3k4a-Edu", "newwares"],
     vencord: "ValidReply",
+    automatic: "Loads missing originals of replies in channels you open",
     dispatches: ["READY", "MESSAGE_CREATE", "MESSAGE_UPDATE", "MESSAGE_DELETE"],
     responses: /^GET \/channels\/\d+\/messages$/,
 

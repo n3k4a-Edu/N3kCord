@@ -27,6 +27,7 @@ export default definePhoenixPlugin({
     description: "Automatically mute new servers and change various other settings upon joining. It does not show all channels, as Vencord's does",
     authors: ["Glitchy", "Nuckyz", "carince", "Mopi", "GabiRP"],
     vencord: "NewGuildSettings",
+    automatic: "Changes your notification settings for each server you join",
     settings: {
         guild: { type: "boolean", description: "Mute Guild automatically", default: true },
         messages: {

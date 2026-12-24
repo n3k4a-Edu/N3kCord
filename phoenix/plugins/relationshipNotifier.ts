@@ -91,16 +91,10 @@ function readReady(d: any, state: State, last?: Known) {
     state.isComplete = true;
 }
 
-async function lostRelationship(id: string, type: number | undefined, context: Context<any>, text: (name: string) => string) {
-    const { settings, notify, rest } = context as any;
+function lostRelationship(id: string, type: number | undefined, context: Context<any>, text: (name: string) => string) {
+    const { settings, notify } = context as any;
     if (!(type === FRIEND ? settings.friends : type === INCOMING_REQUEST && settings.friendRequestCancels)) return;
-    let name = stateOf(context).users.get(id);
-    if (!name) {
-        const { status, body } = await rest("GET", `/users/${id}`);
-        if (status !== 200) return;
-        name = userName(body);
-    }
-    notify("Relationship Notifier", text(name!));
+    notify("Relationship Notifier", text(stateOf(context).users.get(id) ?? "Unknown user"));
 }
 
 export default definePhoenixPlugin({
@@ -142,7 +136,6 @@ export default definePhoenixPlugin({
     onDispatch({ t, d }, context) {
         const state = stateOf(context), { settings } = context;
         const notify = (text: string) => context.notify("Relationship Notifier", text);
-        const report = (lost: Promise<void>) => void lost.catch(() => context.log("The name of a user could not be loaded."));
         saveSoon(context);
 
         switch (t) {
@@ -155,7 +148,7 @@ export default definePhoenixPlugin({
                 for (const [id, name] of groups) if (settings.groups && !state.groups.has(id)) notify(`You are no longer in the group ${name}.`);
                 for (const [id, type] of relationships) {
                     if (state.relationships.has(id)) continue;
-                    report(lostRelationship(id, type, context, name => type === FRIEND ? `You are no longer friends with ${name}.` : `Friend request from ${name} has been revoked.`));
+                    lostRelationship(id, type, context, name => type === FRIEND ? `You are no longer friends with ${name}.` : `Friend request from ${name} has been revoked.`);
                 }
                 break;
             }
@@ -192,7 +185,7 @@ export default definePhoenixPlugin({
                 const id = String(d.id), type = d.type ?? state.relationships.get(id);
                 state.relationships.delete(id);
                 if (state.manual.delete(id)) break;
-                report(lostRelationship(id, type, context, name => type === FRIEND ? `${name} removed you as a friend.` : `A friend request from ${name} has been removed.`));
+                lostRelationship(id, type, context, name => type === FRIEND ? `${name} removed you as a friend.` : `A friend request from ${name} has been removed.`);
             }
         }
     }

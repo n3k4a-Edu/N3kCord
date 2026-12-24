@@ -10,6 +10,7 @@ import { join } from "node:path";
 import { loadAuthority } from "./authority.ts";
 import { createHub, type Files, type OverlayHost, type Stored } from "./hub.ts";
 import { PROXY_USER, startProxy } from "./proxy.ts";
+import type { LIMITS } from "./requests.ts";
 import type { About, PhoenixPlugin } from "./types.ts";
 
 export interface EngineOptions {
@@ -29,6 +30,8 @@ export interface EngineOptions {
     about?: About;
     /** Saves the switch of a plugin and calls `reload`, for the plugin that can do this. */
     setEnabled?(plugin: string, enabled: boolean): void;
+    /** Tests set others. */
+    limits?: typeof LIMITS;
     /** Replaces the connection to a server in tests, see `startProxy`. */
     connect?: Parameters<typeof startProxy>[0]["connect"];
 }

@@ -8,21 +8,25 @@ import { mock } from "node:test";
 import { setImmediate } from "node:timers/promises";
 
 import { type Caller, createHub, type Stored, type Verdict } from "./hub.ts";
+import type { LIMITS } from "./requests.ts";
 import type { About, Frame, OverlayItem, PhoenixPlugin, RestReply } from "./types.ts";
 
 /** 2025-12-24T10:00:00Z, the time at which every test starts. */
 export const NOW = 1_766_570_400_000;
 
+const UNLIMITED = { gap: 0, perMinute: Infinity, perHour: Infinity };
+export const NO_LIMITS: typeof LIMITS = { asked: UNLIMITED, automatic: UNLIMITED, presenceGap: 0, memberRequests: Infinity };
+
 /**
  * Runs plugins as the engine does, but with a fake clock and without Discord. Settings are by plugin name.
- * Any plugin error makes the call that caused it throw.
+ * There are no limits for requests unless `limits` has some. Any plugin error makes the call that caused it throw.
  */
-export function runPlugins(plugins: PhoenixPlugin<any>[], settings: Record<string, Record<string, unknown>> = {}) {
+export function runPlugins(plugins: PhoenixPlugin<any>[], settings: Record<string, Record<string, unknown>> = {}, limits = NO_LIMITS) {
     mock.timers.reset();
     mock.timers.enable({ apis: ["setTimeout", "Date"], now: NOW });
 
     const stored: Stored = Object.fromEntries(plugins.map(({ name }) => [name, { ...settings[name], enabled: true }]));
-    /** Answers for `rest`, by "METHOD route". Anything else is a 404. A number is a status without a body. */
+    /** Answers for `rest`, by "METHOD route". Anything else is a 404. A number is a status without a body, except for 429. */
     const answers: Record<string, unknown> = {};
     const calls: { call: string; body: unknown; }[] = [];
     const notifications: { title: string; body: string; }[] = [];
@@ -50,6 +54,7 @@ export function runPlugins(plugins: PhoenixPlugin<any>[], settings: Record<strin
             write: (plugin, data) => void (saved[plugin] = structuredClone(data))
         },
         about,
+        limits,
         setEnabled(plugin, enabled) {
             stored[plugin].enabled = enabled;
             hub.reload();
@@ -60,7 +65,7 @@ export function runPlugins(plugins: PhoenixPlugin<any>[], settings: Record<strin
         const call = `${method} ${route}`;
         calls.push({ call, body: structuredClone(body) });
         const answer = answers[call];
-        if (typeof answer === "number") return { status: answer, body: null };
+        if (typeof answer === "number") return { status: answer, body: answer === 429 ? { message: "You are being rate limited." } : null };
         return call in answers ? { status: 200, body: structuredClone(answer) } : { status: 404, body: null };
     };
 

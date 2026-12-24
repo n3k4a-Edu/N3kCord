@@ -14,7 +14,7 @@ import { afterEach, describe, mock, test } from "node:test";
 import { setImmediate } from "node:timers/promises";
 import { deflateSync } from "node:zlib";
 
-import { NOW, runPlugin } from "../engine/testing.ts";
+import { NOW, runPlugin, runPlugins } from "../engine/testing.ts";
 import type { PhoenixPlugin, Setting } from "../engine/types.ts";
 import { plugins } from "./index.ts";
 import petpet, { createGif } from "./petpet.ts";
@@ -58,7 +58,7 @@ afterEach(() => {
 });
 
 describe("lookups", () => {
-    for (const [status, body, seconds] of [[429, { retry_after: 300 }, 300], [429, { retry_after: 1 }, 60], [403, null, 60]] as const) {
+    for (const [status, body, seconds] of [[429, { retry_after: 300 }, 300], [429, { retry_after: 1 }, 60], [403, null, 60], [401, null, 60], [500, null, 60]] as const) {
         test(`stop for ${seconds} seconds after ${status} with ${JSON.stringify(body)}`, async () => {
             mock.timers.enable({ apis: ["Date"], now: NOW });
             const asked: string[] = [], context = {} as any;
@@ -84,14 +84,16 @@ describe("lookups", () => {
             [validReply, (n: number) => `/channels/${CHANNEL}/messages?limit=1&around=${id(300 + n)}`, reply]
         ] as const) {
             const t = start(plugin);
+            // ValidUser looks nobody up for a live message
+            const show = (shown: object) => void (plugin === validUser ? open(t, [shown]) : t.dispatch("MESSAGE_CREATE", shown));
             for (let n = 0; n < 10; n++) t.answers[`GET ${routeOf(n)}`] = 429;
             open(t, [0, 1, 2].map(messageOf));
             await t.pass(59_000);
-            t.dispatch("MESSAGE_CREATE", messageOf(3));
+            show(messageOf(3));
             await t.pass();
             assert.equal(t.calls.length, 1, plugin.name);
             await t.pass(1000);
-            t.dispatch("MESSAGE_CREATE", messageOf(4));
+            show(messageOf(4));
             await t.pass();
             assert.equal(t.calls.length, 2, plugin.name);
         }
@@ -115,14 +117,16 @@ describe("lookups", () => {
     });
 
     test("live messages are looked at only in the channels that were opened last", async () => {
-        const t = start(validUser);
+        const t = runPlugins([validUser, validReply]);
+        t.signIn(ME);
         for (let n = 0; n < 6; n++) open(t, [], id(20 + n));
         // Opened again
         open(t, [], id(21));
         open(t, [], id(26));
-        for (const [n, channel] of [20, 21, 22, 23, 24, 25, 26].entries()) t.dispatch("MESSAGE_CREATE", message({ id: id(200 + n), channel_id: id(channel), content: mentions(300 + channel, 1) }));
+        for (const [n, channel] of [20, 21, 22, 23, 24, 25, 26].entries()) t.dispatch("MESSAGE_CREATE", message({ id: id(200 + n), channel_id: id(channel), content: mentions(300 + channel, 1), type: 19, message_reference: { message_id: id(400 + n) } }));
         await t.pass();
-        assert.deepEqual(t.calls.map(({ call }) => call), [21, 23, 24, 25, 26].map(channel => `GET /users/${id(300 + channel)}`));
+        const asked = [[21, 401], [23, 403], [24, 404], [25, 405], [26, 406]].map(([channel, original]) => `GET /channels/${id(channel)}/messages?limit=1&around=${id(original)}`);
+        assert.deepEqual(t.calls.map(({ call }) => call), asked, "and ValidUser asks for nobody, as strangers could cause that");
     });
 });
 

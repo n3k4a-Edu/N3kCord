@@ -66,6 +66,12 @@ test("every plugin is listed once and has what the settings page needs", () => {
     }
 });
 
+test("plugins that contact Discord without a command say so", () => {
+    assert.deepEqual(plugins.filter(({ automatic }) => automatic).map(({ name }) => name).toSorted(), [
+        "BetterSessions", "CustomIdle", "CustomRPC", "MessageLinkEmbeds", "MusicRichPresence", "NewGuildSettings", "ValidReply", "ValidUser"
+    ]);
+});
+
 test("plugins that learn everything at sign-in say so, as they do nothing when switched on later", () => {
     for (const name of ["BlurNSFW", "MessageLinkEmbeds", "NoBlockedMessages", "RelationshipNotifier", "VcNarrator", "OverrideForumDefaults"])
         assert.match(plugins.find(plugin => plugin.name === name)!.description, /Restart Discord after/, name);
@@ -834,6 +840,14 @@ describe("CustomRPC", () => {
         assert.equal(t.calls.length, 3);
     });
 
+    test("a lookup that never works ends after five more tries, and one with a dead session at once", async () => {
+        for (const [status, count] of [[503, 6], [401, 1]]) {
+            const t = await run({ appID: APP, imageSmall: "rust" }, { [ASSETS]: status });
+            for (let i = 0; i < 60; i++) await t.pass(MINUTE);
+            assert.equal(t.calls.length, count, String(status));
+        }
+    });
+
     test("the time starts when the settings are applied", async () => {
         const t = await run({ timestampMode: "now" });
         await t.pass(5000);
@@ -1010,15 +1024,15 @@ describe("ServerInfo", () => {
     const user = (id: string, username: string) => ({ id, username, global_name: null });
 
     /** Sends a command in a channel of the server, with these answers to GET. `answer` comes once Discord told everything. */
-    async function commanded(content: string, answers: Record<string, unknown> = {}) {
+    async function commanded(content: string, answers: Record<string, unknown> = {}, ready: Record<string, unknown> = {}) {
         const t = runPlugin(serverInfo);
         for (const [route, answer] of Object.entries({ [`/channels/${CHANNEL}`]: { id: CHANNEL, guild_id: GUILD }, ...answers })) t.answers[`GET ${route}`] = answer;
-        t.signIn("7");
+        t.signIn("7", ready);
         const answer = t.command(content);
         await t.pass();
         return { ...t, answer };
     }
-    const withRelationships = (list: unknown) => commanded(".serverpeople", { "/users/@me/relationships": list });
+    const withRelationships = (list: unknown) => commanded(".serverpeople", {}, { relationships: list });
     const chunk = (t: Pick<Tester, "dispatch">, nonce: unknown, ids: unknown[]) => assert.equal(t.dispatch("GUILD_MEMBERS_CHUNK", {
         guild_id: GUILD, members: ids.map(id => ({ user: { id }, roles: [] })), chunk_index: 0, chunk_count: 1, nonce
     }).outcome, "pass");
@@ -1041,6 +1055,14 @@ describe("ServerInfo", () => {
         assert.deepEqual([t.sent, t.notifications], [[], []]);
     });
 
+    test("info asks only for what the client does not know", async () => {
+        const known = { id: GUILD, name: "Vencord", channels: [{ id: CHANNEL, type: 0 }, { id: "6", type: 2 }], threads: [{ id: "8", type: 11, parent_id: CHANNEL }], members: [{ user: { id: "7", username: "me" }, joined_at: "2023-02-09T18:01:02.345000+00:00" }] };
+        const t = await commanded(".serverinfo", { [`/guilds/${GUILD}?with_counts=true`]: guild() }, { guilds: [known], users: [user(OWNER, "vending.machine")] });
+        const { Joined, Channels } = fieldsOf(await t.answer);
+        assert.deepEqual([Joined, Channels], ["2023-02-09", "2"], "a thread is no channel");
+        assert.deepEqual(t.calls.map(({ call }) => call), [`GET /guilds/${GUILD}?with_counts=true`]);
+    });
+
     test("info marks what is missing", async () => {
         const bare = guild({ vanity_url_code: null, description: null, premium_subscription_count: null, verification_level: 9 });
         const answer = await (await commanded(".serverinfo", { [`/guilds/${GUILD}?with_counts=true`]: bare })).answer;
@@ -1051,7 +1073,7 @@ describe("ServerInfo", () => {
     test("says so when Discord refuses, and outside servers", async () => {
         for (const content of [".serverinfo", ".serverpeople"]) {
             for (const [answers, expected] of [
-                [{}, /^Discord did not give/], [{ [`/channels/${CHANNEL}`]: 403 }, /^Discord did not say which server/],
+                [{}, content === ".serverinfo" ? /^Discord did not give/ : /^$/], [{ [`/channels/${CHANNEL}`]: 403 }, /^Discord did not say which server/],
                 [{ [`/channels/${CHANNEL}`]: { id: CHANNEL, type: 1 } }, /^This is not a server\.$/]
             ] as const) {
                 const t = await commanded(content, answers);
@@ -1077,6 +1099,7 @@ describe("ServerInfo", () => {
         assert.deepEqual(linesOf(answer), ["**Friends (2)**: <@11> <@12>", "**Blocked (1)**: <@13>", "**Ignored (1)**: <@12>"]);
         assert.deepEqual(answer!.mentions.map(({ username }: any) => username), ["ann", "ben", "cat"]);
         assert.deepEqual([answer!.flags, t.notifications], [64, []]);
+        assert.deepEqual(t.calls.map(({ call }) => call), [`GET /channels/${CHANNEL}`], "the client has the friend list");
     });
 
     test("asks in hundreds, waits for every answer and names up to 50", async () => {
@@ -1121,7 +1144,7 @@ describe("ServerInfo", () => {
     test("odd answers do no harm", async () => {
         for (const content of [".serverinfo", ".serverpeople"]) {
             for (const body of [null, [null, {}, 1, { id: null, type: 1 }, { id: "x", user: null }], { roles: null, owner_id: null }]) {
-                const t = await commanded(content, { "/users/@me/relationships": body, [`/guilds/${GUILD}?with_counts=true`]: body });
+                const t = await commanded(content, { [`/guilds/${GUILD}?with_counts=true`]: body }, { relationships: Array.isArray(body) ? body : [] });
                 const answer = await t.answer;
                 assert.ok(answer!.content || answer!.embeds.length);
                 assert.deepEqual(t.sent, []);

@@ -96,11 +96,17 @@ export interface Context<S extends Settings = Settings> {
     readonly store: Store;
     readonly overlay: Overlay;
     readonly engine: Engine;
-    /** Sends a gateway message to Discord as the client. Other plugins do not see it. */
+    /**
+     * Sends a gateway message to Discord as the client: a presence (3), of which only the newest is sent every 5 seconds, or a
+     * request for members (8), up to 10 in a minute. Other plugins do not see it.
+     */
     send(op: number, d: unknown): void;
     /** Shows the client an event that Discord did not send. Ids may be text, they get the form this connection uses. Other plugins do not see it. */
     dispatch(t: string, d: unknown): void;
-    /** Calls Discord's API with the client's own session. */
+    /**
+     * Calls Discord's API with the client's own session. All plugins share a few requests in a minute, and fewer for those that
+     * no command asked for. One that is not sent is answered with a 429 or 403 that has `n3kcord` in its body.
+     */
     rest(method: string, route: string, body?: unknown): Promise<RestReply>;
     notify(title: string, body: string): void;
     /** Like setTimeout, but cancelled when the plugin or connection stops. Returns a function that cancels it. */
@@ -121,6 +127,8 @@ export interface PhoenixPlugin<S extends Settings = Settings> {
     authors: string[];
     /** The Vencord plugin it is made from. */
     vencord?: string;
+    /** What it asks or tells Discord without a command, in a few words. Shown in the app. */
+    automatic?: string;
     settings?: S;
     /** Events for `onDispatch`, so that others are not decoded for nothing. */
     dispatches?: string[];

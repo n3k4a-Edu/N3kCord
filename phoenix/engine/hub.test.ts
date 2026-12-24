@@ -295,7 +295,9 @@ test("a resumed connection goes on with the same context", () => {
     // The old connection may be seen to end only now
     first.session.close();
     starts[0].send(3, "still here");
-    assert.equal(second.sent.length, 2);
+    assert.equal(second.sent.length, 1, "five seconds are not over");
+    mock.timers.tick(4000);
+    assert.deepEqual(second.sent.slice(1), [{ op: 3, d: "still here" }]);
 });
 
 test("a new sign-in starts plugins afresh, also when a resume failed", () => {
@@ -386,6 +388,8 @@ test("a presence plugin counts at once when it is switched on or off or changed"
     const own = { status: "online", since: 0, activities: ["game"] };
     assert.equal(session.onSend({ op: 3, d: structuredClone(own) }), "pass");
     const change = (settings: Stored[string]) => {
+        // Between two presences
+        mock.timers.tick(5000);
         stored.Test = settings;
         hub.reload();
         return structuredClone(sent.splice(0));

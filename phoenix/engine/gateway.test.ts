@@ -521,6 +521,7 @@ test("added blocks fit the window of the zstd frame Discord began", async () => 
 test("runs plugins of the real hub, which never sees the token", async () => {
     for (const mode of MODES) {
         const discord = createDiscord(mode);
+        const logs: string[] = [];
         const hub = createHub({
             plugins: [{
                 name: "Shout", description: "", authors: [], dispatches: ["PLAIN"], sends: [3],
@@ -528,12 +529,13 @@ test("runs plugins of the real hub, which never sees the token", async () => {
                     frame.d.content = frame.d.content.toUpperCase();
                     context.dispatch("ADDED", { selfId: context.selfId });
                     context.send(40, { x: 1 });
+                    context.send(8, { x: 1 });
                 },
                 onSend: () => false
             }],
             read: () => ({ Shout: { enabled: true } }),
             notify() { },
-            log: text => assert.fail(text)
+            log: text => logs.push(text)
         });
         const seen: unknown[] = [];
         const bridge = connect(mode, {}, undefined, {}, {
@@ -551,7 +553,8 @@ test("runs plugins of the real hub, which never sees the token", async () => {
             READY, event(2, "PLAIN", { content: "مرحبا HELLO HELLO HELLO" }), event(2, "ADDED", { selfId: "1" })
         ]);
         await until(() => bridge.commands.length === 3);
-        assert.deepEqual(bridge.commands, [...commands, { op: 40, d: { x: 1 } }]);
+        assert.deepEqual(bridge.commands, [...commands, { op: 8, d: { x: 1 } }]);
+        assert.deepEqual(logs, ["Shout may not send gateway message 40"]);
         assert.ok(!JSON.stringify(seen).includes("secret"));
         hub.close();
     }

@@ -44,7 +44,7 @@ const listen = async (server: net.Server) => {
 
 function stubHub(parts: Partial<Hub> = {}): Hub {
     const never = () => { throw new Error("The hub was asked without wanting it"); };
-    return { wantsRequest: () => false, wantsResponse: () => false, request: never, response: never, open: never, reload() { }, close() { }, ...parts };
+    return { wantsRequest: () => false, wantsResponse: () => false, request: never, response: never, open: never, pause() { }, reload() { }, close() { }, ...parts };
 }
 
 const login = (password: string) => `Proxy-Authorization: Basic ${Buffer.from(`${PROXY_USER}:${password}`).toString("base64")}\r\n`;
@@ -329,6 +329,19 @@ test("error answers are passed on", async t => {
     }
 });
 
+test("plugins wait when Discord asks the client itself to wait, but not for a limit of one route", async t => {
+    const pauses: number[] = [];
+    const answers: Record<string, http.OutgoingHttpHeaders> = {
+        route: { "Content-Type": "application/json", "Retry-After": "21600" },
+        global: { "Content-Type": "application/json", "Retry-After": "300", "X-RateLimit-Global": "true" },
+        short: { "Content-Type": "application/json", "Retry-After": "1", "X-RateLimit-Global": "true" },
+        html: { "Content-Type": "text/html", "Retry-After": "10" }
+    };
+    const { get } = await setup(t, { pause: ms => void pauses.push(ms) }, (req, res) => { res.writeHead(429, answers[req.url!.split("/").pop()!]).end("{}"); });
+    for (const name of Object.keys(answers)) assert.equal((await get({ path: `/api/v9/${name}` })).status, 429);
+    assert.deepEqual(pauses, [300_000, 60_000, 3_600_000]);
+});
+
 test("connections are kept open and used again", async t => {
     const { openTls, discordSockets, connected } = await setup(t, {}, (_req, res) => { json(res, {}); });
     const socket = await openTls("discord.com");
@@ -414,14 +427,16 @@ test("plugins call the API with the client's own headers", async t => {
         headers: { Host: "ptb.discord.com", Authorization: "one", "User-Agent": "Phoenix", "X-Super-Properties": "p", "X-Context-Properties": "c", "X-Captcha-Key": "k", "X-Discord-MFA-Authorization": "m", "If-None-Match": "e", "Content-Type": "application/json" }
     });
     seen.length = 0;
-    assert.deepEqual(await callers[1]("POST", "/channels/1/messages?x=1", { content: "hi" }), { status: 200, body: { ok: 1 } });
+    const { headers: answered, ...reply } = await callers[1]("POST", "/channels/1/messages?x=1", { content: "hi" });
+    assert.deepEqual([reply, answered?.["x-last"]], [{ status: 200, body: { ok: 1 } }, "2"]);
     assert.equal(seen[0].line, "POST /api/v9/channels/1/messages?x=1");
     assert.equal(seen[0].body, "{\"content\":\"hi\"}");
     const { host, authorization, "user-agent": agent, "x-super-properties": properties, "content-type": type } = seen[0].headers;
     assert.deepEqual([host, authorization, agent, properties, type], ["ptb.discord.com", "one", "Phoenix", "p", "application/json"]);
     for (const name of ["x-context-properties", "x-captcha-key", "x-discord-mfa-authorization", "if-none-match"]) assert.equal(seen[0].headers[name], undefined, name);
 
-    assert.deepEqual(await callers[1]("PUT", "/empty"), { status: 204, body: null });
+    const { status, body } = await callers[1]("PUT", "/empty");
+    assert.deepEqual([status, body], [204, null]);
     assert.equal(seen[1].headers["content-length"], "0");
 
     // A caller stays with the account it came from. One without an account uses the newest.

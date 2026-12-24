@@ -5,6 +5,7 @@
  */
 
 import { privateMessages } from "../engine/commands.ts";
+import { refusalText } from "../engine/requests.ts";
 import type { Context, RestReply, RestRequest } from "../engine/types.ts";
 
 export { SENT_MESSAGES, splitText } from "../engine/commands.ts";
@@ -41,6 +42,7 @@ export async function get(context: Context<any>, route: string): Promise<any> {
 /** Says why Discord refused a call, or null when it did not. */
 export function refusalOf({ status, body }: RestReply) {
     if (status < 400) return null;
+    if (body?.n3kcord) return refusalText({ status, body });
     if (status === 429) return `Discord asks you to wait${body?.retry_after ? ` ${Math.ceil(body.retry_after)} seconds` : ""} before you try this again.`;
     return `Discord refused this: ${body?.message ?? `error ${status}`}`;
 }

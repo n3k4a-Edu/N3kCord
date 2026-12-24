@@ -160,16 +160,17 @@ interface Late { opened: Map<string, true>; waiting: Map<string, any>; bigints: 
  * last are looked at, since a lookup for every message of every server would be far more than Vencord does.
  *
  * `handle` changes the message at once from what it knows. If something is missing it returns a promise that says whether
- * the lookup found anything, and is called again then.
+ * the lookup found anything, and is called again then. `isLive` is for messages that others sent just now, and not for those
+ * that the user opened.
  */
-export function lateMessages(handle: (message: any, context: Context<any>) => Promise<boolean> | void) {
+export function lateMessages(handle: (message: any, context: Context<any>, isLive: boolean) => Promise<boolean> | void) {
     const stateOf = perAccount<Late>(() => ({ opened: new Map(), waiting: new Map(), bigints: false }));
 
     function look(message: any, context: Context<any>, fromRest: boolean) {
         const state = stateOf(context), id = String(message.id);
         // A newer version replaces the one a running lookup would otherwise bring back.
         if (state.waiting.has(id)) state.waiting.set(id, message);
-        const running = handle(message, context);
+        const running = handle(message, context, !fromRest);
         if (!running) return;
         remember(state.waiting, id, message, 200);
         running.then(changed => {
@@ -177,7 +178,7 @@ export function lateMessages(handle: (message: any, context: Context<any>) => Pr
             state.waiting.delete(id);
             if (!changed || !latest) return;
             // The answer is cached by now, so this applies it at once.
-            handle(latest, context)?.catch(() => { });
+            handle(latest, context, !fromRest)?.catch(() => { });
             context.dispatch("MESSAGE_UPDATE", fromRest && state.bigints ? withBigintIds(latest) : latest);
         }, () => state.waiting.delete(id));
     }

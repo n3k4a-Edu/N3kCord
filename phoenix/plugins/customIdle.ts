@@ -86,6 +86,7 @@ export default definePhoenixPlugin({
     description: "Allows you to set the time before Discord goes idle (or disable auto-idle). Only times longer than Discord's own 10 minutes work",
     authors: ["n3k4a-Edu", "newwares"],
     vencord: "CustomIdle",
+    automatic: "Changes when Discord shows you as idle",
     settings,
     sends: [PRESENCE],
     dispatches: ["READY"],

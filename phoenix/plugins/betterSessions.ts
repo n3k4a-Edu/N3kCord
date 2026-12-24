@@ -10,6 +10,8 @@ import { get, perAccount } from "./_shared.ts";
 interface Session { id_hash: string; approx_last_used_time: string; client_info: { os: string; platform: string; location: string; }; }
 type Saved = Record<string, { name: string; isNew: boolean; }>;
 
+/** The client signs in anew after a lost connection too, which says nothing about devices. */
+const CHECK_GAP_MS = 60 * 60_000;
 const NO_ANSWER = "Discord did not give your devices. Try again in a few seconds.";
 
 const stateOf = perAccount(() => ({ listed: [] as Session[], check: Promise.resolve() }));
@@ -43,6 +45,7 @@ export default definePhoenixPlugin({
     description: "Send .sessions to see your devices with exact times, and .sessionname to give one a name of your own. It can also tell you about devices it has not seen before, when Discord starts or says that a login changed. Commands instead of changes to the Devices page, and no check every few minutes",
     authors: ["n3k4a-Edu", "amia"],
     vencord: "BetterSessions",
+    automatic: "Looks at your list of devices when Discord starts or a login changes",
     settings: {
         notifyNew: {
             type: "boolean",
@@ -52,8 +55,11 @@ export default definePhoenixPlugin({
     },
     dispatches: ["READY", "AUTH_SESSION_CHANGE"],
 
-    onDispatch(_frame, context) {
+    onDispatch({ t }, context) {
         if (!context.settings.notifyNew) return;
+        const key = `last check of ${context.selfId}`, now = Date.now();
+        if (t === "READY" && Math.abs(now - (context.store.get(key) ?? 0)) < CHECK_GAP_MS) return;
+        context.store.set(key, now);
         const state = stateOf(context);
         // One after another, so that a device is not reported twice
         state.check = state.check.then(() => checkNew(context)).catch(() => context.log("Could not look for new devices"));

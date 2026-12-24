@@ -400,21 +400,19 @@ test("RelationshipNotifier tells who removed you, and stays quiet when it was yo
     assert.deepEqual(texts(), []);
 });
 
-test("RelationshipNotifier asks Discord for a name it does not know, and forgets a request that failed", async () => {
+test("RelationshipNotifier never asks Discord for a name it does not know, and forgets a request that failed", async () => {
     const run = start(relationshipNotifier);
     run.signIn("9003");
-    run.answers[`GET /users/${FRIEND}`] = user(FRIEND, "sara");
     run.dispatch("RELATIONSHIP_REMOVE", { id: FRIEND, type: 1 });
     await run.pass();
-    run.dispatch("RELATIONSHIP_REMOVE", { id: OTHER, type: 1 });
-    await run.pass();
-    assert.deepEqual(run.notifications.map(({ body }) => body), ["sara removed you as a friend."], "a deleted account has no name to show");
+    assert.deepEqual(run.notifications.map(({ body }) => body), ["Unknown user removed you as a friend."]);
 
     run.request("DELETE", `/users/@me/relationships/${FRIEND}`);
     await run.pass(31_000);
     run.dispatch("RELATIONSHIP_REMOVE", { id: FRIEND, type: 1 });
     await run.pass();
     assert.equal(run.notifications.length, 2);
+    assert.deepEqual(run.calls, []);
 });
 
 test("RelationshipNotifier finds what changed while the connection was lost", async () => {
@@ -677,11 +675,27 @@ test("MessageLinkEmbeds waits when Discord limits its requests", async () => {
     open();
     await run.pass();
     open();
-    await run.pass(6000);
+    await run.pass(59_999);
+    open();
+    await run.pass(1);
     assert.equal(run.calls.length, 1);
     open();
     await run.pass();
     assert.equal(run.calls.length, 2);
+});
+
+test("MessageLinkEmbeds shows no deleted message and the newest text of an edited one", async () => {
+    const run = start(messageLinkEmbeds);
+    run.signIn(ME, { guilds: [{ id: GUILD }] });
+    const preview = () => (run.response("GET", MESSAGES, [message(link)]).body as any)[0].embeds?.[0]?.description.split("\n")[0];
+    run.response("GET", MESSAGES, [message("first", { id: LINKED })]);
+    assert.equal(preview(), "first");
+    run.dispatch("MESSAGE_UPDATE", message("second", { id: BigInt(LINKED), channel_id: BigInt(CHANNEL) }));
+    assert.equal(preview(), "second");
+    run.dispatch("MESSAGE_DELETE", { id: BigInt(LINKED), channel_id: BigInt(CHANNEL) });
+    assert.equal(preview(), undefined);
+    await run.pass();
+    assert.deepEqual(run.calls, []);
 });
 
 test("a preview does not bring back an older version or a deleted message", async () => {

@@ -28,6 +28,7 @@ import { createChain } from "./authority.ts";
 import { decodeEtf, encodeEtf, withBigintIds, withStringIds } from "./etf.ts";
 import type { Stored } from "./hub.ts";
 import { startEngine } from "./index.ts";
+import { NO_LIMITS } from "./testing.ts";
 import type { Context, Frame, PhoenixPlugin } from "./types.ts";
 import { createMessageReader, writeFrame } from "./websocket.ts";
 
@@ -246,7 +247,8 @@ for (const mode of [{ encoding: "json" }, { encoding: "json", compress: "zstd-st
         const logs: string[] = [];
         const notifications: string[] = [];
         const engine = await startEngine({
-            dir, plugins: all, read: () => stored,
+            // BetterSessions remembers when it looked last
+            dir, data: mkdtempSync(join(dir, "data-")), plugins: all, read: () => stored,
             notify: (title, body) => notifications.push(title, body),
             log: text => logs.push(text),
             connect: host => tls.connect({ host: "127.0.0.1", port: discord.port, servername: host, ca: discordChain.authority.toString() })
@@ -363,6 +365,8 @@ describe("a session with every plugin on", () => {
         const logs: string[] = [], notifications: string[] = [], items = new Map<string, object>(), data = mkdtempSync(join(dir, "data-"));
         const engine = await startEngine({
             dir, data, plugins, read: () => stored, log: text => logs.push(text),
+            // So that every command gets to ask
+            limits: NO_LIMITS,
             notify: (title, body) => notifications.push(title, body),
             overlay: {
                 show: (plugin, item) => void items.set(`${plugin} ${item.id}`, item),
