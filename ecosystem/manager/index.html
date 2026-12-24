@@ -10,14 +10,18 @@
         <header>
             <strong>Vencord Manager</strong>
             <nav aria-label="Sections">
-                <a href="#home">Home</a><a href="#plugins">Plugins</a><a href="#phoenix">Phoenix</a
-                ><a href="#updates">Updates</a><a href="#backups">Backups</a><a href="#logs">Logs</a
-                ><a href="#about">About</a>
+                <a href="#home">Home</a><a href="#plugins">Plugins</a><a href="#tests">Tests</a
+                ><a href="#phoenix">Phoenix</a><a href="#updates">Updates</a
+                ><a href="#backups">Backups</a><a href="#logs">Logs</a><a href="#about">About</a>
             </nav>
         </header>
         <p id="message" role="status" aria-live="polite"></p>
         <main>
             <section data-page="home">
+                <p class="lead">
+                    Vencord adds plugins and themes to Discord. Use this app to install it, choose
+                    your plugins, and keep a backup of your settings.
+                </p>
                 <div class="cards">
                     <article>
                         <h1>Discord Classic</h1>
@@ -37,11 +41,23 @@
                         </div>
                     </article>
                 </div>
-                <h2>Official Vencord plugins, tested on Classic</h2>
-                <div id="home-counts" class="counts"></div>
+                <h2>Your plugins</h2>
+                <p id="home-plugins"></p>
             </section>
             <section data-page="plugins" hidden>
-                <div id="counts" class="counts"></div>
+                <p class="lead for-plugins">
+                    Each plugin adds something to Discord. Quit Discord, turn on the ones you want,
+                    then open Discord again.
+                </p>
+                <p class="lead for-tests">
+                    For developers. A test opens a separate copy of Discord, turns on one plugin and
+                    checks it. Your own Discord is not touched.
+                </p>
+                <div id="counts" class="counts for-tests"></div>
+                <details class="for-tests">
+                    <summary>What the results mean</summary>
+                    <dl id="legend"></dl>
+                </details>
                 <div class="toolbar">
                     <label>Search <input id="search" type="search" /></label>
                     <label
@@ -52,26 +68,26 @@
                             <option value="off">Turned off</option>
                         </select></label
                     >
-                    <label
+                    <label class="for-tests"
                         >Results for
                         <select id="client">
                             <option value="classic">Classic</option>
                             <option value="phoenix">Phoenix</option>
                         </select></label
                     >
-                    <label
+                    <label class="for-tests"
                         >Status
                         <select id="status">
                             <option value="">All</option>
                         </select></label
                     >
-                    <span class="spacer"></span>
-                    <button id="test-selected" disabled>Test selected</button>
-                    <button id="test-failed">Retry failed</button>
-                    <button id="test-all">Test all</button>
-                    <button id="export">Export results</button>
+                    <span class="spacer for-tests"></span>
+                    <button class="for-tests" id="test-selected" disabled>Test selected</button>
+                    <button class="for-tests" id="test-failed">Retry failed</button>
+                    <button class="for-tests" id="test-all">Test all</button>
+                    <button class="for-tests" id="export">Export results</button>
                 </div>
-                <details id="run" hidden>
+                <details class="for-tests" id="run" hidden>
                     <summary></summary>
                     <pre tabindex="0"></pre>
                 </details>
@@ -80,7 +96,7 @@
                         <table>
                             <thead>
                                 <tr>
-                                    <th scope="col">
+                                    <th scope="col" class="for-tests">
                                         <input
                                             id="select-all"
                                             type="checkbox"
@@ -88,16 +104,17 @@
                                         />
                                     </th>
                                     <th scope="col">Plugin</th>
-                                    <th scope="col">On</th>
-                                    <th scope="col">Test status</th>
-                                    <th scope="col">Phoenix port</th>
+                                    <th scope="col" class="for-plugins">On</th>
+                                    <th scope="col" class="for-plugins">What it does</th>
+                                    <th scope="col" class="for-tests">Result</th>
+                                    <th scope="col" class="for-tests">Phoenix port</th>
                                 </tr>
                             </thead>
                             <tbody></tbody>
                         </table>
                     </div>
                     <aside id="detail" aria-live="polite">
-                        <p>Select a plugin to see what it does and how it was tested.</p>
+                        <p>Select a plugin to read more about it.</p>
                     </aside>
                 </div>
             </section>

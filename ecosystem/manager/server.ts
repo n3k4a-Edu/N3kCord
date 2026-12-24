@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { type ChildProcess, spawn } from "node:child_process";
+import { type ChildProcess, spawn, spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
 import { appendFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
 import { createServer, type IncomingMessage } from "node:http";
@@ -15,7 +15,8 @@ import type { CatalogEntry } from "../catalog.ts";
 import { type Bundle, createBundle, createDistribution } from "../lib/distribution.ts";
 import { CATALOG_FILE, DISCORD_ROOT, HOME, MANAGER_ASSETS, PRODUCT_FILE, RELEASE_BUILD, REPO, REPORTS, SEED_REPORTS } from "../lib/paths.ts";
 import { findPhoecord, importVencordSettings, installPhoecord, latestPhoecord, launchPhoenix } from "../lib/phoecord.ts";
-import { download, getJson, latestRelease } from "../lib/releases.ts";
+import { download, getJson, hasRelease, latestRelease } from "../lib/releases.ts";
+import { restoreShortcuts } from "../lib/system-state.ts";
 import { createBackup, enabledPlugins, isUserDiscordRunning, listBackups, migrationReport, restoreBackup, setPlugins } from "../lib/user-settings.ts";
 
 interface Product { version: string; releaseRepo: string; vencordVersion: string; vencordRevision: string; }
@@ -89,8 +90,7 @@ async function checkUpdates() {
             .then(d => ({ count: d.total_commits as number, commits: d.commits.slice(-50).reverse().map((c: any) => c.commit.message.split("\n")[0]) as string[] })),
         latestPhoecord().then(r => ({ latest: r.tag.replace(/^v/, ""), installed: findPhoecord()?.version ?? null }))
     ]);
-    // Empty until the project has published releases somewhere.
-    const release = product.releaseRepo ? await latestRelease(product.releaseRepo, /^vencord-build\.json$/) : null;
+    const release = product.releaseRepo && await hasRelease(product.releaseRepo) ? await latestRelease(product.releaseRepo, /^vencord-build\.json$/) : null;
     return { upstream, phoecord, release: release && { tag: release.tag, notes: release.notes, isNew: !distribution.versions().some(v => `v${v.version}` === release.tag) } };
 }
 
@@ -145,6 +145,8 @@ export async function startManager(port = 0) {
     mkdirSync(HOME, { recursive: true });
     if (SEED_REPORTS && !existsSync(REPORTS)) cpSync(SEED_REPORTS, REPORTS, { recursive: true });
     addBundledBuild();
+    // A test run that was cut off can leave a Discord shortcut pointing at the test copy.
+    restoreShortcuts();
 
     const token = randomBytes(24).toString("hex");
     const assets: Record<string, string> = { "/": "text/html", "/app.js": "text/javascript", "/style.css": "text/css" };
@@ -186,5 +188,11 @@ export async function startManager(port = 0) {
         server.listen(port, "127.0.0.1", resolve);
     });
     host = `127.0.0.1:${(server.address() as AddressInfo).port}`;
-    return { url: `http://${host}/#${token}`, close: () => { run?.proc.kill(); server.close(); } };
+    return { url: `http://${host}/#${token}`, close: () => {
+        if (run?.proc.pid && run.exitCode === null) {
+            spawnSync("taskkill", ["/pid", String(run.proc.pid), "/T", "/F"], { stdio: "ignore", windowsHide: true });
+            restoreShortcuts();
+        }
+        server.close();
+    } };
 }

@@ -16,6 +16,12 @@ export async function getJson(url: string) {
     return res.json() as Promise<any>;
 }
 
+/** Whether a repository has a published release. GitHub answers 404 when there is none. */
+export async function hasRelease(repo: string) {
+    const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers: HEADERS, signal: AbortSignal.timeout(15_000) });
+    return res.status !== 404;
+}
+
 export async function latestRelease(repo: string, asset: RegExp, api = "https://api.github.com"): Promise<Release> {
     const release = await getJson(`${api}/repos/${repo}/releases/latest`);
     const file = release.assets.find((a: any) => asset.test(a.name));

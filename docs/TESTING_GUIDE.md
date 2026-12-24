@@ -12,6 +12,10 @@ node ecosystem/report.ts
 
 Use `--only MessageLogger,ViewIcons` for chosen plugins and `--retry-failed` for failures.
 
+You can also start tests from the **Tests** page of Vencord Manager:
+
+![Testing a plugin from Vencord Manager](images/testing.gif)
+
 ## What a test does
 
 The campaign copies the installed client into `.testenv/` and starts that copy with its own Discord profile and Vencord settings. Your own client can stay open. Each worker then takes one plugin at a time:

@@ -1,5 +1,11 @@
 # How the fork is updated
 
+**If you use Vencord:** once releases are published, updates appear in Discord under Vencord Settings > Updater, as in official Vencord. Vencord Manager shows them under **Updates**, where you can also go back to an older build.
+
+![The Updates page](images/manager-updates.png)
+
+The rest of this page is for maintainers.
+
 The two tracks are updated separately. Neither waits for the other.
 
 ## Classic: official Vencord

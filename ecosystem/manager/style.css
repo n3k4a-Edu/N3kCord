@@ -303,6 +303,25 @@ input[role="switch"]:disabled {
     opacity: 0.5;
     cursor: default;
 }
+body:not(.tests) .for-tests,
+body.tests .for-plugins {
+    display: none !important;
+}
+.lead {
+    margin: 0 0 16px;
+    font-size: 16px;
+    max-width: 75ch;
+}
+[data-page="plugins"] .lead {
+    margin: 0;
+}
+a {
+    color: var(--partial);
+}
+td.description {
+    white-space: normal;
+    min-width: 220px;
+}
 @media (max-width: 900px) {
     .split {
         grid-template-columns: 1fr;

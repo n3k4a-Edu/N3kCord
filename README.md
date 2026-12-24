@@ -1,5 +1,5 @@
 > [!NOTE]
-> **This is a fork of [Vencord](https://github.com/Vencord/Vencord)**, by [n3k4a-Edu](https://github.com/n3k4a-Edu), with extra tools and testing on top of the official code. It is not the official project, so please report problems [here](https://github.com/n3k4a-Edu/Vencord/issues) and not to the Vencord team. [What this fork adds](docs/FORK.md)
+> **This is a fork of [Vencord](https://github.com/Vencord/Vencord)**, by [n3k4a-Edu](https://github.com/n3k4a-Edu), with extra tools and testing on top of the official code. It is not the official project, so please report problems [here](https://github.com/n3k4a-Edu/Vencord/issues) and not to the Vencord team. [What this fork adds](#what-this-fork-adds)
 
 # Vencord
 
@@ -9,6 +9,44 @@
 The cutest Discord client mod
 
 ![](https://github.com/user-attachments/assets/3fac98c0-c411-4d2a-97a3-13b7da8687a2)
+
+## What this fork adds
+
+This is Vencord, with the same code, plugins and history, and it keeps merging Vencord's official updates. On top of that:
+
+**A Windows app to manage it.** Read what each plugin does, switch it on or off, back up your settings, and go back to an older build if something breaks.
+
+![Turning on a plugin in Vencord Manager](docs/images/plugins.gif)
+
+**A public test record for all 174 official plugins.** Each one is loaded on its own in a real Discord client. All 166 that apply to Discord Classic load cleanly. Only one plugin's feature has been verified so far, and the [results](docs/PLUGIN_TEST_MATRIX.md) say so for every plugin.
+
+**Help with Discord Phoenix.** Vencord cannot run on Discord's new native client. The app shows which of your plugins have a port in [PhoeCord](https://github.com/Nanda070/phoecord) and helps you move.
+
+| | Discord Classic | Discord Phoenix |
+|---|---|---|
+| Based on | Official Vencord | PhoeCord |
+| Plugins | All official Vencord plugins | PhoeCord's own ports |
+| Updates | Official changes, reviewed and merged | PhoeCord's releases |
+
+### Get started
+
+It installs with the same window as Vencord:
+
+<img src="docs/images/installer.png" alt="Vencord Installer, marked as this fork" width="600">
+
+There is no published release yet, so for now you need to [build it yourself](docs/INSTALLATION.md#build-it-yourself). Start with the [quick start](docs/QUICK_START.md).
+
+### Documentation
+
+| Using it | Moving and fixing | Behind the scenes |
+|---|---|---|
+| [Installation](docs/INSTALLATION.md) | [Migration](docs/MIGRATION_GUIDE.md) | [Architecture](docs/ARCHITECTURE.md) |
+| [Features](docs/FEATURES.md) | [Phoenix support](docs/PHOENIX_SUPPORT.md) | [Testing](docs/TESTING_GUIDE.md) |
+| [Plugins](docs/PLUGIN_GUIDE.md) | [Troubleshooting](docs/TROUBLESHOOTING.md) | [Updating](docs/UPDATE_GUIDE.md) |
+| [Backup and restore](docs/BACKUP_RESTORE.md) | [FAQ](docs/FAQ.md) | [Contributing](docs/CONTRIBUTING.md) |
+| [Privacy](docs/PRIVACY.md) | [Security](docs/SECURITY.md) | [Credits](docs/UPSTREAM_CREDITS.md) · [Changelog](docs/CHANGELOG.md) |
+
+The rest of this page is Vencord's own README. Its download and support links lead to the official project.
 
 ## Features
 

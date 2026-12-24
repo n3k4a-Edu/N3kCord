@@ -4,6 +4,10 @@ Discord Phoenix is a compiled Rust client. Vencord works by patching JavaScript,
 
 [PhoeCord](https://github.com/Nanda070/phoecord) (GPL-3.0-or-later) already reimplements many Vencord plugins for Phoenix under the same names, and can import Vencord settings with `phoecord import-vencord`. This fork builds on that work and does not maintain a second loader.
 
+![Discord Phoenix, started by this fork's test tools](images/phoenix-client.png)
+
+To move there, follow the [migration guide](MIGRATION_GUIDE.md).
+
 The matrix classifies each official plugin from PhoeCord's documentation for the release recorded in `ecosystem/data/phoecord-status.json`:
 
 | Class | Meaning |

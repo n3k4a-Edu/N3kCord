@@ -6,7 +6,15 @@
 
 const $ = selector => document.querySelector(selector);
 const STATUSES = ["PASS", "PARTIAL", "FAIL", "BLOCKED", "NOT APPLICABLE", "NOT TESTED"];
-const PAGES = ["home", "plugins", "phoenix", "updates", "backups", "logs", "about"];
+const MEANING = {
+    PASS: "The plugin's feature was seen working in Discord.",
+    PARTIAL: "Part of the feature was seen working.",
+    FAIL: "The test found a problem, twice.",
+    BLOCKED: "It loads without problems, but checking the feature needs a signed-in account. This does not mean it is broken.",
+    "NOT APPLICABLE": "The plugin is made for another version of Vencord, such as the browser one.",
+    "NOT TESTED": "Nobody has tested it yet."
+};
+const PAGES = ["home", "plugins", "tests", "phoenix", "updates", "backups", "logs", "about"];
 
 // The launch link carries the token in its fragment, which browsers never send to a server.
 const fragment = location.hash.slice(1);
@@ -56,7 +64,7 @@ async function perform(button, work) {
 
 const action = (selector, work) => $(selector).addEventListener("click", e => perform(e.currentTarget, work));
 const result = p => p[`${$("#client").value}Result`];
-const statusText = status => el("span", { className: status.split(" ")[0], textContent: status });
+const statusText = status => el("span", { className: status.split(" ")[0], textContent: status, title: MEANING[status] });
 
 function facts(list, entries) {
     list.replaceChildren(...Object.entries(entries).filter(([, v]) => v).flatMap(([k, v]) => [el("dt", { textContent: k }), el("dd", {}, v)]));
@@ -68,8 +76,8 @@ function shown() {
         && (!status || result(p).status === status) && (!enabled || p.enabled === (enabled === "on")));
 }
 
-function counts(of, plugins = state.plugins) {
-    return STATUSES.map(s => el("div", {}, el("b", { textContent: plugins.filter(p => of(p).status === s).length }), statusText(s)));
+function counts(of) {
+    return STATUSES.map(s => el("div", {}, el("b", { textContent: state.plugins.filter(p => of(p).status === s).length }), statusText(s)));
 }
 
 function renderControls() {
@@ -99,7 +107,8 @@ function renderHome() {
     facts($("#phoenix-status"), {
         Version: phoenix.version ?? "Not installed", "Based on": "PhoeCord, because Vencord cannot run on Phoenix", PhoeCord: phoenix.phoecord ? `Installed ${phoenix.phoecord.version ?? ""}` : "Not installed"
     });
-    $("#home-counts").replaceChildren(...counts(p => p.classicResult, state.plugins.filter(p => p.origin === "vencord")));
+    const on = state.plugins.filter(p => p.enabled && !p.required).length;
+    $("#home-plugins").replaceChildren(`${on} of ${state.plugins.length} plugins are on. `, el("a", { href: "#plugins", textContent: "Choose plugins" }));
 }
 
 function renderPlugins() {
@@ -115,7 +124,9 @@ function renderPlugins() {
             return `${p.id} is ${toggle.checked ? "on" : "off"} the next time Discord starts.`;
         }));
         return el("tr", { className: p.id === current ? "current" : "" },
-            el("td", {}, box), el("td", {}, name), el("td", {}, toggle), el("td", {}, statusText(result(p).status)), el("td", { textContent: p.phoenix.classification }));
+            el("td", { className: "for-tests" }, box), el("td", {}, name),
+            el("td", { className: "for-plugins" }, toggle), el("td", { className: "for-plugins description", textContent: p.description }),
+            el("td", { className: "for-tests" }, statusText(result(p).status)), el("td", { className: "for-tests", textContent: p.phoenix.classification }));
     }));
     $("#select-all").checked = plugins.length > 0 && plugins.every(p => selected.has(p.id));
     $("#counts").replaceChildren(el("div", {}, el("b", { textContent: state.plugins.length }), "plugins"), ...counts(result));
@@ -124,14 +135,18 @@ function renderPlugins() {
 function renderDetail() {
     const p = state.plugins.find(x => x.id === current);
     if (!p) return;
-    const r = result(p), list = el("dl");
-    facts(list, {
+    const r = result(p), list = el("dl"), testing = document.body.classList.contains("tests");
+    facts(list, testing ? {
         Status: statusText(r.status), Reason: r.reason, Tested: r.testedAt && new Date(r.testedAt).toLocaleString(), "Discord version": r.clientVersion,
         Patches: r.load && `${r.load.patches}, ${r.load.unmatchedPatches.length} unmatched`, Errors: r.load?.unexpectedErrors.join("\n"),
-        Authors: p.authors.join(", "), Needs: p.dependencies.join(", "), "Comes from": p.origin === "vencord" ? "Official Vencord" : "This fork", Source: `${p.source} @ ${p.revision}`, "Phoenix port": `${p.phoenix.classification} (${p.phoenix.evidence})`
+        "Comes from": p.origin === "vencord" ? "Official Vencord" : "This fork", Source: `${p.source} @ ${p.revision}`, "Phoenix port": `${p.phoenix.classification} (${p.phoenix.evidence})`
+    } : {
+        "Made by": p.authors.join(", "), "Comes from": p.origin === "vencord" ? "Official Vencord" : "This fork", Needs: p.dependencies.join(", "),
+        "On Phoenix": { Ported: "Available in PhoeCord", Native: "Built in", Partial: "Partly available in PhoeCord" }[p.phoenix.classification] ?? "Not available",
+        Tested: `${r.status}. ${MEANING[r.status]}`
     });
     $("#detail").replaceChildren(el("h2", { textContent: p.id }), el("p", { textContent: p.description }), list);
-    if (r.screenshot) $("#detail").append(el("img", { src: `/${r.screenshot}`, alt: `Discord Classic while testing ${p.id}`, onerror() { this.remove(); } }));
+    if (testing && r.screenshot) $("#detail").append(el("img", { src: `/${r.screenshot}`, alt: `Discord Classic while testing ${p.id}`, onerror() { this.remove(); } }));
 }
 
 function row(text, label, disabled, work) {
@@ -173,8 +188,14 @@ async function refresh() {
 
 async function showPage() {
     const page = PAGES.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
-    for (const section of document.querySelectorAll("[data-page]")) section.hidden = section.dataset.page !== page;
+    for (const section of document.querySelectorAll("[data-page]")) section.hidden = section.dataset.page !== (page === "tests" ? "plugins" : page);
+    document.body.classList.toggle("tests", page === "tests");
     for (const link of document.querySelectorAll("nav a")) link.hash === `#${page}` ? link.setAttribute("aria-current", "page") : link.removeAttribute("aria-current");
+    if (page === "plugins" || page === "tests") {
+        $("#status").value = "";
+        renderPlugins();
+        renderDetail();
+    }
     if (page === "logs") $("#log").textContent = (await api("GET", "logs")).text || "Nothing has happened yet.";
     if (page !== "phoenix") return;
     const rows = await api("GET", "migration");
@@ -230,6 +251,7 @@ $("#export").addEventListener("click", () => {
 });
 $("#select-all").addEventListener("change", e => { for (const p of shown()) e.target.checked ? selected.add(p.id) : selected.delete(p.id); renderPlugins(); renderControls(); });
 for (const id of ["#search", "#client", "#status", "#enabled"]) $(id).addEventListener("input", () => { renderPlugins(); renderDetail(); });
+facts($("#legend"), Object.fromEntries(STATUSES.map(s => [s, MEANING[s]])));
 $("#status").append(...STATUSES.map(s => el("option", { value: s, textContent: s })));
 addEventListener("hashchange", () => { say(""); showPage().catch(e => say(e.message, true)); });
 // Shows changes made elsewhere, such as Discord being closed.
