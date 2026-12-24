@@ -17,7 +17,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -37,7 +37,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -57,7 +57,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -77,7 +77,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -98,7 +98,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -161,7 +161,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -201,7 +201,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -225,7 +225,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -246,7 +246,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -266,7 +266,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -286,7 +286,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -306,7 +306,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -327,7 +327,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -349,7 +349,7 @@
     "hasCommands": false,
     "hasNativeCode": true,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -369,7 +369,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -389,7 +389,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -429,7 +429,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -450,7 +450,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -491,7 +491,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -511,7 +511,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -531,7 +531,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -552,7 +552,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -572,7 +572,7 @@
     "hasCommands": false,
     "hasNativeCode": true,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -593,7 +593,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -614,7 +614,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -634,7 +634,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -654,7 +654,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -675,7 +675,7 @@
     "hasCommands": true,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -760,7 +760,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -800,7 +800,7 @@
     "hasCommands": false,
     "hasNativeCode": true,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -820,7 +820,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -860,7 +860,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -880,7 +880,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -904,7 +904,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -927,7 +927,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -947,7 +947,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -976,7 +976,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -997,7 +997,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -1018,7 +1018,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -1058,7 +1058,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -1079,7 +1079,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -1099,7 +1099,7 @@
     "hasCommands": false,
     "hasNativeCode": true,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -1120,7 +1120,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -1161,7 +1161,7 @@
     "hasCommands": true,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -1182,7 +1182,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -1205,7 +1205,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -1225,7 +1225,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -1246,7 +1246,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -1266,7 +1266,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -1289,7 +1289,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -1333,7 +1333,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -1353,7 +1353,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -1374,7 +1374,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -1394,7 +1394,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -1414,7 +1414,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -1435,7 +1435,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -1455,7 +1455,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -1475,7 +1475,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -1497,7 +1497,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -1519,7 +1519,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -1540,7 +1540,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -1560,7 +1560,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -1580,7 +1580,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -1654,7 +1654,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -1679,7 +1679,7 @@
     "hasCommands": false,
     "hasNativeCode": true,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -1699,7 +1699,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -1719,7 +1719,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -1785,7 +1785,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -1805,7 +1805,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -1825,7 +1825,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -1845,7 +1845,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -1865,7 +1865,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -1885,7 +1885,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -1905,7 +1905,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -1968,7 +1968,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -1988,7 +1988,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -2008,7 +2008,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -2052,7 +2052,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -2072,7 +2072,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -2093,7 +2093,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -2134,7 +2134,7 @@
     "hasCommands": false,
     "hasNativeCode": true,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -2175,7 +2175,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -2195,7 +2195,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -2216,7 +2216,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -2237,7 +2237,7 @@
     "hasCommands": true,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -2257,7 +2257,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -2278,7 +2278,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -2298,7 +2298,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -2324,7 +2324,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -2344,7 +2344,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -2364,7 +2364,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -2386,7 +2386,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -2407,7 +2407,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -2429,7 +2429,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -2470,7 +2470,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -2490,7 +2490,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -2510,7 +2510,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -2531,7 +2531,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -2552,7 +2552,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -2576,7 +2576,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -2598,7 +2598,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -2665,7 +2665,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -2686,7 +2686,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -2706,7 +2706,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -2726,7 +2726,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -2746,7 +2746,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -2772,7 +2772,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -2792,7 +2792,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -2814,7 +2814,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -2835,7 +2835,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -2898,7 +2898,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -2922,7 +2922,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -2943,7 +2943,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -2963,7 +2963,7 @@
     "hasCommands": true,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -2983,7 +2983,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -3003,7 +3003,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -3023,7 +3023,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -3044,7 +3044,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -3066,7 +3066,7 @@
     "hasCommands": true,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -3108,7 +3108,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -3130,7 +3130,7 @@
     "hasCommands": false,
     "hasNativeCode": true,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -3152,7 +3152,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -3173,7 +3173,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -3213,7 +3213,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -3234,7 +3234,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -3257,7 +3257,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -3281,7 +3281,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -3304,7 +3304,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -3324,7 +3324,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -3345,7 +3345,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -3386,7 +3386,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -3431,7 +3431,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -3454,7 +3454,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -3475,7 +3475,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Not included"
     }
   },
   {
@@ -3495,7 +3495,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -3517,7 +3517,7 @@
     "hasCommands": false,
     "hasNativeCode": true,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -3538,7 +3538,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -3684,7 +3684,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   },
   {
@@ -3704,7 +3704,7 @@
     "hasCommands": false,
     "hasNativeCode": true,
     "phoenix": {
-      "classification": "Not yet"
+      "classification": "Included"
     }
   }
 ]

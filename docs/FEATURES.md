@@ -34,7 +34,7 @@ Settings are backed up before every plugin you switch in N3kCord, and older vers
 
 ## Discord Phoenix (preview)
 
-An engine for Discord's new native app, with 27 plugins. [More](PHOENIX.md)
+An engine for Discord's new native app, with 108 of Vencord's plugins, their commands and an overlay. [More](PHOENIX.md)
 
 ## A public test record
 

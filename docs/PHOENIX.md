@@ -1,6 +1,6 @@
 # Discord Phoenix (preview)
 
-Phoenix is Discord's new native desktop app. It is written in Rust and has no JavaScript, so Vencord cannot run in it: there is nothing for Vencord to patch. N3kCord has its own engine for Phoenix instead, with 27 of Vencord's plugins written again for it.
+Phoenix is Discord's new native desktop app. It is written in Rust and has no JavaScript, so Vencord cannot run in it: there is nothing for Vencord to patch. N3kCord has its own engine for Phoenix instead, with 108 of Vencord's plugins written again for it.
 
 > [!IMPORTANT]
 > This is a preview. Phoenix 2.0.102170 was seen reaching its sign-in screen through the engine, reacting to an answer that a plugin changed, and running a custom plugin. Everything after sign-in was only tested against a simulated Discord. If you try it, please [report what you see](https://github.com/n3k4a-Edu/N3kCord/issues).
@@ -21,17 +21,154 @@ Phoenix has to be installed already. N3kCord does not unlock it for accounts tha
 
 ## Plugins
 
-| About              | Plugins                                                                                                                           |
-| ------------------ | --------------------------------------------------------------------------------------------------------------------------------- |
-| Your status        | AutoDNDWhilePlaying, CustomIdle, CustomRPC, IgnoreActivities                                                                      |
-| Messages you send  | AnonymiseFileNames, ClearURLs, NoReplyMention, SendTimestamps, SilentMessageToggle, SilentTyping, TextReplace                     |
-| Messages you see   | BetterGifAltText, BlurNSFW, Dearrow, FixCodeblockGap, MessageLinkEmbeds, MessageLogger, NoBlockedMessages, OnePingPerDM, Unindent |
-| Servers and people | NewGuildSettings, NoProfileThemes, OverrideForumDefaults, RelationshipNotifier, ServerInfo, VcNarrator                            |
-| Privacy            | NoTrack                                                                                                                           |
+| About                    | Plugins                                                                                                                                                                                                                                                                                                     |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Your status              | AutoDNDWhilePlaying, CustomIdle, CustomRPC, GameActivityToggle, IgnoreActivities, MusicRichPresence                                                                                                                                                                                                         |
+| Messages you send        | AddAttachments, AnonymiseFileNames, ClearURLs, CustomCommands, GifProviderSwitcher, GreetStickerPicker, NoReplyMention, petpet, PreviewMessage, SendTimestamps, SilentMessageToggle, SilentTyping, SpotifyShareCommands, SuperReactionTweaks, TextReplace, Translate, VoiceMessages                         |
+| Messages you see         | BetterSearch, CopyEmojiMarkdown, Dearrow, DontRoundMyTimestamps, FixCodeblockGap, JumpToTop, MessageLatency, MessageLinkEmbeds, MessageLogger, NoBlockedMessages, OpenInApp, ReplaceGoogleSearch, ReplyTimestamp, RevealAllSpoilers, Unindent, UnsuppressEmbeds, ValidReply, ValidUser, ViewRaw, WhoReacted |
+| Pictures and files       | BetterGifAltText, BlurNSFW, CopyFileContents, DirectFileDownload, FixImagesQuality, HideMedia, ImageFilename, ImageLink, ImageZoom, NoMosaic, PictureInPicture, ReverseImageSearch, ViewIcons, VoiceDownload                                                                                                |
+| People                   | CopyUserURLs, EditUsers, ForceOwnerCrown, FriendInvites, ImplicitRelationships, IrcColors, MutualGroupDMs, NoProfileThemes, PlatformIndicators, RelationshipNotifier, ReviewDB, ShowConnections, ShowMeYourName, ShowTimeoutDuration, SortFriendRequests, UserMessagesPronouns, UserVoiceShow               |
+| Servers                  | AccountPanelServerProfile, BetterRoleContext, BetterRoleDot, ExpressionManager, MemberCount, NewGuildSettings, NoServerEmojis, OverrideForumDefaults, PauseInvitesForever, PermissionsViewer, ServerInfo, ServerListIndicators                                                                              |
+| Voice and music          | BiggerStreamPreview, CallTimer, DisableCallIdle, SpotifyControls, VcNarrator, VolumeBooster                                                                                                                                                                                                                 |
+| Notifications and typing | NoPendingCount, NoTypingAnimation, OnePingPerDM, PinDMs, ReadAllNotificationsButton, TypingIndicator, TypingTweaks, XSOverlay                                                                                                                                                                               |
+| Privacy and the app      | BetterSessions, LoadingQuotes, NoF1, NoTrack, oneko, StartupTimings, SupportHelper, VencordToolbox                                                                                                                                                                                                          |
 
-Some differ from the original, because the engine cannot draw in Phoenix's window. VcNarrator shows notifications instead of speaking, for example. Each description says so.
+All of them are off until you turn them on. Many differ from the original, because the engine cannot change Phoenix's window. It works with what Phoenix and Discord say to each other, with commands, and with an overlay. Each description says what is different.
 
-The [test matrix](PLUGIN_TEST_MATRIX.md) shows for every Vencord plugin whether it is here. About 20 more could be written the same way. Most of the others change what the window looks like, which this engine cannot do. Some have no use on Phoenix, such as those for browsers.
+The [test matrix](PLUGIN_TEST_MATRIX.md) shows for every Vencord plugin whether it is here.
+
+### Commands
+
+Where Vencord adds a button or a menu entry, you type a command as a message here. It starts with a dot or a slash. Discord does not get the command, and only you see the answer.
+
+Some commands change something for everybody, such as `.greet`, `.embeds` or `.emojidelete`. petpet, SpotifyShareCommands, CustomCommands and Translate turn your command into another message and send that.
+
+Send a command with `--help` after it to see how it is used, such as `.download --help`. `.toolbox` lists your plugins that are on, with most of their commands.
+
+<details>
+<summary>All commands</summary>
+
+| Command                | What it does                                                                                            | Plugin                     |
+| ---------------------- | ------------------------------------------------------------------------------------------------------- | -------------------------- |
+| `.exitidle`            | Goes online again after you were idle                                                                   | CustomIdle                 |
+| `.gameactivity`        | Switches game activity on or off                                                                        | GameActivityToggle         |
+| `.spotifyactivity`     | Switches Spotify activity on or off                                                                     | GameActivityToggle         |
+| `.attach`              | Adds the files you send with it to your own message. As a reply                                         | AddAttachments             |
+| `.commands`            | Lists the commands you made                                                                             | CustomCommands             |
+| `.greet`               | Greets a new member with a sticker: wumpus, nelly, clyde, choco, doggo, peach. As a reply               | GreetStickerPicker         |
+| `.petpet`              | Sends a GIF of a hand that pets a picture: of @user, of the message you reply to, or behind a link      | petpet                     |
+| `.preview`             | Shows your message only to you                                                                          | PreviewMessage             |
+| `.track`               | Sends a link to the track you hear, with your text before it                                            | SpotifyShareCommands       |
+| `.album`               | The same for its album                                                                                  | SpotifyShareCommands       |
+| `.artist`              | The same for its artist                                                                                 | SpotifyShareCommands       |
+| `.translate`           | As a reply, shows the translation of a message. With a text, sends its translation                      | Translate                  |
+| `.voice`               | Opens a window to record a voice message for this channel. Nothing is sent before you choose Send there | VoiceMessages              |
+| `.emoji`               | Copies emojis as text, from your text or from the message you reply to                                  | CopyEmojiMarkdown          |
+| `.top`                 | Links to the first message in this channel                                                              | JumpToTop                  |
+| `.open`                | Opens a link in its app                                                                                 | OpenInApp                  |
+| `.search`              | Gives links that search for a text, or for the message you reply to                                     | ReplaceGoogleSearch        |
+| `.reveal`              | Reveals all spoilers in a message. As a reply                                                           | RevealAllSpoilers          |
+| `.revealall`           | Reveals all spoilers in this channel, except in your own messages                                       | RevealAllSpoilers          |
+| `.embeds`              | Shows the embeds of a message again, or removes them, for everybody. As a reply                         | UnsuppressEmbeds           |
+| `.raw`                 | Shows and copies the raw data of the message you reply to, its text, this channel or this server        | ViewRaw                    |
+| `.whoreacted`          | Lists who reacted to a message. As a reply                                                              | WhoReacted                 |
+| `.copyfile`            | Copies the contents of a text file. As a reply                                                          | CopyFileContents           |
+| `.download`            | Saves the file of a message into your Downloads folder. As a reply                                      | DirectFileDownload         |
+| `.hidemedia`           | Hides the attachments, embeds and stickers of a message, or shows them again. As a reply                | HideMedia                  |
+| `.pip`                 | Opens the video of a message in a window that can float above everything. As a reply                    | PictureInPicture           |
+| `.imagesearch`         | Gives links that search for the picture of a message. As a reply                                        | ReverseImageSearch         |
+| `.avatar`              | Shows the avatar of a user, or your own                                                                 | ViewIcons                  |
+| `.banner`              | Shows the banner of a user, or your own                                                                 | ViewIcons                  |
+| `.decoration`          | Shows the avatar decoration of a user, or your own                                                      | ViewIcons                  |
+| `.servericon`          | Shows the icon of this server                                                                           | ViewIcons                  |
+| `.serverbanner`        | Shows the banner of this server                                                                         | ViewIcons                  |
+| `.groupicon`           | Shows the icon of this group                                                                            | ViewIcons                  |
+| `.download`            | Saves a voice message into your Downloads folder. As a reply                                            | VoiceDownload              |
+| `.userurl`             | Copies the link to someone's profile. Without a user it takes the author of the message you reply to    | CopyUserURLs               |
+| `.edituser`            | Changes how someone looks to you                                                                        | EditUsers                  |
+| `.createfriendinvite`  | Generates a friend invite link                                                                          | FriendInvites              |
+| `.friendinvites`       | View a list of all generated friend invites                                                             | FriendInvites              |
+| `.revokefriendinvites` | Revokes all generated friend invites                                                                    | FriendInvites              |
+| `.implicit`            | Lists people Discord thinks you should be friends with                                                  | ImplicitRelationships      |
+| `.reviews`             | Shows the reviews of a user or of this server                                                           | ReviewDB                   |
+| `.serverprofile`       | Shows your profile in this server                                                                       | AccountPanelServerProfile  |
+| `.role`                | Shows the colour, id, position and icon of a role in this server                                        | BetterRoleContext          |
+| `.rolecolor`           | Copies the role colour of someone in this server                                                        | BetterRoleDot              |
+| `.clone`               | Copies the first emoji of the message to a server of yours. As a reply                                  | ExpressionManager          |
+| `.emojirename`         | Gives an emoji of this server another name                                                              | ExpressionManager          |
+| `.emojidelete`         | Deletes an emoji of this server, after you confirmed it                                                 | ExpressionManager          |
+| `.stickerlink`         | Copies the link to the sticker of the message. As a reply                                               | ExpressionManager          |
+| `.pauseinvites`        | Pauses the invites of this server until you resume them                                                 | PauseInvitesForever        |
+| `.resumeinvites`       | Opens the invites of this server again                                                                  | PauseInvitesForever        |
+| `.permissions`         | Shows the permissions of this server's roles, or of a user, role or channel                             | PermissionsViewer          |
+| `.serverinfo`          | Shows the info of this server                                                                           | ServerInfo                 |
+| `.serverpeople`        | Shows which friends, blocked and ignored users are in this server                                       | ServerInfo                 |
+| `.streampreview`       | Shows the preview of someone's stream                                                                   | BiggerStreamPreview        |
+| `.play`                | Goes on playing on Spotify                                                                              | SpotifyControls            |
+| `.pause`               | Pauses Spotify                                                                                          | SpotifyControls            |
+| `.next`                | Plays the next track on Spotify                                                                         | SpotifyControls            |
+| `.prev`                | Plays the previous track on Spotify, or this one from its start                                         | SpotifyControls            |
+| `.shuffle`             | Switches shuffle on Spotify                                                                             | SpotifyControls            |
+| `.repeat`              | Repeats everything, one track or nothing on Spotify                                                     | SpotifyControls            |
+| `.volume`              | Sets Spotify's volume from 0 to 100                                                                     | SpotifyControls            |
+| `.seek`                | Jumps to a time in the track on Spotify, such as 1:20                                                   | SpotifyControls            |
+| `.uservolume`          | Makes a user or their stream louder than Discord allows                                                 | VolumeBooster              |
+| `.pin`                 | Pins this direct message or group. With a number it goes to that position of the custom order           | PinDMs                     |
+| `.unpin`               | Unpins this direct message or group, or the one with this number in .pins                               | PinDMs                     |
+| `.pins`                | Lists your pinned direct messages and groups                                                            | PinDMs                     |
+| `.readall`             | Marks everything in your servers as read                                                                | ReadAllNotificationsButton |
+| `.sessions`            | Shows the devices on which you are signed in                                                            | BetterSessions             |
+| `.sessionname`         | Names a device by its number in .sessions. Without a name it gets its own one back                      | BetterSessions             |
+| `.startup`             | Shows the times of the last start                                                                       | StartupTimings             |
+| `.debug`               | Copies debug info. With "plugins" only the list of plugins                                              | SupportHelper              |
+| `.toolbox`             | Lists your plugins and their commands, or switches one                                                  | VencordToolbox             |
+
+</details>
+
+DirectFileDownload and VoiceDownload both have `.download`. If both are on, DirectFileDownload answers, which saves voice messages too.
+
+### Overlay
+
+CallTimer, LoadingQuotes, MemberCount, oneko, ServerListIndicators, SpotifyControls and TypingTweaks draw in a second window that lies exactly over Phoenix's. It follows Phoenix, and hides behind other windows with it. You cannot click it, which is why SpotifyControls has commands instead of buttons.
+
+ImageZoom and NoF1 use a small Windows PowerShell helper that takes keys while Phoenix is in front. It runs only while one of them is on. An antivirus program may ask about it. PictureInPicture and VoiceMessages open a small window of Microsoft Edge.
+
+### What they send to others
+
+These ask a service other than Discord. No other plugin does.
+
+| Plugin              | Who gets what                                                                                                                                          |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| ClearURLs           | GitHub is asked for the list of tracking parameters                                                                                                    |
+| Dearrow             | `sponsor.ajay.app` gets the ids of YouTube videos in messages you see                                                                                  |
+| GifProviderSwitcher | Tenor or Giphy gets what you search for in the GIF picker                                                                                              |
+| MusicRichPresence   | Last.fm or ListenBrainz gets the user name in the settings. ListenBrainz tracks without a cover are looked up on MusicBrainz and the Cover Art Archive |
+| OpenInApp           | The site of a short link is asked where the link leads, when you use `.open`                                                                           |
+| ReviewDB            | `manti.vendicated.dev` gets the id of the user or server you ask about                                                                                 |
+| SpotifyControls     | Spotify gets your commands, and gives the cover                                                                                                        |
+| Translate           | Google, DeepL or Kagi gets the text you translate. With autoTranslate, that is every message you send                                                  |
+
+ReplaceGoogleSearch and ReverseImageSearch only give you links. A search engine gets something when you open one.
+
+### What is not proven yet
+
+Nobody was signed in, so check these first if you try Phoenix, and tell us what you see:
+
+- **VolumeBooster**: Phoenix may cut the volume to Discord's own limit.
+- **NoPendingCount**: it relies on how Phoenix treats requests that are marked as spam.
+- **DontRoundMyTimestamps**: that Phoenix rounds up like Discord Classic is likely, but not seen.
+- **BetterSearch**: the form of Phoenix's search requests is partly assumed.
+- **ImageZoom and NoF1**: the key was taken from another program in a test, not from Phoenix.
+
+### What cannot be done
+
+| Why                                                                                                                       | Plugins                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| They change Discord's window, its sounds, or what clicks and keys in it do. The engine has no way into that               | AlwaysAnimate, AlwaysExpandRoles, AlwaysTrust, BetterFolders, BetterGifPicker, BetterSettings, BetterUploadButton, BetterYouTubeEmbeds, CharacterCounter, ClientTheme, ColorSighted, FavoriteEmojiFirst, FixSpotifyEmbeds, FullSearchContext, GifPaste, KeepCurrentChannel, MentionAvatars, MessageClickActions, MoreQuickReactions, MutedServersActivityBadge, NoMaskedUrlPaste, NoSystemBadge, NotificationVolume, PlainFolderIcon, QuickMention, QuickReply, RoleColorEverywhere, SecretRingToneEnabler, ShikiCodeblocks, ShowAllMessageButtons, StickerPaste, StreamerModeOnStream, UnlockedAvatarZoom, VoiceChatDoubleClick |
+| They repair or extend Vencord, or Discord's JavaScript and styles. Phoenix has neither                                    | BlockPhoenix, ConcatenatedComponentExtractor, ConsoleJanitor, ConsoleShortcuts, CrashHandler, F8Break, FixDiscordCss, NoDevtoolsWarning, NoMiddleClickPaste, ReactErrorDecoder, Settings, ThemeAttributes                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Left out on purpose. They give something that Discord charges for, or get around its limits, permissions or safety checks | Decor, Experiments, FakeNitro, FakeProfileThemes, iLoveSpam, NoOnboardingDelay, NoUnblockToJump, PermissionFreeWill, ShowHiddenChannels, ShowHiddenThings, SpotifyCrack, USRBG                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+
+The rest are for browsers, Vesktop or people who develop Vencord.
 
 ## How it works
 
@@ -46,6 +183,8 @@ Vencord's plugins change Discord's JavaScript. Phoenix has none, but it says the
 
 1. A small launcher starts Phoenix with a hook in it. The hook answers two questions that Phoenix asks **Windows**: which proxy to use, and whether to trust one certificate.
 2. Phoenix then connects through the engine. The engine reads REST calls and gateway messages, in JSON or ETF, compressed or not, and gives them to the plugins.
+
+3. A plugin can also answer a command that you typed, or show something in the overlay. The launcher tells the app where Phoenix's window is.
 
 Discord's own code is not touched. The hook does not depend on addresses inside Discord that move with every update. If an update stops asking Windows those two questions, Phoenix is not started and N3kCord says so.
 
@@ -70,6 +209,8 @@ export default definePhoenixPlugin({
     },
 });
 ```
+
+A plugin can also have `commands`, which answer only you, and draw with `context.overlay`. With `needsCache`, `context.cache` has the servers, channels, people and voice states that Discord told the client about. `context.store` keeps things across restarts. Your plugins run after all others except MessageLogger.
 
 Put the file in a folder and choose that folder with **Install custom plugins** on the Home page. Then turn the plugin on in the **Phoenix** page and open Phoenix from N3kCord again. [`types.ts`](../phoenix/engine/types.ts) describes everything a plugin can do.
 

@@ -28,7 +28,7 @@ A fork of [Vencord](https://github.com/Vencord/Vencord), with a Windows app arou
 
 ## Discord Phoenix
 
-Phoenix is Discord's new native app. It is written in Rust and has no JavaScript, so Vencord has nothing to patch there. N3kCord has its own engine for it, with **27 Vencord plugins rewritten** so far.
+Phoenix is Discord's new native app. It is written in Rust and has no JavaScript, so Vencord has nothing to patch there. N3kCord has its own engine for it, with **108 Vencord plugins rewritten** so far.
 
 It is a proxy on your computer that reads and changes what Phoenix and Discord say to each other. That includes your account token, so read [what protects it](docs/SECURITY.md#discord-phoenix) first. In Phoenix itself, a small hook only changes the answers to two questions that it asks Windows, so nothing depends on addresses inside Discord that move with every update.
 
@@ -58,7 +58,7 @@ export default definePhoenixPlugin({
 | Updates | From Vencord, by themselves | From Vencord, built with your plugins, when you choose to |
 | Settings backup | Export, or cloud sync | The same, and automatic before changes made in N3kCord |
 | Going back to an older build | By hand | One click |
-| Discord Phoenix | Not supported. Keeps Discord on the classic app unless you turn that off | Preview, 27 plugins, not tried signed in yet |
+| Discord Phoenix | Not supported. Keeps Discord on the classic app unless you turn that off | Preview, 108 plugins, not tried signed in yet |
 | Windows, macOS, Linux, browsers | All | Windows only |
 | Support from the Vencord team | Yes | No |
 

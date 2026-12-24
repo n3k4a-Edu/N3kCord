@@ -18,7 +18,7 @@ The log lists actions and errors. It does not contain messages, tokens or passwo
 | You choose **Check now** or an update button    | GitHub                                                                                                   |
 | You use Vencord's optional cloud sync           | Vencord's server                                                                                         |
 | Discord runs with Vencord                       | `badges.vencord.dev`, for the list of donor badges                                                       |
-| The Phoenix plugins Dearrow or ClearURLs are on | `sponsor.ajay.app` gets the ids of YouTube videos in messages you see, GitHub serves the ClearURLs rules |
+| Some plugins for Discord Phoenix are on         | Eight of them use an outside service. [Which, and what it gets](PHOENIX.md#what-they-send-to-others)     |
 | Another plugin needs an outside service         | Depends on the plugin. Read its description                                                              |
 
 GitHub sees your IP address, as with any download.

@@ -5,178 +5,178 @@
 
 | Plugin | Classic | Load check | Reason | Phoenix |
 |---|---|---|---|---|
-| [AccountPanelServerProfile](../src/plugins/accountPanelServerProfile) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [AddAttachments](../src/plugins/addAttachments) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [AlwaysAnimate](../src/plugins/alwaysAnimate) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [AlwaysExpandRoles](../src/plugins/alwaysExpandRoles) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [AlwaysTrust](../src/plugins/alwaysTrust) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
+| [AccountPanelServerProfile](../src/plugins/accountPanelServerProfile) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [AddAttachments](../src/plugins/addAttachments) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [AlwaysAnimate](../src/plugins/alwaysAnimate) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [AlwaysExpandRoles](../src/plugins/alwaysExpandRoles) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [AlwaysTrust](../src/plugins/alwaysTrust) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
 | [AnonymiseFileNames](../src/plugins/anonymiseFileNames) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [AutoDNDWhilePlaying](../src/plugins/autoDndWhilePlaying.desktop) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
-| [BetterFolders](../src/plugins/betterFolders) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
+| [BetterFolders](../src/plugins/betterFolders) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
 | [BetterGifAltText](../src/plugins/betterGifAltText) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
-| [BetterGifPicker](../src/plugins/betterGifPicker) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [BetterRoleContext](../src/plugins/betterRoleContext) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [BetterRoleDot](../src/plugins/betterRoleDot) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [BetterSearch](../src/plugins/betterSearch) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [BetterSessions](../src/plugins/betterSessions) | BLOCKED | clean | Patches cleanly, but logs errors without a signed-in user, so it needs a signed-in test account | Not yet |
-| [BetterSettings](../src/plugins/betterSettings) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [BetterUploadButton](../src/plugins/betterUploadButton) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [BetterYouTubeEmbeds](../src/plugins/betterYoutubeEmbeds.desktop) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [BiggerStreamPreview](../src/plugins/biggerStreamPreview) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [BlockPhoenix](../src/plugins/_core/blockPhoenix.discordDesktop.tsx) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
+| [BetterGifPicker](../src/plugins/betterGifPicker) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [BetterRoleContext](../src/plugins/betterRoleContext) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [BetterRoleDot](../src/plugins/betterRoleDot) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [BetterSearch](../src/plugins/betterSearch) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [BetterSessions](../src/plugins/betterSessions) | BLOCKED | clean | Patches cleanly, but logs errors without a signed-in user, so it needs a signed-in test account | Included |
+| [BetterSettings](../src/plugins/betterSettings) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [BetterUploadButton](../src/plugins/betterUploadButton) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [BetterYouTubeEmbeds](../src/plugins/betterYoutubeEmbeds.desktop) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [BiggerStreamPreview](../src/plugins/biggerStreamPreview) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [BlockPhoenix](../src/plugins/_core/blockPhoenix.discordDesktop.tsx) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
 | [BlurNSFW](../src/plugins/blurNsfw) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
-| [CallTimer](../src/plugins/callTimer) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [CharacterCounter](../src/plugins/characterCounter) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
+| [CallTimer](../src/plugins/callTimer) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [CharacterCounter](../src/plugins/characterCounter) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
 | [ClearURLs](../src/plugins/clearURLs) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
-| [ClientTheme](../src/plugins/clientTheme) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [ColorSighted](../src/plugins/colorSighted) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [ConcatenatedComponentExtractor](../src/plugins/_core/concatenatedComponentExtractor.tsx) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [ConsoleJanitor](../src/plugins/consoleJanitor) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [ConsoleShortcuts](../src/plugins/consoleShortcuts) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [CopyEmojiMarkdown](../src/plugins/copyEmojiMarkdown) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [CopyFileContents](../src/plugins/copyFileContents) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [CopyUserURLs](../src/plugins/copyUserURLs) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [CrashHandler](../src/plugins/crashHandler) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [CustomCommands](../src/plugins/customCommands) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
+| [ClientTheme](../src/plugins/clientTheme) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [ColorSighted](../src/plugins/colorSighted) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [ConcatenatedComponentExtractor](../src/plugins/_core/concatenatedComponentExtractor.tsx) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [ConsoleJanitor](../src/plugins/consoleJanitor) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [ConsoleShortcuts](../src/plugins/consoleShortcuts) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [CopyEmojiMarkdown](../src/plugins/copyEmojiMarkdown) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [CopyFileContents](../src/plugins/copyFileContents) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [CopyUserURLs](../src/plugins/copyUserURLs) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [CrashHandler](../src/plugins/crashHandler) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [CustomCommands](../src/plugins/customCommands) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [CustomIdle](../src/plugins/customIdle) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [CustomRPC](../src/plugins/customRPC) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [Dearrow](../src/plugins/dearrow) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
-| [Decor](../src/plugins/decor) | BLOCKED | clean | Patches cleanly, but logs errors without a signed-in user, so it needs a signed-in test account | Not yet |
+| [Decor](../src/plugins/decor) | BLOCKED | clean | Patches cleanly, but logs errors without a signed-in user, so it needs a signed-in test account | Not included |
 | [DevCompanion](../src/plugins/devCompanion.dev) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not needed |
-| [DirectFileDownload](../src/plugins/directFileDownload.desktop) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [DisableCallIdle](../src/plugins/disableCallIdle) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
+| [DirectFileDownload](../src/plugins/directFileDownload.desktop) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [DisableCallIdle](../src/plugins/disableCallIdle) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [DisableDeepLinks](../src/plugins/noDeepLinks.web) | NOT APPLICABLE | – | Only built for target "web", so it is not part of the desktop client | Not needed |
-| [DontRoundMyTimestamps](../src/plugins/dontRoundMyTimestamps) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [EditUsers](../src/plugins/editUsers) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [Experiments](../src/plugins/experiments) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [ExpressionManager](../src/plugins/expressionManager) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [F8Break](../src/plugins/f8break) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [FakeNitro](../src/plugins/fakeNitro) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [FakeProfileThemes](../src/plugins/fakeProfileThemes) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [FavoriteEmojiFirst](../src/plugins/favEmojiFirst) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
+| [DontRoundMyTimestamps](../src/plugins/dontRoundMyTimestamps) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [EditUsers](../src/plugins/editUsers) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [Experiments](../src/plugins/experiments) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [ExpressionManager](../src/plugins/expressionManager) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [F8Break](../src/plugins/f8break) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [FakeNitro](../src/plugins/fakeNitro) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [FakeProfileThemes](../src/plugins/fakeProfileThemes) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [FavoriteEmojiFirst](../src/plugins/favEmojiFirst) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
 | [FixCodeblockGap](../src/plugins/fixCodeblockGap) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
-| [FixDiscordCss](../src/plugins/_core/fixDiscordCss.ts) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [FixImagesQuality](../src/plugins/fixImagesQuality) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [FixSpotifyEmbeds](../src/plugins/fixSpotifyEmbeds.desktop) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [ForceOwnerCrown](../src/plugins/forceOwnerCrown) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [FriendInvites](../src/plugins/friendInvites) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [FullSearchContext](../src/plugins/fullSearchContext) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [GameActivityToggle](../src/plugins/gameActivityToggle) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [GifPaste](../src/plugins/gifPaste) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [GifProviderSwitcher](../src/plugins/gifProviderSwitcher) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [GreetStickerPicker](../src/plugins/greetStickerPicker) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [HideMedia](../src/plugins/hideAttachments) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
+| [FixDiscordCss](../src/plugins/_core/fixDiscordCss.ts) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [FixImagesQuality](../src/plugins/fixImagesQuality) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [FixSpotifyEmbeds](../src/plugins/fixSpotifyEmbeds.desktop) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [ForceOwnerCrown](../src/plugins/forceOwnerCrown) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [FriendInvites](../src/plugins/friendInvites) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [FullSearchContext](../src/plugins/fullSearchContext) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [GameActivityToggle](../src/plugins/gameActivityToggle) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [GifPaste](../src/plugins/gifPaste) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [GifProviderSwitcher](../src/plugins/gifProviderSwitcher) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [GreetStickerPicker](../src/plugins/greetStickerPicker) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [HideMedia](../src/plugins/hideAttachments) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [IgnoreActivities](../src/plugins/ignoreActivities) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
-| [iLoveSpam](../src/plugins/iLoveSpam) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [ImageFilename](../src/plugins/imageFilename) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [ImageLink](../src/plugins/imageLink) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [ImageZoom](../src/plugins/imageZoom) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [ImplicitRelationships](../src/plugins/implicitRelationships) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [IrcColors](../src/plugins/ircColors) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [JumpToTop](../src/plugins/jumpToTop) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [KeepCurrentChannel](../src/plugins/keepCurrentChannel) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [LoadingQuotes](../src/plugins/loadingQuotes) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [MemberCount](../src/plugins/memberCount) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [MentionAvatars](../src/plugins/mentionAvatars) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [MessageClickActions](../src/plugins/messageClickActions) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [MessageLatency](../src/plugins/messageLatency) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
+| [iLoveSpam](../src/plugins/iLoveSpam) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [ImageFilename](../src/plugins/imageFilename) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [ImageLink](../src/plugins/imageLink) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [ImageZoom](../src/plugins/imageZoom) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [ImplicitRelationships](../src/plugins/implicitRelationships) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [IrcColors](../src/plugins/ircColors) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [JumpToTop](../src/plugins/jumpToTop) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [KeepCurrentChannel](../src/plugins/keepCurrentChannel) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [LoadingQuotes](../src/plugins/loadingQuotes) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [MemberCount](../src/plugins/memberCount) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [MentionAvatars](../src/plugins/mentionAvatars) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [MessageClickActions](../src/plugins/messageClickActions) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [MessageLatency](../src/plugins/messageLatency) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [MessageLinkEmbeds](../src/plugins/messageLinkEmbeds) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [MessageLogger](../src/plugins/messageLogger) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
-| [MoreQuickReactions](../src/plugins/moreQuickReactions) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [MusicRichPresence](../src/plugins/musicRichPresence) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [MutedServersActivityBadge](../src/plugins/mutedServersActivityBadge) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [MutualGroupDMs](../src/plugins/mutualGroupDMs) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
+| [MoreQuickReactions](../src/plugins/moreQuickReactions) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [MusicRichPresence](../src/plugins/musicRichPresence) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [MutedServersActivityBadge](../src/plugins/mutedServersActivityBadge) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [MutualGroupDMs](../src/plugins/mutualGroupDMs) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [NewGuildSettings](../src/plugins/newGuildSettings) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [NoBlockedMessages](../src/plugins/noBlockedMessages) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
-| [NoDevtoolsWarning](../src/plugins/noDevtoolsWarning) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [NoF1](../src/plugins/noF1) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [NoMaskedUrlPaste](../src/plugins/noMaskedUrlPaste) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [NoMiddleClickPaste](../src/plugins/noMiddleClickPaste) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [NoMosaic](../src/plugins/noMosaic) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [NoOnboardingDelay](../src/plugins/noOnboardingDelay) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [NoPendingCount](../src/plugins/noPendingCount) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
+| [NoDevtoolsWarning](../src/plugins/noDevtoolsWarning) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [NoF1](../src/plugins/noF1) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [NoMaskedUrlPaste](../src/plugins/noMaskedUrlPaste) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [NoMiddleClickPaste](../src/plugins/noMiddleClickPaste) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [NoMosaic](../src/plugins/noMosaic) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [NoOnboardingDelay](../src/plugins/noOnboardingDelay) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [NoPendingCount](../src/plugins/noPendingCount) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [NoProfileThemes](../src/plugins/noProfileThemes) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [NoReplyMention](../src/plugins/noReplyMention) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
-| [NoServerEmojis](../src/plugins/noServerEmojis) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [NoSystemBadge](../src/plugins/noSystemBadge.discordDesktop) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [NotificationVolume](../src/plugins/notificationVolume) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
+| [NoServerEmojis](../src/plugins/noServerEmojis) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [NoSystemBadge](../src/plugins/noSystemBadge.discordDesktop) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [NotificationVolume](../src/plugins/notificationVolume) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
 | [NoTrack](../src/plugins/_core/noTrack.ts) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
-| [NoTypingAnimation](../src/plugins/noTypingAnimation) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [NoUnblockToJump](../src/plugins/noUnblockToJump) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [oneko](../src/plugins/oneko) | PASS | clean | Moved from {"x":16,"y":16} to {"x":217.40625,"y":146.484375} for pointer (600, 400) | Not yet |
+| [NoTypingAnimation](../src/plugins/noTypingAnimation) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [NoUnblockToJump](../src/plugins/noUnblockToJump) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [oneko](../src/plugins/oneko) | PASS | clean | Moved from {"x":16,"y":16} to {"x":217.40625,"y":146.484375} for pointer (600, 400) | Included |
 | [OnePingPerDM](../src/plugins/onePingPerDM) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
-| [OpenInApp](../src/plugins/openInApp) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
+| [OpenInApp](../src/plugins/openInApp) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [OverrideForumDefaults](../src/plugins/overrideForumDefaults) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
-| [PauseInvitesForever](../src/plugins/pauseInvitesForever) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [PermissionFreeWill](../src/plugins/permissionFreeWill) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [PermissionsViewer](../src/plugins/permissionsViewer) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [petpet](../src/plugins/petpet) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [PictureInPicture](../src/plugins/pictureInPicture) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [PinDMs](../src/plugins/pinDms) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [PlainFolderIcon](../src/plugins/plainFolderIcon) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [PlatformIndicators](../src/plugins/platformIndicators) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [PreviewMessage](../src/plugins/previewMessage) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [QuickMention](../src/plugins/quickMention) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [QuickReply](../src/plugins/quickReply) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [ReactErrorDecoder](../src/plugins/reactErrorDecoder) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [ReadAllNotificationsButton](../src/plugins/readAllNotificationsButton) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
+| [PauseInvitesForever](../src/plugins/pauseInvitesForever) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [PermissionFreeWill](../src/plugins/permissionFreeWill) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [PermissionsViewer](../src/plugins/permissionsViewer) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [petpet](../src/plugins/petpet) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [PictureInPicture](../src/plugins/pictureInPicture) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [PinDMs](../src/plugins/pinDms) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [PlainFolderIcon](../src/plugins/plainFolderIcon) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [PlatformIndicators](../src/plugins/platformIndicators) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [PreviewMessage](../src/plugins/previewMessage) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [QuickMention](../src/plugins/quickMention) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [QuickReply](../src/plugins/quickReply) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [ReactErrorDecoder](../src/plugins/reactErrorDecoder) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [ReadAllNotificationsButton](../src/plugins/readAllNotificationsButton) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [RelationshipNotifier](../src/plugins/relationshipNotifier) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
-| [ReplaceGoogleSearch](../src/plugins/replaceGoogleSearch) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [ReplyTimestamp](../src/plugins/replyTimestamp) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [RevealAllSpoilers](../src/plugins/revealAllSpoilers) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [ReverseImageSearch](../src/plugins/reverseImageSearch) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [ReviewDB](../src/plugins/reviewDB) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [RoleColorEverywhere](../src/plugins/roleColorEverywhere) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [SecretRingToneEnabler](../src/plugins/secretRingTone) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
+| [ReplaceGoogleSearch](../src/plugins/replaceGoogleSearch) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [ReplyTimestamp](../src/plugins/replyTimestamp) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [RevealAllSpoilers](../src/plugins/revealAllSpoilers) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [ReverseImageSearch](../src/plugins/reverseImageSearch) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [ReviewDB](../src/plugins/reviewDB) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [RoleColorEverywhere](../src/plugins/roleColorEverywhere) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [SecretRingToneEnabler](../src/plugins/secretRingTone) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
 | [SendTimestamps](../src/plugins/sendTimestamps) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [ServerInfo](../src/plugins/serverInfo) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
-| [ServerListIndicators](../src/plugins/serverListIndicators) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [Settings](../src/plugins/_core/settings.tsx) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [ShikiCodeblocks](../src/plugins/shikiCodeblocks.desktop) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [ShowAllMessageButtons](../src/plugins/showAllMessageButtons) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [ShowConnections](../src/plugins/showConnections) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [ShowHiddenChannels](../src/plugins/showHiddenChannels) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [ShowHiddenThings](../src/plugins/showHiddenThings) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [ShowMeYourName](../src/plugins/showMeYourName) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [ShowTimeoutDuration](../src/plugins/showTimeoutDuration) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
+| [ServerListIndicators](../src/plugins/serverListIndicators) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [Settings](../src/plugins/_core/settings.tsx) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [ShikiCodeblocks](../src/plugins/shikiCodeblocks.desktop) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [ShowAllMessageButtons](../src/plugins/showAllMessageButtons) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [ShowConnections](../src/plugins/showConnections) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [ShowHiddenChannels](../src/plugins/showHiddenChannels) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [ShowHiddenThings](../src/plugins/showHiddenThings) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [ShowMeYourName](../src/plugins/showMeYourName) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [ShowTimeoutDuration](../src/plugins/showTimeoutDuration) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [SilentMessageToggle](../src/plugins/silentMessageToggle) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [SilentTyping](../src/plugins/silentTyping) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
-| [SortFriendRequests](../src/plugins/sortFriendRequests) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [SpotifyControls](../src/plugins/spotifyControls) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [SpotifyCrack](../src/plugins/spotifyCrack) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [SpotifyShareCommands](../src/plugins/spotifyShareCommands) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [StartupTimings](../src/plugins/startupTimings) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [StickerPaste](../src/plugins/stickerPaste) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [StreamerModeOnStream](../src/plugins/streamerModeOnStream) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [SuperReactionTweaks](../src/plugins/superReactionTweaks) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [SupportHelper](../src/plugins/_core/supportHelper.tsx) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
+| [SortFriendRequests](../src/plugins/sortFriendRequests) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [SpotifyControls](../src/plugins/spotifyControls) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [SpotifyCrack](../src/plugins/spotifyCrack) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [SpotifyShareCommands](../src/plugins/spotifyShareCommands) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [StartupTimings](../src/plugins/startupTimings) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [StickerPaste](../src/plugins/stickerPaste) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [StreamerModeOnStream](../src/plugins/streamerModeOnStream) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [SuperReactionTweaks](../src/plugins/superReactionTweaks) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [SupportHelper](../src/plugins/_core/supportHelper.tsx) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [TextReplace](../src/plugins/textReplace) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
-| [ThemeAttributes](../src/plugins/themeAttributes) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [Translate](../src/plugins/translate) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [TypingIndicator](../src/plugins/typingIndicator) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [TypingTweaks](../src/plugins/typingTweaks) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
+| [ThemeAttributes](../src/plugins/themeAttributes) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [Translate](../src/plugins/translate) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [TypingIndicator](../src/plugins/typingIndicator) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [TypingTweaks](../src/plugins/typingTweaks) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [Unindent](../src/plugins/unindent) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
-| [UnlockedAvatarZoom](../src/plugins/unlockedAvatarZoom) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [UnsuppressEmbeds](../src/plugins/unsuppressEmbeds) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [UserMessagesPronouns](../src/plugins/userMessagesPronouns) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [UserVoiceShow](../src/plugins/userVoiceShow) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [USRBG](../src/plugins/usrbg) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [ValidReply](../src/plugins/validReply) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [ValidUser](../src/plugins/validUser) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
+| [UnlockedAvatarZoom](../src/plugins/unlockedAvatarZoom) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [UnsuppressEmbeds](../src/plugins/unsuppressEmbeds) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [UserMessagesPronouns](../src/plugins/userMessagesPronouns) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [UserVoiceShow](../src/plugins/userVoiceShow) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [USRBG](../src/plugins/usrbg) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [ValidReply](../src/plugins/validReply) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [ValidUser](../src/plugins/validUser) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [VcNarrator](../src/plugins/vcNarrator) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
-| [VencordToolbox](../src/plugins/vencordToolbox) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
+| [VencordToolbox](../src/plugins/vencordToolbox) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [VesktopPatches](../src/plugins/_core/vesktopPatches.vesktop.tsx) | NOT APPLICABLE | – | Only built for target "vesktop", so it is not part of the desktop client | Not needed |
-| [ViewIcons](../src/plugins/viewIcons) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [ViewRaw](../src/plugins/viewRaw) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [VoiceChatDoubleClick](../src/plugins/vcDoubleClick) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [VoiceDownload](../src/plugins/voiceDownload) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [VoiceMessages](../src/plugins/voiceMessages) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [VolumeBooster](../src/plugins/volumeBooster) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
+| [ViewIcons](../src/plugins/viewIcons) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [ViewRaw](../src/plugins/viewRaw) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [VoiceChatDoubleClick](../src/plugins/vcDoubleClick) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [VoiceDownload](../src/plugins/voiceDownload) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [VoiceMessages](../src/plugins/voiceMessages) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [VolumeBooster](../src/plugins/volumeBooster) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [WebContextMenus](../src/plugins/webContextMenus.web) | NOT APPLICABLE | – | Only built for target "web", so it is not part of the desktop client | Not needed |
 | [WebKeybinds](../src/plugins/webKeybinds.web) | NOT APPLICABLE | – | Only built for target "web", so it is not part of the desktop client | Not needed |
 | [WebPWA](../src/plugins/webPWA.browser) | NOT APPLICABLE | – | Only built for target "browser", so it is not part of the desktop client | Not needed |
 | [WebRichPresence (arRPC)](../src/plugins/arRPC.web) | NOT APPLICABLE | – | Only built for target "web", so it is not part of the desktop client | Not needed |
 | [WebScreenShare](../src/plugins/webScreenShare.browser) | NOT APPLICABLE | – | Only built for target "browser", so it is not part of the desktop client | Not needed |
 | [WebScreenShareFixes](../src/plugins/webScreenShareFixes.web) | NOT APPLICABLE | – | Only built for target "web", so it is not part of the desktop client | Not needed |
-| [WhoReacted](../src/plugins/whoReacted) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [XSOverlay](../src/plugins/xsOverlay) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
+| [WhoReacted](../src/plugins/whoReacted) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [XSOverlay](../src/plugins/xsOverlay) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |

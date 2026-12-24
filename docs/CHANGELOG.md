@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.15.23-n3k.2
+
+- Discord Phoenix: 81 more plugins, so 108 of Vencord's now have a version for it. The guide says [why the others do not](PHOENIX.md#what-cannot-be-done)
+- Discord Phoenix: commands that you type as a message, and an overlay that draws over the window
+- The Phoenix page has a search box, a filter, and groups
+- The engine now closes together with Phoenix
+
 ## 1.15.23-n3k.1
 
 The first release, on Vencord 1.15.23 at `39263b01c`.
