@@ -269,7 +269,8 @@ pre {
     padding: 8px 0;
     border-bottom: 1px solid var(--line);
 }
-.rows small {
+.rows small,
+td.description small {
     display: block;
     color: var(--muted);
 }

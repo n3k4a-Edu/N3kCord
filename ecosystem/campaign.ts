@@ -6,6 +6,7 @@
 
 // Tests plugins one at a time in real, isolated Discord Classic clients.
 // Usage: node ecosystem/campaign.ts [--workers 6] [--only A,B] [--retry-failed]
+// With a signed-in test copy: node ecosystem/campaign.ts --signed-in --only A,B
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
@@ -19,7 +20,7 @@ import { productInfo } from "./lib/product.ts";
 import { backupShortcuts, diffSystemState, restoreShortcuts, snapshotSystemState } from "./lib/system-state.ts";
 
 const { values: args } = parseArgs({
-    options: { workers: { type: "string", default: "6" }, only: { type: "string" }, "retry-failed": { type: "boolean" } }
+    options: { workers: { type: "string", default: "6" }, only: { type: "string" }, "retry-failed": { type: "boolean" }, "signed-in": { type: "boolean" } }
 });
 
 const HARNESS_PLUGIN = "ConsoleShortcuts";
@@ -31,6 +32,10 @@ const byId = new Map(catalog.map(p => [p.id, p]));
 const only = args.only?.split(",");
 const unknown = only?.filter(id => !byId.has(id)) ?? [];
 if (unknown.length) throw new Error(`Unknown plugins: ${unknown.join(", ")}`);
+// Every test reloads Discord, so a signed-in account would connect again each time
+const MAX_SIGNED_IN = 5, SIGNED_IN_GAP = 30_000;
+if (args["signed-in"] && !(only && only.length <= MAX_SIGNED_IN)) throw new Error(`--signed-in needs --only with at most ${MAX_SIGNED_IN} plugins`);
+const workers = args["signed-in"] ? 1 : +args.workers!;
 
 const queue = catalog.filter(p => {
     if (only) return only.includes(p.id);
@@ -78,6 +83,7 @@ async function testPlugin(client: DiscordClassicAdapter, plugin: CatalogEntry, p
     const started = Date.now();
     await client.evaluate(setOnly(plugin.id));
     await new Promise(r => setTimeout(r, 250));
+    if (args["signed-in"]) await new Promise(r => setTimeout(r, SIGNED_IN_GAP));
     client.logs = [];
     await client.page.send("Page.reload");
     await new Promise(r => setTimeout(r, 500));
@@ -174,6 +180,8 @@ async function worker(index: number) {
     let active: CatalogEntry | undefined;
     try {
         await open();
+        if (!args["signed-in"] && await client.evaluate("!!Vencord.Webpack.Common.UserStore?.getCurrentUser?.()"))
+            throw new Error(`Test copy w${index} is signed in, so it was not used. To test in it, pass --signed-in with --only and a few plugins`);
         for (let plugin = queue.shift(); plugin; plugin = queue.shift()) {
             active = plugin;
             for (let attempt = 1; ; attempt++) {
@@ -216,9 +224,9 @@ for (let i = queue.length - 1; i >= 0; i--) {
 const before = snapshotSystemState();
 backupShortcuts();
 const t0 = Date.now();
-const results = await Promise.allSettled(Array.from({ length: Math.min(+args.workers!, queue.length) }, (_, i) => worker(i)));
+const results = await Promise.allSettled(Array.from({ length: Math.min(workers, queue.length) }, (_, i) => worker(i)));
 // Plugins handed back after the other workers had finished get one last client.
-if (queue.length) results.push(...await Promise.allSettled([worker(+args.workers!)]));
+if (queue.length) results.push(...await Promise.allSettled([worker(workers)]));
 restoreShortcuts();
 for (const r of results) if (r.status === "rejected") console.error("worker failed:", r.reason);
 

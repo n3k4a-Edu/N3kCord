@@ -46,7 +46,7 @@ export function phoenixState() {
     return {
         version: phoenixVersion(), running: isPhoenixRunning(), groups: Object.keys(groups),
         plugins: all().map(p => ({
-            name: p.name, description: p.description, vencord: p.vencord ?? null, enabled: !!stored[p.name]?.enabled,
+            name: p.name, description: p.description, automatic: p.automatic ?? null, vencord: p.vencord ?? null, enabled: !!stored[p.name]?.enabled,
             // Null for the person's own
             group: Object.keys(groups).find(group => groups[group].includes(p.name)) ?? null,
             commands: p.commands?.map(({ name, options = "" }) => `.${name} ${options}`.trim()) ?? [],
@@ -63,23 +63,29 @@ function check(setting: Setting, value: unknown) {
     return true;
 }
 
-/** Changes one setting, or `enabled`. A running Phoenix follows at once. */
-export function setPhoenix(name: string, key: string, value: unknown) {
-    const plugin = all().find(p => p.name === name), setting = plugin?.settings?.[key];
-    if (!plugin || !(key === "enabled" ? typeof value === "boolean" : setting && check(setting, value))) throw new Error("Unknown setting or value");
-    const stored = read();
-    stored[name] = { ...stored[name], [key]: value };
+function save(stored: Stored) {
     mkdirSync(DIR, { recursive: true });
     writeFileSync(`${SETTINGS}.new`, JSON.stringify(stored, null, 4));
     renameSync(`${SETTINGS}.new`, SETTINGS);
     engine?.reload();
 }
 
-/** Turns on every Phoenix plugin whose Vencord original is on. */
+/** Changes one setting, or `enabled`. A running Phoenix follows at once. */
+export function setPhoenix(name: string, key: string, value: unknown) {
+    const plugin = all().find(p => p.name === name), setting = plugin?.settings?.[key];
+    if (!plugin || !(key === "enabled" ? typeof value === "boolean" : setting && check(setting, value))) throw new Error("Unknown setting or value");
+    const stored = read();
+    stored[name] = { ...stored[name], [key]: value };
+    save(stored);
+}
+
+/** Turns on the Phoenix plugins that are off and whose Vencord originals are on. Those that act on their own are only named, in `left`. */
 export function copyFromVencord(enabled: Record<string, boolean>) {
-    const names = included.filter(p => p.vencord && enabled[p.vencord]).map(p => p.name);
-    for (const name of names) setPhoenix(name, "enabled", true);
-    return names;
+    const stored = read(), off = included.filter(p => p.vencord && enabled[p.vencord] && !stored[p.name]?.enabled);
+    const names = off.filter(p => !p.automatic).map(p => p.name);
+    for (const name of names) stored[name] = { ...stored[name], enabled: true };
+    if (names.length) save(stored);
+    return { names, left: off.filter(p => p.automatic).map(p => p.name) };
 }
 
 function isPhoenixRunning() {

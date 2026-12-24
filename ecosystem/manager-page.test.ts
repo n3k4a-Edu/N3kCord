@@ -20,13 +20,14 @@ const FILES: Record<string, string> = { "/": "index.html", "/app.js": "app.js", 
 const TYPES: Record<string, string> = { html: "text/html", js: "text/javascript", css: "text/css" };
 
 const setting = (key: string) => ({ key, type: "string", description: `The ${key}`, default: "", value: "" });
-const plugin = { name: "<b>Music</b>", description: "<img src=x>", vencord: null, enabled: true, group: "Your status", commands: [], file: null, settings: [setting("name"), setting("key")] };
+const plugin = { name: "<b>Music</b>", description: "<img src=x>", automatic: "Does <i>it</i>", vencord: null, enabled: true, group: "Your status", commands: [], file: null, settings: [setting("name"), setting("key")] };
+const classic = { id: "WhoReacted", description: "Shows who reacted", target: "all", authors: [], dependencies: [], origin: "vencord", classicResult: { status: "NOT TESTED" }, phoenix: { classification: "" } };
 const state = {
-    plugins: [], custom: [], versions: [], backups: [], run: null, building: false, product: { version: "1" }, vencord: { version: "1", revision: "123456789" },
+    plugins: [classic], custom: [], versions: [], backups: [], run: null, building: false, product: { version: "1" }, vencord: { version: "1", revision: "123456789" },
     classic: { injection: { kind: "none" }, discordVersion: null, active: null, path: "", running: false }, phoenix: { version: "1", running: false, groups: ["Your status"], plugins: [plugin] }
 };
 
-test("the Phoenix page keeps what is typed into a setting while another one is saved", { skip: !existsSync(EDGE) && "needs Microsoft Edge" }, async t => {
+test("the page marks plugins, asks before adding one, and keeps what is typed while another setting is saved", { skip: !existsSync(EDGE) && "needs Microsoft Edge" }, async t => {
     const saved: unknown[] = [];
     const server = createServer(async (request, response) => {
         const { pathname } = new URL(request.url!, "http://localhost"), file = FILES[pathname];
@@ -50,7 +51,15 @@ test("the Phoenix page keeps what is typed into a setting while another one is s
     const page = await browser.newPage();
     await page.goto(`http://127.0.0.1:${(server.address() as AddressInfo).port}/#phoenix`);
     await page.waitForSelector("#phoenix-plugins summary");
-    assert.equal(await page.$("#phoenix-plugins b, #phoenix-plugins img"), null, "a text was read as HTML");
+    assert.equal(await page.$("#phoenix-plugins b, #phoenix-plugins i, #phoenix-plugins img"), null, "a text was read as HTML");
+    assert.match(await page.$eval("#phoenix-plugins li", row => row.textContent!), /Acts on its own: Does <i>it<\/i>/);
+    assert.match(await page.$eval("[data-page=plugins] tbody", list => list.textContent!), /Asks Discord by itself/);
+    const asked = new Promise<string>(resolve => page.once("dialog", dialog => { resolve(dialog.message()); void dialog.dismiss(); }));
+    await page.$eval("#add-custom", button => (button as HTMLButtonElement).click());
+    assert.match(await asked, /people you trust/);
+    // The page is drawn again after that
+    await page.waitForNetworkIdle({ idleTime: 200 });
+    assert.deepEqual(saved, []);
     for (const summary of await page.$$("#phoenix-plugins summary")) await summary.click();
     const [name] = await page.$$("#phoenix-plugins .setting input");
     await name.click();

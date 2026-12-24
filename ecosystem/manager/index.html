@@ -29,7 +29,8 @@
                 </div>
                 <p class="notice">
                     <i class="icon warning"></i>Only download N3kCord from its GitHub page. Client
-                    mods are against Discord's Terms of Service.
+                    mods are against Discord's Terms of Service, and Discord may close accounts that
+                    use them.
                 </p>
                 <div class="toolbar">
                     <h2 class="spacer">Select a Discord install</h2>
@@ -56,8 +57,9 @@
                 </div>
                 <p>
                     Add Vencord plugins that you wrote or downloaded (userplugins): one plugin's
-                    folder, or a folder with many. They stay on this computer. A plugin can do
-                    anything your Discord can, so only add ones you trust.
+                    folder, or a folder with many. They stay on this computer. A plugin can act as
+                    your Discord account, and some can do anything on this computer, so only add
+                    ones you trust.
                 </p>
                 <ul id="custom" class="rows"></ul>
                 <p class="meta" id="home-plugins"></p>
@@ -139,7 +141,8 @@
                 </p>
                 <p>
                     These plugins pass automated tests, but have not been checked in a signed-in
-                    Phoenix yet.
+                    Phoenix yet. This may be riskier for your account than Vencord in Discord
+                    Classic, so do not use it with one you cannot afford to lose.
                 </p>
                 <button id="copy-phoenix" class="primary">Turn on the ones I use in Vencord</button>
                 <div class="toolbar filters">
@@ -195,9 +198,15 @@
             <section data-page="about" hidden>
                 <h1>N3kCord <span id="version"></span></h1>
                 <p>
-                    This is a fork of Vencord by Vendicated and contributors. On Discord Classic it
-                    is Vencord itself, with its code, plugins and official updates, plus this fork's
-                    additions.
+                    N3kCord is an independent project by n3k4a-Edu. This app and the engine for
+                    Discord Phoenix were written for it, and the Phoenix plugins are its own
+                    versions of Vencord's plugins.
+                </p>
+                <p>
+                    It is built on Vencord by Vendicated and contributors, and its repository is a
+                    fork of theirs. On Discord Classic it installs all of Vencord, unchanged apart
+                    from an info row and a page about N3kCord in its settings, and its own updater,
+                    which is off because this app does the updates.
                 </p>
                 <p>Vencord source: <code id="revision"></code></p>
                 <p>

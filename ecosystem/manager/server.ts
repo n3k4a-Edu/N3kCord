@@ -178,7 +178,7 @@ const actions: Record<string, (input: any) => unknown> = {
     },
     "POST /api/phoenix/open": async () => { await openPhoenix(notify, log); return {}; },
     "POST /api/phoenix/set": ({ name, key, value }) => { setPhoenix(String(name), String(key), value); return {}; },
-    "POST /api/phoenix/copy": () => ({ names: copyFromVencord(enabledPlugins()) }),
+    "POST /api/phoenix/copy": () => copyFromVencord(enabledPlugins()),
     "POST /api/phoenix/remove": async ({ file }) => { await removePhoenixPlugin(String(file), log); return {}; },
     "POST /api/custom/add": async ({ path }) => {
         const source = await choose("Choose a plugin folder, or a folder of plugins", path);

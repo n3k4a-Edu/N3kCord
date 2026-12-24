@@ -24,7 +24,7 @@ try {
     if (await client.waitFor(LOGGED_IN, Number(values.seconds) * 1000)) {
         // Lets Discord write the session to disk before the client closes.
         await sleep(8000);
-        console.log("Signed in. Run: node ecosystem/campaign.ts --workers 1");
+        console.log("Signed in. Run: node ecosystem/campaign.ts --signed-in --only <a few plugins>");
     } else {
         console.log("Nobody signed in before the time limit.");
         process.exitCode = 1;

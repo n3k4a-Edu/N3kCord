@@ -2,7 +2,7 @@
     "name": "n3kcord-manager",
     "version": "0.1.0",
     "private": true,
-    "description": "N3kCord, a fork of Vencord for Discord Classic and Phoenix",
+    "description": "N3kCord, an independent app and plugin engine for Discord, built on Vencord",
     "license": "GPL-3.0-or-later",
     "author": "n3k4a-Edu",
     "type": "module",

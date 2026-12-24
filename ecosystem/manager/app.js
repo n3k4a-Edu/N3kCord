@@ -14,6 +14,11 @@ const MEANING = {
     "NOT APPLICABLE": "The plugin is made for another version of Vencord, such as the browser one.",
     "NOT TESTED": "Nobody has tested it yet."
 };
+/** Official Vencord plugins that a person should know this about before turning them on. */
+const NOTES = {
+    ...Object.fromEntries(["WhoReacted", "MessageLinkEmbeds", "ImplicitRelationships"].map(id => [id, "Asks Discord by itself"])),
+    ...Object.fromEntries(["FakeNitro", "PermissionFreeWill", "ShowHiddenChannels", "SpotifyCrack"].map(id => [id, "Gets around a limit of Discord"]))
+};
 const PAGES = ["home", "plugins", "tests", "phoenix", "updates", "backups", "logs", "about"];
 
 // The launch link carries the token in its fragment, which browsers never send to a server.
@@ -114,7 +119,7 @@ function installRow(value, name, detail, running, status, tone) {
 
 function renderHome() {
     const { classic, phoenix, vencord, product } = state;
-    $("#meta").replaceChildren("Fork of ", el("a", { href: "https://github.com/Vencord/Vencord", target: "_blank", textContent: "Vencord" }), ` ${vencord.version} at ${vencord.revision?.slice(0, 9)} · N3kCord ${product.version}`);
+    $("#meta").replaceChildren(`N3kCord ${product.version} · Built on `, el("a", { href: "https://github.com/Vencord/Vencord", target: "_blank", textContent: "Vencord" }), ` ${vencord.version} at ${vencord.revision?.slice(0, 9)}`);
     const mod = { none: ["Not installed", "NOT"], ours: ["N3kCord installed", "PASS"], other: ["Another mod installed", "BLOCKED"] }[classic.discordVersion ? classic.injection.kind : "none"];
     const native = !phoenix.version ? ["Not on this computer", "NOT"] : ["Preview", "BLOCKED"];
     $("#installs").replaceChildren(
@@ -171,6 +176,7 @@ function phoenixRow(p, open) {
         if (document.activeElement === document.body) [...document.querySelectorAll("#phoenix-plugins [role=switch]")].find(other => other.ariaLabel === toggle.ariaLabel)?.focus();
     }));
     const about = el("span", { className: "spacer" }, el("strong", { textContent: p.name }), el("small", { textContent: p.description }));
+    if (p.automatic) about.append(el("small", { textContent: `Acts on its own: ${p.automatic}` }));
     if (p.commands.length) about.append(el("small", { className: "commands" }, ...p.commands.map(command => el("code", { textContent: command }))));
     if (p.settings.length) {
         const details = el("details", { open: open.has(p.name) }, el("summary", { textContent: "Settings" }), ...p.settings.map(s => settingInput(p, s)));
@@ -222,7 +228,7 @@ function renderPlugins() {
         const toggle = Object.assign(onOff(p.id, p.enabled), { disabled: p.required, title: p.required ? "Required by Vencord" : "" });
         return el("tr", { className: p.id === current ? "current" : "" },
             el("td", { className: "for-tests" }, box), el("td", {}, name),
-            el("td", { className: "for-plugins" }, toggle), el("td", { className: "for-plugins description", textContent: p.description }),
+            el("td", { className: "for-plugins" }, toggle), el("td", { className: "for-plugins description" }, p.description, NOTES[p.id] ? el("small", { textContent: NOTES[p.id] }) : ""),
             el("td", { className: "for-tests" }, statusText(result(p).status)), el("td", { className: "for-tests", textContent: p.phoenix.classification }));
     }));
     $("#select-all").checked = plugins.length > 0 && plugins.every(p => selected.has(p.id));
@@ -307,15 +313,17 @@ action("#install", async () => {
 action("#uninstall", async () => { await api("POST", "classic/uninstall"); return "Uninstalled. Your settings were kept."; });
 action("#open-classic", async () => { await api("POST", "classic/open"); return "Discord is starting."; });
 action("#open-phoenix", async () => {
-    if (!confirm("Open Discord Phoenix with N3kCord? This is a preview. Phoenix's traffic passes through this app on your computer, and client mods are against Discord's Terms of Service.")) return;
+    if (!confirm("Open Discord Phoenix with N3kCord? This is a preview. Phoenix's traffic passes through this app on your computer, which Discord could notice, and client mods are against its Terms of Service. Do not use an account you cannot afford to lose.")) return;
     await api("POST", "phoenix/open");
     return "Phoenix is starting. Keep N3kCord running while you use it.";
 });
 action("#copy-phoenix", async () => {
-    const { names } = await api("POST", "phoenix/copy");
-    return names.length ? `Turned on ${names.join(", ")}.` : "None of the plugins you use in Vencord is here yet.";
+    const { names, left } = await api("POST", "phoenix/copy");
+    if (!names.length && !left.length) return "There is nothing more to turn on.";
+    return [names.length && `Turned on ${names.join(", ")}.`, left.length && `Not turned on, because they act on their own: ${left.join(", ")}. Look at their settings first.`].filter(Boolean).join(" ");
 });
 action("#add-custom", async () => {
+    if (!confirm("Only add plugins from people you trust. A plugin can do anything on this computer and act as your Discord account.")) return;
     say("Building Vencord with your plugins. The first time can take up to a minute…");
     const { added, phoenix } = await api("POST", "custom/add");
     if (phoenix.length) say(`Added ${phoenix.join(", ")} for Phoenix. Turn them on in the Phoenix page.`);

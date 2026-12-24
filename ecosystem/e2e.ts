@@ -123,10 +123,14 @@ try {
 
     discord.close();
     spawn("taskkill", ["/pid", String(children.pop()!.pid), "/T", "/F"], { stdio: "ignore" });
-    await sleep(2500);
     writeFileSync(join(HOME, "loader.js"), loader);
-    await click(ui, "#uninstall");
-    await until(ui, message("Uninstalled."));
+    // Its processes can need a while to end
+    for (let i = 0; ; i++) {
+        await sleep(2500);
+        await click(ui, "#uninstall");
+        if (await until(ui, message("Uninstalled."), 4).then(() => true, () => false)) break;
+        if (i === 9) throw new Error(`Not uninstalled: ${await ui.evaluate("document.querySelector('#message').textContent")}`);
+    }
     assert.ok(readFileSync(join(resources, "app.asar")).equals(original) && !existsSync(join(resources, "_app.asar")));
     console.log("ok  Uninstall gives back the original client");
 
