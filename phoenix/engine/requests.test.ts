@@ -167,7 +167,8 @@ test("some things are never allowed, and others only when the person asked for t
         assert.equal((await asUser(() => byItself(() => send(route, {}, { method })))).status, 403, "a timer or a start is not the person");
     }
     assert.deepEqual(calls, []);
-    assert.equal(logs[0], "Test may not ask Discord for PUT /users/@me/relationships/1");
+    assert.equal(logs[0], "Test may not send PUT /users to Discord");
+    assert.doesNotMatch(logs.join(), /token/);
     for (const [method, route] of onlyAsked) assert.equal((await asUser(() => send(route, {}, { method }))).status, 200, route);
     assert.equal((await send("/users/@me/guilds/1/settings", {}, { method: "PATCH" })).status, 200);
 });

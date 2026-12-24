@@ -76,6 +76,7 @@ function signIn(t: ReturnType<typeof runPlugin>, ready: object = {}, isEtf = fal
     const d = { user: { id: ME, username: "me", global_name: "Me" }, session_id: "s", ...READY, ...ready };
     t.dispatch("READY", isEtf ? withBigintIds(d) : d);
 }
+const SESSIONS = { user_sessions: [{ id_hash: "one", client_info: { os: "Windows", platform: "Discord Client" } }] };
 const inBoth = (name: string, run: (isEtf: boolean) => Promise<void> | void) => {
     test(name, () => run(false));
     test(`${name}, with ids as numbers`, () => run(true));
@@ -261,7 +262,9 @@ describe("people", () => {
     });
 
     test("BetterSessions does not look again at each sign-in, but does when a login changes", async () => {
-        const t = start(betterSessions);
+        const t = runPlugin(betterSessions);
+        t.answers["GET /auth/sessions"] = SESSIONS;
+        signIn(t);
         function again() {
             signIn(t);
             // Plugins ask with the session of the client's own requests
@@ -280,6 +283,20 @@ describe("people", () => {
         again();
         await t.pass();
         assert.equal(t.calls.length, 3);
+    });
+
+    test("BetterSessions looks again at the next sign-in when Discord gave no answer", async () => {
+        const t = runPlugin(betterSessions);
+        async function again() {
+            signIn(t);
+            t.request("GET", "/users/@me");
+            await t.pass();
+            return t.calls.length;
+        }
+        t.answers["GET /auth/sessions"] = 500;
+        assert.deepEqual([await again(), await again()], [1, 2]);
+        t.answers["GET /auth/sessions"] = SESSIONS;
+        assert.deepEqual([await again(), await again()], [3, 3]);
     });
 
     inBoth("BiggerStreamPreview shows the preview of a stream in a server or a call", async isEtf => {

@@ -159,7 +159,8 @@ export function createRequestGuard({ log, notify, limits = LIMITS }: { log(text:
     function queue(plugin: string, method: string, route: string, run: Job["run"]): Promise<RestReply> {
         const isAsked = !!asked.getStore(), call = `${method} ${route.split("?")[0]}`;
         if (NEVER.test(call) || !isAsked && ONLY_ASKED.test(call)) {
-            log(`${plugin} may not ask Discord for ${routeOf(method, route)}`);
+            // The rest of the address can hold an invite or a webhook's token
+            log(`${plugin} may not send ${method} /${route.split(/[/?]/)[1]} to Discord`);
             return Promise.resolve({ status: 403, body: { message: "N3kCord does not let plugins do this", n3kcord: true } });
         }
         // Those of plugins by themselves never take the place of what the person asked for

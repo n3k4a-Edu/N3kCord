@@ -25,6 +25,8 @@ const embeds = lookups<any>(async (key, context, refused) => {
 function canRead(context: Context<any>, guild: string, channel: string) {
     const { cache, selfId } = context, { guilds, channels } = cache, known = guilds.get(guild);
     if (guild === "@me") return channels.get(channel)?.guild_id === null;
+    // A link can name a server that its channel is not in
+    if (channels.has(channel) && channels.get(channel)!.guild_id !== guild) return false;
     return !!known && (!known.isComplete || !cache.member(guild, selfId!) || can(context, "VIEW_CHANNEL", guild, channel) && can(context, "READ_MESSAGE_HISTORY", guild, channel));
 }
 

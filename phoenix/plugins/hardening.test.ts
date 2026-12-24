@@ -170,7 +170,8 @@ describe("local servers answer a request for //", () => {
         assert.deepEqual([await ask(origin, "//"), await ask(origin, "/"), await ask(origin, pathname, "evil.example"), await ask(origin, pathname)], [404, 404, 404, 200]);
     });
 
-    test("of the manager", async t => {
+    // The app is for Windows
+    test("of the manager", { skip: process.platform !== "win32" }, async t => {
         // Its own files and folders, so that nothing of the user's is read or changed
         const dir = folder(t), home = join(dir, "home");
         const env = { VENCORD_FORK_RES: dir, VENCORD_FORK_HOME: home, VENCORD_FORK_DISCORD_ROOT: join(dir, "discord"), VENCORD_FORK_VENCORD_SETTINGS: join(dir, "settings") };

@@ -656,6 +656,9 @@ test("MessageLinkEmbeds asks for nothing it cannot or should not show", async ()
     from(link, OTHER);
     from(`<${link}>`);
     from(link.replace(GUILD, "200000000000000009"));
+    // A channel that is in another server than the link says
+    run.dispatch("CHANNEL_CREATE", { id: "200000000000000011", type: 0, guild_id: "200000000000000010" });
+    from(link.replace(/(\d+)\/(\d+)\/(\d+)/, "$1/200000000000000011/$3"));
     await run.pass();
     assert.deepEqual(run.calls, []);
 

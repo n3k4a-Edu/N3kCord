@@ -68,7 +68,7 @@ function isIgnored(activity: any, values: Values<typeof settings>) {
 export default definePhoenixPlugin({
     name: "IgnoreActivities",
     description: "Hides chosen activities from your status",
-    authors: ["n3k4a-Edu", "Nuckyz", "Kylie"],
+    authors: ["n3k4a-Edu", "Nuckyz", "Cookie"],
     vencord: "IgnoreActivities",
     settings,
     sends: [3],

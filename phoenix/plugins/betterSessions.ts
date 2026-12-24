@@ -16,6 +16,7 @@ const NO_ANSWER = "Discord did not give your devices. Try again in a few seconds
 
 const stateOf = perAccount(() => ({ listed: [] as Session[], check: Promise.resolve() }));
 const keyOf = ({ selfId }: Context<any>) => `sessions of ${selfId}`;
+const checkKeyOf = ({ selfId }: Context<any>) => `last check of ${selfId}`;
 const nameOf = ({ client_info: { os, platform } }: Session) => [os, platform].filter(Boolean).join(" \xb7 ") || "Unknown device";
 
 async function load(context: Context<any>): Promise<Session[] | null> {
@@ -33,6 +34,7 @@ function save(context: Context<any>, sessions: Session[], known: Saved, isNew: (
 async function checkNew(context: Context<any>) {
     const sessions = await load(context);
     if (!sessions) return;
+    context.store.set(checkKeyOf(context), Date.now());
     // Everything would be new the first time
     const known: Saved | undefined = context.store.get(keyOf(context));
     const added = known ? sessions.filter(({ id_hash: id }) => !known[id]) : [];
@@ -57,9 +59,8 @@ export default definePhoenixPlugin({
 
     onDispatch({ t }, context) {
         if (!context.settings.notifyNew) return;
-        const key = `last check of ${context.selfId}`, now = Date.now();
-        if (t === "READY" && Math.abs(now - (context.store.get(key) ?? 0)) < CHECK_GAP_MS) return;
-        context.store.set(key, now);
+        // Only a check that got an answer counts, so that no new device is missed
+        if (t === "READY" && Math.abs(Date.now() - (context.store.get(checkKeyOf(context)) ?? 0)) < CHECK_GAP_MS) return;
         const state = stateOf(context);
         // One after another, so that a device is not reported twice
         state.check = state.check.then(() => checkNew(context)).catch(() => context.log("Could not look for new devices"));
