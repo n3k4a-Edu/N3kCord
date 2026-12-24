@@ -34,6 +34,10 @@ const start = git("rev-parse", "--abbrev-ref", "HEAD"), branch = `update/vencord
 const log = git("log", "--format=- %s", "-100", `HEAD..${UPSTREAM}`);
 const plugins = [...new Set(git("diff", "--name-only", `HEAD...${UPSTREAM}`, "--", "src/plugins").split("\n").map(f => f.split("/")[2]).filter(Boolean))];
 
+const versionAt = (ref: string) => JSON.parse(git("show", `${ref}:package.json`)).version;
+// The first N3kCord on a new Vencord version is number 1
+const isNewVersion = versionAt(UPSTREAM) !== versionAt("HEAD");
+
 git("switch", "-c", branch);
 if (spawnSync("git", ["merge", "--no-ff", "--no-commit", UPSTREAM], { cwd: ROOT }).status) {
     const conflicts = git("diff", "--name-only", "--diff-filter=U");
@@ -45,7 +49,7 @@ if (spawnSync("git", ["merge", "--no-ff", "--no-commit", UPSTREAM], { cwd: ROOT 
 
 const productFile = join(ROOT, "ecosystem/product.json");
 const product = JSON.parse(readFileSync(productFile, "utf8"));
-writeFileSync(productFile, `${JSON.stringify({ ...product, revision: product.revision + 1 }, null, 4)}\n`);
+writeFileSync(productFile, `${JSON.stringify({ ...product, revision: isNewVersion ? 1 : product.revision + 1 }, null, 4)}\n`);
 git("add", "ecosystem/product.json");
 git("commit", "-m", `Merge ${incoming} official Vencord changes`, "-m", log);
 
