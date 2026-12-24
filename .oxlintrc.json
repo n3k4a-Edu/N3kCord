@@ -128,6 +128,18 @@
             }
         },
         {
+            "files": ["phoenix/**", "ecosystem/**"],
+            "rules": {
+                "simple-header/header": [
+                    "error",
+                    {
+                        "files": ["scripts/header-n3kcord.txt", "scripts/header-new.txt"],
+                        "templates": { "author": [".*", "Vendicated and contributors"] }
+                    }
+                ]
+            }
+        },
+        {
             "files": [
                 "packages/discord-types/**",
 

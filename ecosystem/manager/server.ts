@@ -6,39 +6,43 @@
 
 import { type ChildProcess, spawn, spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { appendFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { createServer, type IncomingMessage } from "node:http";
 import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 
 import type { CatalogEntry } from "../catalog.ts";
-import { type Bundle, createBundle, createDistribution } from "../lib/distribution.ts";
-import { CATALOG_FILE, DISCORD_ROOT, HOME, MANAGER_ASSETS, PRODUCT_FILE, RELEASE_BUILD, REPO, REPORTS, SEED_REPORTS } from "../lib/paths.ts";
-import { findPhoecord, importVencordSettings, installPhoecord, latestPhoecord, launchPhoenix } from "../lib/phoecord.ts";
-import { download, getJson, hasRelease, latestRelease } from "../lib/releases.ts";
+import { addCustomPlugins, CUSTOM_PLUGINS, hasCustomPlugins, listCustomPlugins, removeCustomPlugin } from "../lib/custom-plugins.ts";
+import { createBundle, createDistribution } from "../lib/distribution.ts";
+import { copyTree, removeTree } from "../lib/files.ts";
+import { CATALOG_FILE, DISCORD_ROOT, HOME, LOGO, MANAGER_ASSETS, PRODUCT_FILE, RELEASE_BUILD, REPO, REPORTS, SEED_REPORTS } from "../lib/paths.ts";
+import { addPhoenixPlugins, closeEngine, copyFromVencord, findPhoenixPlugins, loadCustomPhoenix, openPhoenix, phoenixState, removePhoenixPlugin, setPhoenix } from "../lib/phoenix.ts";
+import { download, hasRelease, latestRelease } from "../lib/releases.ts";
 import { restoreShortcuts } from "../lib/system-state.ts";
 import { createBackup, enabledPlugins, isUserDiscordRunning, listBackups, migrationReport, restoreBackup, setPlugins } from "../lib/user-settings.ts";
+import { buildVencord, checkOfficial, currentSource, discardLeftovers, downloadOfficial, type Included } from "../lib/vencord-source.ts";
 
-interface Product { version: string; releaseRepo: string; vencordVersion: string; vencordRevision: string; }
+interface Product { version: string; releaseRepo: string; vencordVersion: string; vencordRevision: string; vencordDate: string; }
 
 const LOG = join(HOME, "manager.log");
 const CLOSE_DISCORD = "Quit Discord first, including its icon next to the clock. A running client would overwrite the change.";
 const product: Product = JSON.parse(readFileSync(PRODUCT_FILE, "utf8"));
+const included: Included = { version: product.version, vencordVersion: product.vencordVersion, revision: product.vencordRevision, date: product.vencordDate };
 const catalog: CatalogEntry[] = JSON.parse(readFileSync(CATALOG_FILE, "utf8"));
 const known = new Set(catalog.map(p => p.id));
 const fileName = (id: string) => id.replace(/[^\w.-]/g, "_");
 const distribution = createDistribution({ home: HOME, discordRoot: DISCORD_ROOT, isRunning: isUserDiscordRunning });
+
+type PickFolder = (title: string) => Promise<string | null>;
+let pickFolder: PickFolder | null = null;
+let notify: Desktop["notify"] = () => { };
+let building = false;
 
 let run: { proc: ChildProcess; label: string; output: string; exitCode: number | null; } | null = null;
 
 function log(text: string) {
     mkdirSync(HOME, { recursive: true });
     appendFileSync(LOG, `${new Date().toISOString()} ${text}\n`);
-}
-
-function phoenixVersion() {
-    if (!existsSync(DISCORD_ROOT)) return null;
-    return readdirSync(DISCORD_ROOT).filter(d => d.startsWith("phoenix-")).sort((a, b) => a.localeCompare(b, "en", { numeric: true })).at(-1)?.slice(8) ?? null;
 }
 
 /** Adds the build that ships with this app once. An updated app therefore brings its build, and a later rollback is kept. */
@@ -49,16 +53,62 @@ function addBundledBuild() {
     distribution.activate(product.version);
 }
 
+/** Makes the build that fits the person: the one this app brought, or a new one when they have their own plugins or a newer Vencord. */
+async function rebuild() {
+    if (!listCustomPlugins().length && !currentSource(included).downloaded) {
+        if (distribution.versions().some(v => v.version === product.version)) distribution.activate(product.version);
+        return;
+    }
+    const bundle = await buildVencord(included);
+    distribution.addBuild(bundle);
+    distribution.activate(bundle.manifest.version);
+}
+
+async function exclusively<T>(work: () => Promise<T>) {
+    if (building) throw new Error("A build is already running");
+    building = true;
+    try {
+        return await work();
+    } finally {
+        building = false;
+    }
+}
+
+/** Changes the custom plugins and builds. If the build fails, the plugins are put back as they were. */
+const changeCustom = <T>(change: () => T) => exclusively(async () => {
+    const previous = `${CUSTOM_PLUGINS}.previous`;
+    removeTree(previous);
+    if (existsSync(CUSTOM_PLUGINS)) copyTree(CUSTOM_PLUGINS, previous);
+    try {
+        const result = change();
+        await rebuild();
+        return result;
+    } catch (e) {
+        removeTree(CUSTOM_PLUGINS);
+        if (existsSync(previous)) renameSync(previous, CUSTOM_PLUGINS);
+        throw e;
+    } finally {
+        removeTree(previous);
+    }
+});
+
+async function choose(title: string, given: unknown) {
+    if (typeof given === "string" && given) return given;
+    if (!pickFolder) throw new Error("Choosing a folder needs the desktop app");
+    return pickFolder(title);
+}
+
 function state() {
     const enabled = enabledPlugins();
     const none = { status: "NOT TESTED", reason: "No test has been run" };
     return {
-        product, versions: distribution.versions(), classic: { ...distribution.status(), running: isUserDiscordRunning() },
-        phoenix: { version: phoenixVersion(), phoecord: findPhoecord() }, backups: listBackups(),
+        product, vencord: (({ vencordVersion, revision, downloaded }) => ({ version: vencordVersion, revision, downloaded }))(currentSource(included)), versions: distribution.versions(), classic: { ...distribution.status(), path: DISCORD_ROOT, running: isUserDiscordRunning() },
+        phoenix: phoenixState(), backups: listBackups(),
+        custom: listCustomPlugins().map(p => ({ ...p, enabled: !!enabled[p.name] })), building,
         plugins: catalog.map(p => {
             const file = join(REPORTS, `${fileName(p.id)}.json`);
             const report = existsSync(file) ? JSON.parse(readFileSync(file, "utf8")) : null;
-            return { ...p, enabled: p.required || (enabled[p.id] ?? p.enabledByDefault), classicResult: report?.classic ?? none, phoenixResult: report?.phoenix ?? none };
+            return { ...p, enabled: p.required || (enabled[p.id] ?? p.enabledByDefault), classicResult: report?.classic ?? none };
         }),
         run: run && { label: run.label, output: run.output, exitCode: run.exitCode }
     };
@@ -83,23 +133,31 @@ function requireClosed() {
     if (isUserDiscordRunning()) throw new Error(CLOSE_DISCORD);
 }
 
+const appRelease = () => latestRelease(product.releaseRepo, /^N3kCordManager-Setup-.+\.exe$/);
+
 async function checkUpdates() {
-    // Two separate tracks: Classic follows official Vencord, Phoenix follows PhoeCord.
-    const [upstream, phoecord] = await Promise.all([
-        getJson(`https://api.github.com/repos/Vencord/Vencord/compare/${product.vencordRevision}...main`)
-            .then(d => ({ count: d.total_commits as number, commits: d.commits.slice(-50).reverse().map((c: any) => c.commit.message.split("\n")[0]) as string[] })),
-        latestPhoecord().then(r => ({ latest: r.tag.replace(/^v/, ""), installed: findPhoecord()?.version ?? null }))
+    // Two separate tracks: Vencord from its official repository, this app from its own releases.
+    const [vencord, release] = await Promise.all([
+        checkOfficial(currentSource(included).revision),
+        hasRelease(product.releaseRepo).then(exists => exists ? appRelease() : null)
     ]);
-    const release = product.releaseRepo && await hasRelease(product.releaseRepo) ? await latestRelease(product.releaseRepo, /^vencord-build\.json$/) : null;
-    return { upstream, phoecord, release: release && { tag: release.tag, notes: release.notes, isNew: !distribution.versions().some(v => `v${v.version}` === release.tag) } };
+    return { vencord, app: { current: product.version, release: release && { tag: release.tag, notes: release.notes, isNew: release.tag !== `v${product.version}` } } };
 }
 
-async function update() {
-    if (!product.releaseRepo) throw new Error("This build has no release source yet");
-    const bundle: Bundle = JSON.parse((await download(await latestRelease(product.releaseRepo, /^vencord-build\.json$/))).toString("utf8"));
-    distribution.addBuild(bundle);
-    distribution.activate(bundle.manifest.version);
-    return { version: bundle.manifest.version };
+const updateVencord = () => exclusively(async () => {
+    const { latest } = await checkOfficial(currentSource(included).revision);
+    if (!latest) throw new Error("You already have the latest Vencord");
+    await downloadOfficial(latest, rebuild);
+    return { version: distribution.status().active };
+});
+
+/** Downloads the new setup, checks it and opens it. The person's settings and own plugins are kept. */
+async function updateApp() {
+    const release = await appRelease(), data = await download(release), dir = join(HOME, "downloads"), file = join(dir, fileName(release.name));
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(file, data);
+    spawn(file, [], { detached: true, stdio: "ignore" }).unref();
+    return { tag: release.tag };
 }
 
 const actions: Record<string, (input: any) => unknown> = {
@@ -107,7 +165,6 @@ const actions: Record<string, (input: any) => unknown> = {
     "GET /api/migration": () => migrationReport(catalog),
     "GET /api/updates": checkUpdates,
     "GET /api/logs": () => ({ text: existsSync(LOG) ? readFileSync(LOG, "utf8").slice(-50_000) : "" }),
-    "GET /api/phoecord": async () => { const { tag, name, size } = await latestPhoecord(); return { tag, name, size }; },
     "POST /api/classic/install": () => { distribution.install(); return {}; },
     "POST /api/classic/uninstall": () => { distribution.uninstall(); return {}; },
     "POST /api/classic/open": () => {
@@ -116,11 +173,20 @@ const actions: Record<string, (input: any) => unknown> = {
         spawn(exe, ["--processStart", "Discord.exe"], { detached: true, stdio: "ignore" }).unref();
         return {};
     },
-    "POST /api/phoenix/install": async () => ({ tag: await installPhoecord() }),
-    "POST /api/phoenix/open": () => { launchPhoenix(); return {}; },
-    "POST /api/phoenix/import": async () => ({ output: await importVencordSettings() }),
+    "POST /api/phoenix/open": async () => { await openPhoenix(notify, log); return {}; },
+    "POST /api/phoenix/set": ({ name, key, value }) => { setPhoenix(String(name), String(key), value); return {}; },
+    "POST /api/phoenix/copy": () => ({ names: copyFromVencord(enabledPlugins()) }),
+    "POST /api/phoenix/remove": async ({ file }) => { await removePhoenixPlugin(String(file), log); return {}; },
+    "POST /api/custom/add": async ({ path }) => {
+        const source = await choose("Choose a plugin folder, or a folder of plugins", path);
+        if (!source) return { added: [], phoenix: [] };
+        const files = findPhoenixPlugins(source), hasClassic = hasCustomPlugins(source);
+        if (!files.length || hasClassic) return { added: await changeCustom(() => addCustomPlugins(source)), phoenix: files.length ? await addPhoenixPlugins(files, log) : [] };
+        return { added: [], phoenix: await addPhoenixPlugins(files, log) };
+    },
+    "POST /api/custom/remove": async ({ folder }) => { await changeCustom(() => removeCustomPlugin(String(folder))); return {}; },
     "POST /api/plugins": ({ id, enabled }) => {
-        const plugin = catalog.find(p => p.id === id);
+        const plugin = catalog.find(p => p.id === id) ?? listCustomPlugins().filter(p => p.name === id).map(p => ({ id: p.name, required: false }))[0];
         if (!plugin || typeof enabled !== "boolean") throw new Error("Unknown plugin");
         if (plugin.required) throw new Error("Vencord needs this plugin, so it cannot be turned off");
         requireClosed();
@@ -128,7 +194,8 @@ const actions: Record<string, (input: any) => unknown> = {
         return {};
     },
     "POST /api/activate": ({ version }) => { distribution.activate(String(version)); return {}; },
-    "POST /api/update": update,
+    "POST /api/update/vencord": updateVencord,
+    "POST /api/update/app": updateApp,
     "POST /api/test": ({ plugins }) => { startCampaign(plugins); return {}; },
     "POST /api/backup": () => ({ name: createBackup() }),
     "POST /api/restore": ({ name }) => { requireClosed(); return { safety: restoreBackup(String(name)) }; }
@@ -141,22 +208,31 @@ async function readBody(req: IncomingMessage) {
 }
 
 /** Starts the manager on a free local port and returns the address to open. */
-export async function startManager(port = 0) {
+/** What only the desktop window can do. */
+export interface Desktop { pickFolder: PickFolder; notify(title: string, body: string): void; }
+
+export async function startManager(port = 0, desktop: Desktop | null = null) {
+    pickFolder = desktop?.pickFolder ?? null;
+    notify = desktop?.notify ?? (() => { });
     mkdirSync(HOME, { recursive: true });
-    if (SEED_REPORTS && !existsSync(REPORTS)) cpSync(SEED_REPORTS, REPORTS, { recursive: true });
+    if (SEED_REPORTS && !existsSync(REPORTS)) copyTree(SEED_REPORTS, REPORTS);
+    await discardLeftovers();
+    const isNewBuild = !distribution.versions().some(v => v.version === product.version && v.vencordRevision === product.vencordRevision);
     addBundledBuild();
+    if (isNewBuild) exclusively(rebuild).then(() => log("build ok"), e => log(`build failed: ${e.message}`));
+    await loadCustomPhoenix(log);
     // A test run that was cut off can leave a Discord shortcut pointing at the test copy.
     restoreShortcuts();
 
     const token = randomBytes(24).toString("hex");
-    const assets: Record<string, string> = { "/": "text/html", "/app.js": "text/javascript", "/style.css": "text/css" };
+    const assets: Record<string, string> = { "/": "text/html", "/app.js": "text/javascript", "/style.css": "text/css", "/logo.svg": "image/svg+xml" };
     let host = "";
 
     const server = createServer(async (req, res) => {
         const send = (code: number, type: string, data: string | Buffer) => {
             res.writeHead(code, {
                 "content-type": type, "cache-control": "no-store", "x-content-type-options": "nosniff", "referrer-policy": "no-referrer",
-                "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; frame-ancestors 'none'"
+                "content-security-policy": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; frame-ancestors 'none'"
             });
             res.end(data);
         };
@@ -164,7 +240,11 @@ export async function startManager(port = 0) {
 
         // Other websites must not reach this server through DNS rebinding or cross-site requests.
         if (req.headers.host !== host) return send(403, "text/plain", "Forbidden");
-        if (assets[pathname]) return send(200, `${assets[pathname]}; charset=utf-8`, readFileSync(join(MANAGER_ASSETS, pathname === "/" ? "index.html" : pathname)));
+        if (assets[pathname]) return send(200, `${assets[pathname]}; charset=utf-8`, readFileSync(pathname === "/logo.svg" ? LOGO : join(MANAGER_ASSETS, pathname === "/" ? "index.html" : pathname)));
+        if (pathname.startsWith("/assets/")) {
+            const file = join(MANAGER_ASSETS, "assets", fileName(pathname.slice(8))), type = ({ svg: "image/svg+xml", png: "image/png", ttf: "font/ttf" } as Record<string, string>)[pathname.split(".").at(-1)!];
+            return type && existsSync(file) ? send(200, type, readFileSync(file)) : send(404, "text/plain", "Not found");
+        }
         if (pathname.startsWith("/screenshots/")) {
             const file = join(REPORTS, "screenshots", fileName(pathname.slice(13)));
             return existsSync(file) ? send(200, "image/png", readFileSync(file)) : send(404, "text/plain", "Not found");
@@ -188,7 +268,8 @@ export async function startManager(port = 0) {
         server.listen(port, "127.0.0.1", resolve);
     });
     host = `127.0.0.1:${(server.address() as AddressInfo).port}`;
-    return { url: `http://${host}/#${token}`, close: () => {
+    return { url: `http://${host}/#${token}`, isPhoenixRunning: () => phoenixState().running, close: () => {
+        closeEngine();
         if (run?.proc.pid && run.exitCode === null) {
             spawnSync("taskkill", ["/pid", String(run.proc.pid), "/T", "/F"], { stdio: "ignore", windowsHide: true });
             restoreShortcuts();

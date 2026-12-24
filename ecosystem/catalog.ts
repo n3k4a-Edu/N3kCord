@@ -26,20 +26,18 @@ export interface CatalogEntry {
     hasPatches: boolean;
     hasCommands: boolean;
     hasNativeCode: boolean;
-    phoenix: { classification: string; evidence: string; };
+    phoenix: { classification: string; };
 }
 
 const git = (...args: string[]) => execFileSync("git", args, { cwd: REPO, encoding: "utf8" }).trim();
 
-// PhoeCord's own documentation, reduced to status words by sync-phoecord.ts. These are their claims, not our test results.
-const phoecord: { release: string; plugins: Record<string, { status: string; }>; } =
-    JSON.parse(readFileSync(join(REPO, "ecosystem/data/phoecord-status.json"), "utf8"));
+// The Vencord plugins that phoenix/plugins has a version of
+const onPhoenix = new Set(readdirSync(join(REPO, "phoenix/plugins")).filter(f => f.endsWith(".ts") && !f.endsWith(".test.ts"))
+    .map(f => /^ {4}vencord: "(.+?)"/m.exec(readFileSync(join(REPO, "phoenix/plugins", f), "utf8"))?.[1]));
 
 function phoenixClass(id: string, target: string) {
-    const row = phoecord.plugins[id];
-    if (!row) return "Unsupported";
-    if (["web", "vesktop", "browser", "dev"].includes(target) || row.status === "n/a") return "Not Applicable";
-    return ({ done: "Ported", partial: "Partial", replaced: "Native", removed: "Unsupported", archived: "Unsupported" } as Record<string, string>)[row.status] ?? "Planned";
+    if (onPhoenix.has(id)) return "Included";
+    return ["web", "vesktop", "browser", "dev"].includes(target) ? "Not needed" : "Not yet";
 }
 
 export function generateCatalog(): CatalogEntry[] {
@@ -64,10 +62,7 @@ export function generateCatalog(): CatalogEntry[] {
             hasPatches: p.hasPatches,
             hasCommands: p.hasCommands,
             hasNativeCode: ["native.ts", "native"].some(f => existsSync(join(REPO, source, f))),
-            phoenix: {
-                classification: phoenixClass(p.name, target),
-                evidence: phoecord.plugins[p.name] ? `PhoeCord ${phoecord.release} documentation` : "No PhoeCord entry"
-            }
+            phoenix: { classification: phoenixClass(p.name, target) }
         };
     });
     return [...official, ...forkPlugins()].sort((a, b) => a.id.localeCompare(b.id, "en"));
@@ -88,7 +83,7 @@ function forkPlugins(): CatalogEntry[] {
             revision: "this fork", dependencies: [], target: "all",
             required: /^ {4}required: true/m.test(code), enabledByDefault: /^ {4}enabledByDefault: true/m.test(code),
             hasPatches: /^ {4}patches: \[/m.test(code), hasCommands: /^ {4}commands: \[/m.test(code), hasNativeCode: existsSync(join(root, name, "native.ts")),
-            phoenix: { classification: "Not Applicable", evidence: "Only concerns the Vencord build" }
+            phoenix: { classification: "Not needed" }
         };
     });
 }

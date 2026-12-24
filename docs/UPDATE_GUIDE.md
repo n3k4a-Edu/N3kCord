@@ -1,35 +1,24 @@
-# How the fork is updated
+# Updates
 
-**If you use Vencord:** once releases are published, updates appear in Discord under Vencord Settings > Updater, as in official Vencord. Vencord Manager shows them under **Updates**, where you can also go back to an older build.
+N3kCord has two separate update tracks. Both are on the **Updates** page.
 
 ![The Updates page](images/manager-updates.png)
 
-The rest of this page is for maintainers.
+| | Comes from | What happens |
+|---|---|---|
+| **Vencord** | The [official Vencord repository](https://github.com/Vencord/Vencord), directly | The app shows what the Vencord team changed, downloads that source, and builds it on your computer together with your own plugins |
+| **N3kCord** | [This repository's releases](https://github.com/n3k4a-Edu/N3kCord/releases) | The app downloads the new setup, checks it against the SHA-256 on GitHub, and opens it |
 
-The two tracks are updated separately. Neither waits for the other.
+So you never wait for N3kCord to get a Vencord fix.
 
-## Classic: official Vencord
+## Go back
 
-```powershell
-node ecosystem/sync-vencord.ts
-```
+Every build stays on your computer. If an update causes trouble, choose **Use this version** next to an older one and restart Discord.
 
-This fetches Vencord, creates an `update/vencord-...` branch, merges the official changes with their history, raises the fork's revision, runs Vencord's checks and rebuilds. Your current branch is not touched. If both sides changed the same lines, it undoes the merge and lists the files.
+If a download or build fails, nothing changes.
 
-Before merging the branch, run `node ecosystem/campaign.ts --workers 8` on Windows and review new failures. The `Classic track` workflow does the same merge daily and opens a pull request. It cannot run the Discord tests. The job that runs the merged code has no write access; a second job, which runs none of it, opens the pull request. GitHub does not let workflows push changes to workflow files, so if Vencord changed one of those, run the script yourself.
+## For maintainers
 
-To undo a merged update, use `git revert -m 1 <merge commit>`.
+`node ecosystem/sync-vencord.ts` merges official Vencord into a branch of this repository. A daily workflow runs it and opens a pull request, so that new releases start from recent Vencord source. If the merge conflicts, nothing is kept and the conflicting files are listed.
 
-## Phoenix: PhoeCord
-
-```powershell
-node ecosystem/sync-phoecord.ts
-node ecosystem/catalog.ts
-node ecosystem/report.ts
-```
-
-This records which plugins the latest PhoeCord release supports. The `Phoenix track` workflow does it daily. PhoeCord itself updates on users' computers through its own updater.
-
-## Release
-
-Start the `Release` workflow. It builds the installer and `vencord-build.json` and creates a draft release. After you publish it, the installer and the in-app updater offer it.
+To publish, raise `revision` in `ecosystem/product.json` and start the **Release** workflow. It creates a draft release to check and publish.

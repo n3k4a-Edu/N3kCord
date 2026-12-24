@@ -11,5 +11,5 @@
         "target": "ESNext",
         "types": ["node"]
     },
-    "include": ["**/*.ts"]
+    "include": ["**/*.ts", "../phoenix/engine/*.ts", "../phoenix/plugins/**/*.ts"]
 }

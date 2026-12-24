@@ -1,10 +1,10 @@
 {
-    "name": "vencord-manager",
+    "name": "n3kcord-manager",
     "version": "0.1.0",
     "private": true,
-    "description": "Manager for a Vencord fork: Discord Classic with Vencord, Discord Phoenix with PhoeCord",
+    "description": "N3kCord, a fork of Vencord for Discord Classic and Phoenix",
     "license": "GPL-3.0-or-later",
-    "author": "Vencord fork contributors",
+    "author": "n3k4a-Edu",
     "type": "module",
     "main": "app/main.mjs",
     "devDependencies": {
@@ -12,7 +12,7 @@
         "electron-builder": "26.18.0"
     },
     "build": {
-        "appId": "io.github.n3k4a-edu.vencord-manager",
+        "appId": "io.github.n3k4a-edu.n3kcord",
         "asar": false,
         "files": [
             "app/**"
@@ -34,8 +34,8 @@
             "oneClick": false,
             "perMachine": false,
             "allowToChangeInstallationDirectory": true,
-            "artifactName": "VencordManager-Setup-${version}.${ext}"
+            "artifactName": "N3kCordManager-Setup-${version}.${ext}"
         }
     },
-    "productName": "VencordManager"
+    "productName": "N3kCordManager"
 }

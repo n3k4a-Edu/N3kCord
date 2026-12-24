@@ -8,7 +8,7 @@ import { createHash } from "node:crypto";
 
 export interface Release { tag: string; notes: string; name: string; url: string; size: number; digest: string; }
 
-const HEADERS = { accept: "application/vnd.github+json", "user-agent": "VencordManager" };
+const HEADERS = { accept: "application/vnd.github+json", "user-agent": "N3kCordManager" };
 
 export async function getJson(url: string) {
     const res = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(15_000) });
@@ -32,7 +32,7 @@ export async function latestRelease(repo: string, asset: RegExp, api = "https://
 
 /** Downloads a release file and refuses it unless size and SHA-256 match what GitHub published. */
 export async function download({ url, name, size, digest }: Release): Promise<Buffer> {
-    const res = await fetch(url, { headers: { "user-agent": "VencordManager" }, signal: AbortSignal.timeout(300_000) });
+    const res = await fetch(url, { headers: { "user-agent": "N3kCordManager" }, signal: AbortSignal.timeout(300_000) });
     if (!res.ok) throw new Error(`Downloading ${name} failed with ${res.status}`);
     const data = Buffer.from(await res.arrayBuffer());
     if (data.length !== size || createHash("sha256").update(data).digest("hex") !== digest) throw new Error(`${name} does not match its published checksum and was discarded`);

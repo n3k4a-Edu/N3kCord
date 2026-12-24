@@ -5,9 +5,9 @@
  */
 
 // Drives the desktop app against a separate copy of Discord Classic, then starts that copy to prove the installed build loads.
-// Usage: node ecosystem/e2e.ts [path to VencordManager.exe]
+// Usage: node ecosystem/e2e.ts [path to N3kCordManager.exe]
 import assert from "node:assert/strict";
-import { type ChildProcess, spawn } from "node:child_process";
+import { type ChildProcess, spawn, spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { join } from "node:path";
@@ -23,7 +23,7 @@ const { version, exe } = prepareClassic();
 const app = join(DISCORD, `app-${version}`), resources = join(app, "resources");
 if (!existsSync(app)) cpSync(join(exe, ".."), app, { recursive: true });
 for (const d of [HOME, join(ROOT, "profile")]) rmSync(d, { recursive: true, force: true });
-mkdirSync(SETTINGS, { recursive: true });
+for (const d of [SETTINGS, ...["local", "roaming", "electron"].map(d => join(ROOT, "phoenix", d))]) mkdirSync(d, { recursive: true });
 // Start from an unmodified client.
 if (existsSync(join(resources, "_app.asar"))) renameSync(join(resources, "_app.asar"), join(resources, "app.asar"));
 const original = readFileSync(join(resources, "app.asar"));
@@ -33,7 +33,7 @@ const electron = packaged ?? createRequire(join(REPO, "ecosystem/desktop/package
 const children: ChildProcess[] = [];
 
 async function open(file: string, args: string[], port: number, url: RegExp, env: NodeJS.ProcessEnv): Promise<Cdp> {
-    children.push(spawn(file, [...args, `--remote-debugging-port=${port}`], { stdio: "ignore", env: { ...process.env, ...env } }));
+    children.push(spawn(file, [...args, `--remote-debugging-port=${port}`, "--disable-features=CalculateNativeWinOcclusion"], { stdio: "ignore", env: { ...process.env, ...env } }));
     for (let i = 0; i < 80; i++) {
         const target = (await listTargets(port).catch(() => [])).find(t => t.type === "page" && url.test(t.url));
         if (target) return connect(target.webSocketDebuggerUrl);
@@ -58,9 +58,38 @@ const before = snapshotSystemState();
 backupShortcuts();
 try {
     const ui = await open(electron, packaged ? [] : [join(REPO, "ecosystem/desktop")], 9360, /^http:\/\/127\.0\.0\.1/,
-        { VENCORD_FORK_HOME: HOME, VENCORD_FORK_DISCORD_ROOT: DISCORD, VENCORD_FORK_VENCORD_SETTINGS: SETTINGS });
-    await until(ui, "document.querySelector('#classic dd')");
+        {
+        VENCORD_FORK_HOME: HOME, VENCORD_FORK_DISCORD_ROOT: DISCORD, VENCORD_FORK_VENCORD_SETTINGS: SETTINGS,
+        ...Object.fromEntries(["DISCORD_DATA_DIR", "LIBDISCORD_DATA_DIR", "LOCALAPPDATA"].map(name => [name, join(ROOT, "phoenix/local")])),
+        ...Object.fromEntries(["DISCORD_ROAMING_DIR", "LIBDISCORD_ROAMING_DIR", "APPDATA"].map(name => [name, join(ROOT, "phoenix/roaming")])),
+        DISCORD_USER_DATA_DIR: join(ROOT, "phoenix/electron"), DISCORD_DESKTOP_LOG_DIR: join(ROOT, "phoenix/logs"), DISCORD_CLIPS_DIR: join(ROOT, "phoenix/clips")
+    });
+    await until(ui, "document.querySelector('#installs .status')");
     await shot(ui, "home");
+
+    const api = (path: string, body: object) => ui.evaluate(`fetch("/api/${path}", { method: "POST", headers: { "x-manager-token": sessionStorage.getItem("token") }, body: ${JSON.stringify(JSON.stringify(body))} }).then(r => r.json()).then(JSON.stringify)`, 120_000).then(JSON.parse);
+    const custom = join(ROOT, "custom");
+    rmSync(custom, { recursive: true, force: true });
+    for (const [folder, code] of Object.entries({
+        "_shared": "export const answer = 42;", "good": 'import { answer } from "../_shared";\nimport definePlugin from "@utils/types";\nexport default definePlugin({ name: "CustomTest", description: "", authors: [], start() { window.customTest = answer; } });'
+    })) {
+        mkdirSync(join(custom, folder), { recursive: true });
+        writeFileSync(join(custom, folder, "index.ts"), code);
+    }
+    assert.deepEqual(await api("custom/add", { path: custom }), { added: ["CustomTest"], phoenix: [] });
+    const working = JSON.parse(readFileSync(join(HOME, "state.json"), "utf8")).active;
+    assert.match(working, /\.custom$/);
+    console.log("ok  Custom plugins are built in");
+
+    writeFileSync(join(custom, "good/index.ts"), 'import "./missing";\nimport definePlugin from "@utils/types";\nexport default definePlugin({ name: "CustomTest" });');
+    assert.match((await api("custom/add", { path: custom })).error, /could not be built[\s\S]*missing/);
+    assert.equal(JSON.parse(readFileSync(join(HOME, "state.json"), "utf8")).active, working);
+    assert.match(readFileSync(join(HOME, "userplugins/good/index.ts"), "utf8"), /_shared/);
+    console.log("ok  A plugin that does not build changes nothing");
+    assert.deepEqual(await api("plugins", { id: "CustomTest", enabled: true }), {});
+    await click(ui, "#refresh");
+    await until(ui, "document.querySelector('[aria-label=\"Turn on CustomTest\"]:checked')");
+    await shot(ui, "custom");
 
     await click(ui, "#install");
     await until(ui, message("Installed."));
@@ -83,8 +112,9 @@ try {
     });
     await until(discord, "window.Vencord?.Plugins?.isPluginEnabled('MessageLogger')", 25);
     assert.equal(await discord.evaluate("Vencord.Plugins.isPluginEnabled('ViewIcons')"), false);
-    assert.match(await discord.evaluate("Vencord.Plugins.plugins.Settings.getInfoRows()[0]"), /fork: /);
-    console.log("ok  Installed build runs in Discord with the chosen plugin on");
+    assert.match(await discord.evaluate("Vencord.Plugins.plugins.Settings.getInfoRows()[0]"), /N3kCord/);
+    assert.equal(await discord.evaluate("Vencord.Plugins.isPluginEnabled('CustomTest') && (Vencord.Plugins.startPlugin(Vencord.Plugins.plugins.CustomTest), window.customTest)"), 42);
+    console.log("ok  Installed build runs in Discord with the chosen plugin and the custom one");
 
     await ui.evaluate("location.hash = '#home'");
     await click(ui, "#uninstall");
@@ -100,6 +130,24 @@ try {
     assert.ok(readFileSync(join(resources, "app.asar")).equals(original) && !existsSync(join(resources, "_app.asar")));
     console.log("ok  Uninstall gives back the original client");
 
+    // Phoenix gets a profile of its own through the same variables the test adapter uses
+    writeFileSync(join(custom, "phoenixTest.ts"), 'import { definePhoenixPlugin } from "@n3kcord/phoenix";\nexport default definePhoenixPlugin({ name: "PhoenixTest", description: "", authors: [], responses: /./, onResponse(response, context) { context.log(`saw ${response.route}`); } });');
+    const added = await api("custom/add", { path: join(custom, "phoenixTest.ts") });
+    assert.deepEqual(added, { added: [], phoenix: ["PhoenixTest"] });
+    assert.match((await api("phoenix/set", { name: "CustomIdle", key: "idleTimeout", value: "soon" })).error, /Unknown/);
+    for (const name of ["PhoenixTest", "MessageLogger"]) await api("phoenix/set", { name, key: "enabled", value: true });
+    assert.deepEqual(await api("phoenix/open", {}), {});
+    const manager = readFileSync(join(HOME, "manager.log"), "utf8");
+    let sawTraffic = false;
+    for (let i = 0; i < 40 && !sawTraffic; i++) {
+        await sleep(500);
+        sawTraffic = /saw \//.test(readFileSync(join(HOME, "manager.log"), "utf8").slice(manager.length));
+    }
+    const phoenix = await ui.evaluate("fetch('/api/state', { headers: { 'x-manager-token': sessionStorage.getItem('token') } }).then(r => r.json()).then(s => s.phoenix)");
+    assert.ok(phoenix.running, "Phoenix is not running");
+    assert.ok(sawTraffic, "Phoenix did not go through the engine");
+    console.log("ok  Phoenix opens from the app, and a custom Phoenix plugin sees its traffic");
+
     for (const page of ["updates", "backups", "logs", "phoenix"]) {
         await ui.evaluate(`location.hash = '#${page}'`);
         await sleep(400);
@@ -109,6 +157,7 @@ try {
     assert.ok(await ui.evaluate("document.querySelector('#log').textContent.includes('classic/install ok')"));
     console.log("ok  Versions and logs");
 } finally {
+    spawnSync("powershell", ["-NoProfile", "-Command", `Get-Process Discord -ErrorAction Ignore | Where-Object Path -like '${TESTENV}*phoenix-*' | Stop-Process -Force`]);
     for (const c of children) spawn("taskkill", ["/pid", String(c.pid), "/T", "/F"], { stdio: "ignore" });
     await sleep(1500);
     restoreShortcuts();

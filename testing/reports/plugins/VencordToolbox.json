@@ -39,9 +39,5 @@
       ],
       "unexpectedErrors": []
     }
-  },
-  "phoenix": {
-    "status": "NOT TESTED",
-    "reason": "Never run in Phoenix by this project. PhoeCord classification: Native"
   }
 }

@@ -1,35 +1,40 @@
 # Installation
 
-Installing works exactly as it does for Vencord. You need Windows 10 or 11 and Discord Classic.
+You need Windows 10 or 11 and the Discord desktop app. If you used official Vencord before, your plugins, settings and themes stay as they are.
 
-> No release has been published yet, so there is nothing to download. For now, [build it yourself](#build-it-yourself).
+1. Download `N3kCordManager-Setup-<version>.exe` from the [latest release](https://github.com/n3k4a-Edu/N3kCord/releases/latest) and open it. The file is not code-signed, so Windows may show a warning.
+2. Quit Discord, including its icon next to the clock.
+3. Select **Discord Classic**, then choose **Install N3kCord**.
 
-![Installing, then uninstalling](images/install.gif)
+![The Home page of N3kCord](images/manager-home.png)
 
-1. Open `VencordInstaller.exe`. There is no setup wizard. The file is not code-signed, so Windows SmartScreen may warn about it.
-2. Select your Discord.
-3. Choose **Install Vencord**.
+If another client mod is installed, N3kCord asks before replacing it and keeps it. Uninstalling brings it back.
 
-If Discord is open, the installer closes it first and starts it again afterwards. Your Vencord settings, themes and plugins are shared, so they stay as they were.
+## Uninstall
 
-The same window has **Repair Vencord** and **Uninstall Vencord**. Uninstalling gives back the original Discord. If you used official Vencord before, open its installer and install it again.
+Quit Discord and choose **Uninstall N3kCord**. Discord goes back to what it was before. Then remove the app in Windows Settings > Apps. Your Vencord settings in `%APPDATA%\Vencord` are kept.
 
-`VencordInstallerCli.exe` does the same from a terminal, with `-install`, `-repair` and `-uninstall`.
+## Check your download
 
-## Vencord Manager (optional)
+GitHub shows a SHA-256 for every file on the release page. Compare it with:
 
-`VencordManager-Setup-<version>.exe` installs a separate app for managing plugins and backups, going back to older versions, and moving to Discord Phoenix. Discord does not need it to run Vencord. See [Features](FEATURES.md#vencord-manager).
+```powershell
+Get-FileHash .\N3kCordManager-Setup-<version>.exe
+```
 
 ## Build it yourself
 
-You need Node 22.18 or newer and pnpm.
+You need Node 22.18 or newer, pnpm, and Rust with the MSVC toolchain.
 
 ```powershell
 pnpm install --frozen-lockfile
 pnpm --dir ecosystem/desktop install --frozen-lockfile
+cargo build --release --locked --manifest-path phoenix/Cargo.toml
 node ecosystem/stage.ts --installer
 ```
 
-This writes the Vencord Manager setup to `release/out`. It contains the Vencord build, so you can install Vencord from its **Home** page without a release.
+The setup is written to `release/out`.
 
-The installer is a separate repository, [n3k4a-Edu/Installer](https://github.com/n3k4a-Edu/Installer), with its own build instructions. It downloads Vencord from this repository's releases.
+## macOS and Linux
+
+N3kCord's app is only made for Windows. The Vencord source in this repository builds on every system, but there [official Vencord](https://vencord.dev) is the better choice.

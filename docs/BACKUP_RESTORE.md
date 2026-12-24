@@ -1,20 +1,10 @@
 # Backup and restore
 
-Vencord Manager can save your Vencord settings: which plugins are on, their options, and your QuickCSS. It does not save themes, messages or your Discord account.
+N3kCord copies your Vencord settings and QuickCSS before every change it makes to your plugins, and before every restore.
 
 ![Backing up and restoring](images/backup-restore.gif)
 
-## Back up
+- **Back up now:** the **Backups** page.
+- **Restore:** quit Discord, then choose **Restore** next to a backup. Your current settings are backed up first, so you can undo it.
 
-Open **Backups** and choose **Back up now**. A backup is also made automatically before every plugin change and every restore.
-
-## Restore
-
-1. Quit Discord, including its icon next to the clock.
-2. Open **Backups** and choose **Restore** beside the backup you want.
-
-Your current settings are saved as a new backup first, so a restore can be undone.
-
-## Where backups are
-
-`%LOCALAPPDATA%\VencordManager\backups`, one folder per backup. You can copy these folders to another computer. Old backups are never deleted automatically.
+Backups are in `%LOCALAPPDATA%\N3kCordManager\backups`, one folder each. They contain your plugin settings, which can include API keys that you typed into a plugin. Do not share them.

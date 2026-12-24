@@ -31,14 +31,28 @@ const listShortcuts = () => SHORTCUT_DIRS.filter(existsSync)
 
 const BACKUP = join(TESTENV, "shortcut-backup.json");
 
+// Every Discord client registers itself as the program for discord:// links when it starts
+const LINK_HANDLER_KEYS = [String.raw`HKCU\Software\Classes\discord\DefaultIcon`, String.raw`HKCU\Software\Classes\discord\shell\open\command`];
+
+function readDefaultValue(key: string) {
+    try {
+        return execFileSync("reg", ["query", key, "/ve"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).match(/REG_SZ\s+(.+?)\r?$/m)?.[1];
+    } catch {
+        return undefined;
+    }
+}
+
 /**
- * Backs shortcuts up to disk before clients start. If a run is killed, the next one repairs from the same backup.
- * A shortcut is only touched when it points into the test directory.
+ * Backs shortcuts and the discord:// link handler up to disk before clients start. If a run is killed, the next one
+ * repairs from the same backup. Something is only touched when it points into the test directory.
  */
 export function backupShortcuts() {
     restoreShortcuts();
     mkdirSync(TESTENV, { recursive: true });
-    writeFileSync(BACKUP, JSON.stringify(Object.fromEntries(listShortcuts().map(f => [f, readFileSync(f, "base64")]))));
+    writeFileSync(BACKUP, JSON.stringify(Object.fromEntries([
+        ...listShortcuts().map(f => [f, readFileSync(f, "base64")]),
+        ...LINK_HANDLER_KEYS.map(key => [key, readDefaultValue(key)])
+    ])));
 }
 
 export function restoreShortcuts() {
@@ -51,6 +65,12 @@ export function restoreShortcuts() {
         if (saved[file]) writeFileSync(file, Buffer.from(saved[file], "base64"));
         else rmSync(file);
         repaired.push(file);
+    }
+    for (const key of LINK_HANDLER_KEYS) {
+        if (!readDefaultValue(key)?.toLowerCase().includes(TESTENV.toLowerCase())) continue;
+        if (saved[key]) execFileSync("reg", ["add", key, "/ve", "/d", saved[key], "/f"], { stdio: "ignore" });
+        else execFileSync("reg", ["delete", key, "/ve", "/f"], { stdio: "ignore" });
+        repaired.push(key);
     }
     return repaired;
 }
@@ -71,7 +91,7 @@ export function snapshotSystemState(): Record<string, string> {
 
     for (const file of listShortcuts()) state[file] = createHash("sha256").update(readFileSync(file)).digest("hex");
     for (const root of [process.env.LOCALAPPDATA!, process.env.APPDATA!]) {
-        state[root] = readdirSync(root).filter(d => /discord|vencord|phoenix|phoecord/i.test(d)).join("\n");
+        state[root] = readdirSync(root).filter(d => /discord|vencord|phoenix/i.test(d)).join("\n");
     }
     return state;
 }

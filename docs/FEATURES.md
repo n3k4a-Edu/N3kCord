@@ -2,34 +2,40 @@
 
 ## From official Vencord
 
-Everything Vencord has is here, unchanged: all 174 official plugins, themes and QuickCSS, settings sync, blocked Discord analytics, and support for Stable, PTB and Canary.
+Everything Vencord has is here, unchanged: all 174 official plugins, themes and QuickCSS, settings sync, and blocked Discord analytics.
 
-## Added by this fork
+## N3kCord Manager
 
-### Vencord Manager
+A Windows app around Vencord. After installing, Discord does not need it.
 
-An optional Windows app. Vencord works without it.
-
-![Vencord Manager home](images/manager-home.png)
+![N3kCord's Home page](images/manager-home.png)
 
 | Page | What you can do |
 |---|---|
-| Home | See your Discord versions, install or uninstall Vencord, open Discord |
+| Home | Install or uninstall, open Discord, add your own plugins |
 | Plugins | Read what each plugin does and switch it on or off |
-| Tests | Check plugins in a separate copy of Discord. For developers |
-| Phoenix | See which of your plugins exist on Discord Phoenix, and copy them there |
-| Updates | See new official changes, and go back to an older build |
+| Phoenix | Choose plugins for Discord Phoenix |
+| Updates | Update Vencord and N3kCord separately, and go back to an older build |
 | Backups | Save and restore your settings |
+| Tests | Check plugins in a separate copy of Discord. For developers |
 | Logs | See what the app did |
 
-### A public test record for every plugin
+### Your own plugins, without a build setup
 
-Each official plugin is loaded on its own in a real Discord client, and the result is published. All 166 plugins that apply to Discord Classic load and patch it cleanly, alone and all together. Only one plugin's feature has been verified so far, because most features need a signed-in account. [How testing works](TESTING_GUIDE.md) · [All results](PLUGIN_TEST_MATRIX.md)
+Pick a folder, and N3kCord builds Vencord with your userplugins. They are built in again after every update. [More](CUSTOM_PLUGINS.md)
 
-### Help with Discord Phoenix
+### Vencord updates straight from the source
 
-Vencord cannot run on Discord's new native client. This fork shows which of your plugins have a port in [PhoeCord](https://github.com/Nanda070/phoecord) and helps you move. [Phoenix support](PHOENIX_SUPPORT.md)
+Vencord comes from its official repository, not from this fork's releases. [More](UPDATE_GUIDE.md)
 
-### Updates you can review
+### Undo
 
-Official Vencord changes are merged with their full history on a separate branch, checked, and proposed as a pull request. [How updating works](UPDATE_GUIDE.md)
+Settings are backed up before every plugin change, and older builds are one click away. [More](BACKUP_RESTORE.md)
+
+## Discord Phoenix (preview)
+
+An engine for Discord's new native app, with 27 plugins. [More](PHOENIX.md)
+
+## A public test record
+
+Each official plugin was loaded on its own in a real Discord client. All 166 that apply to Discord Classic load and patch it cleanly, alone and all together. That checks loading, not every feature: only one plugin's feature has been verified so far, because most need a signed-in account. [How testing works](TESTING_GUIDE.md) · [All results](PLUGIN_TEST_MATRIX.md)

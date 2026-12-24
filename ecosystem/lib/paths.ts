@@ -13,7 +13,7 @@ const LOCAL = process.env.LOCALAPPDATA ?? "", ROAMING = process.env.APPDATA ?? "
 
 export const REPO = RES ?? resolve(import.meta.dirname, "../..");
 /** Per-user data: installed builds, backups, logs. */
-export const HOME = process.env.VENCORD_FORK_HOME ?? join(LOCAL, "VencordManager");
+export const HOME = process.env.VENCORD_FORK_HOME ?? join(LOCAL, "N3kCordManager");
 export const DISCORD_ROOT = process.env.VENCORD_FORK_DISCORD_ROOT ?? join(LOCAL, "Discord");
 export const VENCORD_SETTINGS_DIR = process.env.VENCORD_FORK_VENCORD_SETTINGS ?? join(ROAMING, "Vencord", "settings");
 
@@ -22,9 +22,16 @@ export const REPORTS = RES ? join(HOME, "reports") : join(REPO, "testing/reports
 export const CATALOG_FILE = join(REPO, RES ? "catalog.json" : "testing/catalog.json");
 /** Release build that gets installed, and the development build the tests need. */
 export const RELEASE_BUILD = join(REPO, RES ? "build" : "release/stage/build");
+/** Vencord's source and what it needs to build, for people who add their own plugins. */
+export const SOURCE = join(REPO, RES ? "source" : "release/stage/source");
+/** The launcher and the hook that start Discord Phoenix, see phoenix/. */
+export const PHOENIX_PROGRAMS = join(REPO, RES ? "phoenix" : "phoenix/target/release");
 export const TEST_BUILD = join(REPO, RES ? "testbuild" : "dist");
 export const PRODUCT_FILE = join(REPO, RES ? "product.json" : "ecosystem/product.json");
 export const MANAGER_ASSETS = join(REPO, RES ? "manager" : "ecosystem/manager");
+export const LOGO = join(REPO, RES ? "manager/logo.svg" : "docs/brand/n3kcord.svg");
 export const INJECTOR = join(REPO, RES ? "sandbox/injector.js" : "ecosystem/sandbox/injector.js");
 export const WINDOW_SCRIPT = join(REPO, RES ? "window.ps1" : "ecosystem/lib/window.ps1");
 export const SEED_REPORTS = RES && existsSync(join(RES, "reports")) ? join(RES, "reports") : null;
+/** Makes a program use the staged files, as the packaged app does. */
+export const STAGE_ENV = { VENCORD_FORK_RES: resolve(import.meta.dirname, "../../release/stage") };

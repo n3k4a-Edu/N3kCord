@@ -19,7 +19,7 @@ import gitHash from "~git-hash";
 import product from "../../../ecosystem/product.json";
 
 const KEY = "vencord_fork_about";
-const FORK_VERSION = `Vencord ${VERSION}-fork.${product.revision}`;
+const FORK_VERSION = `N3kCord ${VERSION}-n3k.${product.revision}`;
 const FORK_URL = `https://github.com/${product.releaseRepo}`;
 
 function AboutTab() {
@@ -27,12 +27,12 @@ function AboutTab() {
         <SettingsTab>
             <Heading>{FORK_VERSION}</Heading>
             <Paragraph className={Margins.bottom16}>
-                This is <Link href={FORK_URL}>a fork of Vencord</Link>, not the official build. It contains <Link href="https://github.com/Vencord/Vencord">Vencord</Link> {VERSION} at commit {gitHash}, with its original plugins and features, plus this fork's additions.
+                <Link href={FORK_URL}>N3kCord</Link> is a fork of Vencord, not the official build. It contains <Link href="https://github.com/Vencord/Vencord">Vencord</Link> {VERSION} at commit {gitHash}, with its original plugins and features, plus this fork's additions.
             </Paragraph>
             <Paragraph className={Margins.bottom16}>
                 Vencord is made by Vendicated and contributors. Please do not ask them for support with this fork.
             </Paragraph>
-            <Paragraph>Updates contain Vencord's official changes, merged into this fork.</Paragraph>
+            <Paragraph>Open N3kCord Manager to update. It gets Vencord straight from the official repository.</Paragraph>
         </SettingsTab>
     );
 }
@@ -49,14 +49,14 @@ export default definePlugin({
     start() {
         SettingsPlugin.customEntries.push({
             key: KEY,
-            title: "About this fork",
-            panelTitle: "About this Vencord fork",
-            Component: wrapTab(AboutTab, "About this fork"),
+            title: "N3kCord",
+            panelTitle: "About N3kCord",
+            Component: wrapTab(AboutTab, "N3kCord"),
             Icon: MainSettingsIcon
         });
 
         const original = this.originalGetInfoRows = SettingsPlugin.getInfoRows;
-        SettingsPlugin.getInfoRows = () => [`${FORK_VERSION} (fork: ${product.releaseRepo})`, ...original.call(SettingsPlugin)];
+        SettingsPlugin.getInfoRows = () => [`${FORK_VERSION} (fork of Vencord: ${product.releaseRepo})`, ...original.call(SettingsPlugin)];
     },
 
     stop() {

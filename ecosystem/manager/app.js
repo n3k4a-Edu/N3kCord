@@ -10,7 +10,7 @@ const MEANING = {
     PASS: "The plugin's feature was seen working in Discord.",
     PARTIAL: "Part of the feature was seen working.",
     FAIL: "The test found a problem, twice.",
-    BLOCKED: "It loads without problems, but checking the feature needs a signed-in account. This does not mean it is broken.",
+    BLOCKED: "It loads in Discord without problems. Its feature has not been checked yet, because that needs a signed-in account.",
     "NOT APPLICABLE": "The plugin is made for another version of Vencord, such as the browser one.",
     "NOT TESTED": "Nobody has tested it yet."
 };
@@ -63,7 +63,7 @@ async function perform(button, work) {
 }
 
 const action = (selector, work) => $(selector).addEventListener("click", e => perform(e.currentTarget, work));
-const result = p => p[`${$("#client").value}Result`];
+const result = p => p.classicResult;
 const statusText = status => el("span", { className: status.split(" ")[0], textContent: status, title: MEANING[status] });
 
 function facts(list, entries) {
@@ -82,6 +82,9 @@ function counts(of) {
 
 function renderControls() {
     if (!state) return;
+    for (const bar of document.querySelectorAll("[data-client]")) bar.hidden = bar.dataset.client !== chosen();
+    $("#client-note").textContent = chosen() === "phoenix" ? "Preview. N3kCord's own engine runs plugins there while this app is open."
+        : state.classic.injection.kind === "ours" && state.classic.restoresOther ? "Uninstalling brings your previous mod back." : "";
     const { classic, phoenix } = state, running = state.run?.exitCode === null, ours = classic.injection.kind === "ours";
     $("#test-selected").disabled = running || !selected.size;
     $("#test-selected").textContent = selected.size ? `Test selected (${selected.size})` : "Test selected";
@@ -91,24 +94,92 @@ function renderControls() {
     $("#install").disabled = !classic.discordVersion || !classic.active;
     $("#uninstall").hidden = !ours;
     $("#open-classic").disabled = !classic.discordVersion;
-    $("#open-phoenix").hidden = !phoenix.phoecord;
-    $("#open-phoenix").disabled = !phoenix.version;
-    $("#get-phoecord").hidden = !!phoenix.phoecord;
-    $("#import").disabled = !phoenix.phoecord;
+    $("#open-phoenix").disabled = !phoenix.version || phoenix.running;
+    $("#add-custom").disabled = state.building;
+}
+
+const icon = name => el("i", { className: `icon ${name}` });
+const chosen = () => $("#installs input:checked")?.value ?? "classic";
+
+function installRow(value, name, detail, running, status, tone) {
+    const input = el("input", { type: "radio", name: "client", value, checked: chosen() === value });
+    input.addEventListener("change", renderControls);
+    return el("label", { className: "install-row" }, input, el("img", { src: "/assets/discord.png", alt: "", width: 38, height: 38 }),
+        el("span", { className: "spacer" }, el("strong", { textContent: name }), running ? el("span", { className: "running", textContent: "Running" }) : "", el("small", { textContent: detail })),
+        el("span", { className: `status ${tone}` }, tone === "PASS" ? icon("check_circle") : "", status));
 }
 
 function renderHome() {
-    const { classic, phoenix } = state;
-    const mod = { none: "Not installed", ours: `Vencord ${classic.active}`, other: `Vencord or another mod (${classic.injection.path})` }[classic.injection.kind];
-    facts($("#classic"), {
-        Version: classic.discordVersion ?? "Not installed", "Based on": `Official Vencord ${state.product.vencordVersion}`, "Client mod": mod, Discord: classic.running ? "Running" : "Closed",
-        "On uninstall": classic.injection.kind === "ours" && (classic.restoresOther ? "Your previous mod comes back" : "Discord goes back to normal")
-    });
-    facts($("#phoenix-status"), {
-        Version: phoenix.version ?? "Not installed", "Based on": "PhoeCord, because Vencord cannot run on Phoenix", PhoeCord: phoenix.phoecord ? `Installed ${phoenix.phoecord.version ?? ""}` : "Not installed"
-    });
-    const on = state.plugins.filter(p => p.enabled && !p.required).length;
-    $("#home-plugins").replaceChildren(`${on} of ${state.plugins.length} plugins are on. `, el("a", { href: "#plugins", textContent: "Choose plugins" }));
+    const { classic, phoenix, vencord, product } = state;
+    $("#meta").replaceChildren("Fork of ", el("a", { href: "https://github.com/Vencord/Vencord", target: "_blank", textContent: "Vencord" }), ` ${vencord.version} at ${vencord.revision?.slice(0, 9)} · N3kCord ${product.version}`);
+    const mod = { none: ["Not installed", "NOT"], ours: ["N3kCord installed", "PASS"], other: ["Another mod installed", "BLOCKED"] }[classic.discordVersion ? classic.injection.kind : "none"];
+    const native = !phoenix.version ? ["Not on this computer", "NOT"] : ["Preview", "BLOCKED"];
+    $("#installs").replaceChildren(
+        installRow("classic", "Discord Classic", classic.discordVersion ? `${classic.discordVersion} · ${classic.path}` : "Not found on this computer", classic.running, ...mod),
+        installRow("phoenix", "Discord Phoenix", phoenix.version ?? "Discord's new native app", phoenix.running, ...native));
+    const optional = state.plugins.filter(p => !p.required);
+    $("#home-plugins").replaceChildren(`${optional.filter(p => p.enabled).length} of the ${optional.length} plugins that come with Vencord are on. `, el("a", { href: "#plugins", textContent: "Choose plugins" }));
+}
+
+function onOff(id, enabled) {
+    const toggle = el("input", { type: "checkbox", role: "switch", checked: enabled, ariaLabel: `Turn on ${id}` });
+    toggle.addEventListener("change", () => perform(toggle, async () => {
+        await api("POST", "plugins", { id, enabled: toggle.checked });
+        return `${id} is ${toggle.checked ? "on" : "off"} the next time Discord starts.`;
+    }));
+    return toggle;
+}
+
+function renderCustom() {
+    $("#custom").replaceChildren(...state.custom.map(p => {
+        const remove = el("button", { textContent: "Remove", ariaLabel: `Remove ${p.name}` });
+        remove.addEventListener("click", () => perform(remove, async () => {
+            if (!confirm(`Remove ${p.name} from this app? The folder you added it from is not touched.`)) return;
+            say("Building without it…");
+            await api("POST", "custom/remove", { folder: p.folder });
+            return `Removed ${p.name}. Restart Discord to finish.`;
+        }));
+        return el("li", {}, el("span", { textContent: p.name }), el("span", { className: "toolbar" }, onOff(p.name, p.enabled), remove));
+    }));
+}
+
+function settingInput(plugin, setting) {
+    const kind = { boolean: "checkbox", number: "number", string: "text" }[setting.type];
+    const input = kind ? el("input", { type: kind }) : el("select", {}, ...setting.options.map(o => el("option", { value: o.value, textContent: o.label })));
+    if (kind === "checkbox") input.checked = setting.value;
+    else input.value = setting.value;
+    if (kind === "number") Object.assign(input, { min: setting.min ?? "", max: setting.max ?? "", step: "any" });
+    input.addEventListener("change", () => perform(input, async () => {
+        await api("POST", "phoenix/set", { name: plugin.name, key: setting.key, value: kind === "checkbox" ? input.checked : kind === "number" ? input.valueAsNumber : input.value });
+    }));
+    return el("label", { className: "setting" }, input, ` ${setting.description}`);
+}
+
+function renderPhoenix() {
+    const open = new Set([...document.querySelectorAll("#phoenix-plugins details[open]")].map(d => d.dataset.name));
+    $("#phoenix-plugins").replaceChildren(...state.phoenix.plugins.map(p => {
+        const toggle = el("input", { type: "checkbox", role: "switch", checked: p.enabled, ariaLabel: `Turn on ${p.name} for Phoenix` });
+        toggle.addEventListener("change", () => perform(toggle, async () => {
+            await api("POST", "phoenix/set", { name: p.name, key: "enabled", value: toggle.checked });
+            return `${p.name} is ${toggle.checked ? "on" : "off"} for Phoenix.`;
+        }));
+        const about = el("span", { className: "spacer" }, el("strong", { textContent: p.name }), el("small", { textContent: p.description }));
+        if (p.settings.length) {
+            const details = el("details", { open: open.has(p.name) }, el("summary", { textContent: "Settings" }), ...p.settings.map(s => settingInput(p, s)));
+            details.dataset.name = p.name;
+            about.append(details);
+        }
+        const tools = el("span", { className: "toolbar" }, toggle);
+        if (p.file) {
+            const remove = el("button", { textContent: "Remove", ariaLabel: `Remove ${p.name}` });
+            remove.addEventListener("click", () => perform(remove, async () => {
+                await api("POST", "phoenix/remove", { file: p.file });
+                return `Removed ${p.name}.`;
+            }));
+            tools.append(remove);
+        }
+        return el("li", {}, about, tools);
+    }));
 }
 
 function renderPlugins() {
@@ -118,11 +189,7 @@ function renderPlugins() {
         box.addEventListener("change", () => { box.checked ? selected.add(p.id) : selected.delete(p.id); renderControls(); });
         const name = el("button", { textContent: p.id });
         name.addEventListener("click", () => { current = p.id; renderPlugins(); renderDetail(); });
-        const toggle = el("input", { type: "checkbox", role: "switch", checked: p.enabled, disabled: p.required, ariaLabel: `Turn on ${p.id}`, title: p.required ? "Required by Vencord" : "" });
-        toggle.addEventListener("change", () => perform(toggle, async () => {
-            await api("POST", "plugins", { id: p.id, enabled: toggle.checked });
-            return `${p.id} is ${toggle.checked ? "on" : "off"} the next time Discord starts.`;
-        }));
+        const toggle = Object.assign(onOff(p.id, p.enabled), { disabled: p.required, title: p.required ? "Required by Vencord" : "" });
         return el("tr", { className: p.id === current ? "current" : "" },
             el("td", { className: "for-tests" }, box), el("td", {}, name),
             el("td", { className: "for-plugins" }, toggle), el("td", { className: "for-plugins description", textContent: p.description }),
@@ -139,11 +206,11 @@ function renderDetail() {
     facts(list, testing ? {
         Status: statusText(r.status), Reason: r.reason, Tested: r.testedAt && new Date(r.testedAt).toLocaleString(), "Discord version": r.clientVersion,
         Patches: r.load && `${r.load.patches}, ${r.load.unmatchedPatches.length} unmatched`, Errors: r.load?.unexpectedErrors.join("\n"),
-        "Comes from": p.origin === "vencord" ? "Official Vencord" : "This fork", Source: `${p.source} @ ${p.revision}`, "Phoenix port": `${p.phoenix.classification} (${p.phoenix.evidence})`
+        "Comes from": p.origin === "vencord" ? "Official Vencord" : "This fork", Source: `${p.source} @ ${p.revision}`, "On Phoenix": p.phoenix.classification
     } : {
         "Made by": p.authors.join(", "), "Comes from": p.origin === "vencord" ? "Official Vencord" : "This fork", Needs: p.dependencies.join(", "),
-        "On Phoenix": { Ported: "Available in PhoeCord", Native: "Built in", Partial: "Partly available in PhoeCord" }[p.phoenix.classification] ?? "Not available",
-        Tested: `${r.status}. ${MEANING[r.status]}`
+        "On Phoenix": p.phoenix.classification,
+        Tested: MEANING[r.status]
     });
     $("#detail").replaceChildren(el("h2", { textContent: p.id }), el("p", { textContent: p.description }), list);
     if (testing && r.screenshot) $("#detail").append(el("img", { src: `/${r.screenshot}`, alt: `Discord Classic while testing ${p.id}`, onerror() { this.remove(); } }));
@@ -166,12 +233,14 @@ function renderLists() {
         return `Restored. Your previous settings are in ${(await api("POST", "restore", { name })).safety}.`;
     })));
     $("#version").textContent = state.product.version;
-    $("#revision").textContent = `${state.product.vencordVersion} @ ${state.product.vencordRevision.slice(0, 9)}`;
+    $("#revision").textContent = `${state.vencord.version} @ ${state.vencord.revision?.slice(0, 9)}`;
 }
 
 async function refresh() {
     state = await api("GET", "state");
     renderHome();
+    renderCustom();
+    renderPhoenix();
     renderPlugins();
     renderDetail();
     renderLists();
@@ -183,7 +252,7 @@ async function refresh() {
         $("#run pre").textContent = output || "No output yet";
     }
     clearTimeout(polling);
-    if (state.run?.exitCode === null) polling = setTimeout(() => refresh().catch(e => say(e.message, true)), 2000);
+    if (state.run?.exitCode === null || state.building) polling = setTimeout(() => refresh().catch(e => say(e.message, true)), 2000);
 }
 
 async function showPage() {
@@ -197,48 +266,55 @@ async function showPage() {
         renderDetail();
     }
     if (page === "logs") $("#log").textContent = (await api("GET", "logs")).text || "Nothing has happened yet.";
-    if (page !== "phoenix") return;
-    const rows = await api("GET", "migration");
-    $("#migration").replaceChildren(rows?.length
-        ? el("table", {}, el("tbody", {}, ...rows.map(r => el("tr", {}, el("td", { textContent: r.id }), el("td", { textContent: r.phoenix })))))
-        : el("p", { textContent: rows ? "No plugins are turned on." : "No Vencord settings were found on this computer." }));
 }
 
 action("#install", async () => {
-    if (state.classic.injection.kind === "other" && !confirm("Discord already uses a client mod. Replace it with this Vencord build? Uninstalling brings it back.")) return;
+    if (state.classic.injection.kind === "other" && !confirm("Discord already uses a client mod. Replace it with N3kCord? Uninstalling brings it back.")) return;
     await api("POST", "classic/install");
     return "Installed. Open Discord to use it.";
 });
 action("#uninstall", async () => { await api("POST", "classic/uninstall"); return "Uninstalled. Your settings were kept."; });
 action("#open-classic", async () => { await api("POST", "classic/open"); return "Discord is starting."; });
-action("#open-phoenix", async () => { await api("POST", "phoenix/open"); return "Phoenix is starting with PhoeCord."; });
-action("#get-phoecord", async () => {
-    const { tag, name, size } = await api("GET", "phoecord");
-    if (!confirm(`Download PhoeCord ${tag} from its GitHub releases (${name}, ${Math.round(size / 1e6)} MB) and open its installer? It is a separate project, and its setup may ask you to trust a certificate on this computer.`)) return;
-    say("Downloading PhoeCord…");
-    await api("POST", "phoenix/install");
-    return "The download matched its checksum. Finish the setup in the PhoeCord window.";
+action("#open-phoenix", async () => {
+    if (!confirm("Open Discord Phoenix with N3kCord? This is a preview. Phoenix's traffic passes through this app on your computer, and client mods are against Discord's Terms of Service.")) return;
+    await api("POST", "phoenix/open");
+    return "Phoenix is starting. Keep N3kCord running while you use it.";
 });
-action("#import", async () => {
-    const { output } = await api("POST", "phoenix/import");
-    $("#import-output").textContent = output;
-    $("#import-output").hidden = false;
+action("#copy-phoenix", async () => {
+    const { names } = await api("POST", "phoenix/copy");
+    return names.length ? `Turned on ${names.join(", ")}.` : "None of the plugins you use in Vencord is here yet.";
 });
+action("#add-custom", async () => {
+    say("Building Vencord with your plugins. The first time can take up to a minute…");
+    const { added, phoenix } = await api("POST", "custom/add");
+    if (phoenix.length) say(`Added ${phoenix.join(", ")} for Phoenix. Turn them on in the Phoenix page.`);
+    if (!added.length) return phoenix.length ? $("#message").textContent : "";
+    return `Added ${added.length === 1 ? added[0] : `${added.length} plugins`}. Turn on the ones you want, then ${state.classic.injection.kind === "ours" ? "restart Discord" : "choose Install"}.`;
+});
+action("#refresh", async () => { });
 action("#check", async () => {
-    const { upstream, phoecord, release } = await api("GET", "updates"), parts = [];
-    if (!release) parts.push(el("p", { textContent: "This fork has not published any releases yet, so there is nothing to download." }));
-    else if (!release.isNew) parts.push(el("p", { textContent: `${release.tag} is the latest version, and you have it.` }));
-    else {
-        const button = el("button", { className: "primary", textContent: `Update to ${release.tag}` });
-        button.addEventListener("click", () => perform(button, async () => { $("#updates").replaceChildren(); return `Updated to ${(await api("POST", "update")).version}. Restart Discord to use it.`; }));
-        parts.push(el("pre", { textContent: release.notes || "No release notes." }), button);
-    }
-    parts.push(el("p", { textContent: upstream.count ? `Official Vencord has ${upstream.count} newer changes. They arrive here with the next release.` : "This build has every official Vencord change." }));
-    if (upstream.count) parts.push(el("pre", { textContent: upstream.commits.join("\n") }));
-    $("#updates").replaceChildren(...parts);
-    const text = !phoecord.installed ? `PhoeCord ${phoecord.latest} is available. Get it from Home.`
-        : phoecord.installed === phoecord.latest ? `PhoeCord ${phoecord.installed} is up to date.` : `PhoeCord ${phoecord.latest} is available. You have ${phoecord.installed}. PhoeCord updates itself when you open it.`;
-    $("#phoenix-updates").replaceChildren(el("p", { textContent: text }));
+    const { vencord, app } = await api("GET", "updates");
+    const updateButton = (label, work) => {
+        const button = el("button", { className: "primary", textContent: label });
+        button.addEventListener("click", () => perform(button, work));
+        return button;
+    };
+    $("#vencord-updates").replaceChildren(...vencord.count ? [
+        el("p", { textContent: `${vencord.count} new ${vencord.count === 1 ? "change" : "changes"} from the Vencord team:` }), el("pre", { textContent: vencord.commits.join("\n") }),
+        updateButton("Update Vencord", async () => {
+            say("Downloading the official source and building it with your plugins…");
+            const { version } = await api("POST", "update/vencord");
+            $("#vencord-updates").replaceChildren();
+            return `Vencord is up to date (${version}). Restart Discord to use it.`;
+        })
+    ] : [el("p", { textContent: "You have the latest official Vencord." })]);
+    $("#app-updates").replaceChildren(...!app.release ? [el("p", { textContent: "No release has been published yet." })]
+        : !app.release.isNew ? [el("p", { textContent: `You have the latest version, ${app.current}.` })]
+            : [el("pre", { textContent: app.release.notes || "No release notes." }), updateButton(`Update N3kCord to ${app.release.tag}`, async () => {
+                say("Downloading…");
+                const { tag } = await api("POST", "update/app");
+                return `The download matched its checksum. Finish the setup of ${tag} in its window.`;
+            })]);
 });
 action("#backup", async () => `Backed up to ${(await api("POST", "backup")).name}.`);
 action("#test-selected", async () => { await api("POST", "test", { plugins: [...selected] }); });
@@ -250,7 +326,7 @@ $("#export").addEventListener("click", () => {
     URL.revokeObjectURL(url);
 });
 $("#select-all").addEventListener("change", e => { for (const p of shown()) e.target.checked ? selected.add(p.id) : selected.delete(p.id); renderPlugins(); renderControls(); });
-for (const id of ["#search", "#client", "#status", "#enabled"]) $(id).addEventListener("input", () => { renderPlugins(); renderDetail(); });
+for (const id of ["#search", "#status", "#enabled"]) $(id).addEventListener("input", () => { renderPlugins(); renderDetail(); });
 facts($("#legend"), Object.fromEntries(STATUSES.map(s => [s, MEANING[s]])));
 $("#status").append(...STATUSES.map(s => el("option", { value: s, textContent: s })));
 addEventListener("hashchange", () => { say(""); showPage().catch(e => say(e.message, true)); });

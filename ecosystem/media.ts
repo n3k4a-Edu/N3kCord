@@ -4,82 +4,66 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-// Records the pictures in docs/images from real, isolated sessions. Usage: node ecosystem/media.ts <installer|manager|test|classic>
-// The clients run from C:\tmp\vencord-demo, so no personal path appears. The installer scene needs the test build (see installer-e2e.ts).
+// Records the pictures in docs/images from real, isolated sessions. Usage: node ecosystem/media.ts <manager|test|classic|phoenix>
+// The clients run from C:\tmp\vencord-demo, so no personal path appears.
 import { type ChildProcess, execFileSync, spawn } from "node:child_process";
+import { once } from "node:events";
 import { copyFileSync, existsSync, mkdirSync, renameSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 
+import { startEngine } from "../phoenix/engine/index.ts";
+import { plugins } from "../phoenix/plugins/index.ts";
 import { type Cdp, connect, listTargets } from "./lib/cdp.ts";
 import { DiscordClassicAdapter, installedVersion } from "./lib/classic-adapter.ts";
-import { serveRelease } from "./lib/fake-release.ts";
+import { discard } from "./lib/files.ts";
 import { writeGif } from "./lib/gif.ts";
-import { REPO, TESTENV } from "./lib/paths.ts";
+import { PHOENIX_PROGRAMS, REPO, TESTENV } from "./lib/paths.ts";
+import { DiscordPhoenixAdapter } from "./lib/phoenix-adapter.ts";
 import { backupShortcuts, restoreShortcuts } from "./lib/system-state.ts";
 
 const scene = process.argv[2], DEMO = String.raw`C:\tmp\vencord-demo`, IMAGES = join(REPO, "docs/images"), FRAMES = join(TESTENV, "frames", scene);
 rmSync(FRAMES, { recursive: true, force: true });
-for (const d of [IMAGES, FRAMES, DEMO]) mkdirSync(d, { recursive: true });
+for (const d of [IMAGES, FRAMES]) mkdirSync(d, { recursive: true });
+// C:\tmp is writable by other accounts, so every scene starts from a new folder that only this user can change.
+await discard(DEMO);
+mkdirSync(DEMO);
+execFileSync("icacls", [DEMO, "/inheritance:r", "/grant:r", `${process.env.USERDOMAIN}\\${process.env.USERNAME}:(OI)(CI)F`], { stdio: "ignore" });
 const DISCORD = join(DEMO, "Discord"), realCopy = join(TESTENV, "e2e/Discord");
-if (!existsSync(DISCORD)) symlinkSync(realCopy, DISCORD, "junction");
-const phoenix = join(TESTENV, "Phoenix/phoenix-2.0.102170"), phoenixLink = join(realCopy, "phoenix-2.0.102170");
-if (existsSync(phoenix) && !existsSync(phoenixLink)) symlinkSync(phoenix, phoenixLink, "junction");
+symlinkSync(realCopy, DISCORD, "junction");
+const phoenixCopy = join(TESTENV, "Phoenix/phoenix-2.0.102170"), phoenixLink = join(realCopy, "phoenix-2.0.102170");
+if (existsSync(phoenixCopy) && !existsSync(phoenixLink)) symlinkSync(phoenixCopy, phoenixLink, "junction");
 
 const children: ChildProcess[] = [], frames: { png: string; ms: number; }[] = [];
 const kill = (c: ChildProcess) => { if (c.exitCode === null) spawn("taskkill", ["/pid", String(c.pid), "/T", "/F"], { stdio: "ignore" }); };
-const ps = (script: string, ...args: string[]) => execFileSync("powershell", ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", join(REPO, "ecosystem/lib", script), ...args], { encoding: "utf8" });
 
 function resetDiscord() {
     const resources = join(realCopy, `app-${installedVersion(realCopy)}`, "resources");
     if (existsSync(join(resources, "_app.asar"))) renameSync(join(resources, "_app.asar"), join(resources, "app.asar"));
 }
 
-async function installer() {
-    resetDiscord();
-    const roaming = join(DEMO, "roaming");
-    rmSync(roaming, { recursive: true, force: true });
-    mkdirSync(roaming, { recursive: true });
-    const release = await serveRelease(join(REPO, "release/stage/build"), "69557744");
-    const gui = spawn(join(TESTENV, "inst/VencordInstallerTest.exe"), { env: { ...process.env, LOCALAPPDATA: DEMO, APPDATA: roaming }, stdio: "ignore" });
-    children.push(gui);
-    const shot = (name: string, ms: number) => {
-        const png = join(FRAMES, `${name}.png`);
-        ps("window.ps1", "-ProcessId", String(gui.pid), "-Screenshot", png);
-        frames.push({ png, ms });
-    };
-    await sleep(3000);
-    shot("start", 2200);
-    ps("invoke.ps1", "-ProcessId", String(gui.pid), "-Name", "Install Vencord");
-    await sleep(1200);
-    shot("installed", 2800);
-    await sleep(5000);
-    ps("invoke.ps1", "-ProcessId", String(gui.pid), "-Name", "Uninstall Vencord");
-    await sleep(1200);
-    shot("uninstalled", 2200);
-    release.close();
-    copyFileSync(join(FRAMES, "start.png"), join(IMAGES, "installer.png"));
-    copyFileSync(join(FRAMES, "installed.png"), join(IMAGES, "installer-done.png"));
-    writeGif(join(IMAGES, "install.gif"), frames);
-}
-
 async function openManager() {
     const settings = join(DEMO, "settings");
     mkdirSync(settings, { recursive: true });
     if (scene === "manager") {
-        rmSync(join(DEMO, "manager"), { recursive: true, force: true });
         writeFileSync(join(settings, "settings.json"), JSON.stringify({ plugins: Object.fromEntries(["ShowHiddenChannels", "ViewIcons", "MemberCount", "VcNarrator", "FixDiscordCss"].map(id => [id, { enabled: true }])) }));
         resetDiscord();
     }
-    children.push(spawn(join(REPO, "release/out/win-unpacked/VencordManager.exe"), ["--remote-debugging-port=9370"], { stdio: "ignore", env: {
-        ...process.env, VENCORD_FORK_HOME: join(DEMO, "manager"), VENCORD_FORK_DISCORD_ROOT: DISCORD, VENCORD_FORK_VENCORD_SETTINGS: settings
-    } }));
+    // The app's own server and page, shown by a hidden Edge
+    const server = spawn(process.execPath, [join(REPO, "ecosystem/manager/dev.ts")], { stdio: ["ignore", "pipe", "ignore"], env: {
+        ...process.env, VENCORD_FORK_RES: join(REPO, "release/stage"), VENCORD_FORK_HOME: join(DEMO, "manager"), VENCORD_FORK_DISCORD_ROOT: DISCORD, VENCORD_FORK_VENCORD_SETTINGS: settings
+    } });
+    children.push(server);
+    const [printed] = await once(server.stdout, "data"), url = /http:\S+/.exec(String(printed))![0];
+    const edge = join(process.env["ProgramFiles(x86)"]!, "Microsoft/Edge/Application/msedge.exe");
+    children.push(spawn(edge, ["--headless", `--user-data-dir=${join(DEMO, "edge")}`, "--remote-debugging-port=9370", "--window-size=1180,800", "--force-dark-mode", url], { stdio: "ignore" }));
     for (let i = 0; i < 60; i++) {
         await sleep(400);
         const target = (await listTargets(9370).catch(() => [])).find(t => t.type === "page" && t.url.startsWith("http://127.0.0.1"));
         if (!target) continue;
         const page = await connect(target.webSocketDebuggerUrl);
-        for (let j = 0; j < 40; j++) { if (await page.evaluate("!!document.querySelector('#classic dd')").catch(() => false)) return page; await sleep(250); }
+        await page.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "dark" }] });
+        for (let j = 0; j < 40; j++) { if (await page.evaluate("!!document.querySelector('#installs .status')").catch(() => false)) return page; await sleep(250); }
     }
     throw new Error("The manager did not open");
 }
@@ -98,9 +82,23 @@ const flush = (name: string) => writeGif(join(IMAGES, name), frames.splice(0));
 
 async function manager() {
     const page = await openManager();
-    await click(page, "#install", 1500);
-    await go(page, "plugins");
-    await go(page, "home");
+    const mine = join(DEMO, "my-plugins"), api = (path: string, body: object) => page.evaluate(`fetch("/api/${path}", { method: "POST", headers: { "x-manager-token": sessionStorage.getItem("token") }, body: ${JSON.stringify(JSON.stringify(body))} }).then(r => r.json())`, 120_000);
+    for (const name of ["QuietHours", "TabColors", "WeekendMode"]) {
+        mkdirSync(join(mine, name), { recursive: true });
+        writeFileSync(join(mine, name, "index.ts"), `import definePlugin from "@utils/types";\nexport default definePlugin({ name: "${name}", description: "", authors: [] });`);
+    }
+    await sleep(1500);
+    await frame(page, 2200);
+    // The button opens a Windows folder dialog, which a recording cannot answer
+    const { error } = await api("custom/add", { path: mine });
+    if (error) throw new Error(error);
+    await click(page, "#refresh", 3000);
+    await frame(page, 2200);
+    for (const name of ["QuietHours", "WeekendMode"]) await click(page, `[aria-label="Turn on ${name}"]`, 3500);
+    await frame(page, 1800);
+    await click(page, "#install", 3500);
+    await frame(page, 3200);
+    flush("custom-plugins.gif");
     await save(page, join(IMAGES, "manager-home.png"));
 
     await go(page, "plugins");
@@ -109,27 +107,29 @@ async function manager() {
     await sleep(300);
     await click(page, "tbody td button", 400);
     await frame(page, 1800);
-    await click(page, '[aria-label="Turn on MessageLogger"]', 1500);
+    await click(page, '[aria-label="Turn on MessageLogger"]', 3500);
     await frame(page, 2800);
     flush("plugins.gif");
     await find(page, "");
     await click(page, "tbody tr:nth-child(4) td button", 500);
     await save(page, join(IMAGES, "manager-plugins.png"));
 
+    await api("phoenix/copy", {});
+    await click(page, "#refresh", 3000);
     await go(page, "phoenix");
     await save(page, join(IMAGES, "manager-phoenix.png"));
 
     await go(page, "backups");
     await frame(page, 1500);
-    await click(page, "#backup", 1500);
+    await click(page, "#backup", 3000);
     await frame(page, 2000);
     await page.evaluate("window.confirm = () => true");
-    await click(page, "#backups li:last-child button", 2000);
+    await click(page, "#backups li:last-child button", 4000);
     await frame(page, 2800);
     flush("backup-restore.gif");
 
     await go(page, "updates");
-    await click(page, "#check", 4000);
+    await click(page, "#check", 6000);
     await save(page, join(IMAGES, "manager-updates.png"));
 }
 
@@ -179,12 +179,30 @@ async function classic() {
     }
 }
 
+async function phoenix() {
+    const enabled = Object.fromEntries(plugins.map(p => [p.name, { enabled: true }]));
+    const engine = await startEngine({ dir: join(TESTENV, "engine-certificates"), plugins, read: () => enabled, notify() { }, log() { } });
+    const client = new DiscordPhoenixAdapter(), png = join(IMAGES, "phoenix.png");
+    try {
+        await client.launch({ through: join(PHOENIX_PROGRAMS, "n3kcord-phoenix.exe"), env: { N3KCORD_PROXY: engine.proxy, N3KCORD_AUTHORITY: engine.certificate } });
+        // Only the left part, because the sign-in QR code is on the right
+        for (let i = 0, count = 0; i < 20 && count < 20; i++) {
+            await sleep(1500);
+            count = client.observe(png, 730).elementCount ?? 0;
+        }
+    } finally {
+        await client.close();
+        engine.close();
+    }
+}
+
 backupShortcuts();
 try {
-    await ({ installer, manager, test, classic } as Record<string, () => Promise<void>>)[scene]();
+    await ({ manager, test, classic, phoenix } as Record<string, () => Promise<void>>)[scene]();
     console.log(`${scene}: done`);
 } finally {
     children.forEach(kill);
     await sleep(1500);
     restoreShortcuts();
+    await discard(DEMO);
 }

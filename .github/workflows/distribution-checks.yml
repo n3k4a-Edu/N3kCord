@@ -19,12 +19,12 @@ jobs:
                   node-version: 24
                   cache: "pnpm"
             - run: pnpm install --frozen-lockfile
-            - name: Install Vencord Manager types
+            - name: Install N3kCord Manager types
               run: pnpm --dir ecosystem/desktop install --frozen-lockfile --ignore-scripts
             - name: Type-check distribution tooling
               run: pnpm exec tsc -p ecosystem
             - name: Unit tests
-              run: node --test ecosystem/*.test.ts
+              run: node --test ecosystem/*.test.ts phoenix/engine/*.test.ts phoenix/plugins/*.test.ts
             - name: Plugin catalog matches the sources
               run: |
                   git remote add upstream https://github.com/Vencord/Vencord
@@ -37,3 +37,27 @@ jobs:
                   if git ls-files | grep -E '^(PRIVATE_NOTES|\.testenv)/|(^|/)\.env$'; then
                       echo "Private files are tracked"; exit 1
                   fi
+
+    app:
+        runs-on: windows-latest
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  fetch-depth: 0
+            - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+            - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+              with:
+                  node-version: 24
+                  cache: "pnpm"
+            - run: git remote add upstream https://github.com/Vencord/Vencord
+            - run: git fetch --no-tags upstream main
+            - run: pnpm install --frozen-lockfile
+            - run: pnpm --dir ecosystem/desktop install --frozen-lockfile
+            - name: Engine tests on Windows
+              shell: bash
+              run: node --test phoenix/engine/*.test.ts phoenix/plugins/*.test.ts ecosystem/*.test.ts
+            - name: Phoenix launcher and hook
+              run: cargo build --release --locked --manifest-path phoenix/Cargo.toml
+            - run: node ecosystem/stage.ts
+            - name: Vencord builds with custom plugins, outside this repository
+              run: node ecosystem/build-check.ts

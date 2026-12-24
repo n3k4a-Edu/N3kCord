@@ -9,6 +9,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, w
 import { join } from "node:path";
 
 import { buildAsar } from "./asar.ts";
+import { removeTree } from "./files.ts";
 
 export interface Manifest { version: string; vencordRevision: string; builtAt: string; files: Record<string, string>; }
 export interface Bundle { manifest: Manifest; files: Record<string, string>; }
@@ -73,7 +74,7 @@ export function createDistribution({ home, discordRoot, isRunning }: { home: str
         if (!/^\d+\.\d+\.\d+(-[\w.]+)?$/.test(manifest.version)) throw new Error("Invalid version in build");
         for (const name of FILES) if (!files[name]) throw new Error(`The build is missing ${name}`);
         const dir = join(versionsDir, manifest.version), staging = `${dir}.partial`;
-        rmSync(staging, { recursive: true, force: true });
+        removeTree(staging);
         mkdirSync(staging, { recursive: true });
         for (const [name, content] of Object.entries(files)) {
             if (!/^[\w.]+$/.test(name)) throw new Error("Invalid file name in build");
@@ -82,7 +83,7 @@ export function createDistribution({ home, discordRoot, isRunning }: { home: str
             writeFileSync(join(staging, name), data);
         }
         writeFileSync(join(staging, "manifest.json"), JSON.stringify(manifest, null, 2));
-        rmSync(dir, { recursive: true, force: true });
+        removeTree(dir);
         renameSync(staging, dir);
     }
 
@@ -131,7 +132,7 @@ export function createDistribution({ home, discordRoot, isRunning }: { home: str
             if (existsSync(saved)) writeAtomic(asar, readFileSync(saved));
             else renameSync(join(resources(app), "_app.asar"), asar);
         }
-        rmSync(replaced, { recursive: true, force: true });
+        removeTree(replaced);
     }
 
     return {

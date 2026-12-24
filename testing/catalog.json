@@ -17,8 +17,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -38,8 +37,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -59,8 +57,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -80,8 +77,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -102,8 +98,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -123,8 +118,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Included"
     }
   },
   {
@@ -144,8 +138,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Unsupported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Included"
     }
   },
   {
@@ -167,8 +160,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Unsupported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -188,8 +180,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Included"
     }
   },
   {
@@ -209,8 +200,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -234,8 +224,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -256,8 +245,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -277,8 +265,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -298,8 +285,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -319,8 +305,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Partial",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -341,8 +326,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -364,8 +348,7 @@
     "hasCommands": false,
     "hasNativeCode": true,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -385,8 +368,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -406,8 +388,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Unsupported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Included"
     }
   },
   {
@@ -427,8 +408,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -449,8 +429,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -471,8 +450,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Included"
     }
   },
   {
@@ -492,8 +470,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -513,8 +490,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -534,8 +510,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not Applicable",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -556,8 +531,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not Applicable",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -577,8 +551,7 @@
     "hasCommands": false,
     "hasNativeCode": true,
     "phoenix": {
-      "classification": "Not Applicable",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -599,8 +572,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -621,8 +593,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -642,8 +613,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -663,8 +633,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Native",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -685,8 +654,7 @@
     "hasCommands": true,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -706,8 +674,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Unsupported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Included"
     }
   },
   {
@@ -732,8 +699,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Unsupported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Included"
     }
   },
   {
@@ -753,8 +719,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Included"
     }
   },
   {
@@ -774,8 +739,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -795,8 +759,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not Applicable",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not needed"
     }
   },
   {
@@ -816,8 +779,7 @@
     "hasCommands": false,
     "hasNativeCode": true,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -837,8 +799,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -858,8 +819,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not Applicable",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not needed"
     }
   },
   {
@@ -879,8 +839,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -900,8 +859,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -925,8 +883,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -949,8 +906,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -970,8 +926,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not Applicable",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1000,8 +955,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1022,8 +976,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1044,8 +997,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1065,8 +1017,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Included"
     }
   },
   {
@@ -1086,8 +1037,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not Applicable",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1108,8 +1058,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1129,8 +1078,7 @@
     "hasCommands": false,
     "hasNativeCode": true,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1151,8 +1099,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1172,8 +1119,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not Applicable",
-      "evidence": "Only concerns the Vencord build"
+      "classification": "Not needed"
     }
   },
   {
@@ -1194,8 +1140,7 @@
     "hasCommands": true,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1216,8 +1161,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1240,8 +1184,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1261,8 +1204,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1283,8 +1225,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1304,8 +1245,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Partial",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1328,8 +1268,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1352,8 +1291,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Unsupported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Included"
     }
   },
   {
@@ -1374,8 +1312,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1395,8 +1332,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1417,8 +1353,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1438,8 +1373,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1459,8 +1393,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1481,8 +1414,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1502,8 +1434,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1523,8 +1454,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Native",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1546,8 +1476,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1569,8 +1498,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1591,8 +1519,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1612,8 +1539,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1633,8 +1559,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1660,8 +1585,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Included"
     }
   },
   {
@@ -1689,8 +1613,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Included"
     }
   },
   {
@@ -1710,8 +1633,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1736,8 +1658,7 @@
     "hasCommands": false,
     "hasNativeCode": true,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1757,8 +1678,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1778,8 +1698,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1803,8 +1722,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Included"
     }
   },
   {
@@ -1826,8 +1744,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Included"
     }
   },
   {
@@ -1847,8 +1764,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not Applicable",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1868,8 +1784,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1889,8 +1804,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1910,8 +1824,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1931,8 +1844,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1952,8 +1864,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1973,8 +1884,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -1994,8 +1904,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Included"
     }
   },
   {
@@ -2018,8 +1927,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Included"
     }
   },
   {
@@ -2039,8 +1947,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2060,8 +1967,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2081,8 +1987,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2106,8 +2011,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Included"
     }
   },
   {
@@ -2127,8 +2031,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2148,8 +2051,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2170,8 +2072,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2191,8 +2092,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Included"
     }
   },
   {
@@ -2213,8 +2113,7 @@
     "hasCommands": false,
     "hasNativeCode": true,
     "phoenix": {
-      "classification": "Unsupported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2234,8 +2133,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Included"
     }
   },
   {
@@ -2256,8 +2154,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2277,8 +2174,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2299,8 +2195,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2321,8 +2216,7 @@
     "hasCommands": true,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2342,8 +2236,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2364,8 +2257,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2385,8 +2277,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2412,8 +2303,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2433,8 +2323,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2454,8 +2343,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2477,8 +2365,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2499,8 +2386,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not Applicable",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2522,8 +2408,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2543,8 +2428,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Included"
     }
   },
   {
@@ -2565,8 +2449,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2586,8 +2469,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2607,8 +2489,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2629,8 +2510,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2651,8 +2531,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2676,8 +2555,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Partial",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2699,8 +2577,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2722,8 +2599,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Included"
     }
   },
   {
@@ -2746,8 +2622,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Unsupported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Included"
     }
   },
   {
@@ -2769,8 +2644,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2791,8 +2665,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Native",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2812,8 +2685,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2833,8 +2705,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2854,8 +2725,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2881,8 +2751,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Unsupported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2902,8 +2771,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2925,8 +2793,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2947,8 +2814,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -2969,8 +2835,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Included"
     }
   },
   {
@@ -2992,8 +2857,7 @@
     "hasCommands": true,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Included"
     }
   },
   {
@@ -3013,8 +2877,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -3038,8 +2901,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -3060,8 +2922,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -3081,8 +2942,7 @@
     "hasCommands": true,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -3102,8 +2962,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Native",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -3123,8 +2982,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -3144,8 +3002,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -3166,8 +3023,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Partial",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -3189,8 +3045,7 @@
     "hasCommands": true,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Native",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -3211,8 +3066,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Included"
     }
   },
   {
@@ -3233,8 +3087,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Native",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -3256,8 +3109,7 @@
     "hasCommands": false,
     "hasNativeCode": true,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -3279,8 +3131,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -3301,8 +3152,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -3322,8 +3172,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Included"
     }
   },
   {
@@ -3343,8 +3192,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -3365,8 +3213,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -3389,8 +3236,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -3414,8 +3260,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -3438,8 +3283,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -3459,8 +3303,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -3481,8 +3324,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -3502,8 +3344,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Unsupported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Included"
     }
   },
   {
@@ -3524,8 +3365,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Native",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -3545,8 +3385,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not Applicable",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not needed"
     }
   },
   {
@@ -3571,8 +3410,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -3595,8 +3433,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -3617,8 +3454,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -3638,8 +3474,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -3661,8 +3496,7 @@
     "hasCommands": false,
     "hasNativeCode": true,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -3683,8 +3517,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -3704,8 +3537,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not Applicable",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not needed"
     }
   },
   {
@@ -3726,8 +3558,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not Applicable",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not needed"
     }
   },
   {
@@ -3747,8 +3578,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not Applicable",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not needed"
     }
   },
   {
@@ -3768,8 +3598,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not Applicable",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not needed"
     }
   },
   {
@@ -3789,8 +3618,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not Applicable",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not needed"
     }
   },
   {
@@ -3811,8 +3639,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not Applicable",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not needed"
     }
   },
   {
@@ -3836,8 +3663,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Ported",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   },
   {
@@ -3857,8 +3683,7 @@
     "hasCommands": false,
     "hasNativeCode": true,
     "phoenix": {
-      "classification": "Not Applicable",
-      "evidence": "PhoeCord v1.5.7 documentation"
+      "classification": "Not yet"
     }
   }
 ]

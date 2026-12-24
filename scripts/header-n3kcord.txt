@@ -1,0 +1,3 @@
+N3kCord, a fork of Vencord
+Copyright (c) {year} n3k4a-Edu and contributors
+SPDX-License-Identifier: GPL-3.0-or-later

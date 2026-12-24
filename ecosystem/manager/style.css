@@ -1,16 +1,28 @@
+@font-face {
+    font-family: Inter;
+    src: url("/assets/Inter-Regular.ttf");
+}
+@font-face {
+    font-family: Inter;
+    font-weight: 600 700;
+    src: url("/assets/Inter-SemiBold.ttf");
+}
+/* The colours of Vencord's installer, which are Gruvbox Material */
 :root {
     color-scheme: light dark;
-    --bg: light-dark(#f8fafc, #0f172a);
-    --surface: light-dark(#fff, #1b2336);
-    --text: light-dark(#0f172a, #f8fafc);
-    --muted: light-dark(#475569, #a3b1c6);
-    --line: light-dark(#cbd5e1, #3b485e);
-    --accent: light-dark(#15803d, #22c55e);
-    --on-accent: light-dark(#fff, #0f172a);
-    --pass: light-dark(#15803d, #4ade80);
-    --partial: light-dark(#0369a1, #7dd3fc);
-    --fail: light-dark(#b91c1c, #fca5a5);
-    --blocked: light-dark(#a16207, #fcd34d);
+    --bg: light-dark(#f5edca, #282828);
+    --surface: light-dark(#f9f5d7, #32302f);
+    --text: light-dark(#4f3829, #ddc7a0);
+    --muted: light-dark(#695e55, #a79a83);
+    --line: light-dark(#cdbb95, #5c5145);
+    --accent: light-dark(#b03a10, #ff8a5c);
+    --on-accent: light-dark(#fff, #282828);
+    --install: light-dark(#566825, #a8b665);
+    --notice: light-dark(#f6e5ad, #473c29);
+    --pass: light-dark(#566825, #a8b665);
+    --partial: light-dark(#3e6872, #7caea3);
+    --fail: light-dark(#a83e3e, #ea6962);
+    --blocked: light-dark(#885408, #d8a656);
 }
 * {
     box-sizing: border-box;
@@ -26,7 +38,7 @@ body {
     background: var(--bg);
     color: var(--text);
     font:
-        14px/1.5 "Segoe UI Variable Text",
+        15px/1.5 Inter,
         "Segoe UI",
         system-ui,
         sans-serif;
@@ -40,6 +52,11 @@ header {
     border-bottom: 1px solid var(--line);
     background: var(--surface);
     flex-wrap: wrap;
+}
+.brand {
+    display: flex;
+    gap: 8px;
+    align-items: center;
 }
 nav {
     display: flex;
@@ -91,7 +108,10 @@ h1 {
     margin: 0 0 8px;
 }
 h2 {
-    font-size: 16px;
+    font-size: 18px;
+    margin: 28px 0 0;
+}
+[data-page="home"] h2 {
     margin: 0;
 }
 .counts {
@@ -124,7 +144,7 @@ button {
     color: inherit;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 4px;
+    border-radius: 8px;
     padding: 5px 10px;
     min-height: 34px;
 }
@@ -163,7 +183,7 @@ button:disabled {
 aside {
     overflow: auto;
     border: 1px solid var(--line);
-    border-radius: 4px;
+    border-radius: 8px;
     background: var(--surface);
 }
 aside {
@@ -249,21 +269,162 @@ pre {
     padding: 8px 0;
     border-bottom: 1px solid var(--line);
 }
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 16px;
-    margin-bottom: 24px;
+.rows small {
+    display: block;
+    color: var(--muted);
+}
+.setting {
+    display: block;
+    margin: 6px 0;
 }
 article {
     border: 1px solid var(--line);
-    border-radius: 4px;
+    border-radius: 8px;
     background: var(--surface);
     padding: 16px;
     overflow-wrap: anywhere;
 }
-section[data-page="home"] {
+[data-page="home"]:not([hidden]) {
     max-width: 960px !important;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+[data-page="home"] p {
+    margin: 0;
+}
+.hero {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+.title {
+    font-size: 36px;
+    line-height: 1.2;
+    font-weight: 600;
+    color: var(--accent);
+}
+.meta {
+    color: var(--muted);
+}
+a {
+    color: var(--partial);
+}
+.notice {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: var(--notice);
+    color: var(--blocked);
+    font-weight: 600;
+}
+[data-page="home"] h2 {
+    font-size: 21px;
+}
+[data-page="home"] button,
+.button {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    min-height: 40px;
+    padding: 6px 16px;
+    font-weight: 600;
+}
+.button {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: inherit;
+    text-decoration: none;
+}
+[data-page="home"] .install {
+    background: var(--install);
+    border-color: var(--install);
+    color: var(--on-accent);
+}
+.install-row {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    min-height: 66px;
+    padding: 10px 20px 10px 14px;
+    border-left: 4px solid transparent;
+    border-radius: 7px;
+    cursor: pointer;
+}
+.install-row:hover {
+    background: var(--surface);
+}
+.install-row:has(:checked) {
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.install-row:has(:focus-visible) {
+    outline: 2px solid var(--accent);
+}
+.install-row input {
+    position: absolute;
+    opacity: 0;
+}
+.install-row img {
+    border-radius: 50%;
+}
+.install-row strong {
+    font-size: 18px;
+}
+.install-row small {
+    display: block;
+    font-size: 14px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+.status {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    white-space: nowrap;
+}
+.running {
+    margin-left: 12px;
+    font-size: 13px;
+    color: var(--muted);
+}
+.running::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: var(--pass);
+}
+.icon {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    background: currentColor;
+    mask: center / contain no-repeat;
+}
+.icon.file_download {
+    mask-image: url("/assets/file_download.svg");
+}
+.icon.delete {
+    mask-image: url("/assets/delete.svg");
+}
+.icon.extension {
+    mask-image: url("/assets/extension.svg");
+}
+.icon.refresh {
+    mask-image: url("/assets/refresh.svg");
+}
+.icon.warning {
+    mask-image: url("/assets/warning.svg");
+}
+.icon.check_circle {
+    mask-image: url("/assets/check_circle.svg");
 }
 section > h1:not(:first-child) {
     margin-top: 32px;

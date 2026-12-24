@@ -146,10 +146,7 @@ const written: { id: string; status: string; reason: string; seconds?: number; }
 function writeReport(plugin: CatalogEntry, classic: { status: string; reason: string; }, evidence: object) {
     writeFileSync(reportFile(plugin.id), JSON.stringify({
         plugin: plugin.id, source: plugin.source, pluginRevision: plugin.revision,
-        classic: { ...classic, testedAt: new Date().toISOString(), client: "Discord Classic (stable, Windows)", ...evidence },
-        phoenix: plugin.target !== "all" && plugin.phoenix.classification === "Not Applicable"
-            ? { status: "NOT APPLICABLE", reason: "Targets web, Vesktop or development builds" }
-            : { status: "NOT TESTED", reason: `Never run in Phoenix by this project. PhoeCord classification: ${plugin.phoenix.classification}` }
+        classic: { ...classic, testedAt: new Date().toISOString(), client: "Discord Classic (stable, Windows)", ...evidence }
     }, null, 2) + "\n");
     written.push({ id: plugin.id, ...classic, ...evidence });
 }

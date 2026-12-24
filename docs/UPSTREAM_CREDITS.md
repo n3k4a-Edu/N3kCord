@@ -1,19 +1,22 @@
-# Upstream credits
+# Credits
 
 ## Vencord
 
-This is a fork of [Vencord](https://github.com/Vencord/Vencord) by Vendicated and contributors, GPL-3.0-or-later. The client mod, its plugin API, its build system and every official plugin are their work. Their history, copyright notices and author lists are preserved. Each plugin's authors are listed in `testing/catalog.json`.
+N3kCord is a fork of [Vencord](https://github.com/Vencord/Vencord) by Vendicated and contributors, GPL-3.0-or-later. The client mod, its plugin API, its build system and every official plugin are their work. Their history, copyright notices and author lists are preserved. Each plugin's authors are listed in `testing/catalog.json`.
 
-## Vencord Installer
+The Home page of the app follows the look of [Vencord Installer](https://github.com/Vencord/Installer), GPL-3.0, and uses its icons and colours.
 
-The installer is a fork of [Vencord/Installer](https://github.com/Vencord/Installer) by Vendicated and contributors, GPL-3.0. Its interface, detection and patching are their work.
+The plugins in `phoenix/plugins` are rewritten from Vencord's. Each names the original's authors.
 
-## PhoeCord
+## Also included
 
-The Phoenix port classifications come from the documentation of [PhoeCord](https://github.com/Nanda070/phoecord), copyright Cheterin Group, GPL-3.0-or-later. No PhoeCord code is included.
+- [Inter](https://rsms.me/inter/) by The Inter Project Authors, SIL Open Font License 1.1
+- [esbuild](https://esbuild.github.io), [svgo](https://github.com/svg/svgo) and [html-minifier-terser](https://github.com/terser/html-minifier-terser), MIT, to build Vencord on your computer
+- [Electron](https://www.electronjs.org), MIT
+- [Material Symbols](https://fonts.google.com/icons), Apache License 2.0
 
-## This fork
+## N3kCord
 
-`src/forkplugins/`, `ecosystem/`, `testing/`, `docs/`, the two changed lines in `scripts/build/`, and the `distribution-checks`, `sync-vencord`, `sync-phoecord` and `release` workflows, GPL-3.0-or-later.
+`src/forkplugins/`, `ecosystem/`, `phoenix/`, `testing/`, `docs/` and the two changed lines in `scripts/build/` are by n3k4a-Edu, GPL-3.0-or-later.
 
-This fork is not affiliated with or endorsed by Vencord, PhoeCord or Discord. Discord is a trademark of Discord Inc.
+N3kCord is not affiliated with or endorsed by Vencord or Discord. Discord is a trademark of Discord Inc.

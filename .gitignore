@@ -34,5 +34,3 @@ ExtensionCache/
 /testing/reports/plugins/screenshots/
 /release/
 /ecosystem/desktop/app/
-# separate repository: fork of Vencord/Installer
-/installer/

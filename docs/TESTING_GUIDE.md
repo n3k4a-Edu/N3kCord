@@ -12,9 +12,9 @@ node ecosystem/report.ts
 
 Use `--only MessageLogger,ViewIcons` for chosen plugins and `--retry-failed` for failures.
 
-You can also start tests from the **Tests** page of Vencord Manager:
+You can also start tests from the **Tests** page of N3kCord:
 
-![Testing a plugin from Vencord Manager](images/testing.gif)
+![Testing a plugin from N3kCord](images/testing.gif)
 
 ## What a test does
 

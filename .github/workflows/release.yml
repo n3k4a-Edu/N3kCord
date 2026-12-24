@@ -22,14 +22,16 @@ jobs:
             - run: pnpm install --frozen-lockfile
             - run: pnpm install --frozen-lockfile
               working-directory: ecosystem/desktop
-            - run: node --test ecosystem/*.test.ts
+            - run: node --test ecosystem/*.test.ts phoenix/engine/*.test.ts phoenix/plugins/*.test.ts
               shell: bash
+            - run: cargo build --release --locked --manifest-path phoenix/Cargo.toml
             - run: node ecosystem/stage.ts --installer
-            # The installer and Vencord's in-app updater read these file names, and the commit at the end of the title.
+            - name: The packaged app builds Vencord with custom plugins
+              run: node ecosystem/build-check.ts release/out/win-unpacked/N3kCordManager.exe
             - name: Create draft release
               shell: bash
               env:
                   GH_TOKEN: ${{ github.token }}
               run: |
                   version="$(node -p "require('./release/stage/product.json').version")"
-                  gh release create "v$version" release/stage/build/* release/out/*Setup*.exe release/out/vencord-build.json --draft --target "$GITHUB_SHA" --title "Vencord $version $(git rev-parse --short HEAD)" --generate-notes
+                  gh release create "v$version" release/out/N3kCordManager-Setup-*.exe --draft --target "$GITHUB_SHA" --title "N3kCord $version" --notes-file docs/RELEASE_NOTES.md

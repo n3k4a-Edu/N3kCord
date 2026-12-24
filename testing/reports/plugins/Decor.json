@@ -41,9 +41,5 @@
         "TypeError: Cannot read properties of undefined (reading 'id')\n    at Object.start (file:///VencordRenderer:166:33238)\n    at Object.<anonymous> (file:///VencordRenderer:85:638)\n    at Object.<anonymous> (file:///VencordRenderer:5:13198)\n    at <anonymous>:1:17"
       ]
     }
-  },
-  "phoenix": {
-    "status": "NOT TESTED",
-    "reason": "Never run in Phoenix by this project. PhoeCord classification: Ported"
   }
 }

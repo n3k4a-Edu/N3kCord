@@ -1,28 +1,31 @@
 # FAQ
 
 **Is this official Vencord?**
-No. It is a fork: Vencord's own code, history and plugins, kept up to date with the official project, plus the additions in [Features](FEATURES.md). The Vencord team does not run or support it.
+No. It is a fork by [n3k4a-Edu](https://github.com/n3k4a-Edu). The Vencord team does not run or support it, so please do not ask them for help with it.
 
 **Why use this instead of official Vencord?**
-Use it if you want the Windows app, the published test results or the help with Phoenix. If you do not need those, official Vencord is the better choice.
+For the Windows app around it: your own plugins without Git or a build setup, backups, going back to an older build, and the Phoenix preview. If you need none of that, use [official Vencord](https://vencord.dev).
+
+**Do I get Vencord's updates later than others?**
+No. The app downloads them from the official repository itself. [How updates work](UPDATE_GUIDE.md)
 
 **Can I be banned?**
 Client mods break Discord's Terms of Service, and Discord may act against accounts that use them. Do not use one on an account you cannot afford to lose.
 
-**Do I need Vencord Manager?**
-No. Vencord works without it, and every plugin can be managed inside Discord.
+**Does the app have to stay open?**
+For Discord Classic, no. For Discord Phoenix, yes, because its plugins run in the app. You can close the window. The app then ends when Phoenix does.
+
+**Do all Vencord plugins work on Phoenix?**
+No. Phoenix is a different program without JavaScript, so each plugin has to be written again. [What works](PHOENIX.md)
+
+**Are my own plugins uploaded anywhere?**
+No. They are built into Vencord on your computer.
 
 **What does BLOCKED mean in the test results?**
 The plugin loads without problems, but checking its feature needs a signed-in Discord account. It says nothing about whether the feature works.
 
-**Do my Vencord plugins work on Phoenix?**
-Not directly. PhoeCord has its own versions of many of them. See the [migration guide](MIGRATION_GUIDE.md).
-
 **Does it work on macOS or Linux?**
-The Vencord source does. The additions in this fork are only made for Windows.
+The app does not. The Vencord source in this repository does.
 
 **Does it collect anything?**
-This fork does not. See [Privacy](PRIVACY.md).
-
-**How do I remove it?**
-Open the installer and choose **Uninstall Vencord**. Discord goes back to its original state.
+No. See [Privacy](PRIVACY.md).

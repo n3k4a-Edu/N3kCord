@@ -39,9 +39,5 @@
       ],
       "unexpectedErrors": []
     }
-  },
-  "phoenix": {
-    "status": "NOT APPLICABLE",
-    "reason": "Targets web, Vesktop or development builds"
   }
 }

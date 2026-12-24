@@ -1,12 +1,12 @@
 # Changelog
 
-## Unreleased
+## 1.15.22-n3k.1
 
-- Fork of Vencord 1.15.22 at `69557744d`, with all 174 official plugins
-- `src/forkplugins` for this fork's own plugins, starting with ForkInfo
-- Scripts and workflows that merge official Vencord changes and, separately, follow PhoeCord releases
-- Isolated Discord Classic test clients and a per-plugin test campaign
-- Phoenix launch, window capture and control discovery with a separate profile
-- Vencord Manager: install and uninstall for Discord Classic, plugin switches, tests, backups, versions and rollback, logs
-- PhoeCord download with checksum verification, launch and settings import
-- Installer forked from Vencord Installer, with the same window
+The first release, on Vencord 1.15.22 at `69557744d`.
+
+- All 174 official Vencord plugins
+- N3kCord Manager for Windows: install and uninstall, plugin switches, backups, versions and rollback
+- Install custom plugins: builds Vencord with your own userplugins on your computer
+- Two separate update tracks: Vencord from its official repository, N3kCord from its own releases
+- Discord Phoenix preview: an engine of its own with 27 plugins, and a format for writing more
+- Load results for every official plugin in a real Discord Classic client

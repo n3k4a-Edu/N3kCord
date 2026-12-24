@@ -1,25 +1,37 @@
-# Security and privacy
+# Security
 
-- **Plugins are code.** They run with the client's full access to your account. Only official Vencord plugins are included.
-- **Terms of Service.** Client mods are against Discord's rules. Use a separate account for testing.
-- **Nothing is collected.** This fork has no server or telemetry. Individual plugins may contact outside services; read their descriptions.
+- **Plugins are code.** They run with your Discord client's full access to your account. N3kCord comes with official Vencord plugins and its own. You decide what else to add.
+- **Terms of Service.** Client mods are against Discord's rules.
+- **Report a problem** privately through [GitHub's security advisories](https://github.com/n3k4a-Edu/N3kCord/security/advisories/new).
 
 ## Updates
 
-Vencord Manager downloads builds and PhoeCord's installer over HTTPS from GitHub releases and refused unless they match the SHA-256 that GitHub publishes. This detects damaged downloads. It does not protect against a compromised GitHub account, because releases are not signed yet. Every installed build is checked again before it is activated.
+**Vencord** is downloaded as source from its official repository at one exact commit, over HTTPS, and built on your computer. You trust the Vencord team's repository, as you do when you use Vencord.
 
-The installer and Vencord's in-app updater work as they do in official Vencord, but use this fork's releases. The original installer falls back to vencord.dev when GitHub refuses a request. The fork does not, because that would install official Vencord instead. Both check the size of a download, not a checksum. Until this fork has a repository, the in-app updater is turned off.
+**N3kCord** is downloaded from this repository's releases and refused unless it matches the SHA-256 that GitHub publishes. This detects damaged downloads. It does not protect against a compromised GitHub account, because releases are not code-signed.
+
+Every build is checked again before it is activated.
+
+## The app
+
+It listens on `127.0.0.1` only, checks the Host header, and needs a token that changes on every start. Its window has no access to Node. Backups in `%LOCALAPPDATA%\N3kCordManager\backups` are copies of your Vencord settings and can hold API keys that you gave to plugins.
+
+## Discord Phoenix
+
+To have plugins there, N3kCord reads the connection between Phoenix and Discord. That connection carries your account's token, so this is what protects it:
+
+- The engine runs on your computer. Traffic goes from it to Discord and nowhere else, and Discord's certificate is checked as usual.
+- **Windows is not changed.** No certificate is added to its store, and its proxy settings stay as they are. Only the Phoenix that N3kCord starts trusts the engine.
+- The certificate is made on your computer. The key that signed it is thrown away at once, and the other one can be read only by your Windows account.
+- The engine's port needs a password that is new each time and that only Phoenix gets, so other programs cannot use it.
+- Plugins never see sign-in requests, passwords or the messages that hold the token. The log does not contain them either.
+
+A program that already runs under your Windows account could still get at these things, as it could with Discord itself.
 
 ## Test environment
 
-The test client is a copy with a separate profile. It is started through `ecosystem/sandbox/injector.js`, which refuses to run without the harness and blocks writes that would reach your real installation: autostart, the `discord://` handler, shortcuts and Discord's updater.
+Tests use copies of Discord with a separate profile. `ecosystem/sandbox/injector.js` blocks writes that would reach your real installation: autostart, the `discord://` handler, shortcuts and Discord's updater. What it cannot block is backed up first and restored, and each run compares the registry and shortcuts before and after.
 
-Electron itself also creates a Start Menu shortcut for notifications, below the level that script can block. The campaign therefore backs up Discord shortcuts first and restores any that point into `.testenv/`. If a run is killed, the next run repairs them. Each campaign compares registry entries and shortcuts before and after, and fails if anything differs.
+A test client exposes a debugging port on `127.0.0.1` while it runs, so any program on the computer could control it. Do not sign in to it with your main account.
 
-The test client exposes a debugging port on `127.0.0.1` while it runs. Any program on the machine could control that client, which is another reason not to sign in with your main account.
-
-The manager listens on `127.0.0.1` only, checks the Host header, and requires a token that changes on every start. Backups in `%LOCALAPPDATA%\VencordManager\backups` are copies of your Vencord settings.
-
-Phoenix has no layer where such a script can run. Its copy gets a separate profile through environment variables, and the adapter removes the one folder Phoenix still creates in its default location.
-
-`.testenv/` holds the signed-in session and is ignored by Git, like `PRIVATE_NOTES/`. CI fails if either is tracked.
+`.testenv/` holds test profiles and is ignored by Git. CI fails if it is ever tracked.

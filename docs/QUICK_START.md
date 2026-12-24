@@ -1,14 +1,12 @@
 # Quick start
 
-From nothing to your first plugin in Discord Classic.
+You need Windows 10 or 11 and the Discord desktop app.
 
-1. **Install Vencord.** Open `VencordInstaller.exe`, select your Discord and choose **Install Vencord**. [Details](INSTALLATION.md)
+1. Download `N3kCordManager-Setup` from the [latest release](https://github.com/n3k4a-Edu/N3kCord/releases/latest) and open it.
+2. Quit Discord, including its icon next to the clock.
+3. In N3kCord, select **Discord Classic** and choose **Install N3kCord**.
+4. Choose **Open Discord**.
 
-   ![Installing Vencord](images/install.gif)
+Plugins are on the **Plugins** page, and in Discord under User Settings > Vencord Settings.
 
-2. **Open Discord.** Go to **User Settings**. There is a new **Vencord Settings** section.
-3. **Turn on a plugin.** Open **Plugins**, search for one and use its switch. Discord tells you if it needs a restart.
-
-That is all you need. If you prefer to choose plugins outside Discord, or want backups, use [Vencord Manager](FEATURES.md#vencord-manager).
-
-> No release has been published yet, so for now you have to [build it yourself](INSTALLATION.md#build-it-yourself).
+Have your own plugins? Choose **Install custom plugins** on the Home page before step 3. [More](CUSTOM_PLUGINS.md)

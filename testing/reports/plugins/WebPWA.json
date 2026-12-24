@@ -7,9 +7,5 @@
     "reason": "Only built for target \"browser\", so it is not part of the desktop client",
     "testedAt": "2026-12-24T05:21:13.841Z",
     "client": "Discord Classic (stable, Windows)"
-  },
-  "phoenix": {
-    "status": "NOT APPLICABLE",
-    "reason": "Targets web, Vesktop or development builds"
   }
 }

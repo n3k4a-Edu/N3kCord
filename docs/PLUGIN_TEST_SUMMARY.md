@@ -3,15 +3,15 @@
 
 Official Vencord plugins: **174**. This fork adds 1, which is not counted here. Classic client version: 1.0.9275. Vencord revision: 69557744d.
 
-| Status | Classic | Phoenix |
-|---|---:|---:|
-| PASS | 1 | 0 |
-| PARTIAL | 0 | 0 |
-| FAIL | 0 | 0 |
-| BLOCKED | 165 | 0 |
-| NOT APPLICABLE | 8 | 9 |
-| NOT TESTED | 0 | 165 |
-| **Feature verified** (PASS + PARTIAL, of eligible) | **0.6%** | **0.0%** |
+| Status in Discord Classic | Plugins |
+|---|---:|
+| PASS | 1 |
+| PARTIAL | 0 |
+| FAIL | 0 |
+| BLOCKED | 165 |
+| NOT APPLICABLE | 8 |
+| NOT TESTED | 0 |
+| **Feature verified** (PASS + PARTIAL, of eligible) | **0.6%** |
 
 ## Load check in the real Classic client
 
@@ -21,3 +21,13 @@ This is a weaker test than the statuses above. It shows that a plugin loads, not
 - Every patch matched a Discord module, with no patch warnings: 166 of 166
 
 BLOCKED means the feature could not be exercised, usually because no test account was signed in. It never means the plugin works.
+
+## Discord Phoenix
+
+| | Plugins |
+|---|---:|
+| Included in N3kCord's Phoenix engine | 27 |
+| Not yet | 138 |
+| Not needed, because they concern browsers, Vesktop or development | 9 |
+
+Included plugins pass automated tests against a simulated Discord. None has been checked in a signed-in Phoenix.

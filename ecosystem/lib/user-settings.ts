@@ -5,10 +5,11 @@
  */
 
 import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 import type { CatalogEntry } from "../catalog.ts";
+import { copyTree, removeTree } from "./files.ts";
 import { DISCORD_ROOT, HOME, VENCORD_SETTINGS_DIR } from "./paths.ts";
 
 /** The settings of the user's own Vencord install, never the test copy's. */
@@ -21,7 +22,7 @@ export function createBackup(source = USER_SETTINGS, root = BACKUPS) {
     if (!existsSync(join(source, "settings.json"))) throw new Error("No Vencord settings were found to back up");
     const name = new Date().toISOString().replace(/[:.]/g, "-");
     mkdirSync(root, { recursive: true });
-    cpSync(source, join(root, name), { recursive: true });
+    copyTree(source, join(root, name));
     return name;
 }
 
@@ -38,11 +39,11 @@ export function restoreBackup(name: string, target = USER_SETTINGS, root = BACKU
     JSON.parse(readFileSync(join(root, name, "settings.json"), "utf8"));
     const safety = createBackup(target, root);
     const staged = `${target}.restoring`, old = `${target}.replaced`;
-    rmSync(staged, { recursive: true, force: true });
-    cpSync(join(root, name), staged, { recursive: true });
+    removeTree(staged);
+    copyTree(join(root, name), staged);
     renameSync(target, old);
     renameSync(staged, target);
-    rmSync(old, { recursive: true, force: true });
+    removeTree(old);
     return safety;
 }
 
@@ -63,7 +64,7 @@ export function setPlugins(changes: Record<string, boolean>, source = USER_SETTI
     renameSync(join(source, "settings.json.new"), join(source, "settings.json"));
 }
 
-/** What the user's enabled plugins would become on Phoenix, by PhoeCord's documentation. */
+/** Which of the user's enabled plugins exist on Phoenix. */
 export function migrationReport(catalog: CatalogEntry[], source = USER_SETTINGS) {
     const file = join(source, "settings.json");
     if (!existsSync(file)) return null;

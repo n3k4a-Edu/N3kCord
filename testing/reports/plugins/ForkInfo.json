@@ -4,7 +4,7 @@
   "pluginRevision": "uncommitted",
   "classic": {
     "status": "PARTIAL",
-    "reason": "Info row \"Vencord 1.15.22-fork.1 (fork: n3k4a-Edu/Vencord)\". Page text: Vencord 1.15.22-fork.1\n\nThis is a fork of Vencord, not the official build. It contains Vencord 1.15.22 at commit 69557744, with its original plugins and feature",
+    "reason": "Info row \"Vencord 1.15.22-n3k.1 (fork: n3k4a-Edu/N3kCord)\". Page text: Vencord 1.15.22-n3k.1\n\nThis is a fork of Vencord, not the official build. It contains Vencord 1.15.22 at commit 69557744, with its original plugins and feature",
     "testedAt": "2026-12-24T07:12:45.774Z",
     "client": "Discord Classic (stable, Windows)",
     "clientVersion": "1.0.9275",
@@ -18,7 +18,7 @@
     "feature": {
       "result": "partial",
       "expected": "The build information names this fork and Vencord, and the settings page is registered and renders",
-      "actual": "Info row \"Vencord 1.15.22-fork.1 (fork: n3k4a-Edu/Vencord)\". Page text: Vencord 1.15.22-fork.1\n\nThis is a fork of Vencord, not the official build. It contains Vencord 1.15.22 at commit 69557744, with its original plugins and feature"
+      "actual": "Info row \"Vencord 1.15.22-n3k.1 (fork: n3k4a-Edu/N3kCord)\". Page text: Vencord 1.15.22-n3k.1\n\nThis is a fork of Vencord, not the official build. It contains Vencord 1.15.22 at commit 69557744, with its original plugins and feature"
     },
     "load": {
       "discovered": true,
@@ -42,9 +42,5 @@
       ],
       "unexpectedErrors": []
     }
-  },
-  "phoenix": {
-    "status": "NOT TESTED",
-    "reason": "Never run in Phoenix by this project. PhoeCord classification: Not Applicable"
   }
 }
