@@ -1,4 +1,4 @@
-**N3kCord is still in development, and this is not a final version. Do not use it with your real Discord account until it is known how Discord reacts to it.**
+Your own plugins on Vencord, in the normal Discord app, work today. **Discord Phoenix is the experimental part:** do not use your real account there until it is known how Discord reacts to it.
 
 N3kCord is an independent project, built on [Vencord](https://github.com/Vencord/Vencord): a Windows app, and an engine of its own for Discord Phoenix. This version is on Vencord 1.15.23.
 

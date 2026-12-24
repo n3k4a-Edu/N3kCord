@@ -17,7 +17,7 @@ An independent project, built on [Vencord](https://github.com/Vencord/Vencord). 
 </div>
 
 > [!WARNING]
-> N3kCord is still in development, and this is not a final version. Do not use it with your real Discord account until it is known how Discord reacts to it.
+> Your own plugins on Vencord, in the normal Discord app, work today. **Discord Phoenix is the experimental part:** do not use your real account there until it is known how Discord reacts to it.
 
 ## What N3kCord is
 
