@@ -48,7 +48,7 @@
       "Fiery"
     ],
     "source": "src/plugins/alwaysAnimate",
-    "revision": "d6617afe2e",
+    "revision": "1c928b0f06",
     "dependencies": [],
     "target": "all",
     "required": false,
@@ -124,14 +124,15 @@
   {
     "id": "AutoDNDWhilePlaying",
     "origin": "vencord",
-    "description": "Automatically updates your online status (online, idle, dnd) when launching games",
+    "description": "Automatically updates your online status when launching games",
     "authors": [
-      "thororen"
+      "thororen",
+      "Guliveer"
     ],
-    "source": "src/plugins/autoDndWhilePlaying.discordDesktop",
-    "revision": "5d4d2447ff",
+    "source": "src/plugins/autoDndWhilePlaying.desktop",
+    "revision": "39263b01c7",
     "dependencies": [],
-    "target": "discordDesktop",
+    "target": "desktop",
     "required": false,
     "enabledByDefault": false,
     "hasPatches": false,
@@ -151,7 +152,7 @@
       "Nuckyz"
     ],
     "source": "src/plugins/betterFolders",
-    "revision": "da184b5d36",
+    "revision": "1c928b0f06",
     "dependencies": [],
     "target": "all",
     "required": false,
@@ -236,7 +237,7 @@
       "AutumnVN"
     ],
     "source": "src/plugins/betterRoleDot",
-    "revision": "dbca8ef263",
+    "revision": "426ab9842e",
     "dependencies": [],
     "target": "all",
     "required": false,
@@ -372,6 +373,26 @@
     }
   },
   {
+    "id": "BlockPhoenix",
+    "origin": "vencord",
+    "description": "Stop Discord from switching to Phoenix, which isn't supported by Vencord",
+    "authors": [
+      "V"
+    ],
+    "source": "src/plugins/_core/blockPhoenix.discordDesktop.tsx",
+    "revision": "aaf5302239",
+    "dependencies": [],
+    "target": "discordDesktop",
+    "required": true,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Not yet"
+    }
+  },
+  {
     "id": "BlurNSFW",
     "origin": "vencord",
     "description": "Blur attachments in NSFW channels until hovered",
@@ -399,7 +420,7 @@
       "V"
     ],
     "source": "src/plugins/callTimer",
-    "revision": "fe6a746c8d",
+    "revision": "1c928b0f06",
     "dependencies": [],
     "target": "all",
     "required": false,
@@ -441,7 +462,7 @@
       "thororen"
     ],
     "source": "src/plugins/clearURLs",
-    "revision": "610c3719c8",
+    "revision": "004e6949a8",
     "dependencies": [],
     "target": "all",
     "required": false,
@@ -730,7 +751,7 @@
       "Fiery"
     ],
     "source": "src/plugins/decor",
-    "revision": "9c69cefed1",
+    "revision": "1c928b0f06",
     "dependencies": [],
     "target": "all",
     "required": false,
@@ -897,7 +918,7 @@
       "sadan"
     ],
     "source": "src/plugins/expressionManager",
-    "revision": "a3c966c2c1",
+    "revision": "1c928b0f06",
     "dependencies": [],
     "target": "all",
     "required": false,
@@ -944,7 +965,7 @@
       "sadan"
     ],
     "source": "src/plugins/fakeNitro",
-    "revision": "e8292f0d61",
+    "revision": "1c928b0f06",
     "dependencies": [
       "MessageEventsAPI"
     ],
@@ -967,7 +988,7 @@
       "Remty"
     ],
     "source": "src/plugins/fakeProfileThemes",
-    "revision": "d023c1eed7",
+    "revision": "1c928b0f06",
     "dependencies": [],
     "target": "all",
     "required": false,
@@ -1216,7 +1237,7 @@
       "V"
     ],
     "source": "src/plugins/gifProviderSwitcher",
-    "revision": "ce074c95b6",
+    "revision": "fe724f735d",
     "dependencies": [],
     "target": "all",
     "required": false,
@@ -1364,7 +1385,7 @@
       "Syncxv"
     ],
     "source": "src/plugins/imageZoom",
-    "revision": "c0d125e75f",
+    "revision": "1c928b0f06",
     "dependencies": [],
     "target": "all",
     "required": false,
@@ -1384,7 +1405,7 @@
       "Dolfies"
     ],
     "source": "src/plugins/implicitRelationships",
-    "revision": "d3edab7ba8",
+    "revision": "1c928b0f06",
     "dependencies": [],
     "target": "all",
     "required": false,
@@ -1405,7 +1426,7 @@
       "jamesbt365"
     ],
     "source": "src/plugins/ircColors",
-    "revision": "4dc10c5c9f",
+    "revision": "1c928b0f06",
     "dependencies": [],
     "target": "all",
     "required": false,
@@ -1425,7 +1446,7 @@
       "Kaerion"
     ],
     "source": "src/plugins/jumpToTop",
-    "revision": "149207d579",
+    "revision": "1c928b0f06",
     "dependencies": [],
     "target": "all",
     "required": false,
@@ -1689,7 +1710,7 @@
       "amia"
     ],
     "source": "src/plugins/mutualGroupDMs",
-    "revision": "64b9c04c59",
+    "revision": "1c928b0f06",
     "dependencies": [],
     "target": "all",
     "required": false,
@@ -1735,7 +1756,7 @@
       "jamesbt365"
     ],
     "source": "src/plugins/noBlockedMessages",
-    "revision": "d6617afe2e",
+    "revision": "1c928b0f06",
     "dependencies": [],
     "target": "all",
     "required": false,
@@ -2002,7 +2023,7 @@
       "Cramber"
     ],
     "source": "src/plugins/_core/noTrack.ts",
-    "revision": "d07030c096",
+    "revision": "8d856c7009",
     "dependencies": [],
     "target": "all",
     "required": true,
@@ -2104,7 +2125,7 @@
       "Chloe"
     ],
     "source": "src/plugins/openInApp",
-    "revision": "cc5b5a6152",
+    "revision": "1c928b0f06",
     "dependencies": [],
     "target": "all",
     "required": false,
@@ -2742,7 +2763,7 @@
       "rini"
     ],
     "source": "src/plugins/showHiddenChannels",
-    "revision": "b6d8b94ad7",
+    "revision": "1c928b0f06",
     "dependencies": [],
     "target": "all",
     "required": false,
@@ -2868,7 +2889,7 @@
       "Megumin"
     ],
     "source": "src/plugins/sortFriendRequests",
-    "revision": "2bf2440c93",
+    "revision": "1c928b0f06",
     "dependencies": [],
     "target": "all",
     "required": false,
@@ -3014,7 +3035,7 @@
       "ant0n"
     ],
     "source": "src/plugins/superReactionTweaks",
-    "revision": "b19a7826b6",
+    "revision": "1c928b0f06",
     "dependencies": [],
     "target": "all",
     "required": false,
@@ -3122,7 +3143,7 @@
       "Sqaaakoi"
     ],
     "source": "src/plugins/typingIndicator",
-    "revision": "bd17459cfe",
+    "revision": "a68db04862",
     "dependencies": [],
     "target": "all",
     "required": false,
@@ -3248,7 +3269,7 @@
       "LordElias"
     ],
     "source": "src/plugins/userVoiceShow",
-    "revision": "9c3855ab06",
+    "revision": "1c928b0f06",
     "dependencies": [
       "MemberListDecoratorsAPI",
       "MessageDecorationsAPI"
@@ -3315,7 +3336,7 @@
       "Dolfies"
     ],
     "source": "src/plugins/validUser",
-    "revision": "5ef41e5ad6",
+    "revision": "1c928b0f06",
     "dependencies": [],
     "target": "all",
     "required": false,
@@ -3465,7 +3486,7 @@
       "puv"
     ],
     "source": "src/plugins/voiceDownload",
-    "revision": "610c3719c8",
+    "revision": "1c928b0f06",
     "dependencies": [],
     "target": "all",
     "required": false,
@@ -3528,7 +3549,7 @@
       "V"
     ],
     "source": "src/plugins/webContextMenus.web",
-    "revision": "610c3719c8",
+    "revision": "b89bc671d3",
     "dependencies": [],
     "target": "web",
     "required": false,

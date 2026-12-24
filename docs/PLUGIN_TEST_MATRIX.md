@@ -11,7 +11,7 @@
 | [AlwaysExpandRoles](../src/plugins/alwaysExpandRoles) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
 | [AlwaysTrust](../src/plugins/alwaysTrust) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
 | [AnonymiseFileNames](../src/plugins/anonymiseFileNames) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
-| [AutoDNDWhilePlaying](../src/plugins/autoDndWhilePlaying.discordDesktop) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
+| [AutoDNDWhilePlaying](../src/plugins/autoDndWhilePlaying.desktop) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [BetterFolders](../src/plugins/betterFolders) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
 | [BetterGifAltText](../src/plugins/betterGifAltText) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [BetterGifPicker](../src/plugins/betterGifPicker) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
@@ -23,6 +23,7 @@
 | [BetterUploadButton](../src/plugins/betterUploadButton) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
 | [BetterYouTubeEmbeds](../src/plugins/betterYoutubeEmbeds.desktop) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
 | [BiggerStreamPreview](../src/plugins/biggerStreamPreview) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
+| [BlockPhoenix](../src/plugins/_core/blockPhoenix.discordDesktop.tsx) | NOT TESTED | – | No test has been run | Not yet |
 | [BlurNSFW](../src/plugins/blurNsfw) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [CallTimer](../src/plugins/callTimer) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
 | [CharacterCounter](../src/plugins/characterCounter) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
