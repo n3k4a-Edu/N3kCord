@@ -1,0 +1,49 @@
+{
+  "plugin": "Decor",
+  "source": "src/plugins/decor",
+  "pluginRevision": "9c69cefe",
+  "classic": {
+    "status": "BLOCKED",
+    "reason": "Patches cleanly, but logs errors without a signed-in user, so it needs a signed-in test account",
+    "testedAt": "2026-12-24T05:29:44.018Z",
+    "client": "Discord Classic (stable, Windows)",
+    "clientVersion": "1.0.9275",
+    "vencordRevision": "69557744dcd57933f60172bb725d8967eb2b1b9f",
+    "expected": "Discovered, enables, every patch lands in the live client, starts, stops, restarts, state persists; then the plugin's own feature is observed",
+    "attempts": 1,
+    "seconds": 9.7,
+    "discordBuild": "99135869e21828fca888b077da0bf5f3cf790bb2",
+    "loggedIn": false,
+    "feature": null,
+    "load": {
+      "discovered": true,
+      "enabled": true,
+      "startedBy": "harness",
+      "persisted": true,
+      "lifecycle": {
+        "stopped": true,
+        "restarted": true
+      },
+      "patches": 10,
+      "unmatchedPatches": [],
+      "patchWarnings": [],
+      "allChunksSearched": false,
+      "modulesLoaded": 18801,
+      "visibleSettings": [
+        "changeDecoration"
+      ],
+      "otherActivePlugins": [
+        "FixDiscordCss",
+        "NoTrack",
+        "ConsoleShortcuts"
+      ],
+      "unexpectedErrors": [
+        "TypeError: Cannot read properties of undefined (reading 'id')\n    at Object.start (file:///VencordRenderer:166:33238)\n    at Object.<anonymous> (file:///VencordRenderer:85:638)\n    at Object.<anonymous> (file:///VencordRenderer:5:13198)\n    at <anonymous>:1:17"
+      ]
+    }
+  },
+  "phoenix": {
+    "status": "NOT TESTED",
+    "reason": "Never run in Phoenix by this project. PhoeCord classification: Ported"
+  }
+}

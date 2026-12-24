@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Vencord Manager</title>
+        <link rel="stylesheet" href="/style.css" />
+    </head>
+    <body>
+        <header>
+            <strong>Vencord Manager</strong>
+            <nav aria-label="Sections">
+                <a href="#home">Home</a><a href="#plugins">Plugins</a><a href="#phoenix">Phoenix</a
+                ><a href="#updates">Updates</a><a href="#backups">Backups</a><a href="#logs">Logs</a
+                ><a href="#about">About</a>
+            </nav>
+        </header>
+        <p id="message" role="status" aria-live="polite"></p>
+        <main>
+            <section data-page="home">
+                <div class="cards">
+                    <article>
+                        <h1>Discord Classic</h1>
+                        <dl id="classic"></dl>
+                        <div class="toolbar">
+                            <button id="install" class="primary">Install</button>
+                            <button id="open-classic">Open Discord</button>
+                            <button id="uninstall">Uninstall</button>
+                        </div>
+                    </article>
+                    <article>
+                        <h1>Discord Phoenix</h1>
+                        <dl id="phoenix-status"></dl>
+                        <div class="toolbar">
+                            <button id="open-phoenix" class="primary">Open Phoenix</button>
+                            <button id="get-phoecord">Get PhoeCord</button>
+                        </div>
+                    </article>
+                </div>
+                <h2>Official Vencord plugins, tested on Classic</h2>
+                <div id="home-counts" class="counts"></div>
+            </section>
+            <section data-page="plugins" hidden>
+                <div id="counts" class="counts"></div>
+                <div class="toolbar">
+                    <label>Search <input id="search" type="search" /></label>
+                    <label
+                        >Show
+                        <select id="enabled">
+                            <option value="">All</option>
+                            <option value="on">Turned on</option>
+                            <option value="off">Turned off</option>
+                        </select></label
+                    >
+                    <label
+                        >Results for
+                        <select id="client">
+                            <option value="classic">Classic</option>
+                            <option value="phoenix">Phoenix</option>
+                        </select></label
+                    >
+                    <label
+                        >Status
+                        <select id="status">
+                            <option value="">All</option>
+                        </select></label
+                    >
+                    <span class="spacer"></span>
+                    <button id="test-selected" disabled>Test selected</button>
+                    <button id="test-failed">Retry failed</button>
+                    <button id="test-all">Test all</button>
+                    <button id="export">Export results</button>
+                </div>
+                <details id="run" hidden>
+                    <summary></summary>
+                    <pre tabindex="0"></pre>
+                </details>
+                <div class="split">
+                    <div class="table-wrap" tabindex="0" aria-label="Plugins">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">
+                                        <input
+                                            id="select-all"
+                                            type="checkbox"
+                                            aria-label="Select all shown for testing"
+                                        />
+                                    </th>
+                                    <th scope="col">Plugin</th>
+                                    <th scope="col">On</th>
+                                    <th scope="col">Test status</th>
+                                    <th scope="col">Phoenix port</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                    <aside id="detail" aria-live="polite">
+                        <p>Select a plugin to see what it does and how it was tested.</p>
+                    </aside>
+                </div>
+            </section>
+            <section data-page="phoenix" hidden>
+                <h1>Move to Phoenix</h1>
+                <p>
+                    Vencord cannot run on Phoenix. PhoeCord is a separate project that rebuilt many
+                    Vencord plugins for it. This list shows what your plugins become there,
+                    according to PhoeCord's documentation. This fork has not tested them on Phoenix.
+                </p>
+                <button id="import" class="primary">Copy my plugins to PhoeCord</button>
+                <pre id="import-output" hidden></pre>
+                <div id="migration"></div>
+            </section>
+            <section data-page="updates" hidden>
+                <h1>Installed versions</h1>
+                <p>
+                    Discord loads the active version the next time it starts. Choose an older one to
+                    go back.
+                </p>
+                <ul id="versions" class="rows"></ul>
+                <h1>Check for updates</h1>
+                <button id="check" class="primary">Check now</button>
+                <h2>Classic: official Vencord</h2>
+                <div id="updates"><p>Vencord's official changes are merged into this fork.</p></div>
+                <h2>Phoenix: PhoeCord</h2>
+                <div id="phoenix-updates"><p>PhoeCord is updated separately from Vencord.</p></div>
+            </section>
+            <section data-page="backups" hidden>
+                <h1>Backups</h1>
+                <p>
+                    Copies of your Vencord settings and QuickCSS. One is made before every change to
+                    your plugins and before every restore.
+                </p>
+                <button id="backup" class="primary">Back up now</button>
+                <ul id="backups" class="rows"></ul>
+            </section>
+            <section data-page="logs" hidden>
+                <h1>Logs</h1>
+                <pre id="log" class="tall" tabindex="0"></pre>
+            </section>
+            <section data-page="about" hidden>
+                <h1>About this Vencord fork <span id="version"></span></h1>
+                <p>
+                    This is a fork of Vencord by Vendicated and contributors. On Discord Classic it
+                    is Vencord itself, with its code, plugins and official updates, plus this fork's
+                    additions.
+                </p>
+                <p>Vencord source: <code id="revision"></code></p>
+                <p>
+                    On Discord Phoenix, where Vencord cannot run, it uses PhoeCord by Cheterin
+                    Group, which is updated separately.
+                </p>
+                <p>
+                    Licensed GPL-3.0-or-later. Not affiliated with or endorsed by Vencord, PhoeCord
+                    or Discord. Client mods are against Discord's Terms of Service, and Discord may
+                    act against accounts that use them.
+                </p>
+            </section>
+        </main>
+        <script src="/app.js" type="module"></script>
+    </body>
+</html>

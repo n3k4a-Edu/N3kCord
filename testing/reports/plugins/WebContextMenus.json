@@ -1,0 +1,15 @@
+{
+  "plugin": "WebContextMenus",
+  "source": "src/plugins/webContextMenus.web",
+  "pluginRevision": "610c3719",
+  "classic": {
+    "status": "NOT APPLICABLE",
+    "reason": "Only built for target \"web\", so it is not part of the desktop client",
+    "testedAt": "2026-12-24T05:21:13.841Z",
+    "client": "Discord Classic (stable, Windows)"
+  },
+  "phoenix": {
+    "status": "NOT APPLICABLE",
+    "reason": "Targets web, Vesktop or development builds"
+  }
+}

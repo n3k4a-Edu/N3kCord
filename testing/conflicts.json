@@ -1,0 +1,9 @@
+{
+  "testedAt": "2026-12-24T07:13:15.066Z",
+  "clientVersion": "1.0.9275",
+  "enabledTogether": 166,
+  "reachedLogin": true,
+  "unmatchedPatches": [],
+  "patchWarnings": [],
+  "scope": "Signed-out client: covers loading and patching, not behaviour while chatting"
+}

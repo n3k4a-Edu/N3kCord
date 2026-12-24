@@ -25,3 +25,14 @@ ExtensionCache/
 /settings
 
 .env
+
+# distribution: local-only state, never published
+/PRIVATE_NOTES/
+/.testenv/
+/backups/
+# may show account data
+/testing/reports/plugins/screenshots/
+/release/
+/ecosystem/desktop/app/
+# separate repository: fork of Vencord/Installer
+/installer/

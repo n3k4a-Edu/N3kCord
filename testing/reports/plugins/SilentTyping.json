@@ -1,0 +1,50 @@
+{
+  "plugin": "SilentTyping",
+  "source": "src/plugins/silentTyping",
+  "pluginRevision": "eb5e82b3",
+  "classic": {
+    "status": "BLOCKED",
+    "reason": "Loads and patches cleanly, but its feature needs a signed-in test account",
+    "testedAt": "2026-12-24T05:27:38.682Z",
+    "client": "Discord Classic (stable, Windows)",
+    "clientVersion": "1.0.9275",
+    "vencordRevision": "69557744dcd57933f60172bb725d8967eb2b1b9f",
+    "expected": "Discovered, enables, every patch lands in the live client, starts, stops, restarts, state persists; then the plugin's own feature is observed",
+    "attempts": 1,
+    "seconds": 12.4,
+    "discordBuild": "99135869e21828fca888b077da0bf5f3cf790bb2",
+    "loggedIn": false,
+    "feature": null,
+    "load": {
+      "discovered": true,
+      "enabled": true,
+      "startedBy": "harness",
+      "persisted": true,
+      "lifecycle": {
+        "stopped": true,
+        "restarted": true
+      },
+      "patches": 1,
+      "unmatchedPatches": [],
+      "patchWarnings": [],
+      "allChunksSearched": false,
+      "modulesLoaded": 19192,
+      "visibleSettings": [
+        "showIcon",
+        "contextMenu",
+        "isEnabled",
+        "showTypingIn"
+      ],
+      "otherActivePlugins": [
+        "FixDiscordCss",
+        "NoTrack",
+        "ConsoleShortcuts"
+      ],
+      "unexpectedErrors": []
+    }
+  },
+  "phoenix": {
+    "status": "NOT TESTED",
+    "reason": "Never run in Phoenix by this project. PhoeCord classification: Ported"
+  }
+}

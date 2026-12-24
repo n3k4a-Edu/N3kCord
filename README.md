@@ -1,3 +1,6 @@
+> [!NOTE]
+> **This is a fork of [Vencord](https://github.com/Vencord/Vencord)**, by [n3k4a-Edu](https://github.com/n3k4a-Edu), with extra tools and testing on top of the official code. It is not the official project, so please report problems [here](https://github.com/n3k4a-Edu/Vencord/issues) and not to the Vencord team. [What this fork adds](docs/FORK.md)
+
 # Vencord
 
 ![](https://img.shields.io/github/package-json/v/Vendicated/Vencord?style=for-the-badge&logo=github&logoColor=d3869b&label=&color=1d2021&labelColor=282828)

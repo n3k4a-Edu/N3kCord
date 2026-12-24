@@ -1,0 +1,108 @@
+/*
+ * Vencord, a Discord client mod
+ * Copyright (c) 2026 Vendicated and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+// Generates testing/catalog.json from the official plugin sources. Usage: node ecosystem/catalog.ts [--check]
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+
+import { CATALOG_FILE, REPO } from "./lib/paths.ts";
+
+export interface CatalogEntry {
+    id: string;
+    description: string;
+    authors: string[];
+    /** "vencord" for official plugins, "fork" for the ones this fork adds in src/forkplugins. */
+    origin: "vencord" | "fork";
+    source: string;
+    revision: string;
+    dependencies: string[];
+    target: string;
+    required: boolean;
+    enabledByDefault: boolean;
+    hasPatches: boolean;
+    hasCommands: boolean;
+    hasNativeCode: boolean;
+    phoenix: { classification: string; evidence: string; };
+}
+
+const git = (...args: string[]) => execFileSync("git", args, { cwd: REPO, encoding: "utf8" }).trim();
+
+// PhoeCord's own documentation, reduced to status words by sync-phoecord.ts. These are their claims, not our test results.
+const phoecord: { release: string; plugins: Record<string, { status: string; }>; } =
+    JSON.parse(readFileSync(join(REPO, "ecosystem/data/phoecord-status.json"), "utf8"));
+
+function phoenixClass(id: string, target: string) {
+    const row = phoecord.plugins[id];
+    if (!row) return "Unsupported";
+    if (["web", "vesktop", "browser", "dev"].includes(target) || row.status === "n/a") return "Not Applicable";
+    return ({ done: "Ported", partial: "Partial", replaced: "Native", removed: "Unsupported", archived: "Unsupported" } as Record<string, string>)[row.status] ?? "Planned";
+}
+
+export function generateCatalog(): CatalogEntry[] {
+    const out = execFileSync(process.execPath, [join(REPO, "node_modules/tsx/dist/cli.mjs"), "scripts/generatePluginList.ts"],
+        { cwd: REPO, encoding: "utf8", maxBuffer: 1 << 26 });
+    const plugins: any[] = JSON.parse(out.slice(out.indexOf("[")));
+
+    const official: CatalogEntry[] = plugins.map(p => {
+        const source = `src/plugins/${p.filePath}`;
+        const target = p.target ?? "all";
+        return {
+            id: p.name,
+            origin: "vencord" as const,
+            description: p.description,
+            authors: p.authors.map((a: any) => a.name),
+            source,
+            revision: git("log", "-1", "--format=%h", "--", source),
+            dependencies: p.dependencies ?? [],
+            target,
+            required: p.required,
+            enabledByDefault: p.enabledByDefault,
+            hasPatches: p.hasPatches,
+            hasCommands: p.hasCommands,
+            hasNativeCode: ["native.ts", "native"].some(f => existsSync(join(REPO, source, f))),
+            phoenix: {
+                classification: phoenixClass(p.name, target),
+                evidence: phoecord.plugins[p.name] ? `PhoeCord ${phoecord.release} documentation` : "No PhoeCord entry"
+            }
+        };
+    });
+    return [...official, ...forkPlugins()].sort((a, b) => a.id.localeCompare(b.id, "en"));
+}
+
+function forkPlugins(): CatalogEntry[] {
+    const root = join(REPO, "src/forkplugins");
+    return readdirSync(root, { withFileTypes: true }).filter(d => d.isDirectory()).map(({ name }) => {
+        const code = readFileSync(join(root, name, "index.tsx"), "utf8"), source = `src/forkplugins/${name}`;
+        const text = (key: string) => {
+            const value = new RegExp(`^ {4}${key}: "(.*)",$`, "m").exec(code)?.[1];
+            if (!value) throw new Error(`${source} needs a literal ${key}`);
+            return value;
+        };
+        return {
+            id: text("name"), description: text("description"), authors: ["n3k4a-Edu"], origin: "fork", source,
+            revision: git("log", "-1", "--format=%h", "--", source) || "uncommitted", dependencies: [], target: "all",
+            required: /^ {4}required: true/m.test(code), enabledByDefault: /^ {4}enabledByDefault: true/m.test(code),
+            hasPatches: /^ {4}patches: \[/m.test(code), hasCommands: /^ {4}commands: \[/m.test(code), hasNativeCode: existsSync(join(root, name, "native.ts")),
+            phoenix: { classification: "Not Applicable", evidence: "Only concerns the Vencord build" }
+        };
+    });
+}
+
+if (import.meta.main) {
+    const text = JSON.stringify(generateCatalog(), null, 2) + "\n";
+    if (process.argv.includes("--check")) {
+        if (!existsSync(CATALOG_FILE) || readFileSync(CATALOG_FILE, "utf8").replace(/\r\n/g, "\n") !== text) {
+            console.error("testing/catalog.json is out of date. Run: node ecosystem/catalog.ts");
+            process.exit(1);
+        }
+        console.log("Catalog is current");
+    } else {
+        mkdirSync(dirname(CATALOG_FILE), { recursive: true });
+        writeFileSync(CATALOG_FILE, text);
+        console.log(`${JSON.parse(text).length} plugins written`);
+    }
+}

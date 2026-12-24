@@ -1,0 +1,37 @@
+name: Distribution checks
+on:
+    push:
+    pull_request:
+permissions:
+    contents: read
+
+# No job here runs a Discord client. Real client results come only from ecosystem/campaign.ts on a Windows machine.
+jobs:
+    checks:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  fetch-depth: 0
+            - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+            - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+              with:
+                  node-version: 24
+                  cache: "pnpm"
+            - run: pnpm install --frozen-lockfile
+            - name: Type-check distribution tooling
+              run: pnpm exec tsc -p ecosystem
+            - name: Unit tests
+              run: node --test ecosystem/*.test.ts
+            - name: Plugin catalog matches the sources
+              run: |
+                  git remote add upstream https://github.com/Vencord/Vencord
+                  git fetch --no-tags upstream main
+                  node ecosystem/catalog.ts --check
+            - name: Published reports match the recorded results
+              run: node ecosystem/report.ts --check
+            - name: No private files are tracked
+              run: |
+                  if git ls-files | grep -E '^(PRIVATE_NOTES|\.testenv)/|(^|/)\.env$'; then
+                      echo "Private files are tracked"; exit 1
+                  fi

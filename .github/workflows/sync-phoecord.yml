@@ -1,0 +1,41 @@
+name: Phoenix track - follow PhoeCord
+on:
+    schedule:
+        - cron: "43 5 * * *"
+    workflow_dispatch:
+permissions:
+    contents: write
+    pull-requests: write
+
+# Separate from the Classic track: a PhoeCord release never waits for a Vencord merge, or the other way round.
+jobs:
+    sync:
+        if: github.repository != 'Vencord/Vencord'
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  fetch-depth: 0
+            - uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+            - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+              with:
+                  node-version: 24
+            - run: pnpm install --frozen-lockfile
+            - name: Record the latest PhoeCord release
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  BASE: ${{ github.ref_name }}
+              run: |
+                  node ecosystem/sync-phoecord.ts | tee sync.log
+                  node ecosystem/catalog.ts
+                  node ecosystem/report.ts
+                  git add ecosystem/data testing docs
+                  if git diff --cached --quiet; then exit 0; fi
+                  branch="update/phoecord-$(node -p "require('./ecosystem/data/phoecord-status.json').release")"
+                  if git ls-remote --exit-code origin "refs/heads/$branch"; then echo "Already proposed"; exit 0; fi
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  git switch -c "$branch"
+                  git commit -m "Update PhoeCord plugin status"
+                  git push origin "$branch"
+                  gh pr create --base "$BASE" --head "$branch" --title "Update PhoeCord plugin status" --body-file sync.log

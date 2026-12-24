@@ -1,0 +1,34 @@
+/*
+ * Vencord, a Discord client mod
+ * Copyright (c) 2026 Vendicated and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+import { createHash } from "node:crypto";
+
+export interface Release { tag: string; notes: string; name: string; url: string; size: number; digest: string; }
+
+const HEADERS = { accept: "application/vnd.github+json", "user-agent": "VencordManager" };
+
+export async function getJson(url: string) {
+    const res = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(15_000) });
+    if (!res.ok) throw new Error(res.status === 403 ? "GitHub's request limit was reached. Try again later." : `GitHub answered with ${res.status}`);
+    return res.json() as Promise<any>;
+}
+
+export async function latestRelease(repo: string, asset: RegExp, api = "https://api.github.com"): Promise<Release> {
+    const release = await getJson(`${api}/repos/${repo}/releases/latest`);
+    const file = release.assets.find((a: any) => asset.test(a.name));
+    if (!file) throw new Error(`${release.tag_name} has no matching file`);
+    if (!/^sha256:[0-9a-f]{64}$/.test(file.digest ?? "")) throw new Error(`${file.name} has no published checksum`);
+    return { tag: release.tag_name, notes: release.body ?? "", name: file.name, url: file.browser_download_url, size: file.size, digest: file.digest.slice(7) };
+}
+
+/** Downloads a release file and refuses it unless size and SHA-256 match what GitHub published. */
+export async function download({ url, name, size, digest }: Release): Promise<Buffer> {
+    const res = await fetch(url, { headers: { "user-agent": "VencordManager" }, signal: AbortSignal.timeout(300_000) });
+    if (!res.ok) throw new Error(`Downloading ${name} failed with ${res.status}`);
+    const data = Buffer.from(await res.arrayBuffer());
+    if (data.length !== size || createHash("sha256").update(data).digest("hex") !== digest) throw new Error(`${name} does not match its published checksum and was discarded`);
+    return data;
+}

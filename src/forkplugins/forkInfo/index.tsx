@@ -1,0 +1,66 @@
+/*
+ * Vencord, a Discord client mod
+ * Copyright (c) 2026 Vendicated and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+import { Heading } from "@components/Heading";
+import { MainSettingsIcon } from "@components/Icons";
+import { Link } from "@components/Link";
+import { Margins } from "@components/margins";
+import { Paragraph } from "@components/Paragraph";
+import { SettingsTab, wrapTab } from "@components/settings/tabs/BaseTab";
+import SettingsPlugin from "@plugins/_core/settings";
+import { removeFromArray } from "@utils/misc";
+import definePlugin, { StartAt } from "@utils/types";
+
+import gitHash from "~git-hash";
+
+import product from "../../../ecosystem/product.json";
+
+const KEY = "vencord_fork_about";
+const FORK_VERSION = `Vencord ${VERSION}-fork.${product.revision}`;
+const FORK_URL = `https://github.com/${product.releaseRepo}`;
+
+function AboutTab() {
+    return (
+        <SettingsTab>
+            <Heading>{FORK_VERSION}</Heading>
+            <Paragraph className={Margins.bottom16}>
+                This is <Link href={FORK_URL}>a fork of Vencord</Link>, not the official build. It contains <Link href="https://github.com/Vencord/Vencord">Vencord</Link> {VERSION} at commit {gitHash}, with its original plugins and features, plus this fork's additions.
+            </Paragraph>
+            <Paragraph className={Margins.bottom16}>
+                Vencord is made by Vendicated and contributors. Please do not ask them for support with this fork.
+            </Paragraph>
+            <Paragraph>Updates contain Vencord's official changes, merged into this fork.</Paragraph>
+        </SettingsTab>
+    );
+}
+
+export default definePlugin({
+    name: "ForkInfo",
+    description: "Shows which Vencord version this fork is based on",
+    authors: [{ name: "n3k4a-Edu", id: 0n }],
+    required: true,
+    startAt: StartAt.Init,
+
+    originalGetInfoRows: null as (typeof SettingsPlugin.getInfoRows) | null,
+
+    start() {
+        SettingsPlugin.customEntries.push({
+            key: KEY,
+            title: "About this fork",
+            panelTitle: "About this Vencord fork",
+            Component: wrapTab(AboutTab, "About this fork"),
+            Icon: MainSettingsIcon
+        });
+
+        const original = this.originalGetInfoRows = SettingsPlugin.getInfoRows;
+        SettingsPlugin.getInfoRows = () => [`${FORK_VERSION} (fork: ${product.releaseRepo})`, ...original.call(SettingsPlugin)];
+    },
+
+    stop() {
+        removeFromArray(SettingsPlugin.customEntries, e => e.key === KEY);
+        if (this.originalGetInfoRows) SettingsPlugin.getInfoRows = this.originalGetInfoRows;
+    }
+});

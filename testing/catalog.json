@@ -1,0 +1,3864 @@
+[
+  {
+    "id": "AccountPanelServerProfile",
+    "origin": "vencord",
+    "description": "Right click your account panel in the bottom left to view your profile in the current server",
+    "authors": [
+      "Nuckyz",
+      "Relitrix"
+    ],
+    "source": "src/plugins/accountPanelServerProfile",
+    "revision": "0dd5b29c",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "AddAttachments",
+    "origin": "vencord",
+    "description": "Allows you to add new attachments while editing messages",
+    "authors": [
+      "Lumap"
+    ],
+    "source": "src/plugins/addAttachments",
+    "revision": "a31742e1",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "AlwaysAnimate",
+    "origin": "vencord",
+    "description": "Animates anything that can be animated",
+    "authors": [
+      "Fiery"
+    ],
+    "source": "src/plugins/alwaysAnimate",
+    "revision": "d6617afe",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "AlwaysExpandRoles",
+    "origin": "vencord",
+    "description": "Always expands the role list in profile popouts",
+    "authors": [
+      "Chloe"
+    ],
+    "source": "src/plugins/alwaysExpandRoles",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "AlwaysTrust",
+    "origin": "vencord",
+    "description": "Removes the annoying untrusted domain and suspicious file popup",
+    "authors": [
+      "zt",
+      "trey"
+    ],
+    "source": "src/plugins/alwaysTrust",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "AnonymiseFileNames",
+    "origin": "vencord",
+    "description": "Anonymise uploaded file names",
+    "authors": [
+      "fawn"
+    ],
+    "source": "src/plugins/anonymiseFileNames",
+    "revision": "8d24ccc7",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "AutoDNDWhilePlaying",
+    "origin": "vencord",
+    "description": "Automatically updates your online status (online, idle, dnd) when launching games",
+    "authors": [
+      "thororen"
+    ],
+    "source": "src/plugins/autoDndWhilePlaying.discordDesktop",
+    "revision": "5d4d2447",
+    "dependencies": [],
+    "target": "discordDesktop",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Unsupported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "BetterFolders",
+    "origin": "vencord",
+    "description": "Shows server folders on dedicated sidebar and adds folder related improvements",
+    "authors": [
+      "Juby210",
+      "AutumnVN",
+      "Nuckyz"
+    ],
+    "source": "src/plugins/betterFolders",
+    "revision": "da184b5d",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Unsupported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "BetterGifAltText",
+    "origin": "vencord",
+    "description": "Change GIF alt text from simply being 'GIF' to containing the gif tags / filename",
+    "authors": [
+      "V"
+    ],
+    "source": "src/plugins/betterGifAltText",
+    "revision": "9fc0050a",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "BetterGifPicker",
+    "origin": "vencord",
+    "description": "Makes the gif picker open the favourite category by default",
+    "authors": [
+      "Samwich"
+    ],
+    "source": "src/plugins/betterGifPicker",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "BetterRoleContext",
+    "origin": "vencord",
+    "description": "Adds options to copy role color / edit role / view role icon when right clicking roles in the user profile or in the member list",
+    "authors": [
+      "V",
+      "goodbee",
+      "NightmareSan"
+    ],
+    "source": "src/plugins/betterRoleContext",
+    "revision": "c0d125e7",
+    "dependencies": [
+      "UserSettingsAPI"
+    ],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "BetterRoleDot",
+    "origin": "vencord",
+    "description": "Copy role colour on RoleDot (accessibility setting) click. Also allows using both RoleDot and coloured names simultaneously",
+    "authors": [
+      "V",
+      "AutumnVN"
+    ],
+    "source": "src/plugins/betterRoleDot",
+    "revision": "dbca8ef2",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "BetterSearch",
+    "origin": "vencord",
+    "description": "Allows you to use channel message search options that aren't normally available",
+    "authors": [
+      "theo"
+    ],
+    "source": "src/plugins/betterSearch",
+    "revision": "07e6f123",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "BetterSessions",
+    "origin": "vencord",
+    "description": "Enhances the sessions (devices) menu. Allows you to view exact timestamps, give each session a custom name, and receive notifications about new sessions.",
+    "authors": [
+      "amia"
+    ],
+    "source": "src/plugins/betterSessions",
+    "revision": "bfa97287",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "BetterSettings",
+    "origin": "vencord",
+    "description": "Enhances your settings-menu-opening experience",
+    "authors": [
+      "Kyuuhachi"
+    ],
+    "source": "src/plugins/betterSettings",
+    "revision": "a6fcc776",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Partial",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "BetterUploadButton",
+    "origin": "vencord",
+    "description": "Upload with a single click, open menu with right click",
+    "authors": [
+      "fawn",
+      "V"
+    ],
+    "source": "src/plugins/betterUploadButton",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "BetterYouTubeEmbeds",
+    "origin": "vencord",
+    "description": "Block ads & bypass UMG blocks",
+    "authors": [
+      "coolelectronics",
+      "lillith <3",
+      "V"
+    ],
+    "source": "src/plugins/betterYoutubeEmbeds.desktop",
+    "revision": "a0ab6373",
+    "dependencies": [],
+    "target": "desktop",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": true,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "BiggerStreamPreview",
+    "origin": "vencord",
+    "description": "This plugin allows you to enlarge stream previews",
+    "authors": [
+      "phil"
+    ],
+    "source": "src/plugins/biggerStreamPreview",
+    "revision": "79759ffa",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "BlurNSFW",
+    "origin": "vencord",
+    "description": "Blur attachments in NSFW channels until hovered",
+    "authors": [
+      "V"
+    ],
+    "source": "src/plugins/blurNsfw",
+    "revision": "8d24ccc7",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Unsupported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "CallTimer",
+    "origin": "vencord",
+    "description": "Adds a timer to vcs",
+    "authors": [
+      "V"
+    ],
+    "source": "src/plugins/callTimer",
+    "revision": "fe6a746c",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "CharacterCounter",
+    "origin": "vencord",
+    "description": "Adds a character counter to the chat input",
+    "authors": [
+      "thororen",
+      "creations"
+    ],
+    "source": "src/plugins/characterCounter",
+    "revision": "bfa97287",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ClearURLs",
+    "origin": "vencord",
+    "description": "Automatically removes tracking elements from URLs you send",
+    "authors": [
+      "adryd",
+      "thororen"
+    ],
+    "source": "src/plugins/clearURLs",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ClientTheme",
+    "origin": "vencord",
+    "description": "Recreation of the old client theme experiment. Add a color to your Discord client theme",
+    "authors": [
+      "Nuckyz"
+    ],
+    "source": "src/plugins/clientTheme",
+    "revision": "64b9c04c",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ColorSighted",
+    "origin": "vencord",
+    "description": "Removes the colorblind-friendly icons from statuses, just like 2015-2017 Discord",
+    "authors": [
+      "lewisakura"
+    ],
+    "source": "src/plugins/colorSighted",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ConcatenatedComponentExtractor",
+    "origin": "vencord",
+    "description": "Extract components that have been concatenated by the bundler",
+    "authors": [
+      "sadan"
+    ],
+    "source": "src/plugins/_core/concatenatedComponentExtractor.tsx",
+    "revision": "d4f97673",
+    "dependencies": [],
+    "target": "all",
+    "required": true,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Not Applicable",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ConsoleJanitor",
+    "origin": "vencord",
+    "description": "Disables annoying console messages/errors",
+    "authors": [
+      "Nuckyz",
+      "sadan"
+    ],
+    "source": "src/plugins/consoleJanitor",
+    "revision": "2bf2440c",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Not Applicable",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ConsoleShortcuts",
+    "origin": "vencord",
+    "description": "Adds shorter Aliases for many things on the window. Run `shortcutList` for a list.",
+    "authors": [
+      "V"
+    ],
+    "source": "src/plugins/consoleShortcuts",
+    "revision": "526b5b6b",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": true,
+    "phoenix": {
+      "classification": "Not Applicable",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "CopyEmojiMarkdown",
+    "origin": "vencord",
+    "description": "Allows you to copy emojis as formatted string (<:blobcatcozy:1026533070955872337>)",
+    "authors": [
+      "Happy enderman",
+      "Vishnya"
+    ],
+    "source": "src/plugins/copyEmojiMarkdown",
+    "revision": "17ac06f6",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "CopyFileContents",
+    "origin": "vencord",
+    "description": "Adds a button to text file attachments to copy their contents",
+    "authors": [
+      "Obsidian",
+      "Nuckyz"
+    ],
+    "source": "src/plugins/copyFileContents",
+    "revision": "bfa97287",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "CopyUserURLs",
+    "origin": "vencord",
+    "description": "Adds a 'Copy User URL' option to the user context menu.",
+    "authors": [
+      "castdrian"
+    ],
+    "source": "src/plugins/copyUserURLs",
+    "revision": "79759ffa",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "CrashHandler",
+    "origin": "vencord",
+    "description": "Utility plugin for handling and possibly recovering from crashes without a restart",
+    "authors": [
+      "Nuckyz"
+    ],
+    "source": "src/plugins/crashHandler",
+    "revision": "3b9292d3",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": true,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Native",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "CustomCommands",
+    "origin": "vencord",
+    "description": "Allows you to create custom slash commands / tags",
+    "authors": [
+      "V",
+      "Luny"
+    ],
+    "source": "src/plugins/customCommands",
+    "revision": "bfa97287",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": true,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "CustomIdle",
+    "origin": "vencord",
+    "description": "Allows you to set the time before Discord goes idle (or disable auto-idle)",
+    "authors": [
+      "newwares"
+    ],
+    "source": "src/plugins/customIdle",
+    "revision": "c0d125e7",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Unsupported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "CustomRPC",
+    "origin": "vencord",
+    "description": "Add a fully customisable Rich Presence (Game status) to your Discord profile",
+    "authors": [
+      "Captain",
+      "AutumnVN",
+      "nin0dev",
+      "c0nnorgg"
+    ],
+    "source": "src/plugins/customRPC",
+    "revision": "9745603a",
+    "dependencies": [
+      "UserSettingsAPI"
+    ],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Unsupported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "Dearrow",
+    "origin": "vencord",
+    "description": "Makes YouTube embed titles and thumbnails less sensationalist, powered by Dearrow",
+    "authors": [
+      "V"
+    ],
+    "source": "src/plugins/dearrow",
+    "revision": "bfa97287",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "Decor",
+    "origin": "vencord",
+    "description": "Create and use your own custom avatar decorations, or pick your favorite from the presets.",
+    "authors": [
+      "Fiery"
+    ],
+    "source": "src/plugins/decor",
+    "revision": "9c69cefe",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "DevCompanion",
+    "origin": "vencord",
+    "description": "Dev Companion Plugin",
+    "authors": [
+      "V"
+    ],
+    "source": "src/plugins/devCompanion.dev",
+    "revision": "526b5b6b",
+    "dependencies": [],
+    "target": "dev",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Not Applicable",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "DirectFileDownload",
+    "origin": "vencord",
+    "description": "Directly download files from Discord instead of opening them in the browser",
+    "authors": [
+      "I'm not playing in real life"
+    ],
+    "source": "src/plugins/directFileDownload.desktop",
+    "revision": "c2155d33",
+    "dependencies": [],
+    "target": "desktop",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": true,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "DisableCallIdle",
+    "origin": "vencord",
+    "description": "Disables automatically getting kicked from a DM voice call after 3 minutes and being moved to an AFK voice channel.",
+    "authors": [
+      "Nuckyz"
+    ],
+    "source": "src/plugins/disableCallIdle",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "DisableDeepLinks",
+    "origin": "vencord",
+    "description": "Disables Discord's stupid deep linking feature which tries to force you to use their Desktop App",
+    "authors": [
+      "V"
+    ],
+    "source": "src/plugins/noDeepLinks.web",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "web",
+    "required": true,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Not Applicable",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "DontRoundMyTimestamps",
+    "origin": "vencord",
+    "description": "Always rounds relative timestamps down, so 7.6y becomes 7y instead of 8y",
+    "authors": [
+      "Lexi"
+    ],
+    "source": "src/plugins/dontRoundMyTimestamps",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "EditUsers",
+    "origin": "vencord",
+    "description": "Customize how users appear in your Discord client.",
+    "authors": [
+      "V"
+    ],
+    "source": "src/plugins/editUsers",
+    "revision": "a6fcc776",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "Experiments",
+    "origin": "vencord",
+    "description": "Enable Access to Experiments & other dev-only features in Discord!",
+    "authors": [
+      "Megumin",
+      "V",
+      "Nickyux",
+      "BanTheNons",
+      "Nuckyz"
+    ],
+    "source": "src/plugins/experiments",
+    "revision": "c0d125e7",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ExpressionManager",
+    "origin": "vencord",
+    "description": "Clone Emotes & Stickers. Adds context menu options to quickly clone, edit, or delete them. Also adds Copy & Save options for stickers",
+    "authors": [
+      "V",
+      "Nuckyz",
+      "Amelia",
+      "sadan"
+    ],
+    "source": "src/plugins/expressionManager",
+    "revision": "a3c966c2",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "F8Break",
+    "origin": "vencord",
+    "description": "Pause the client when you press F8 with DevTools (+ breakpoints) open.",
+    "authors": [
+      "lewisakura"
+    ],
+    "source": "src/plugins/f8break",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Not Applicable",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "FakeNitro",
+    "origin": "vencord",
+    "description": "Allows you to send fake emojis/stickers, use nitro themes, and stream in nitro quality",
+    "authors": [
+      "ArjixWasTaken",
+      "D3SOX",
+      "V",
+      "fawn",
+      "Captain",
+      "Nuckyz",
+      "AutumnVN",
+      "sadan"
+    ],
+    "source": "src/plugins/fakeNitro",
+    "revision": "e8292f0d",
+    "dependencies": [
+      "MessageEventsAPI"
+    ],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "FakeProfileThemes",
+    "origin": "vencord",
+    "description": "Allows profile theming by hiding the colors in your bio thanks to invisible 3y3 encoding",
+    "authors": [
+      "Alyxia Sother",
+      "Remty"
+    ],
+    "source": "src/plugins/fakeProfileThemes",
+    "revision": "d023c1ee",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "FavoriteEmojiFirst",
+    "origin": "vencord",
+    "description": "Puts your favorite emoji first in the emoji autocomplete.",
+    "authors": [
+      "Syncxv",
+      "V"
+    ],
+    "source": "src/plugins/favEmojiFirst",
+    "revision": "f749baf8",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "FixCodeblockGap",
+    "origin": "vencord",
+    "description": "Removes the gap between codeblocks and text below it",
+    "authors": [
+      "Grzesiek11"
+    ],
+    "source": "src/plugins/fixCodeblockGap",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "FixDiscordCss",
+    "origin": "vencord",
+    "description": "Fixes Discord's css lag",
+    "authors": [
+      "V"
+    ],
+    "source": "src/plugins/_core/fixDiscordCss.ts",
+    "revision": "a15144b1",
+    "dependencies": [],
+    "target": "all",
+    "required": true,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Not Applicable",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "FixImagesQuality",
+    "origin": "vencord",
+    "description": "Improves quality of images by loading them at their original resolution",
+    "authors": [
+      "Nuckyz",
+      "V"
+    ],
+    "source": "src/plugins/fixImagesQuality",
+    "revision": "923719b5",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "FixSpotifyEmbeds",
+    "origin": "vencord",
+    "description": "Fixes spotify embeds being incredibly loud by letting you customise the volume",
+    "authors": [
+      "V"
+    ],
+    "source": "src/plugins/fixSpotifyEmbeds.desktop",
+    "revision": "2f1c6a37",
+    "dependencies": [],
+    "target": "desktop",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": true,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ForceOwnerCrown",
+    "origin": "vencord",
+    "description": "Force the owner crown next to usernames even if the server is large.",
+    "authors": [
+      "D3SOX",
+      "Nickyux"
+    ],
+    "source": "src/plugins/forceOwnerCrown",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ForkInfo",
+    "description": "Shows which Vencord version this fork is based on",
+    "authors": [
+      "n3k4a-Edu"
+    ],
+    "origin": "fork",
+    "source": "src/forkplugins/forkInfo",
+    "revision": "uncommitted",
+    "dependencies": [],
+    "target": "all",
+    "required": true,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Not Applicable",
+      "evidence": "Only concerns the Vencord build"
+    }
+  },
+  {
+    "id": "FriendInvites",
+    "origin": "vencord",
+    "description": "Create and manage friend invite links via slash commands (/create friend invite, /view friend invites, /revoke friend invites).",
+    "authors": [
+      "afn",
+      "Dziurwa"
+    ],
+    "source": "src/plugins/friendInvites",
+    "revision": "2f1c6a37",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": true,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "FullSearchContext",
+    "origin": "vencord",
+    "description": "Makes the message context menu in message search results have all options you'd expect",
+    "authors": [
+      "V",
+      "Syncxv"
+    ],
+    "source": "src/plugins/fullSearchContext",
+    "revision": "e335e6d6",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "GameActivityToggle",
+    "origin": "vencord",
+    "description": "Adds a button next to the mic and deafen button to toggle game activity. Right click it to toggle Spotify activity.",
+    "authors": [
+      "Nuckyz",
+      "RuukuLada"
+    ],
+    "source": "src/plugins/gameActivityToggle",
+    "revision": "bfa97287",
+    "dependencies": [
+      "UserSettingsAPI"
+    ],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "GifPaste",
+    "origin": "vencord",
+    "description": "Makes picking a gif in the gif picker insert a link into the chatbox instead of instantly sending it",
+    "authors": [
+      "V"
+    ],
+    "source": "src/plugins/gifPaste",
+    "revision": "6496053e",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "GifProviderSwitcher",
+    "origin": "vencord",
+    "description": "Allows you to use Tenor or Giphy GIF search instead of Klipy",
+    "authors": [
+      "Lunascape",
+      "V"
+    ],
+    "source": "src/plugins/gifProviderSwitcher",
+    "revision": "ce074c95",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "GreetStickerPicker",
+    "origin": "vencord",
+    "description": "Allows you to use any greet sticker instead of only the random one by right-clicking the 'Wave to say hi!' button",
+    "authors": [
+      "V"
+    ],
+    "source": "src/plugins/greetStickerPicker",
+    "revision": "7dca0756",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Partial",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "HideMedia",
+    "origin": "vencord",
+    "description": "Hide attachments and embeds for individual messages via hover button",
+    "authors": [
+      "V",
+      "c0nnorgg"
+    ],
+    "source": "src/plugins/hideAttachments",
+    "revision": "72b17f8c",
+    "dependencies": [
+      "MessageUpdaterAPI"
+    ],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "IgnoreActivities",
+    "origin": "vencord",
+    "description": "Ignore activities from showing up on your status ONLY. You can configure which ones are specifically ignored from the Registered Games and Activities tabs, or use the general settings below",
+    "authors": [
+      "Nuckyz",
+      "Cookie"
+    ],
+    "source": "src/plugins/ignoreActivities",
+    "revision": "c0d125e7",
+    "dependencies": [
+      "UserSettingsAPI"
+    ],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Unsupported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "iLoveSpam",
+    "origin": "vencord",
+    "description": "Do not hide messages from 'likely spammers'",
+    "authors": [
+      "botato",
+      "nyako"
+    ],
+    "source": "src/plugins/iLoveSpam",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ImageFilename",
+    "origin": "vencord",
+    "description": "Display the file name of images & GIFs as a tooltip when hovering over them",
+    "authors": [
+      "V"
+    ],
+    "source": "src/plugins/imageFilename",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ImageLink",
+    "origin": "vencord",
+    "description": "Never hide image links in messages, even if it's the only content",
+    "authors": [
+      "Kyuuhachi",
+      "Sqaaakoi"
+    ],
+    "source": "src/plugins/imageLink",
+    "revision": "cc5b5a61",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ImageZoom",
+    "origin": "vencord",
+    "description": "Lets you zoom in to images and gifs. Use scroll wheel to zoom in and shift + scroll wheel to increase lens radius / size",
+    "authors": [
+      "Syncxv"
+    ],
+    "source": "src/plugins/imageZoom",
+    "revision": "c0d125e7",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ImplicitRelationships",
+    "origin": "vencord",
+    "description": "Shows your implicit relationships in the Friends tab.",
+    "authors": [
+      "Dolfies"
+    ],
+    "source": "src/plugins/implicitRelationships",
+    "revision": "d3edab7b",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "IrcColors",
+    "origin": "vencord",
+    "description": "Makes username colors in chat unique, like in IRC clients",
+    "authors": [
+      "Grzesiek11",
+      "jamesbt365"
+    ],
+    "source": "src/plugins/ircColors",
+    "revision": "4dc10c5c",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "JumpToTop",
+    "origin": "vencord",
+    "description": "Adds a button to jump to the first message in a channel",
+    "authors": [
+      "Kaerion"
+    ],
+    "source": "src/plugins/jumpToTop",
+    "revision": "149207d5",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "KeepCurrentChannel",
+    "origin": "vencord",
+    "description": "Attempt to navigate to the channel you were in before switching accounts or loading Discord.",
+    "authors": [
+      "Nuckyz"
+    ],
+    "source": "src/plugins/keepCurrentChannel",
+    "revision": "18ddcd1e",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Native",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "LoadingQuotes",
+    "origin": "vencord",
+    "description": "Replace Discords loading quotes",
+    "authors": [
+      "V",
+      "KraXen72",
+      "UlyssesZhan"
+    ],
+    "source": "src/plugins/loadingQuotes",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "MemberCount",
+    "origin": "vencord",
+    "description": "Shows the number of online members, total members, and users in voice channels on the server — in the member list and tooltip.",
+    "authors": [
+      "V",
+      "Commandtechno",
+      "Apexo"
+    ],
+    "source": "src/plugins/memberCount",
+    "revision": "bd17459c",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "MentionAvatars",
+    "origin": "vencord",
+    "description": "Shows user avatars and role icons inside mentions",
+    "authors": [
+      "V",
+      "SerStars"
+    ],
+    "source": "src/plugins/mentionAvatars",
+    "revision": "ff5810de",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "MessageClickActions",
+    "origin": "vencord",
+    "description": "Hold Backspace and click to delete, double click to edit/reply",
+    "authors": [
+      "V"
+    ],
+    "source": "src/plugins/messageClickActions",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "MessageLatency",
+    "origin": "vencord",
+    "description": "Displays an indicator for messages that took ≥n seconds to send",
+    "authors": [
+      "arHSM"
+    ],
+    "source": "src/plugins/messageLatency",
+    "revision": "8d24ccc7",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "MessageLinkEmbeds",
+    "origin": "vencord",
+    "description": "Adds a preview to messages that link another message",
+    "authors": [
+      "sunnie",
+      "V",
+      "RyanCaoDev"
+    ],
+    "source": "src/plugins/messageLinkEmbeds",
+    "revision": "2bf2440c",
+    "dependencies": [
+      "MessageAccessoriesAPI",
+      "MessageUpdaterAPI",
+      "UserSettingsAPI"
+    ],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "MessageLogger",
+    "origin": "vencord",
+    "description": "Temporarily logs deleted and edited messages.",
+    "authors": [
+      "rushii",
+      "V",
+      "AutumnVN",
+      "Nickyux",
+      "Kyuuhachi",
+      "sadan",
+      "f3tch"
+    ],
+    "source": "src/plugins/messageLogger",
+    "revision": "64b9c04c",
+    "dependencies": [
+      "MessageUpdaterAPI"
+    ],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "MoreQuickReactions",
+    "origin": "vencord",
+    "description": "Increases the number of reactions available in the Quick React hover menu",
+    "authors": [
+      "i am me"
+    ],
+    "source": "src/plugins/moreQuickReactions",
+    "revision": "8d24ccc7",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "MusicRichPresence",
+    "origin": "vencord",
+    "description": "Rich Presence for Last.FM/Listenbrainz",
+    "authors": [
+      "rini",
+      "V",
+      "angelcube",
+      "RuiNtD",
+      "blahaj.zip",
+      "archer_uwu"
+    ],
+    "source": "src/plugins/musicRichPresence",
+    "revision": "28ba8c9e",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": true,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "MutedServersActivityBadge",
+    "origin": "vencord",
+    "description": "Keeps the servers activity badge visible even when server is muted.",
+    "authors": [
+      "NiNoX"
+    ],
+    "source": "src/plugins/mutedServersActivityBadge",
+    "revision": "67d66cfc",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "MutualGroupDMs",
+    "origin": "vencord",
+    "description": "Shows mutual group dms in profiles",
+    "authors": [
+      "amia"
+    ],
+    "source": "src/plugins/mutualGroupDMs",
+    "revision": "64b9c04c",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "NewGuildSettings",
+    "origin": "vencord",
+    "description": "Automatically mute new servers and change various other settings upon joining",
+    "authors": [
+      "Glitchy",
+      "Nuckyz",
+      "carince",
+      "Mopi",
+      "GabiRP"
+    ],
+    "source": "src/plugins/newGuildSettings",
+    "revision": "38b5c6b5",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "NoBlockedMessages",
+    "origin": "vencord",
+    "description": "Hides all blocked/ignored messages from chat completely",
+    "authors": [
+      "rushii",
+      "Samu",
+      "jamesbt365"
+    ],
+    "source": "src/plugins/noBlockedMessages",
+    "revision": "d6617afe",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "NoDevtoolsWarning",
+    "origin": "vencord",
+    "description": "Disables the 'HOLD UP' banner in the console. As a side effect, also prevents Discord from hiding your token, which prevents random logouts.",
+    "authors": [
+      "V"
+    ],
+    "source": "src/plugins/noDevtoolsWarning",
+    "revision": "83a9781b",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Not Applicable",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "NoF1",
+    "origin": "vencord",
+    "description": "Disables F1 help bind.",
+    "authors": [
+      "Cynosphere"
+    ],
+    "source": "src/plugins/noF1",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "NoMaskedUrlPaste",
+    "origin": "vencord",
+    "description": "Pasting a link while having text selected will not paste as masked URL",
+    "authors": [
+      "CatNoir"
+    ],
+    "source": "src/plugins/noMaskedUrlPaste",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "NoMiddleClickPaste",
+    "origin": "vencord",
+    "description": "Disable Linux middle-click paste - Linux only",
+    "authors": [
+      "Darxoon"
+    ],
+    "source": "src/plugins/noMiddleClickPaste",
+    "revision": "1936e998",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "NoMosaic",
+    "origin": "vencord",
+    "description": "Removes Discord image mosaic",
+    "authors": [
+      "AutumnVN"
+    ],
+    "source": "src/plugins/noMosaic",
+    "revision": "36863a4f",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "NoOnboardingDelay",
+    "origin": "vencord",
+    "description": "Skips the slow and annoying onboarding delay",
+    "authors": [
+      "nekohaxx"
+    ],
+    "source": "src/plugins/noOnboardingDelay",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "NoPendingCount",
+    "origin": "vencord",
+    "description": "Removes the ping count of incoming friend requests, message requests, and nitro offers.",
+    "authors": [
+      "amia"
+    ],
+    "source": "src/plugins/noPendingCount",
+    "revision": "17907c80",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "NoProfileThemes",
+    "origin": "vencord",
+    "description": "Completely removes Nitro profile themes from everyone but yourself",
+    "authors": [
+      "TheKodeToad"
+    ],
+    "source": "src/plugins/noProfileThemes",
+    "revision": "c9222a74",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "NoReplyMention",
+    "origin": "vencord",
+    "description": "Disables reply pings by default",
+    "authors": [
+      "DustyAngel47",
+      "rae",
+      "pylix",
+      "outfoxxed"
+    ],
+    "source": "src/plugins/noReplyMention",
+    "revision": "cc5b5a61",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "NoServerEmojis",
+    "origin": "vencord",
+    "description": "Do not show server emojis in the autocomplete menu.",
+    "authors": [
+      "UlyssesZhan"
+    ],
+    "source": "src/plugins/noServerEmojis",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "NoSystemBadge",
+    "origin": "vencord",
+    "description": "Disables the taskbar and system tray unread count badge.",
+    "authors": [
+      "rushii"
+    ],
+    "source": "src/plugins/noSystemBadge.discordDesktop",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "discordDesktop",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "NotificationVolume",
+    "origin": "vencord",
+    "description": "Save your ears and set a separate volume for notifications and in-app sounds",
+    "authors": [
+      "philipbry"
+    ],
+    "source": "src/plugins/notificationVolume",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "NoTrack",
+    "origin": "vencord",
+    "description": "Disable Discord's tracking (analytics/'science'), metrics and Sentry crash reporting",
+    "authors": [
+      "Cynosphere",
+      "V",
+      "Nuckyz",
+      "arrow",
+      "Cramber"
+    ],
+    "source": "src/plugins/_core/noTrack.ts",
+    "revision": "d07030c0",
+    "dependencies": [],
+    "target": "all",
+    "required": true,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "NoTypingAnimation",
+    "origin": "vencord",
+    "description": "Disables the CPU-intensive typing dots animation",
+    "authors": [
+      "AutumnVN"
+    ],
+    "source": "src/plugins/noTypingAnimation",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "NoUnblockToJump",
+    "origin": "vencord",
+    "description": "Allows you to jump to messages of blocked or ignored users and likely spammers without unblocking them",
+    "authors": [
+      "rini"
+    ],
+    "source": "src/plugins/noUnblockToJump",
+    "revision": "c4d8e862",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "oneko",
+    "origin": "vencord",
+    "description": "cat follow mouse (real)",
+    "authors": [
+      "V",
+      "adryd"
+    ],
+    "source": "src/plugins/oneko",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "OnePingPerDM",
+    "origin": "vencord",
+    "description": "If unread messages are sent by a user in DMs multiple times, you'll only receive one audio ping. Read the messages to reset the limit",
+    "authors": [
+      "ProffDea"
+    ],
+    "source": "src/plugins/onePingPerDM",
+    "revision": "cc5b5a61",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "OpenInApp",
+    "origin": "vencord",
+    "description": "Open links in their respective apps instead of your browser",
+    "authors": [
+      "V",
+      "Chloe"
+    ],
+    "source": "src/plugins/openInApp",
+    "revision": "cc5b5a61",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": true,
+    "phoenix": {
+      "classification": "Unsupported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "OverrideForumDefaults",
+    "origin": "vencord",
+    "description": "Allows you to override default forum layout/sort order. you can still change it on a per-channel basis",
+    "authors": [
+      "Inbestigator"
+    ],
+    "source": "src/plugins/overrideForumDefaults",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "PauseInvitesForever",
+    "origin": "vencord",
+    "description": "Brings back the option to pause invites indefinitely that stupit Discord removed.",
+    "authors": [
+      "Dolfies",
+      "amia"
+    ],
+    "source": "src/plugins/pauseInvitesForever",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "PermissionFreeWill",
+    "origin": "vencord",
+    "description": "Disables the client-side restrictions for channel permission management.",
+    "authors": [
+      "lewisakura"
+    ],
+    "source": "src/plugins/permissionFreeWill",
+    "revision": "c0d125e7",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "PermissionsViewer",
+    "origin": "vencord",
+    "description": "View the permissions a user or channel has, and the roles of a server",
+    "authors": [
+      "Nuckyz",
+      "V"
+    ],
+    "source": "src/plugins/permissionsViewer",
+    "revision": "bd17459c",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "petpet",
+    "origin": "vencord",
+    "description": "Adds a /petpet slash command to create headpet gifs from any image",
+    "authors": [
+      "V",
+      "u32"
+    ],
+    "source": "src/plugins/petpet",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": true,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "PictureInPicture",
+    "origin": "vencord",
+    "description": "Adds picture in picture to videos (next to the Download button)",
+    "authors": [
+      "Lumap"
+    ],
+    "source": "src/plugins/pictureInPicture",
+    "revision": "bfa97287",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "PinDMs",
+    "origin": "vencord",
+    "description": "Allows you to pin private channels to the top of your DM list. To pin/unpin or re-order pins, right click DMs",
+    "authors": [
+      "V",
+      "Syncxv"
+    ],
+    "source": "src/plugins/pinDms",
+    "revision": "a3c966c2",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "PlainFolderIcon",
+    "origin": "vencord",
+    "description": "Dont show the small guild icons in folders",
+    "authors": [
+      "botato"
+    ],
+    "source": "src/plugins/plainFolderIcon",
+    "revision": "bfa97287",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "PlatformIndicators",
+    "origin": "vencord",
+    "description": "Adds platform indicators (Desktop, Mobile, Web...) to users",
+    "authors": [
+      "kemo",
+      "sunnie",
+      "Nuckyz",
+      "V"
+    ],
+    "source": "src/plugins/platformIndicators",
+    "revision": "bd17459c",
+    "dependencies": [
+      "MessageDecorationsAPI",
+      "MemberListDecoratorsAPI"
+    ],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "PreviewMessage",
+    "origin": "vencord",
+    "description": "Lets you preview your message before sending it.",
+    "authors": [
+      "Syncxv"
+    ],
+    "source": "src/plugins/previewMessage",
+    "revision": "c0d125e7",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "QuickMention",
+    "origin": "vencord",
+    "description": "Adds a quick mention button to the message actions bar",
+    "authors": [
+      "kemo"
+    ],
+    "source": "src/plugins/quickMention",
+    "revision": "a31742e1",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "QuickReply",
+    "origin": "vencord",
+    "description": "Reply to (ctrl + up/down) and edit (ctrl + shift + up/down) messages via keybinds",
+    "authors": [
+      "fawn",
+      "V",
+      "pylix"
+    ],
+    "source": "src/plugins/quickReply",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ReactErrorDecoder",
+    "origin": "vencord",
+    "description": "Replaces \"Minified React Error\" with the actual error.",
+    "authors": [
+      "Cynosphere",
+      "maisy"
+    ],
+    "source": "src/plugins/reactErrorDecoder",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Not Applicable",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ReadAllNotificationsButton",
+    "origin": "vencord",
+    "description": "Read all server notifications with a single button click!",
+    "authors": [
+      "kemo"
+    ],
+    "source": "src/plugins/readAllNotificationsButton",
+    "revision": "bfa97287",
+    "dependencies": [
+      "ServerListAPI"
+    ],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "RelationshipNotifier",
+    "origin": "vencord",
+    "description": "Notifies you when a friend, group chat, or server removes you.",
+    "authors": [
+      "nick"
+    ],
+    "source": "src/plugins/relationshipNotifier",
+    "revision": "7d6d15f2",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ReplaceGoogleSearch",
+    "origin": "vencord",
+    "description": "Replaces the Google search with different Engine(s)",
+    "authors": [
+      "Moxxie",
+      "Ethan"
+    ],
+    "source": "src/plugins/replaceGoogleSearch",
+    "revision": "3e03b47b",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ReplyTimestamp",
+    "origin": "vencord",
+    "description": "Shows a timestamp on replied-message previews",
+    "authors": [
+      "Kyuuhachi"
+    ],
+    "source": "src/plugins/replyTimestamp",
+    "revision": "bfa97287",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "RevealAllSpoilers",
+    "origin": "vencord",
+    "description": "Reveal all spoilers in a message by Ctrl-clicking a spoiler, or in the chat with Ctrl+Shift-click",
+    "authors": [
+      "whqwert"
+    ],
+    "source": "src/plugins/revealAllSpoilers",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ReverseImageSearch",
+    "origin": "vencord",
+    "description": "Adds ImageSearch to image context menus",
+    "authors": [
+      "V",
+      "Nuckyz"
+    ],
+    "source": "src/plugins/reverseImageSearch",
+    "revision": "3e03b47b",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ReviewDB",
+    "origin": "vencord",
+    "description": "Review other users (Adds a new settings to profiles)",
+    "authors": [
+      "mantikafasi",
+      "V"
+    ],
+    "source": "src/plugins/reviewDB",
+    "revision": "64b9c04c",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "RoleColorEverywhere",
+    "origin": "vencord",
+    "description": "Adds the top role color anywhere possible",
+    "authors": [
+      "King Fish",
+      "lewisakura",
+      "AutumnVN",
+      "Kyuuhachi",
+      "jamesbt365"
+    ],
+    "source": "src/plugins/roleColorEverywhere",
+    "revision": "ff5810de",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Partial",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "SecretRingToneEnabler",
+    "origin": "vencord",
+    "description": "Always play the secret version of the discord ringtone (except during special ringtone events)",
+    "authors": [
+      "Andrew-DLO",
+      "Fiery",
+      "RamziAH"
+    ],
+    "source": "src/plugins/secretRingTone",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "SendTimestamps",
+    "origin": "vencord",
+    "description": "Send timestamps easily via chat box button & text shortcuts. Read the extended description!",
+    "authors": [
+      "V",
+      "\\\\GGTyler\\\\",
+      "Grzesiek11"
+    ],
+    "source": "src/plugins/sendTimestamps",
+    "revision": "64b9c04c",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ServerInfo",
+    "origin": "vencord",
+    "description": "Allows you to view info about a server",
+    "authors": [
+      "V",
+      "Nuckyz"
+    ],
+    "source": "src/plugins/serverInfo",
+    "revision": "6683454a",
+    "dependencies": [
+      "DynamicImageModalAPI"
+    ],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Unsupported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ServerListIndicators",
+    "origin": "vencord",
+    "description": "Add online friend count or server count in the server list",
+    "authors": [
+      "rini"
+    ],
+    "source": "src/plugins/serverListIndicators",
+    "revision": "c4d8e862",
+    "dependencies": [
+      "ServerListAPI"
+    ],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "Settings",
+    "origin": "vencord",
+    "description": "Adds Settings UI and debug info",
+    "authors": [
+      "V",
+      "Megumin"
+    ],
+    "source": "src/plugins/_core/settings.tsx",
+    "revision": "c0d125e7",
+    "dependencies": [],
+    "target": "all",
+    "required": true,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Native",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ShikiCodeblocks",
+    "origin": "vencord",
+    "description": "Brings vscode-style codeblocks into Discord, powered by Shiki",
+    "authors": [
+      "Vap0r1ze"
+    ],
+    "source": "src/plugins/shikiCodeblocks.desktop",
+    "revision": "15b96968",
+    "dependencies": [],
+    "target": "desktop",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ShowAllMessageButtons",
+    "origin": "vencord",
+    "description": "Always show all message buttons no matter if you are holding the shift key or not.",
+    "authors": [
+      "Nuckyz"
+    ],
+    "source": "src/plugins/showAllMessageButtons",
+    "revision": "e4c04f6d",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ShowConnections",
+    "origin": "vencord",
+    "description": "Show connected accounts in user popouts and the DM sidebar",
+    "authors": [
+      "TheKodeToad"
+    ],
+    "source": "src/plugins/showConnections",
+    "revision": "8d24ccc7",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ShowHiddenChannels",
+    "origin": "vencord",
+    "description": "Shows hidden channels. Discord heavily limited this functionality. More info in the plugin settings.",
+    "authors": [
+      "BigDuck",
+      "Average React Enjoyer",
+      "D3SOX",
+      "V",
+      "Nuckyz",
+      "Nickyux",
+      "rini"
+    ],
+    "source": "src/plugins/showHiddenChannels",
+    "revision": "b6d8b94a",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Unsupported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ShowHiddenThings",
+    "origin": "vencord",
+    "description": "Displays various hidden & moderator-only things regardless of permissions.",
+    "authors": [
+      "Dolfies"
+    ],
+    "source": "src/plugins/showHiddenThings",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ShowMeYourName",
+    "origin": "vencord",
+    "description": "Display usernames next to nicks, or no nicks at all",
+    "authors": [
+      "rini",
+      "TheKodeToad",
+      "rae"
+    ],
+    "source": "src/plugins/showMeYourName",
+    "revision": "31168593",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ShowTimeoutDuration",
+    "origin": "vencord",
+    "description": "Shows how much longer a user's timeout will last, either in the timeout icon tooltip or next to it",
+    "authors": [
+      "V",
+      "Sqaaakoi"
+    ],
+    "source": "src/plugins/showTimeoutDuration",
+    "revision": "2bf2440c",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "SilentMessageToggle",
+    "origin": "vencord",
+    "description": "Adds a button to the chat bar to toggle sending a silent message.",
+    "authors": [
+      "Nuckyz",
+      "CatNoir"
+    ],
+    "source": "src/plugins/silentMessageToggle",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "SilentTyping",
+    "origin": "vencord",
+    "description": "Hide that you are typing",
+    "authors": [
+      "V",
+      "rini",
+      "Im_Banana"
+    ],
+    "source": "src/plugins/silentTyping",
+    "revision": "eb5e82b3",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": true,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "SortFriendRequests",
+    "origin": "vencord",
+    "description": "Sorts friend requests by date of receipt",
+    "authors": [
+      "Megumin"
+    ],
+    "source": "src/plugins/sortFriendRequests",
+    "revision": "2bf2440c",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "SpotifyControls",
+    "origin": "vencord",
+    "description": "Adds a Spotify player above the account panel",
+    "authors": [
+      "V",
+      "afn",
+      "KraXen72",
+      "Av32000",
+      "nin0dev"
+    ],
+    "source": "src/plugins/spotifyControls",
+    "revision": "64b9c04c",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "SpotifyCrack",
+    "origin": "vencord",
+    "description": "Free listen along, no auto-pausing in voice chat, and allows activity to continue playing when idling",
+    "authors": [
+      "Cynosphere",
+      "Nuckyz"
+    ],
+    "source": "src/plugins/spotifyCrack",
+    "revision": "66562976",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "SpotifyShareCommands",
+    "origin": "vencord",
+    "description": "Share your current Spotify track, album or artist via slash command (/track, /album, /artist)",
+    "authors": [
+      "katlyn"
+    ],
+    "source": "src/plugins/spotifyShareCommands",
+    "revision": "17907c80",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": true,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "StartupTimings",
+    "origin": "vencord",
+    "description": "Adds Startup Timings to the Settings menu",
+    "authors": [
+      "Megumin"
+    ],
+    "source": "src/plugins/startupTimings",
+    "revision": "d3b4c5ac",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Native",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "StickerPaste",
+    "origin": "vencord",
+    "description": "Makes picking a sticker in the sticker picker insert it into the chatbox instead of instantly sending",
+    "authors": [
+      "Im_Banana"
+    ],
+    "source": "src/plugins/stickerPaste",
+    "revision": "445edc75",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "StreamerModeOnStream",
+    "origin": "vencord",
+    "description": "Automatically enables streamer mode when you start streaming in Discord",
+    "authors": [
+      "icedmarina"
+    ],
+    "source": "src/plugins/streamerModeOnStream",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "SuperReactionTweaks",
+    "origin": "vencord",
+    "description": "Customize the limit of Super Reactions playing at once, and super react by default",
+    "authors": [
+      "Fiery",
+      "ant0n"
+    ],
+    "source": "src/plugins/superReactionTweaks",
+    "revision": "b19a7826",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Partial",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "SupportHelper",
+    "origin": "vencord",
+    "description": "Helps us provide support to you",
+    "authors": [
+      "V"
+    ],
+    "source": "src/plugins/_core/supportHelper.tsx",
+    "revision": "4a96887e",
+    "dependencies": [
+      "UserSettingsAPI"
+    ],
+    "target": "all",
+    "required": true,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": true,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Native",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "TextReplace",
+    "origin": "vencord",
+    "description": "Replace text in your messages. You can find pre-made rules in the #textreplace-rules channel in Vencord's Server",
+    "authors": [
+      "AutumnVN",
+      "TheKodeToad"
+    ],
+    "source": "src/plugins/textReplace",
+    "revision": "bfa97287",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ThemeAttributes",
+    "origin": "vencord",
+    "description": "Adds data attributes to various elements for theming purposes",
+    "authors": [
+      "V",
+      "BoardTM"
+    ],
+    "source": "src/plugins/themeAttributes",
+    "revision": "cfaa92bc",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Native",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "Translate",
+    "origin": "vencord",
+    "description": "Translate messages with Google Translate, DeepL or Kagi.",
+    "authors": [
+      "V",
+      "AshtonMemer",
+      "koish1"
+    ],
+    "source": "src/plugins/translate",
+    "revision": "c0d125e7",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": true,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "TypingIndicator",
+    "origin": "vencord",
+    "description": "Adds an indicator if someone is typing on a channel.",
+    "authors": [
+      "Nuckyz",
+      "fawn",
+      "Sqaaakoi"
+    ],
+    "source": "src/plugins/typingIndicator",
+    "revision": "bd17459c",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "TypingTweaks",
+    "origin": "vencord",
+    "description": "Show avatars and role colours in the typing indicator",
+    "authors": [
+      "zt",
+      "sadan"
+    ],
+    "source": "src/plugins/typingTweaks",
+    "revision": "b6d8b94a",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "Unindent",
+    "origin": "vencord",
+    "description": "Trims leading indentation from codeblocks",
+    "authors": [
+      "V"
+    ],
+    "source": "src/plugins/unindent",
+    "revision": "5ef41e5a",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "UnlockedAvatarZoom",
+    "origin": "vencord",
+    "description": "Allows you to zoom in further in the image crop tool when changing your avatar",
+    "authors": [
+      "nakoyasha"
+    ],
+    "source": "src/plugins/unlockedAvatarZoom",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "UnsuppressEmbeds",
+    "origin": "vencord",
+    "description": "Allows you to unsuppress embeds in messages",
+    "authors": [
+      "rad",
+      "HypedDomi"
+    ],
+    "source": "src/plugins/unsuppressEmbeds",
+    "revision": "79759ffa",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "UserMessagesPronouns",
+    "origin": "vencord",
+    "description": "Adds pronouns to chat user messages",
+    "authors": [
+      "Tyman",
+      "TheKodeToad",
+      "V",
+      "Elvyra"
+    ],
+    "source": "src/plugins/userMessagesPronouns",
+    "revision": "bd17459c",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "UserVoiceShow",
+    "origin": "vencord",
+    "description": "Shows an indicator when a user is in a Voice Channel",
+    "authors": [
+      "Nuckyz",
+      "LordElias"
+    ],
+    "source": "src/plugins/userVoiceShow",
+    "revision": "9c3855ab",
+    "dependencies": [
+      "MemberListDecoratorsAPI",
+      "MessageDecorationsAPI"
+    ],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "USRBG",
+    "origin": "vencord",
+    "description": "Displays user banners from USRBG, allowing anyone to get a banner without Nitro",
+    "authors": [
+      "AutumnVN",
+      "katlyn",
+      "pylix",
+      "TheKodeToad"
+    ],
+    "source": "src/plugins/usrbg",
+    "revision": "c0d125e7",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ValidReply",
+    "origin": "vencord",
+    "description": "Fixes \"Message could not be loaded\" upon hovering over the reply",
+    "authors": [
+      "newwares"
+    ],
+    "source": "src/plugins/validReply",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ValidUser",
+    "origin": "vencord",
+    "description": "Fix mentions for unknown users showing up as '@unknown-user' (hover over a mention to fix it)",
+    "authors": [
+      "V",
+      "Dolfies"
+    ],
+    "source": "src/plugins/validUser",
+    "revision": "5ef41e5a",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "VcNarrator",
+    "origin": "vencord",
+    "description": "Announces when users join, leave, or move voice channels via narrator",
+    "authors": [
+      "V"
+    ],
+    "source": "src/plugins/vcNarrator",
+    "revision": "c0d125e7",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Unsupported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "VencordToolbox",
+    "origin": "vencord",
+    "description": "Adds a button to the titlebar that houses Vencord quick actions",
+    "authors": [
+      "V",
+      "AutumnVN"
+    ],
+    "source": "src/plugins/vencordToolbox",
+    "revision": "64b9c04c",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Native",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "VesktopPatches",
+    "origin": "vencord",
+    "description": "Contains patches for Vesktop",
+    "authors": [
+      "V"
+    ],
+    "source": "src/plugins/_core/vesktopPatches.vesktop.tsx",
+    "revision": "cca4e171",
+    "dependencies": [],
+    "target": "vesktop",
+    "required": true,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Not Applicable",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ViewIcons",
+    "origin": "vencord",
+    "description": "Makes avatars and banners in user profiles clickable, adds View Icon/Banner/Avatar Decoration entries in the user, server and group channel context menu.",
+    "authors": [
+      "V",
+      "TheKodeToad",
+      "Nuckyz",
+      "verticalsync."
+    ],
+    "source": "src/plugins/viewIcons",
+    "revision": "4201386c",
+    "dependencies": [
+      "DynamicImageModalAPI"
+    ],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "ViewRaw",
+    "origin": "vencord",
+    "description": "Copy and view the raw content/data of any message, channel or guild",
+    "authors": [
+      "King Fish",
+      "V",
+      "rad",
+      "lillith <3"
+    ],
+    "source": "src/plugins/viewRaw",
+    "revision": "bfa97287",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "VoiceChatDoubleClick",
+    "origin": "vencord",
+    "description": "Join voice chats via double click instead of single click",
+    "authors": [
+      "V",
+      "D3SOX"
+    ],
+    "source": "src/plugins/vcDoubleClick",
+    "revision": "9fd52f86",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "VoiceDownload",
+    "origin": "vencord",
+    "description": "Adds a download to voice messages. (Opens a new browser tab)",
+    "authors": [
+      "puv"
+    ],
+    "source": "src/plugins/voiceDownload",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "VoiceMessages",
+    "origin": "vencord",
+    "description": "Allows you to send voice messages like on mobile. To do so, right click the upload button and click Send Voice Message",
+    "authors": [
+      "V",
+      "Vap0r1ze",
+      "Nickyux"
+    ],
+    "source": "src/plugins/voiceMessages",
+    "revision": "c0d125e7",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": true,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "VolumeBooster",
+    "origin": "vencord",
+    "description": "Allows you to set the user and stream volume above the default maximum",
+    "authors": [
+      "Nuckyz",
+      "sadan"
+    ],
+    "source": "src/plugins/volumeBooster",
+    "revision": "c0d125e7",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "WebContextMenus",
+    "origin": "vencord",
+    "description": "Re-adds context menus missing in the web version of Discord: Links & Images (Copy/Open Link/Image), Text Area (Copy, Cut, Paste, SpellCheck)",
+    "authors": [
+      "V"
+    ],
+    "source": "src/plugins/webContextMenus.web",
+    "revision": "610c3719",
+    "dependencies": [],
+    "target": "web",
+    "required": false,
+    "enabledByDefault": true,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Not Applicable",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "WebKeybinds",
+    "origin": "vencord",
+    "description": "Re-adds keybinds missing in the web version of Discord. Only works fully on Vesktop/Legcord, not inside your browser",
+    "authors": [
+      "V",
+      "Davri"
+    ],
+    "source": "src/plugins/webKeybinds.web",
+    "revision": "0723d49f",
+    "dependencies": [],
+    "target": "web",
+    "required": false,
+    "enabledByDefault": true,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Not Applicable",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "WebPWA",
+    "origin": "vencord",
+    "description": "Makes Discord installable as an App (PWA). Enables notification badges, global key-binds and Discord's custom title bar.",
+    "authors": [
+      "ThaUnknown_"
+    ],
+    "source": "src/plugins/webPWA.browser",
+    "revision": "29d01447",
+    "dependencies": [],
+    "target": "browser",
+    "required": false,
+    "enabledByDefault": true,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Not Applicable",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "WebRichPresence (arRPC)",
+    "origin": "vencord",
+    "description": "Client plugin for arRPC to enable RPC on Discord Web (experimental)",
+    "authors": [
+      "Ducko"
+    ],
+    "source": "src/plugins/arRPC.web",
+    "revision": "c579426c",
+    "dependencies": [],
+    "target": "web",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Not Applicable",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "WebScreenShare",
+    "origin": "vencord",
+    "description": "Adds a screenshare options menu. Allows for changing resolution, framerate, encoding hints, and system audio settings.",
+    "authors": [
+      "ThaUnknown_"
+    ],
+    "source": "src/plugins/webScreenShare.browser",
+    "revision": "a8467854",
+    "dependencies": [],
+    "target": "browser",
+    "required": false,
+    "enabledByDefault": true,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Not Applicable",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "WebScreenShareFixes",
+    "origin": "vencord",
+    "description": "Removes 2500kbps bitrate cap on chromium and vesktop clients, enables stereo stream audio with a higher bitrate, raises the start bitrate of streams, uses hardware H264 encoding, fixes CPU usage growing endlessly while screensharing and prevents local audio playback during thumbnail generation.",
+    "authors": [
+      "kaitlyn",
+      "ThaUnknown_"
+    ],
+    "source": "src/plugins/webScreenShareFixes.web",
+    "revision": "2a23c58a",
+    "dependencies": [],
+    "target": "web",
+    "required": false,
+    "enabledByDefault": true,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Not Applicable",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "WhoReacted",
+    "origin": "vencord",
+    "description": "Renders the avatars of users who reacted to a message",
+    "authors": [
+      "V",
+      "Kanna",
+      "newwares",
+      "paige",
+      "BioTomateDE"
+    ],
+    "source": "src/plugins/whoReacted",
+    "revision": "2d749838",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Ported",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  },
+  {
+    "id": "XSOverlay",
+    "origin": "vencord",
+    "description": "Forwards discord notifications to XSOverlay, for easy viewing in VR",
+    "authors": [
+      "nyako"
+    ],
+    "source": "src/plugins/xsOverlay",
+    "revision": "ff5810de",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": true,
+    "phoenix": {
+      "classification": "Not Applicable",
+      "evidence": "PhoeCord v1.5.7 documentation"
+    }
+  }
+]

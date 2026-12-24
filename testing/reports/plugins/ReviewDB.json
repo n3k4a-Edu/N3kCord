@@ -1,0 +1,52 @@
+{
+  "plugin": "ReviewDB",
+  "source": "src/plugins/reviewDB",
+  "pluginRevision": "64b9c04c",
+  "classic": {
+    "status": "BLOCKED",
+    "reason": "Loads and patches cleanly, but its feature needs a signed-in test account",
+    "testedAt": "2026-12-24T05:26:55.592Z",
+    "client": "Discord Classic (stable, Windows)",
+    "clientVersion": "1.0.9275",
+    "vencordRevision": "69557744dcd57933f60172bb725d8967eb2b1b9f",
+    "expected": "Discovered, enables, every patch lands in the live client, starts, stops, restarts, state persists; then the plugin's own feature is observed",
+    "attempts": 1,
+    "seconds": 12.8,
+    "discordBuild": "99135869e21828fca888b077da0bf5f3cf790bb2",
+    "loggedIn": false,
+    "feature": null,
+    "load": {
+      "discovered": true,
+      "enabled": true,
+      "startedBy": "harness",
+      "persisted": true,
+      "lifecycle": {
+        "stopped": true,
+        "restarted": true
+      },
+      "patches": 3,
+      "unmatchedPatches": [],
+      "patchWarnings": [],
+      "allChunksSearched": false,
+      "modulesLoaded": 19176,
+      "visibleSettings": [
+        "authorize",
+        "notifyReviews",
+        "showWarning",
+        "hideTimestamps",
+        "hideBlockedUsers",
+        "buttons"
+      ],
+      "otherActivePlugins": [
+        "FixDiscordCss",
+        "NoTrack",
+        "ConsoleShortcuts"
+      ],
+      "unexpectedErrors": []
+    }
+  },
+  "phoenix": {
+    "status": "NOT TESTED",
+    "reason": "Never run in Phoenix by this project. PhoeCord classification: Ported"
+  }
+}

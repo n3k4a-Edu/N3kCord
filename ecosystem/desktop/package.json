@@ -1,0 +1,41 @@
+{
+    "name": "vencord-manager",
+    "version": "0.1.0",
+    "private": true,
+    "description": "Manager for a Vencord fork: Discord Classic with Vencord, Discord Phoenix with PhoeCord",
+    "license": "GPL-3.0-or-later",
+    "author": "Vencord fork contributors",
+    "type": "module",
+    "main": "app/main.mjs",
+    "devDependencies": {
+        "electron": "45.8.2",
+        "electron-builder": "26.18.0"
+    },
+    "build": {
+        "appId": "io.github.n3k4a-edu.vencord-manager",
+        "asar": false,
+        "files": [
+            "app/**"
+        ],
+        "extraResources": [
+            {
+                "from": "../../release/stage",
+                "to": "stage"
+            }
+        ],
+        "directories": {
+            "output": "../../release/out"
+        },
+        "win": {
+            "target": "nsis",
+            "icon": "icon.ico"
+        },
+        "nsis": {
+            "oneClick": false,
+            "perMachine": false,
+            "allowToChangeInstallationDirectory": true,
+            "artifactName": "VencordManager-Setup-${version}.${ext}"
+        }
+    },
+    "productName": "VencordManager"
+}
