@@ -56,7 +56,7 @@ export function generateCatalog(): CatalogEntry[] {
             description: p.description,
             authors: p.authors.map((a: any) => a.name),
             source,
-            revision: git("log", "-1", "--format=%h", "--", source),
+            revision: git("log", "-1", "--format=%h", "--abbrev=10", "--", source),
             dependencies: p.dependencies ?? [],
             target,
             required: p.required,
@@ -84,7 +84,8 @@ function forkPlugins(): CatalogEntry[] {
         };
         return {
             id: text("name"), description: text("description"), authors: ["n3k4a-Edu"], origin: "fork", source,
-            revision: git("log", "-1", "--format=%h", "--", source) || "uncommitted", dependencies: [], target: "all",
+            // A commit cannot contain its own hash, so fork plugins have no revision here.
+            revision: "this fork", dependencies: [], target: "all",
             required: /^ {4}required: true/m.test(code), enabledByDefault: /^ {4}enabledByDefault: true/m.test(code),
             hasPatches: /^ {4}patches: \[/m.test(code), hasCommands: /^ {4}commands: \[/m.test(code), hasNativeCode: existsSync(join(root, name, "native.ts")),
             phoenix: { classification: "Not Applicable", evidence: "Only concerns the Vencord build" }

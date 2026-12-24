@@ -19,6 +19,8 @@ jobs:
                   node-version: 24
                   cache: "pnpm"
             - run: pnpm install --frozen-lockfile
+            - name: Install Vencord Manager types
+              run: pnpm --dir ecosystem/desktop install --frozen-lockfile --ignore-scripts
             - name: Type-check distribution tooling
               run: pnpm exec tsc -p ecosystem
             - name: Unit tests
