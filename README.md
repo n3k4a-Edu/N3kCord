@@ -4,91 +4,105 @@
 
 # N3kCord
 
-**A Windows app for Discord plugins. It installs Vencord, builds in your own plugins without a terminal, and has its own engine for Discord Phoenix.**
+English · [العربية](docs/README.ar.md)
 
-An independent project, built on [Vencord](https://github.com/Vencord/Vencord). The Vencord team does not make, endorse or support it.
+**Your own Vencord plugins in Discord, without a terminal. Pick a folder, and the Windows app does the rest.**
+
+[![Latest release](https://img.shields.io/github/v/release/n3k4a-Edu/N3kCord?label=release&color=ff6b3d)](https://github.com/n3k4a-Edu/N3kCord/releases/latest)
+[![Checks](https://github.com/n3k4a-Edu/N3kCord/actions/workflows/distribution-checks.yml/badge.svg)](https://github.com/n3k4a-Edu/N3kCord/actions/workflows/distribution-checks.yml)
 
 ### [Download for Windows](https://github.com/n3k4a-Edu/N3kCord/releases/latest)
 
-[Quick start](docs/QUICK_START.md) · [Features](docs/FEATURES.md) · [Phoenix](docs/PHOENIX.md) · [FAQ](docs/FAQ.md)
+[<img src="docs/images/demo.webp" alt="N3kCord in 17 seconds: plugins fly into Discord, the app builds and installs them, and 108 plugins appear for Discord Phoenix" width="860">](https://n3k4a-edu.github.io/N3kCord/#en)
 
-<img src="docs/images/custom-plugins.gif" alt="Adding three custom plugins to Vencord and installing it, all in N3kCord's window" width="860">
+[▶ Watch with sound (45 seconds)](https://n3k4a-edu.github.io/N3kCord/#en) · [▶ اتفرّج بالعربي](https://n3k4a-edu.github.io/N3kCord/#ar)
+
+[Quick start](docs/QUICK_START.md) · [Features](docs/FEATURES.md) · [Phoenix](docs/PHOENIX.md) · [FAQ](docs/FAQ.md)
 
 </div>
 
-> [!WARNING]
-> Your own plugins on Vencord, in the normal Discord app, work today. **Discord Phoenix is the experimental part:** do not use your real account there until it is known how Discord reacts to it.
+N3kCord is an independent project, built on [Vencord](https://github.com/Vencord/Vencord). The Windows app and the engine for Discord Phoenix are N3kCord's own. Everything that runs in the normal Discord app is Vencord's work. The Vencord team does not make, endorse or support N3kCord.
 
-## What N3kCord is
+| What | Status |
+| --- | --- |
+| Your own plugins, and Vencord's for Windows, in the normal Discord app | ✅ Works today |
+| Discord Phoenix, Discord's new app | 🚧 Experimental. Do not use your real account there until it is known how Discord reacts to it |
 
-- **A Windows app**, written for N3kCord. It installs and updates, makes backups and brings back older builds, without a terminal.
-- **An engine for Discord Phoenix**, written for N3kCord, because Vencord cannot run there. Its 108 plugins are N3kCord's versions of Vencord's plugins.
-- **On Discord Classic it installs Vencord**, all of it and not only its plugins, unchanged apart from an info row and a page about N3kCord in its settings, and Vencord's own updater, which is off because the app does the updates.
+## Start in a minute
 
-This repository is a fork of Vencord's. Vencord and its plugins are the work of [Vendicated and contributors](#credits).
+You need Windows 10 or 11 and the Discord desktop app. Client mods are against Discord's Terms of Service, so [read about the risk](#before-you-install) first.
+
+1. [Download the setup](https://github.com/n3k4a-Edu/N3kCord/releases/latest) and open it. Windows may warn you, because it is not code-signed. [Check your download](docs/INSTALLATION.md#check-your-download)
+2. Quit Discord, including its icon next to the clock.
+3. Have your own plugins? Choose **Install custom plugins**, pick the folder, and switch on the ones you want. If not, skip this step.
+4. Select **Discord Classic**, choose **Install N3kCord**, then **Open Discord**.
+
+<img src="docs/images/custom-plugins.gif" alt="Adding three custom plugins, switching one on and installing, all in N3kCord's window" width="760">
 
 ## Why N3kCord
 
-**Add your own Vencord plugins.** With Vencord itself, plugins that are not official need a source install with Git, Node, pnpm and a terminal. Here you pick a folder, and N3kCord builds Vencord with your plugins on your computer. You can remove them just as easily. [How it works](docs/CUSTOM_PLUGINS.md)
+**Your own plugins, without a terminal.** With Vencord itself, plugins that are not official need a source install with Git, Node and pnpm. Here you pick a folder, and N3kCord builds Vencord with your plugins on your computer. [How it works](docs/CUSTOM_PLUGINS.md)
 
-**Vencord's updates, straight from Vencord.** The app downloads the official source itself, so you normally do not wait for this fork. N3kCord's own updates are separate. [Updates](docs/UPDATE_GUIDE.md)
+**Updates straight from Vencord.** When you choose to update, the app downloads the official source itself, so you normally do not wait for this project. Nothing updates by itself, and N3kCord's own updates are separate. [Updates](docs/UPDATE_GUIDE.md)
 
-**Undo.** N3kCord backs up your Vencord settings before every Vencord plugin you switch in it, and older versions are one click away. [Backups](docs/BACKUP_RESTORE.md)
+**Undo.** Your Vencord settings are backed up before every Vencord plugin you switch in the app, and older versions are one click away. [Backups](docs/BACKUP_RESTORE.md)
 
-<img src="docs/images/plugins.gif" alt="Searching for a plugin and turning it on" width="700">
+<img src="docs/images/manager-plugins.png" alt="The Plugins page with the details of a plugin" width="760">
 
-## Discord Phoenix
+<details>
+<summary><b>More pictures of the app</b></summary>
+<br>
 
-Phoenix is Discord's new native app. It is written in Rust and has no JavaScript, so Vencord has nothing to patch there. N3kCord has its own engine for it, with **108 Vencord plugins rewritten** so far. Many work differently than in Vencord.
+<img src="docs/images/manager-home.png" alt="The Home page, where you install and add plugins" width="760">
 
-It is a proxy on your computer that reads and changes what Phoenix and Discord say to each other. That includes your account token, so read [what protects it](docs/SECURITY.md#discord-phoenix) first. In Phoenix itself, a small hook only changes the answers to two questions that it asks Windows, so nothing depends on addresses inside Discord that move with every update.
+<img src="docs/images/manager-phoenix.png" alt="The Phoenix page with its groups of plugins" width="760">
 
-```ts
-import { definePhoenixPlugin } from "@n3kcord/phoenix";
+<img src="docs/images/manager-updates.png" alt="The Updates page with older versions" width="760">
 
-export default definePhoenixPlugin({
-    name: "ShoutLess",
-    description: "Turns messages in capitals into lower case before you send them",
-    authors: ["you"],
-    requests: /^POST \/channels\/\d+\/messages$/,
-    onRequest({ body }) {
-        if (body.content && body.content === body.content.toUpperCase()) body.content = body.content.toLowerCase();
-    }
-});
-```
-
-> [!IMPORTANT]
-> This is a preview. The real client was seen working through the engine up to its sign-in screen. What comes after that was tested against a simulated Discord. [What works, and how](docs/PHOENIX.md)
+</details>
 
 ## Compared with official Vencord
 
 | | Vencord | N3kCord |
-|---|---|---|
-| Official plugins, themes, QuickCSS | All | The same: 166 plugins in Discord for Windows. The other 9 are for browsers, Vesktop or development |
+| --- | --- | --- |
+| Official plugins, themes, QuickCSS | All | All that work in Discord for Windows |
 | Your own plugins | Build from source with Git, Node and pnpm | Pick a folder |
-| Updates | From Vencord, by themselves. A source install builds your plugins in again too | From Vencord, built with your plugins, when you choose to |
-| Settings backup | Export, or cloud sync | The same, and automatic before changes to Vencord plugins made in N3kCord |
+| Updates | Automatic | When you choose, with your plugins built in again |
+| Settings backup | Export, or cloud sync | The same, and automatic before you switch a Vencord plugin in the app |
 | Going back to an older build | By hand | One click |
-| Discord Phoenix | Not supported. Keeps Discord on the classic app unless you turn that off | Preview, 108 plugins, not tried signed in yet |
+| Discord Phoenix | No | Experimental |
 | Windows, macOS, Linux, browsers | All | Windows only |
 | Support from the Vencord team | Yes | No |
 
 If you do not need the extras, use [official Vencord](https://vencord.dev).
 
-## Load-tested in the open
+All 166 official plugins for Discord on Windows load without errors in a signed-out client. Most of their features still have to be checked with a signed-in account. [Every result](docs/PLUGIN_TEST_MATRIX.md)
 
-All 166 official plugins for Discord on Windows, and one for developers, were loaded in a real, signed-out client, one by one and all together, and every patch matched. That only checks loading. Whether a plugin's feature works has been checked for one so far, because the others need a signed-in account. [Every result](docs/PLUGIN_TEST_MATRIX.md) · [How testing works](docs/TESTING_GUIDE.md)
+## Discord Phoenix
+
+Phoenix is Discord's new native app. It has no JavaScript, so Vencord cannot run there. N3kCord has its own engine for it, with **108 Vencord plugins rewritten** so far. Many work differently than in Vencord.
+
+It works as a proxy on your computer, so your account token passes through it. [What protects it](docs/SECURITY.md#discord-phoenix) · [How it works](docs/PHOENIX.md#how-it-works) · [Write a plugin](docs/PHOENIX.md#write-a-plugin)
+
+> [!IMPORTANT]
+> This is a preview. The real client was seen working through the engine up to its sign-in screen. What comes after that was tested against a simulated Discord. [What works, and how](docs/PHOENIX.md)
 
 ## Before you install
 
-Client mods, N3kCord included, are against Discord's Terms of Service, so Discord may limit or close an account that uses one, and nobody can promise that it will not. N3kCord's own plugins for Phoenix never send messages, add friends or join servers by themselves, and the few that contact Discord on their own are marked in the app, but this only lowers the risk and does not remove it. Phoenix with N3kCord may be riskier than Vencord in Discord Classic, because its connection goes through N3kCord, so do not use it with an account you cannot afford to lose.
+Client mods, N3kCord included, are against Discord's Terms of Service. Discord may limit or close an account that uses one, and nobody can promise that it will not. Phoenix may be riskier, because its connection goes through N3kCord, so do not use your real account there. [More about the risk](docs/FAQ.md)
 
-The setup is not code-signed, so Windows may warn about it. You can [check your download](docs/INSTALLATION.md#check-your-download) or [build it yourself](docs/INSTALLATION.md#build-it-yourself). [Security](docs/SECURITY.md) · [Privacy](docs/PRIVACY.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
+Plugins are code. Each one can do anything your Discord account can, and some can do anything on your computer that you can. Only add plugins from people you trust.
 
-Problems belong [in this repository](https://github.com/n3k4a-Edu/N3kCord/issues), not with the Vencord team. [Contributing](docs/CONTRIBUTING.md) · [How it is built](docs/ARCHITECTURE.md)
+[Security](docs/SECURITY.md) · [Privacy](docs/PRIVACY.md) · [Troubleshooting](docs/TROUBLESHOOTING.md) · [Build it yourself](docs/INSTALLATION.md#build-it-yourself)
+
+## Take part
+
+- **Found a problem, or have an idea?** [Open an issue](https://github.com/n3k4a-Edu/N3kCord/issues/new/choose), in English or Arabic. Please do not ask the Vencord team about N3kCord.
+- **Want to write code?** Plugins for Phoenix are written in TypeScript, and many are one small file. [Start here](docs/PHOENIX.md#write-a-plugin) · [Contributing](docs/CONTRIBUTING.md) · [How it is built](docs/ARCHITECTURE.md)
+- **Following Phoenix, or using your own plugins?** Star the repository ⭐ to find it again, or choose Watch > Custom > Releases to hear about new versions.
 
 ## Credits
 
-Vencord is made by [Vendicated](https://github.com/Vendicated) and its [contributors](https://github.com/Vencord/Vencord/graphs/contributors). The client mod and every official plugin here are their work. If you like them, [sponsor Vendicated](https://github.com/sponsors/Vendicated). [All credits](docs/UPSTREAM_CREDITS.md)
+Vencord is made by [Vendicated](https://github.com/Vendicated) and its [contributors](https://github.com/Vencord/Vencord/graphs/contributors). The client mod and every official plugin here are their work. The Phoenix plugins are rewritten from theirs, and this repository is a fork of theirs. If you like them, [sponsor Vendicated](https://github.com/sponsors/Vendicated). [All credits](docs/UPSTREAM_CREDITS.md)
 
 [GPL-3.0-or-later](LICENSE). N3kCord is not affiliated with or endorsed by Vencord or Discord.
