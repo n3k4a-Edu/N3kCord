@@ -6,6 +6,7 @@
 - Discord Phoenix: commands that you type as a message, and an overlay that draws over the window
 - The Phoenix page has a search box, a filter, and groups
 - The engine now closes together with Phoenix
+- An older release is no longer offered as an update
 
 ## 1.15.23-n3k.1
 

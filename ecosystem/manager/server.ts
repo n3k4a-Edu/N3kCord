@@ -17,7 +17,7 @@ import { createBundle, createDistribution } from "../lib/distribution.ts";
 import { copyTree, removeTree } from "../lib/files.ts";
 import { CATALOG_FILE, DISCORD_ROOT, HOME, LOGO, MANAGER_ASSETS, PRODUCT_FILE, RELEASE_BUILD, REPO, REPORTS, SEED_REPORTS } from "../lib/paths.ts";
 import { addPhoenixPlugins, closeEngine, copyFromVencord, findPhoenixPlugins, loadCustomPhoenix, openPhoenix, phoenixState, removePhoenixPlugin, setPhoenix } from "../lib/phoenix.ts";
-import { download, hasRelease, latestRelease } from "../lib/releases.ts";
+import { download, hasRelease, isNewer, latestRelease } from "../lib/releases.ts";
 import { restoreShortcuts } from "../lib/system-state.ts";
 import { createBackup, enabledPlugins, isUserDiscordRunning, listBackups, migrationReport, restoreBackup, setPlugins } from "../lib/user-settings.ts";
 import { buildVencord, checkOfficial, currentSource, discardLeftovers, downloadOfficial, type Included } from "../lib/vencord-source.ts";
@@ -144,7 +144,7 @@ async function checkUpdates() {
         checkOfficial(currentSource(included).revision),
         hasRelease(product.releaseRepo).then(exists => exists ? appRelease() : null)
     ]);
-    return { vencord, app: { current: product.version, release: release && { tag: release.tag, notes: release.notes, isNew: release.tag !== `v${product.version}` } } };
+    return { vencord, app: { current: product.version, release: release && { tag: release.tag, notes: release.notes, isNew: isNewer(release.tag, product.version) } } };
 }
 
 const updateVencord = () => exclusively(async () => {

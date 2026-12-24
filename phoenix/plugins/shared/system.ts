@@ -99,7 +99,7 @@ async function download(address: string, name: string, folder?: string) {
     try {
         await pipeline(Readable.fromWeb(body as any), createWriteStream(part));
         // Marks it as a file from the internet, like browsers do. Not every disk can keep that
-        await writeFile(`${part}:Zone.Identifier`, "[ZoneTransfer]\r\nZoneId=3\r\n").catch(() => { });
+        if (process.platform === "win32") await writeFile(`${part}:Zone.Identifier`, "[ZoneTransfer]\r\nZoneId=3\r\n").catch(() => { });
         await rename(part, path);
     } catch (error) {
         await Promise.all([part, path].map(file => rm(file, { force: true })));

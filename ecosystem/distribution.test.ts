@@ -14,7 +14,7 @@ import { test } from "node:test";
 
 import { buildAsar } from "./lib/asar.ts";
 import { createBundle, createDistribution } from "./lib/distribution.ts";
-import { download, latestRelease } from "./lib/releases.ts";
+import { download, isNewer, latestRelease } from "./lib/releases.ts";
 import { enabledPlugins, setPlugins } from "./lib/user-settings.ts";
 
 function setup({ running = false } = {}) {
@@ -121,6 +121,12 @@ test("release downloads must match the published checksum", async () => {
     } finally {
         server.close();
     }
+});
+
+test("only a later release is an update", () => {
+    const current = "1.15.23-n3k.2";
+    for (const tag of ["v1.15.23-n3k.3", "v1.15.23-n3k.10", "v1.15.24-n3k.1", "v1.16.0-n3k.1", "v2.0.0-n3k.1"]) assert.ok(isNewer(tag, current), tag);
+    for (const tag of ["v1.15.23-n3k.2", "v1.15.23-n3k.1", "v1.15.22-n3k.9", "v1.9.30-n3k.5", "nightly"]) assert.ok(!isNewer(tag, current), tag);
 });
 
 test("toggling a plugin keeps its options and other settings, and backs up first", () => {

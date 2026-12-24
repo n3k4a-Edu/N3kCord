@@ -16,6 +16,13 @@ export async function getJson(url: string) {
     return res.json() as Promise<any>;
 }
 
+/** Whether a release is newer than a version, such as v1.15.23-n3k.2 than 1.15.23-n3k.1. */
+export function isNewer(tag: string, version: string) {
+    const [a, b] = [tag, version].map(text => text.replace("n3k", "").match(/\d+/g)?.map(Number) ?? []);
+    const i = a.findIndex((n, i) => n !== b[i]);
+    return i !== -1 && a[i] > (b[i] ?? -1);
+}
+
 /** Whether a repository has a published release. GitHub answers 404 when there is none. */
 export async function hasRelease(repo: string) {
     const res = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers: HEADERS, signal: AbortSignal.timeout(15_000) });
