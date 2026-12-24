@@ -18,11 +18,11 @@ A fork of [Vencord](https://github.com/Vencord/Vencord), with a Windows app arou
 
 ## Why N3kCord
 
-**Add any Vencord plugin.** Plugins that are not official usually mean Git, Node, pnpm and a new build after every update. Here you pick a folder. N3kCord builds Vencord with your plugins on your computer, and does it again when you update. [How it works](docs/CUSTOM_PLUGINS.md)
+**Add your own Vencord plugins.** Plugins that are not official usually mean Git, Node, pnpm and a new build after every update. Here you pick a folder. N3kCord builds Vencord with your plugins on your computer, and does it again when you update. [How it works](docs/CUSTOM_PLUGINS.md)
 
-**Vencord's updates, straight from Vencord.** The app downloads the official source itself, so you never wait for this fork. N3kCord's own updates are separate. [Updates](docs/UPDATE_GUIDE.md)
+**Vencord's updates, straight from Vencord.** The app downloads the official source itself, so you normally do not wait for this fork. N3kCord's own updates are separate. [Updates](docs/UPDATE_GUIDE.md)
 
-**Undo.** Your settings are backed up before every plugin change, and older builds are one click away. [Backups](docs/BACKUP_RESTORE.md)
+**Undo.** N3kCord backs up your settings before every plugin you switch in it, and older versions are one click away. [Backups](docs/BACKUP_RESTORE.md)
 
 <img src="docs/images/plugins.gif" alt="Searching for a plugin and turning it on" width="700">
 
@@ -30,9 +30,11 @@ A fork of [Vencord](https://github.com/Vencord/Vencord), with a Windows app arou
 
 Phoenix is Discord's new native app. It is written in Rust and has no JavaScript, so Vencord has nothing to patch there. N3kCord has its own engine for it, with **27 Vencord plugins rewritten** so far.
 
-It works on what Phoenix and Discord say to each other instead of on Discord's code. All it changes in the process are the answers to two questions that Phoenix asks Windows, so nothing depends on addresses inside Discord that move with every update.
+It is a proxy on your computer that reads and changes what Phoenix and Discord say to each other. That includes your account token, so read [what protects it](docs/SECURITY.md#discord-phoenix) first. In Phoenix itself, a small hook only changes the answers to two questions that it asks Windows, so nothing depends on addresses inside Discord that move with every update.
 
 ```ts
+import { definePhoenixPlugin } from "@n3kcord/phoenix";
+
 export default definePhoenixPlugin({
     name: "ShoutLess",
     description: "Turns messages in capitals into lower case before you send them",
@@ -51,20 +53,20 @@ export default definePhoenixPlugin({
 
 | | Vencord | N3kCord |
 |---|---|---|
-| Official plugins, themes, QuickCSS | 174 | The same 174 |
+| Official plugins, themes, QuickCSS | All | The same: 166 plugins in Discord for Windows. The other 9 are for browsers, Vesktop or development |
 | Your own plugins | Build from source with Git, Node and pnpm | Pick a folder |
-| Updates | From Vencord | From Vencord, built with your plugins |
-| Settings backup | Export, or cloud sync | The same, and automatic before every change |
+| Updates | From Vencord, by themselves | From Vencord, built with your plugins, when you choose to |
+| Settings backup | Export, or cloud sync | The same, and automatic before changes made in N3kCord |
 | Going back to an older build | By hand | One click |
-| Discord Phoenix | Not supported | Preview, 27 plugins |
+| Discord Phoenix | Not supported. Keeps Discord on the classic app unless you turn that off | Preview, 27 plugins, not tried signed in yet |
 | Windows, macOS, Linux, browsers | All | Windows only |
 | Support from the Vencord team | Yes | No |
 
 If you do not need the extras, use [official Vencord](https://vencord.dev).
 
-## Tested in the open
+## Load-tested in the open
 
-All 166 official plugins that apply to Discord Classic were loaded in a real client, one by one and all together, and every patch matched. That checks loading, not every feature: most features need a signed-in account and have not been checked. [Every result](docs/PLUGIN_TEST_MATRIX.md) · [How testing works](docs/TESTING_GUIDE.md)
+All 167 official plugins that apply to Discord Classic were loaded in a real, signed-out client, one by one and all together, and every patch matched. That only checks loading. Whether a plugin's feature works has been checked for one so far, because the others need a signed-in account. [Every result](docs/PLUGIN_TEST_MATRIX.md) · [How testing works](docs/TESTING_GUIDE.md)
 
 ## Before you install
 

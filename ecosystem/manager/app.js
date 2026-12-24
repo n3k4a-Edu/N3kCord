@@ -1,6 +1,6 @@
 /*
- * Vencord, a Discord client mod
- * Copyright (c) 2026 Vendicated and contributors
+ * N3kCord, a fork of Vencord
+ * Copyright (c) 2026 n3k4a-Edu and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -10,7 +10,7 @@ const MEANING = {
     PASS: "The plugin's feature was seen working in Discord.",
     PARTIAL: "Part of the feature was seen working.",
     FAIL: "The test found a problem, twice.",
-    BLOCKED: "It loads in Discord without problems. Its feature has not been checked yet, because that needs a signed-in account.",
+    BLOCKED: "It loads and its patches fit. Its feature has not been checked yet, because that needs a signed-in account.",
     "NOT APPLICABLE": "The plugin is made for another version of Vencord, such as the browser one.",
     "NOT TESTED": "Nobody has tested it yet."
 };
@@ -64,6 +64,8 @@ async function perform(button, work) {
 
 const action = (selector, work) => $(selector).addEventListener("click", e => perform(e.currentTarget, work));
 const result = p => p.classicResult;
+// The others are for browsers, Vesktop or development builds
+const isInBuild = p => ["all", "desktop", "discordDesktop"].includes(p.target);
 const statusText = status => el("span", { className: status.split(" ")[0], textContent: status, title: MEANING[status] });
 
 function facts(list, entries) {
@@ -72,7 +74,8 @@ function facts(list, entries) {
 
 function shown() {
     const text = $("#search").value.trim().toLowerCase(), status = $("#status").value, enabled = $("#enabled").value;
-    return state.plugins.filter(p => (p.id.toLowerCase().includes(text) || p.description.toLowerCase().includes(text))
+    const testing = document.body.classList.contains("tests");
+    return state.plugins.filter(p => (testing || isInBuild(p)) && (p.id.toLowerCase().includes(text) || p.description.toLowerCase().includes(text))
         && (!status || result(p).status === status) && (!enabled || p.enabled === (enabled === "on")));
 }
 
@@ -117,7 +120,7 @@ function renderHome() {
     $("#installs").replaceChildren(
         installRow("classic", "Discord Classic", classic.discordVersion ? `${classic.discordVersion} · ${classic.path}` : "Not found on this computer", classic.running, ...mod),
         installRow("phoenix", "Discord Phoenix", phoenix.version ?? "Discord's new native app", phoenix.running, ...native));
-    const optional = state.plugins.filter(p => !p.required);
+    const optional = state.plugins.filter(p => !p.required && isInBuild(p));
     $("#home-plugins").replaceChildren(`${optional.filter(p => p.enabled).length} of the ${optional.length} plugins that come with Vencord are on. `, el("a", { href: "#plugins", textContent: "Choose plugins" }));
 }
 
@@ -230,7 +233,8 @@ function renderLists() {
     if (!state.versions.length) $("#versions").append(el("li", { textContent: "No build is available yet." }));
     $("#backups").replaceChildren(...state.backups.map(name => row(name, "Restore", false, async () => {
         if (!confirm("Replace your current Vencord settings with this backup? Your current settings are backed up first.")) return;
-        return `Restored. Your previous settings are in ${(await api("POST", "restore", { name })).safety}.`;
+        const { safety } = await api("POST", "restore", { name });
+        return safety ? `Restored. Your previous settings are in ${safety}.` : "Restored.";
     })));
     $("#version").textContent = state.product.version;
     $("#revision").textContent = `${state.vencord.version} @ ${state.vencord.revision?.slice(0, 9)}`;
@@ -289,7 +293,7 @@ action("#add-custom", async () => {
     const { added, phoenix } = await api("POST", "custom/add");
     if (phoenix.length) say(`Added ${phoenix.join(", ")} for Phoenix. Turn them on in the Phoenix page.`);
     if (!added.length) return phoenix.length ? $("#message").textContent : "";
-    return `Added ${added.length === 1 ? added[0] : `${added.length} plugins`}. Turn on the ones you want, then ${state.classic.injection.kind === "ours" ? "restart Discord" : "choose Install"}.`;
+    return `Added ${added.length === 1 ? added[0] : `${added.length} plugins`}. Quit Discord, turn on the ones you want, then ${state.classic.injection.kind === "ours" ? "open it again" : "choose Install"}.`;
 });
 action("#refresh", async () => { });
 action("#check", async () => {

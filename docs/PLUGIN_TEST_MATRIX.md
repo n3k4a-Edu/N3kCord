@@ -23,7 +23,7 @@
 | [BetterUploadButton](../src/plugins/betterUploadButton) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
 | [BetterYouTubeEmbeds](../src/plugins/betterYoutubeEmbeds.desktop) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
 | [BiggerStreamPreview](../src/plugins/biggerStreamPreview) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [BlockPhoenix](../src/plugins/_core/blockPhoenix.discordDesktop.tsx) | NOT TESTED | – | No test has been run | Not yet |
+| [BlockPhoenix](../src/plugins/_core/blockPhoenix.discordDesktop.tsx) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
 | [BlurNSFW](../src/plugins/blurNsfw) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [CallTimer](../src/plugins/callTimer) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
 | [CharacterCounter](../src/plugins/characterCounter) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
@@ -103,7 +103,7 @@
 | [NoTrack](../src/plugins/_core/noTrack.ts) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [NoTypingAnimation](../src/plugins/noTypingAnimation) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
 | [NoUnblockToJump](../src/plugins/noUnblockToJump) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
-| [oneko](../src/plugins/oneko) | PASS | clean | Moved from {"x":16,"y":16} to {"x":225.8125,"y":151.921875} for pointer (600, 400) | Not yet |
+| [oneko](../src/plugins/oneko) | PASS | clean | Moved from {"x":16,"y":16} to {"x":217.40625,"y":146.484375} for pointer (600, 400) | Not yet |
 | [OnePingPerDM](../src/plugins/onePingPerDM) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [OpenInApp](../src/plugins/openInApp) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not yet |
 | [OverrideForumDefaults](../src/plugins/overrideForumDefaults) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |

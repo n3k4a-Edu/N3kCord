@@ -34,7 +34,7 @@ jobs:
               run: node ecosystem/report.ts --check
             - name: No private files are tracked
               run: |
-                  if git ls-files | grep -E '^(PRIVATE_NOTES|\.testenv)/|(^|/)\.env$'; then
+                  if git ls-files | grep -E '^(PRIVATE_NOTES|\.testenv|private-plugins|installer|release|src/userplugins)/|(^|/)\.env$'; then
                       echo "Private files are tracked"; exit 1
                   fi
 

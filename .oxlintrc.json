@@ -128,7 +128,7 @@
             }
         },
         {
-            "files": ["phoenix/**", "ecosystem/**"],
+            "files": ["phoenix/**"],
             "rules": {
                 "simple-header/header": [
                     "error",
@@ -137,6 +137,12 @@
                         "templates": { "author": [".*", "Vendicated and contributors"] }
                     }
                 ]
+            }
+        },
+        {
+            "files": ["ecosystem/**", "src/forkplugins/**"],
+            "rules": {
+                "simple-header/header": ["error", { "files": ["scripts/header-n3kcord.txt"] }]
             }
         },
         {

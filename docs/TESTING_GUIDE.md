@@ -1,9 +1,12 @@
 # Testing guide
 
-Requirements: Windows, Discord Classic installed, Node 22.18 or newer, pnpm.
+You need Windows with Discord Classic, Git, Node 22.18 or newer, pnpm, and a current Rust with the MSVC toolchain.
 
 ```powershell
+git remote add upstream https://github.com/Vencord/Vencord
+git fetch --no-tags upstream main
 pnpm install --frozen-lockfile
+cargo build --release --locked --manifest-path phoenix/Cargo.toml
 node ecosystem/stage.ts
 node ecosystem/catalog.ts
 node ecosystem/campaign.ts --workers 8
@@ -37,14 +40,14 @@ To confirm that broken patches are still detected, run `node ecosystem/control.t
 
 ## Statuses
 
-| Status | Meaning |
-|---|---|
-| PASS | The plugin's actual feature was observed working |
-| PARTIAL | Part of the feature was observed working |
-| FAIL | A problem was reproduced twice |
-| BLOCKED | The feature needs something the environment lacks, such as a signed-in account |
-| NOT APPLICABLE | The plugin is not built for this client |
-| NOT TESTED | Nobody has exercised the feature |
+| Status         | Meaning                                                                        |
+| -------------- | ------------------------------------------------------------------------------ |
+| PASS           | The plugin's actual feature was observed working                               |
+| PARTIAL        | Part of the feature was observed working                                       |
+| FAIL           | A problem was reproduced twice                                                 |
+| BLOCKED        | The feature needs something the environment lacks, such as a signed-in account |
+| NOT APPLICABLE | The plugin is not built for this client                                        |
+| NOT TESTED     | Nobody has exercised the feature                                               |
 
 Loading without errors is recorded as a separate **load check** and never counts as PASS. The report generator refuses a PASS that has no observed feature.
 

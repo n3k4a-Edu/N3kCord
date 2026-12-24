@@ -15,7 +15,7 @@ Leave official files unchanged where possible, so that Vencord's updates keep me
 
 ## The most useful contribution
 
-More plugins for [Discord Phoenix](PHOENIX.md#write-a-plugin). After that, 165 of Vencord's plugins still need a [functional test](TESTING_GUIDE.md#adding-a-functional-test), with a dedicated account and a private server. Never test on other people's servers.
+More plugins for [Discord Phoenix](PHOENIX.md#write-a-plugin). After that, 166 of Vencord's plugins still need a [functional test](TESTING_GUIDE.md#adding-a-functional-test), with a dedicated account and a private server. Never test on other people's servers.
 
 ## Before you open a pull request
 

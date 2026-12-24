@@ -1,11 +1,11 @@
 {
   "plugin": "WebScreenShare",
   "source": "src/plugins/webScreenShare.browser",
-  "pluginRevision": "a8467854",
+  "pluginRevision": "a846785482",
   "classic": {
     "status": "NOT APPLICABLE",
     "reason": "Only built for target \"browser\", so it is not part of the desktop client",
-    "testedAt": "2026-12-24T05:21:13.840Z",
+    "testedAt": "2026-12-24T18:23:56.449Z",
     "client": "Discord Classic (stable, Windows)"
   }
 }

@@ -2,21 +2,21 @@
 
 One repository and one app, on top of a direct fork of Vencord.
 
-| Where | What |
-|---|---|
+| Where                                       | What                                                                            |
+| ------------------------------------------- | ------------------------------------------------------------------------------- |
 | `src/`, `browser/`, `scripts/`, `packages/` | Vencord's own code and history. Official files are left alone, so updates merge |
-| `src/forkplugins/` | Vencord plugins that N3kCord adds |
-| `ecosystem/` | N3kCord Manager, the tests and the update scripts |
-| `phoenix/hook`, `phoenix/launcher` | Rust. Start Discord Phoenix so that it connects through the engine |
-| `phoenix/engine` | TypeScript. The proxy, the gateway and the plugin interface |
-| `phoenix/plugins` | Plugins for Phoenix |
-| `testing/` | Test results for every official plugin |
+| `src/forkplugins/`                          | Vencord plugins that N3kCord adds                                               |
+| `ecosystem/`                                | N3kCord Manager, the tests and the update scripts                               |
+| `phoenix/hook`, `phoenix/launcher`          | Rust. Start Discord Phoenix so that it connects through the engine              |
+| `phoenix/engine`                            | TypeScript. The proxy, the gateway and the plugin interface                     |
+| `phoenix/plugins`                           | Plugins for Phoenix                                                             |
+| `testing/`                                  | Test results for every official plugin                                          |
 
 Two lines in `scripts/build/` differ from Vencord, so that its build also reads `src/forkplugins/`.
 
 ## Versions
 
-A version starts with the Vencord version it contains: `1.15.22-n3k.1` is the first N3kCord on Vencord 1.15.22. A build made on someone's computer adds the official commit if it is newer, and `.custom` if it has their own plugins.
+A version starts with the Vencord version it contains: `1.15.23-n3k.1` is the first N3kCord on Vencord 1.15.23. A build made on someone's computer adds the official commit if it is newer, and `.custom` if it has their own plugins.
 
 ## Building Vencord on the user's computer
 
@@ -34,9 +34,9 @@ Discord loads `app.asar`. N3kCord puts a small one in its place that loads `%LOC
 
 [How it works](PHOENIX.md#how-it-works)
 
-| File | Does |
-|---|---|
-| `authority.ts` | Makes the certificates |
-| `proxy.ts` | Accepts Phoenix's connections, and reads and changes REST calls |
-| `gateway.ts`, `websocket.ts`, `etf.ts` | Read and change gateway messages, without breaking the compressed stream |
-| `hub.ts` | Runs plugins, keeps the token from them, and stops one that keeps failing |
+| File                                   | Does                                                                      |
+| -------------------------------------- | ------------------------------------------------------------------------- |
+| `authority.ts`                         | Makes the certificates                                                    |
+| `proxy.ts`                             | Accepts Phoenix's connections, and reads and changes REST calls           |
+| `gateway.ts`, `websocket.ts`, `etf.ts` | Read and change gateway messages, without breaking the compressed stream  |
+| `hub.ts`                               | Runs plugins, keeps the token from them, and stops one that keeps failing |

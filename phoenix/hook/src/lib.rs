@@ -4,8 +4,8 @@
 
 //! Loaded into Discord Phoenix by the launcher. It sends this one process through the local N3kCord engine, by answering
 //! two questions Phoenix asks Windows: which proxy to use, and whether a certificate is trusted. Windows itself, its
-//! certificate store and other programs are not changed. Discord's own code is not changed either, so a Discord update
-//! does not break it.
+//! certificate store and other programs are not changed. It needs no addresses inside Discord, only two functions that
+//! Phoenix imports by name. If an update stops importing them, loading fails and the launcher does not start Phoenix.
 
 use std::ffi::{CStr, OsStr, c_void};
 use std::os::windows::ffi::OsStrExt;
@@ -112,7 +112,13 @@ unsafe fn replace_import(module: HMODULE, name: &str, replacement: *const c_void
 
 fn install() -> Option<()> {
     let proxy = std::env::var_os("N3KCORD_PROXY")?;
-    let authority = std::fs::read(std::env::var_os("N3KCORD_AUTHORITY")?).ok()?;
+    let authority = std::env::var_os("N3KCORD_AUTHORITY")?;
+    // Programs that Phoenix starts, such as a browser, would inherit the password. No other thread runs yet
+    unsafe {
+        std::env::remove_var("N3KCORD_PROXY");
+        std::env::remove_var("N3KCORD_AUTHORITY");
+    }
+    let authority = std::fs::read(authority).ok()?;
     let proxy = OsStr::new(&proxy).encode_wide().chain([0]).collect();
     SETTINGS.set(Settings { proxy, authority }).ok()?;
     unsafe {

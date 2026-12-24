@@ -40,7 +40,7 @@ export interface Context<S extends Settings = Settings> {
 
 /**
  * A plugin for Discord Phoenix. It has the shape of a Vencord plugin, but works on what the client and Discord say to
- * each other, because Phoenix has no JavaScript to patch. Handlers change the message in place. Returning false drops it.
+ * each other, because Vencord's way of changing Discord's JavaScript does not exist in Phoenix. Handlers change the message in place. Returning false drops it.
  */
 export interface PhoenixPlugin<S extends Settings = Settings> {
     name: string;
@@ -51,7 +51,7 @@ export interface PhoenixPlugin<S extends Settings = Settings> {
     settings?: S;
     /** Events for `onDispatch`, so that others are not decoded for nothing. */
     dispatches?: string[];
-    /** Opcodes for `onSend`. 2 (Identify) and 6 (Resume) carry the account token and are never given to plugins. */
+    /** Opcodes for `onSend`. 2 (Identify) and 6 (Resume) carry the account token and are not passed to handlers. */
     sends?: number[];
     /** Matches "METHOD /route" for the two REST handlers. */
     requests?: RegExp;

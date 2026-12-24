@@ -1,10 +1,10 @@
 # Changelog
 
-## 1.15.22-n3k.1
+## 1.15.23-n3k.1
 
-The first release, on Vencord 1.15.22 at `69557744d`.
+The first release, on Vencord 1.15.23 at `39263b01c`.
 
-- All 174 official Vencord plugins
+- All 166 official Vencord plugins for Discord on Windows
 - N3kCord Manager for Windows: install and uninstall, plugin switches, backups, versions and rollback
 - Install custom plugins: builds Vencord with your own userplugins on your computer
 - Two separate update tracks: Vencord from its official repository, N3kCord from its own releases

@@ -1,10 +1,10 @@
 /*
- * Vencord, a Discord client mod
- * Copyright (c) 2026 Vendicated and contributors
+ * N3kCord, a fork of Vencord
+ * Copyright (c) 2026 n3k4a-Edu and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-// Records the pictures in docs/images from real, isolated sessions. Usage: node ecosystem/media.ts <manager|test|classic|phoenix>
+// Records the pictures in docs/images from real, isolated sessions. Usage: node ecosystem/media.ts <manager|test|classic>
 // The clients run from C:\tmp\vencord-demo, so no personal path appears.
 import { type ChildProcess, execFileSync, spawn } from "node:child_process";
 import { once } from "node:events";
@@ -12,14 +12,11 @@ import { copyFileSync, existsSync, mkdirSync, renameSync, rmSync, symlinkSync, w
 import { join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 
-import { startEngine } from "../phoenix/engine/index.ts";
-import { plugins } from "../phoenix/plugins/index.ts";
 import { type Cdp, connect, listTargets } from "./lib/cdp.ts";
 import { DiscordClassicAdapter, installedVersion } from "./lib/classic-adapter.ts";
 import { discard } from "./lib/files.ts";
 import { writeGif } from "./lib/gif.ts";
-import { PHOENIX_PROGRAMS, REPO, TESTENV } from "./lib/paths.ts";
-import { DiscordPhoenixAdapter } from "./lib/phoenix-adapter.ts";
+import { REPO, TESTENV } from "./lib/paths.ts";
 import { backupShortcuts, restoreShortcuts } from "./lib/system-state.ts";
 
 const scene = process.argv[2], DEMO = String.raw`C:\tmp\vencord-demo`, IMAGES = join(REPO, "docs/images"), FRAMES = join(TESTENV, "frames", scene);
@@ -179,26 +176,9 @@ async function classic() {
     }
 }
 
-async function phoenix() {
-    const enabled = Object.fromEntries(plugins.map(p => [p.name, { enabled: true }]));
-    const engine = await startEngine({ dir: join(TESTENV, "engine-certificates"), plugins, read: () => enabled, notify() { }, log() { } });
-    const client = new DiscordPhoenixAdapter(), png = join(IMAGES, "phoenix.png");
-    try {
-        await client.launch({ through: join(PHOENIX_PROGRAMS, "n3kcord-phoenix.exe"), env: { N3KCORD_PROXY: engine.proxy, N3KCORD_AUTHORITY: engine.certificate } });
-        // Only the left part, because the sign-in QR code is on the right
-        for (let i = 0, count = 0; i < 20 && count < 20; i++) {
-            await sleep(1500);
-            count = client.observe(png, 730).elementCount ?? 0;
-        }
-    } finally {
-        await client.close();
-        engine.close();
-    }
-}
-
 backupShortcuts();
 try {
-    await ({ manager, test, classic, phoenix } as Record<string, () => Promise<void>>)[scene]();
+    await ({ manager, test, classic } as Record<string, () => Promise<void>>)[scene]();
     console.log(`${scene}: done`);
 } finally {
     children.forEach(kill);

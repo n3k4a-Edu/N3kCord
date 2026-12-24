@@ -1,6 +1,6 @@
 # Plugin guide
 
-A plugin adds something to Discord or changes it. Vencord comes with 174 of them, and almost all are off until you turn them on.
+A plugin adds something to Discord or changes it. Vencord has 175 of them, 166 of which work in Discord for Windows, and almost all are off until you turn them on.
 
 ## Turn plugins on and off
 

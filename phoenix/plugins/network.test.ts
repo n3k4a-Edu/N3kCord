@@ -475,8 +475,8 @@ test("OnePingPerDM can be limited to groups and let mentions through", () => {
 test("NoProfileThemes keeps your own colours", () => {
     const run = start(noProfileThemes);
     run.signIn(ME);
-    const profile = { user_profile: { bio: "b", theme_colors: [1, 2] }, guild_member_profile: { theme_colors: [3, 4] } };
-    assert.deepEqual(run.response("GET", `/users/${OTHER}/profile`, profile).body, { user_profile: { bio: "b", theme_colors: null }, guild_member_profile: { theme_colors: null } });
+    const profile = { user_profile: { bio: "About me", theme_colors: [111, 222] }, guild_member_profile: { theme_colors: [333, 444] } };
+    assert.deepEqual(run.response("GET", `/users/${OTHER}/profile`, profile).body, { user_profile: { bio: "About me", theme_colors: null }, guild_member_profile: { theme_colors: null } });
     assert.equal(run.response("GET", `/users/${ME}/profile`, profile).outcome, "pass");
     assert.equal(run.response("GET", `/users/${OTHER}/profile`, { message: "Unknown User" }, 404).outcome, "pass");
 });

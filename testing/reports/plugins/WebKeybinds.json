@@ -1,11 +1,11 @@
 {
   "plugin": "WebKeybinds",
   "source": "src/plugins/webKeybinds.web",
-  "pluginRevision": "0723d49f",
+  "pluginRevision": "0723d49f5c",
   "classic": {
     "status": "NOT APPLICABLE",
     "reason": "Only built for target \"web\", so it is not part of the desktop client",
-    "testedAt": "2026-12-24T05:21:13.841Z",
+    "testedAt": "2026-12-24T18:23:56.450Z",
     "client": "Discord Classic (stable, Windows)"
   }
 }

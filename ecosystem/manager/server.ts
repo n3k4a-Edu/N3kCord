@@ -1,6 +1,6 @@
 /*
- * Vencord, a Discord client mod
- * Copyright (c) 2026 Vendicated and contributors
+ * N3kCord, a fork of Vencord
+ * Copyright (c) 2026 n3k4a-Edu and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -100,9 +100,12 @@ async function choose(title: string, given: unknown) {
 
 function state() {
     const enabled = enabledPlugins();
+    const { vencordVersion, revision } = currentSource(included);
     const none = { status: "NOT TESTED", reason: "No test has been run" };
     return {
-        product, vencord: (({ vencordVersion, revision, downloaded }) => ({ version: vencordVersion, revision, downloaded }))(currentSource(included)), versions: distribution.versions(), classic: { ...distribution.status(), path: DISCORD_ROOT, running: isUserDiscordRunning() },
+        product,
+        vencord: { version: vencordVersion, revision },
+        versions: distribution.versions(), classic: { ...distribution.status(), path: DISCORD_ROOT, running: isUserDiscordRunning() },
         phoenix: phoenixState(), backups: listBackups(),
         custom: listCustomPlugins().map(p => ({ ...p, enabled: !!enabled[p.name] })), building,
         plugins: catalog.map(p => {
@@ -207,10 +210,10 @@ async function readBody(req: IncomingMessage) {
     return text ? JSON.parse(text) : {};
 }
 
-/** Starts the manager on a free local port and returns the address to open. */
 /** What only the desktop window can do. */
 export interface Desktop { pickFolder: PickFolder; notify(title: string, body: string): void; }
 
+/** Starts the manager on a free local port and returns the address to open. */
 export async function startManager(port = 0, desktop: Desktop | null = null) {
     pickFolder = desktop?.pickFolder ?? null;
     notify = desktop?.notify ?? (() => { });

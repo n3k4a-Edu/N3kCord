@@ -1,6 +1,6 @@
 /*
- * Vencord, a Discord client mod
- * Copyright (c) 2026 Vendicated and contributors
+ * N3kCord, a fork of Vencord
+ * Copyright (c) 2026 n3k4a-Edu and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -33,15 +33,15 @@ export function isUserDiscordRunning() {
     return Number(out.trim()) > 0;
 }
 
-/** Replaces the current settings with a backup. The current settings are backed up first. */
+/** Replaces the current settings with a backup. The current settings, if there are any, are backed up first. */
 export function restoreBackup(name: string, target = USER_SETTINGS, root = BACKUPS) {
     if (!listBackups(root).includes(name)) throw new Error("Unknown backup");
     JSON.parse(readFileSync(join(root, name, "settings.json"), "utf8"));
-    const safety = createBackup(target, root);
+    const safety = existsSync(join(target, "settings.json")) ? createBackup(target, root) : null;
     const staged = `${target}.restoring`, old = `${target}.replaced`;
     removeTree(staged);
     copyTree(join(root, name), staged);
-    renameSync(target, old);
+    if (existsSync(target)) renameSync(target, old);
     renameSync(staged, target);
     removeTree(old);
     return safety;

@@ -28,6 +28,8 @@ ExtensionCache/
 
 # distribution: local-only state, never published
 /PRIVATE_NOTES/
+/private-plugins/
+/installer/
 /.testenv/
 /backups/
 # may show account data

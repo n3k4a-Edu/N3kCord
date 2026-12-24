@@ -412,10 +412,10 @@ describe("BlurNSFW", () => {
     });
 
     test("reads a big READY", () => {
-        const overwrites = [{ id: GUILD, type: 0, allow: "1024", deny: "0" }, { id: SAFE, type: 0, allow: "0", deny: "2048" }];
-        const role = { id: SAFE, name: "role", color: 0, permissions: "1071698660929", position: 1, hoist: false, managed: false };
+        const overwrites = [{ id: GUILD, type: 0, allow: "2048", deny: "0" }, { id: SAFE, type: 0, allow: "0", deny: "1024" }];
+        const role = { id: SAFE, name: "Member", permissions: "104324673", position: 4, color: 3447003, hoist: true, managed: false };
         const guilds = Array.from({ length: 100 }, (_, g) => ({
-            id: String(3_000_000_000_000_000_000n + BigInt(g)), name: "server", threads: [], roles: Array(30).fill(role), features: ["COMMUNITY", "NEWS"],
+            id: String(3_000_000_000_000_000_000n + BigInt(g)), name: "server", threads: [], roles: Array(30).fill(role), features: ["DISCOVERABLE"],
             channels: Array.from({ length: 60 }, (_, c) => ({
                 id: String(2_000_000_000_000_000_000n + BigInt(g * 1000 + c)), type: 0, name: "general", position: c, parent_id: CATEGORY,
                 topic: "A channel topic", permission_overwrites: overwrites, nsfw: c === 7, rate_limit_per_user: 0, last_message_id: SAFE
@@ -744,7 +744,7 @@ describe("CustomRPC", () => {
     test("every field gets to Discord", async () => {
         const t = await run({
             appID: APP, details: "Line 1", detailsURL: "https://example.com/1", state: "Line 2", stateURL: "https://example.com/2",
-            streamLink: "https://twitch.tv/n3k4a", partySize: 2, partyMaxSize: 5,
+            streamLink: "https://twitch.tv/example", partySize: 2, partyMaxSize: 5,
             buttonOneText: "Site", buttonOneURL: "https://example.com", buttonTwoText: "Code", buttonTwoURL: "https://example.org",
             timestampMode: "custom", startTime: NOW, endTime: NOW + MINUTE
         });

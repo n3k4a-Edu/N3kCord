@@ -1,6 +1,6 @@
 /*
- * Vencord, a Discord client mod
- * Copyright (c) 2026 Vendicated and contributors
+ * N3kCord, a fork of Vencord
+ * Copyright (c) 2026 n3k4a-Edu and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 

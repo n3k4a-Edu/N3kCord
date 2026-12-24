@@ -1,6 +1,6 @@
 /*
- * Vencord, a Discord client mod
- * Copyright (c) 2026 Vendicated and contributors
+ * N3kCord, a fork of Vencord
+ * Copyright (c) 2026 n3k4a-Edu and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -8,7 +8,7 @@
 import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { dirname, join, relative, sep } from "node:path";
+import { basename, dirname, join, relative, sep } from "node:path";
 
 import { productInfo } from "./lib/product.ts";
 
@@ -32,6 +32,20 @@ build("testbuild", "--dev");
 await esbuild.build({ entryPoints: { campaign: "ecosystem/campaign.ts" }, absWorkingDir: REPO, bundle: true, platform: "node", format: "esm", target: "node22", outdir: STAGE, outExtension: { ".js": ".mjs" } });
 await esbuild.build({ entryPoints: { main: "ecosystem/desktop/main.ts" }, absWorkingDir: REPO, bundle: true, platform: "node", format: "esm", target: "node22", external: ["electron"], outdir: "ecosystem/desktop/app", outExtension: { ".js": ".mjs" } });
 
+// The licences of everything the app ships besides Vencord, Electron (which brings its own file) and this fork
+const licenses = new Map<string, string>();
+const MIT = (owner: string) => `MIT License\n\nCopyright (c) ${owner}\n\nPermission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.\n`;
+const ISC = (owner: string) => `ISC License\n\nCopyright (c) ${owner}\n\nPermission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.\n\nTHE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.\n`;
+function addLicense(dir: string) {
+    const { name, version: found, license, author } = JSON.parse(readFileSync(join(dir, "package.json"), "utf8"));
+    const files = readdirSync(dir).filter(f => /^(licen[sc]e|notice|copying)/i.test(f));
+    const owner = typeof author === "string" ? author : author?.name;
+    const standard = ({ MIT, ISC } as Record<string, (owner: string) => string>)[license];
+    if (!files.length && !standard) throw new Error(`${name} has no licence file, and its licence is ${license}`);
+    licenses.set(`${name} ${found} (${license})`, files.map(f => readFileSync(join(dir, f), "utf8")).join("\n") || standard(owner ?? `the authors of ${name}`));
+}
+licenses.set("windows-sys, windows-link and the Rust standard library, in phoenix/ (MIT or Apache-2.0)", MIT("Microsoft Corporation, and The Rust Project Developers"));
+
 // The source, for building Vencord again with a person's own plugins. Packages are copied without pnpm's links.
 const source = join(STAGE, "source"), copied = new Map<string, string>();
 for (const f of ["src", "scripts", "package.json", "tsconfig.json", "ecosystem/product.json", "ecosystem/builder"]) cpSync(join(REPO, f), join(source, f), { recursive: true, filter: p => !/[\\/]userplugins$/.test(p) });
@@ -42,7 +56,8 @@ function copyPackage(name: string, from: string) {
         return;
     }
     copied.set(name, found);
-    cpSync(dir, join(source, "node_modules", name), { recursive: true, filter: p => !relative(dir, p).split(sep).includes("node_modules") && !/\.(map|d\.[cm]?ts|md)$/.test(p) });
+    if (name !== "@vencord/discord-types") addLicense(dir);
+    cpSync(dir, join(source, "node_modules", name), { recursive: true, filter: p => !relative(dir, p).split(sep).includes("node_modules") && (/^licen[sc]e/i.test(basename(p)) || !/\.(map|d\.[cm]?ts|md)$/.test(p)) });
     // These two only have types that Vencord uses, and a build does not read types
     for (const dependency of Object.keys(dependencies)) if (dependency !== "moment" && dependency !== "type-fest") copyPackage(dependency, dir);
     for (const dependency of Object.keys(optionalDependencies)) if (dependency === "@esbuild/win32-x64") copyPackage(dependency, dir);
@@ -57,10 +72,23 @@ function findPackage(name: string, from: string): string {
 for (const name of ["esbuild", "@vencord/discord-types", "@intrnl/xxhash64", "@vap/core", "@vap/shiki", "diff", "fflate", "gifenc", "p-limit", "ts-pattern"]) copyPackage(name, REPO);
 // One file each, instead of the many packages they depend on
 for (const [name, tool, entry] of [["html-minifier-terser", "minify", "html-minifier-terser"], ["svgo", "optimize", "svgo/browser"]]) {
-    await esbuild.build({ stdin: { contents: `export { ${tool} } from "${entry}";`, resolveDir: REPO }, bundle: true, minify: true, platform: "node", format: "cjs", target: "node22", outfile: join(source, "node_modules", name, "index.js"), legalComments: "eof" });
+    const { metafile } = await esbuild.build({ metafile: true, stdin: { contents: `export { ${tool} } from "${entry}";`, resolveDir: REPO }, bundle: true, minify: true, platform: "node", format: "cjs", target: "node22", outfile: join(source, "node_modules", name, "index.js"), legalComments: "eof" });
     writeFileSync(join(source, "node_modules", name, "package.json"), JSON.stringify({ name, main: "index.js" }));
-    cpSync(join(REPO, "node_modules", name, "LICENSE"), join(source, "node_modules", name, "LICENSE"));
+    for (const file of Object.keys(metafile!.inputs)) {
+        const dir = /^(.*node_modules\/(?:@[^/]+\/)?[^/]+)\//.exec(file)?.[1];
+        if (dir) addLicense(join(REPO, dir));
+    }
 }
+// svgo/browser is one file that already contains these
+const seen = new Set<string>();
+(function addDependencies(name: string, from: string) {
+    if (seen.has(name)) return;
+    seen.add(name);
+    const dir = realpathSync(findPackage(name, from));
+    addLicense(dir);
+    for (const dependency of Object.keys(JSON.parse(readFileSync(join(dir, "package.json"), "utf8")).dependencies ?? {})) addDependencies(dependency, dir);
+})("svgo", REPO);
+writeFileSync(join(STAGE, "THIRD_PARTY_LICENSES.txt"), [...licenses].sort().map(([title, text]) => `${"=".repeat(80)}\n${title}\n${"=".repeat(80)}\n\n${text.trim()}\n`).join("\n\n"));
 // The build only reads the version of this one
 mkdirSync(join(source, "node_modules/@vencord/monaco-editor"), { recursive: true });
 cpSync(join(REPO, "node_modules/@vencord/monaco-editor/package.json"), join(source, "node_modules/@vencord/monaco-editor/package.json"));

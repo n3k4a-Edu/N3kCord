@@ -10,10 +10,12 @@ The plugins in `phoenix/plugins` are rewritten from Vencord's. Each names the or
 
 ## Also included
 
-- [Inter](https://rsms.me/inter/) by The Inter Project Authors, SIL Open Font License 1.1
+- [Inter](https://rsms.me/inter/) by The Inter Project Authors, [SIL Open Font License 1.1](../ecosystem/manager/assets/Inter-LICENSE.txt)
 - [esbuild](https://esbuild.github.io), [svgo](https://github.com/svg/svgo) and [html-minifier-terser](https://github.com/terser/html-minifier-terser), MIT, to build Vencord on your computer
 - [Electron](https://www.electronjs.org), MIT
-- [Material Symbols](https://fonts.google.com/icons), Apache License 2.0
+- [Material Symbols](https://fonts.google.com/icons), [Apache License 2.0](../ecosystem/manager/assets/icons-LICENSE.txt)
+
+The app comes with `THIRD_PARTY_LICENSES.txt`, which has the licence of every package in it.
 
 ## N3kCord
 

@@ -1,11 +1,11 @@
 {
   "plugin": "WebPWA",
   "source": "src/plugins/webPWA.browser",
-  "pluginRevision": "29d01447",
+  "pluginRevision": "29d0144738",
   "classic": {
     "status": "NOT APPLICABLE",
     "reason": "Only built for target \"browser\", so it is not part of the desktop client",
-    "testedAt": "2026-12-24T05:21:13.841Z",
+    "testedAt": "2026-12-24T18:23:56.450Z",
     "client": "Discord Classic (stable, Windows)"
   }
 }

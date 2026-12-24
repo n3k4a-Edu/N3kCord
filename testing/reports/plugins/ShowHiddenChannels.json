@@ -1,17 +1,17 @@
 {
   "plugin": "ShowHiddenChannels",
   "source": "src/plugins/showHiddenChannels",
-  "pluginRevision": "b6d8b94a",
+  "pluginRevision": "1c928b0f06",
   "classic": {
     "status": "BLOCKED",
     "reason": "Loads and patches cleanly, but its feature needs a signed-in test account",
-    "testedAt": "2026-12-24T05:27:26.328Z",
+    "testedAt": "2026-12-24T18:31:19.008Z",
     "client": "Discord Classic (stable, Windows)",
     "clientVersion": "1.0.9275",
-    "vencordRevision": "69557744dcd57933f60172bb725d8967eb2b1b9f",
+    "vencordRevision": "39263b01c71bc93d0c31dab5df4d28dfc99f29aa",
     "expected": "Discovered, enables, every patch lands in the live client, starts, stops, restarts, state persists; then the plugin's own feature is observed",
     "attempts": 1,
-    "seconds": 14.5,
+    "seconds": 13.9,
     "discordBuild": "99135869e21828fca888b077da0bf5f3cf790bb2",
     "loggedIn": false,
     "feature": null,
@@ -28,15 +28,17 @@
       "unmatchedPatches": [],
       "patchWarnings": [],
       "allChunksSearched": false,
-      "modulesLoaded": 19862,
+      "modulesLoaded": 20080,
       "visibleSettings": [
         "channelFilter",
         "showMode"
       ],
       "otherActivePlugins": [
+        "BlockPhoenix",
         "FixDiscordCss",
         "NoTrack",
-        "ConsoleShortcuts"
+        "ConsoleShortcuts",
+        "ForkInfo"
       ],
       "unexpectedErrors": []
     }

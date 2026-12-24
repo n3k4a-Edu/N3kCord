@@ -1,11 +1,11 @@
 /*
- * Vencord, a Discord client mod
- * Copyright (c) 2026 Vendicated and contributors
+ * N3kCord, a fork of Vencord
+ * Copyright (c) 2026 n3k4a-Edu and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -28,7 +28,7 @@ test("restore brings back the backup and keeps the replaced settings", async () 
     await new Promise(r => setTimeout(r, 5));
     const safety = restoreBackup(first, f.source, f.backups);
     assert.deepEqual(f.read(), { v: 1 });
-    assert.deepEqual(JSON.parse(readFileSync(join(f.backups, safety, "settings.json"), "utf8")), { v: 2 });
+    assert.deepEqual(JSON.parse(readFileSync(join(f.backups, safety!, "settings.json"), "utf8")), { v: 2 });
     assert.equal(listBackups(f.backups).length, 2);
 });
 
@@ -43,8 +43,15 @@ test("restore rejects unknown names and corrupt backups without touching setting
 
 test("migration report covers enabled plugins only and flags unknown ones", () => {
     const f = fixture({ plugins: { A: { enabled: true }, B: { enabled: false }, Mine: { enabled: true } } });
-    const catalog = [{ id: "A", phoenix: { classification: "Ported" } }] as any;
-    assert.deepEqual(migrationReport(catalog, f.source), [{ id: "A", phoenix: "Ported" }, { id: "Mine", phoenix: "Not an official plugin" }]);
+    const catalog = [{ id: "A", phoenix: { classification: "Included" } }] as any;
+    assert.deepEqual(migrationReport(catalog, f.source), [{ id: "A", phoenix: "Included" }, { id: "Mine", phoenix: "Not an official plugin" }]);
+});
+
+test("restore works when the current settings are gone", () => {
+    const f = fixture({ v: 1 }), name = createBackup(f.source, f.backups);
+    rmSync(f.source, { recursive: true });
+    assert.equal(restoreBackup(name, f.source, f.backups), null);
+    assert.deepEqual(f.read(), { v: 1 });
 });
 
 test("asar header offsets point at the file contents", () => {

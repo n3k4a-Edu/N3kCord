@@ -12,7 +12,9 @@ If another client mod is installed, N3kCord asks before replacing it and keeps i
 
 ## Uninstall
 
-Quit Discord and choose **Uninstall N3kCord**. Discord goes back to what it was before. Then remove the app in Windows Settings > Apps. Your Vencord settings in `%APPDATA%\Vencord` are kept.
+Quit Discord and choose **Uninstall N3kCord**. Discord goes back to what it was before. Then remove the app in Windows Settings > Apps.
+
+Two folders are kept: your Vencord settings in `%APPDATA%\Vencord`, and N3kCord's builds, backups and your own plugins in `%LOCALAPPDATA%\N3kCordManager`. Only delete the second one after uninstalling N3kCord from Discord, because Discord loads it from there.
 
 ## Check your download
 
@@ -24,9 +26,13 @@ Get-FileHash .\N3kCordManager-Setup-<version>.exe
 
 ## Build it yourself
 
-You need Node 22.18 or newer, pnpm, and Rust with the MSVC toolchain.
+You need Git, Node 22.18 or newer, pnpm, and a current Rust with the MSVC toolchain. Use a full clone, not the ZIP file.
 
 ```powershell
+git clone https://github.com/n3k4a-Edu/N3kCord
+cd N3kCord
+git remote add upstream https://github.com/Vencord/Vencord
+git fetch --no-tags upstream main
 pnpm install --frozen-lockfile
 pnpm --dir ecosystem/desktop install --frozen-lockfile
 cargo build --release --locked --manifest-path phoenix/Cargo.toml

@@ -1,6 +1,6 @@
 # Security
 
-- **Plugins are code.** They run with your Discord client's full access to your account. N3kCord comes with official Vencord plugins and its own. You decide what else to add.
+- **Plugins are code.** They have full access to your Discord account. Ones with a `native.ts`, and all plugins for Phoenix, can also do anything on your computer that you can. N3kCord comes with official Vencord plugins and its own. You decide what else to add.
 - **Terms of Service.** Client mods are against Discord's rules.
 - **Report a problem** privately through [GitHub's security advisories](https://github.com/n3k4a-Edu/N3kCord/security/advisories/new).
 
@@ -14,17 +14,23 @@ Every build is checked again before it is activated.
 
 ## The app
 
-It listens on `127.0.0.1` only, checks the Host header, and needs a token that changes on every start. Its window has no access to Node. Backups in `%LOCALAPPDATA%\N3kCordManager\backups` are copies of your Vencord settings and can hold API keys that you gave to plugins.
+It listens on `127.0.0.1` only, checks the Host header, and every action needs a token that changes on every start. Its window has no access to Node. Backups in `%LOCALAPPDATA%\N3kCordManager\backups` are copies of your Vencord settings and can hold API keys that you gave to plugins.
 
 ## Discord Phoenix
 
 To have plugins there, N3kCord reads the connection between Phoenix and Discord. That connection carries your account's token, so this is what protects it:
 
-- The engine runs on your computer. Traffic goes from it to Discord and nowhere else, and Discord's certificate is checked as usual.
+- The engine runs on your computer and sends nothing to N3kCord or its author. It reads only the connections to Discord's API and gateway, and passes others on unread. Discord's certificate is checked as usual. Dearrow and ClearURLs also contact other services, see [Privacy](PRIVACY.md).
 - **Windows is not changed.** No certificate is added to its store, and its proxy settings stay as they are. Only the Phoenix that N3kCord starts trusts the engine.
 - The certificate is made on your computer. The key that signed it is thrown away at once, and the other one can be read only by your Windows account.
 - The engine's port needs a password that is new each time and that only Phoenix gets, so other programs cannot use it.
-- Plugins never see sign-in requests, passwords or the messages that hold the token. The log does not contain them either.
+- The engine does not hand sign-in requests, passwords or the messages that hold the token to plugins, and does not log them. This is not a sandbox: a plugin that you add yourself runs inside N3kCord and could get around it.
+
+What you should know before you use it:
+
+- **Discord could notice it.** The connection reaches its servers from N3kCord instead of from Phoenix, and does not look exactly the same. The risk for your account may be higher than with Vencord.
+- **Antivirus programs may block it.** `n3kcord-phoenix.exe` loads `n3kcord_hook.dll` into Phoenix when it starts it. Malware uses the same method, and the files are not signed. The source is in [`phoenix/hook`](../phoenix/hook) and [`phoenix/launcher`](../phoenix/launcher).
+- **A Windows proxy is not used** by Phoenix while it runs through N3kCord.
 
 A program that already runs under your Windows account could still get at these things, as it could with Discord itself.
 

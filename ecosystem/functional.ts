@@ -1,6 +1,6 @@
 /*
- * Vencord, a Discord client mod
- * Copyright (c) 2026 Vendicated and contributors
+ * N3kCord, a fork of Vencord
+ * Copyright (c) 2026 n3k4a-Edu and contributors
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
@@ -31,7 +31,7 @@ export const functionalTests: Record<string, { needsLogin: boolean; run(client: 
                 host.remove();
                 return { row: Settings.getInfoRows()[0], page };
             })()`);
-            const ok = /fork: /.test(seen.row) && /a fork of Vencord/.test(seen.page);
+            const ok = /^N3kCord .*fork of Vencord/.test(seen.row) && /a fork of Vencord/.test(seen.page);
             // Opening it through Discord's settings needs a signed-in user.
             return { result: ok ? "partial" : "fail", expected, actual: `Info row "${seen.row}". Page text: ${seen.page.slice(0, 160) || "nothing rendered"}` };
         }

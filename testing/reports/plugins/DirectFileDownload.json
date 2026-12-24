@@ -1,17 +1,17 @@
 {
   "plugin": "DirectFileDownload",
   "source": "src/plugins/directFileDownload.desktop",
-  "pluginRevision": "c2155d33",
+  "pluginRevision": "c2155d3337",
   "classic": {
     "status": "BLOCKED",
     "reason": "Loads and patches cleanly, but its feature needs a signed-in test account",
-    "testedAt": "2026-12-24T05:23:33.784Z",
+    "testedAt": "2026-12-24T18:26:24.152Z",
     "client": "Discord Classic (stable, Windows)",
     "clientVersion": "1.0.9275",
-    "vencordRevision": "69557744dcd57933f60172bb725d8967eb2b1b9f",
+    "vencordRevision": "39263b01c71bc93d0c31dab5df4d28dfc99f29aa",
     "expected": "Discovered, enables, every patch lands in the live client, starts, stops, restarts, state persists; then the plugin's own feature is observed",
     "attempts": 1,
-    "seconds": 14.7,
+    "seconds": 15.2,
     "discordBuild": "99135869e21828fca888b077da0bf5f3cf790bb2",
     "loggedIn": false,
     "feature": null,
@@ -28,12 +28,14 @@
       "unmatchedPatches": [],
       "patchWarnings": [],
       "allChunksSearched": false,
-      "modulesLoaded": 19253,
+      "modulesLoaded": 19353,
       "visibleSettings": [],
       "otherActivePlugins": [
+        "BlockPhoenix",
         "FixDiscordCss",
         "NoTrack",
-        "ConsoleShortcuts"
+        "ConsoleShortcuts",
+        "ForkInfo"
       ],
       "unexpectedErrors": []
     }

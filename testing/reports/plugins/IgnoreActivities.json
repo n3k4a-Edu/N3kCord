@@ -1,17 +1,17 @@
 {
   "plugin": "IgnoreActivities",
   "source": "src/plugins/ignoreActivities",
-  "pluginRevision": "c0d125e7",
+  "pluginRevision": "c0d125e75f",
   "classic": {
     "status": "BLOCKED",
     "reason": "Loads and patches cleanly, but its feature needs a signed-in test account",
-    "testedAt": "2026-12-24T05:24:31.676Z",
+    "testedAt": "2026-12-24T18:27:37.000Z",
     "client": "Discord Classic (stable, Windows)",
     "clientVersion": "1.0.9275",
-    "vencordRevision": "69557744dcd57933f60172bb725d8967eb2b1b9f",
+    "vencordRevision": "39263b01c71bc93d0c31dab5df4d28dfc99f29aa",
     "expected": "Discovered, enables, every patch lands in the live client, starts, stops, restarts, state persists; then the plugin's own feature is observed",
     "attempts": 1,
-    "seconds": 11.5,
+    "seconds": 14.1,
     "discordBuild": "99135869e21828fca888b077da0bf5f3cf790bb2",
     "loggedIn": false,
     "feature": null,
@@ -28,7 +28,7 @@
       "unmatchedPatches": [],
       "patchWarnings": [],
       "allChunksSearched": false,
-      "modulesLoaded": 19345,
+      "modulesLoaded": 19149,
       "visibleSettings": [
         "importCustomRPC",
         "listMode",
@@ -41,9 +41,11 @@
         "ignoredActivities"
       ],
       "otherActivePlugins": [
+        "BlockPhoenix",
         "FixDiscordCss",
         "NoTrack",
-        "ConsoleShortcuts"
+        "ConsoleShortcuts",
+        "ForkInfo"
       ],
       "unexpectedErrors": []
     }

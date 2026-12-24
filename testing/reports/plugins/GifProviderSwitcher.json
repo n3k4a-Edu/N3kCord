@@ -1,17 +1,17 @@
 {
   "plugin": "GifProviderSwitcher",
   "source": "src/plugins/gifProviderSwitcher",
-  "pluginRevision": "ce074c95",
+  "pluginRevision": "fe724f735d",
   "classic": {
     "status": "BLOCKED",
     "reason": "Loads and patches cleanly, but its feature needs a signed-in test account",
-    "testedAt": "2026-12-24T05:24:25.854Z",
+    "testedAt": "2026-12-24T18:27:37.496Z",
     "client": "Discord Classic (stable, Windows)",
     "clientVersion": "1.0.9275",
-    "vencordRevision": "69557744dcd57933f60172bb725d8967eb2b1b9f",
+    "vencordRevision": "39263b01c71bc93d0c31dab5df4d28dfc99f29aa",
     "expected": "Discovered, enables, every patch lands in the live client, starts, stops, restarts, state persists; then the plugin's own feature is observed",
     "attempts": 1,
-    "seconds": 12.5,
+    "seconds": 15.6,
     "discordBuild": "99135869e21828fca888b077da0bf5f3cf790bb2",
     "loggedIn": false,
     "feature": null,
@@ -24,18 +24,20 @@
         "stopped": true,
         "restarted": true
       },
-      "patches": 5,
+      "patches": 6,
       "unmatchedPatches": [],
       "patchWarnings": [],
       "allChunksSearched": false,
-      "modulesLoaded": 19317,
+      "modulesLoaded": 20085,
       "visibleSettings": [
         "provider"
       ],
       "otherActivePlugins": [
+        "BlockPhoenix",
         "FixDiscordCss",
         "NoTrack",
-        "ConsoleShortcuts"
+        "ConsoleShortcuts",
+        "ForkInfo"
       ],
       "unexpectedErrors": []
     }

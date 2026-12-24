@@ -1,11 +1,11 @@
 {
   "plugin": "WebScreenShareFixes",
   "source": "src/plugins/webScreenShareFixes.web",
-  "pluginRevision": "2a23c58a",
+  "pluginRevision": "2a23c58aea",
   "classic": {
     "status": "NOT APPLICABLE",
     "reason": "Only built for target \"web\", so it is not part of the desktop client",
-    "testedAt": "2026-12-24T05:21:13.839Z",
+    "testedAt": "2026-12-24T18:23:56.449Z",
     "client": "Discord Classic (stable, Windows)"
   }
 }

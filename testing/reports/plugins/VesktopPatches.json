@@ -1,11 +1,11 @@
 {
   "plugin": "VesktopPatches",
   "source": "src/plugins/_core/vesktopPatches.vesktop.tsx",
-  "pluginRevision": "cca4e171",
+  "pluginRevision": "cca4e17140",
   "classic": {
     "status": "NOT APPLICABLE",
     "reason": "Only built for target \"vesktop\", so it is not part of the desktop client",
-    "testedAt": "2026-12-24T05:21:13.842Z",
+    "testedAt": "2026-12-24T18:23:56.450Z",
     "client": "Discord Classic (stable, Windows)"
   }
 }

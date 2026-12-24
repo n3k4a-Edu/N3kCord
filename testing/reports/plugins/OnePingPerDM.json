@@ -1,17 +1,17 @@
 {
   "plugin": "OnePingPerDM",
   "source": "src/plugins/onePingPerDM",
-  "pluginRevision": "cc5b5a61",
+  "pluginRevision": "cc5b5a6152",
   "classic": {
     "status": "BLOCKED",
     "reason": "Loads and patches cleanly, but its feature needs a signed-in test account",
-    "testedAt": "2026-12-24T05:26:02.406Z",
+    "testedAt": "2026-12-24T18:29:38.405Z",
     "client": "Discord Classic (stable, Windows)",
     "clientVersion": "1.0.9275",
-    "vencordRevision": "69557744dcd57933f60172bb725d8967eb2b1b9f",
+    "vencordRevision": "39263b01c71bc93d0c31dab5df4d28dfc99f29aa",
     "expected": "Discovered, enables, every patch lands in the live client, starts, stops, restarts, state persists; then the plugin's own feature is observed",
     "attempts": 1,
-    "seconds": 10.1,
+    "seconds": 11.9,
     "discordBuild": "99135869e21828fca888b077da0bf5f3cf790bb2",
     "loggedIn": false,
     "feature": null,
@@ -28,16 +28,18 @@
       "unmatchedPatches": [],
       "patchWarnings": [],
       "allChunksSearched": false,
-      "modulesLoaded": 19249,
+      "modulesLoaded": 19192,
       "visibleSettings": [
         "channelToAffect",
         "allowMentions",
         "allowEveryone"
       ],
       "otherActivePlugins": [
+        "BlockPhoenix",
         "FixDiscordCss",
         "NoTrack",
-        "ConsoleShortcuts"
+        "ConsoleShortcuts",
+        "ForkInfo"
       ],
       "unexpectedErrors": []
     }
