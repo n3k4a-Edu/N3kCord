@@ -6,14 +6,22 @@
 
 import { type Context, definePhoenixPlugin } from "../engine/types.ts";
 import { perAccount } from "./_shared.ts";
-import { listedMessages, MESSAGE_LISTS, withBigintIds } from "./shared/messages.ts";
+import { coverAgain, listedMessages, MESSAGE_LISTS, originalOf, withBigintIds } from "./shared/messages.ts";
 import { idList, remember } from "./shared/state.ts";
 
 const EPHEMERAL = 1 << 6;
 const LIMIT = 3000;
 
-/** `message` is as Discord sent it. Message text stays in memory and is forgotten when the plugin stops. */
-interface Entry { message: any; history: string[]; }
+/**
+ * `message` is as the other plugins made it, and `content` and `attachments` are as Discord sent them. Message text stays in
+ * memory and is forgotten when the plugin stops.
+ */
+interface Entry { message: any; content?: string; attachments?: any[]; history: string[]; }
+
+function entryOf(message: any): Entry {
+    const { content, attachments } = originalOf(message);
+    return { message: { ...message }, content, attachments, history: [] };
+}
 
 /** The category of a channel or the channel of a thread. Ids are the same for every account. */
 const parents = new Map<string, string>();
@@ -73,7 +81,7 @@ export default definePhoenixPlugin({
                 // A new message with the nonce of an older one takes its place, which would hide it without deleting it.
                 const replaced = d.nonce && log.get(String(d.nonce));
                 if (replaced && String(d.author.id) !== context.selfId) delete d.nonce;
-                remember(log, String(d.id), { message: { ...d }, history: [] }, LIMIT);
+                remember(log, String(d.id), entryOf(d), LIMIT);
                 break;
             }
             case "MESSAGE_UPDATE":
@@ -123,21 +131,26 @@ function isIgnored(message: any, guild: unknown, context: Options) {
 function update(log: Map<string, Entry>, next: any, context: Options) {
     const id = String(next.id), entry = log.get(id);
     if (!entry) {
-        if (next.author) remember(log, id, { message: { ...next }, history: [] }, LIMIT);
+        if (next.author) remember(log, id, entryOf(next), LIMIT);
         return;
     }
 
     const { message, history } = entry, options = context.settings as any;
-    const original = { ...message, ...next };
+    const original = { ...message, ...next }, before = { ...entry }, sent = originalOf(next);
+    entry.content = sent.content ?? before.content;
+    entry.attachments = sent.attachments ?? before.attachments;
     if (original.flags & EPHEMERAL || isIgnored(original, original.guild_id, context)) {
         entry.message = original;
         return;
     }
 
-    if (options.logEdits && typeof next.content === "string" && message.content && next.content !== message.content) history.push(message.content);
+    if (options.logEdits && before.content && entry.content !== before.content) history.push(before.content);
     if (options.logEdits && options.logDeletedAttachments && next.attachments) {
-        const missing = message.attachments?.filter((old: any) => !next.attachments.some((file: any) => String(file.id) === String(old.id))) ?? [];
-        if (missing.length) original.attachments = next.attachments = [...next.attachments, ...missing];
+        const files = entry.attachments ?? [], missing = before.attachments?.filter(old => !files.some(file => String(file.id) === String(old.id))) ?? [];
+        if (missing.length) {
+            entry.attachments = [...files, ...missing];
+            original.attachments = next.attachments = [...next.attachments, ...missing];
+        }
     }
     entry.message = original;
 
@@ -157,5 +170,7 @@ function keep(log: Map<string, Entry>, id: unknown, event: any, context: Options
 
     const content = [withHistory(history, message.content ?? ""), "-# (deleted)"].filter(Boolean).join("\n");
     const kept = { ...message, content, ...event.guild_id && { guild_id: event.guild_id } };
+    // It may have been hidden after it was logged
+    coverAgain(context, kept);
     return typeof id === "bigint" ? withBigintIds(kept) : kept;
 }

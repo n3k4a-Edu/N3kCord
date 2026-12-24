@@ -5,6 +5,7 @@
  */
 
 import { definePhoenixPlugin } from "../engine/types.ts";
+import { covers } from "./shared/messages.ts";
 
 const IS_SPOILER = 1 << 3;
 const THREADS = [10, 11, 12];
@@ -91,6 +92,9 @@ export default definePhoenixPlugin({
     ],
     // Messages, pins and search results, a single channel or its threads, and the mentions in the inbox
     responses: /^((GET|POST|PATCH) \/(channels|guilds)\/\d+\/messages(\/.+)?|GET \/channels\/\d+(\/pins|\/threads\/.+)?|GET \/users\/@me\/mentions)$/,
+
+    start: context => void covers.set(context, message => coverMessages(message, context.settings.ignoredChannels)),
+    stop: context => void covers.delete(context),
 
     onDispatch({ t, d }, { settings }) {
         if (t?.startsWith("MESSAGE_")) coverMessages(d, settings.ignoredChannels);

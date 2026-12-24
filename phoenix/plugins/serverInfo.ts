@@ -5,15 +5,12 @@
  */
 
 import { type Context, definePhoenixPlugin } from "../engine/types.ts";
-import { answerPrivately, idToTime, isCommand, perAccount, SENT_MESSAGES } from "./_shared.ts";
+import { get, idToTime, perAccount } from "./_shared.ts";
+import { memberSearch } from "./shared/members.ts";
 
-const REQUEST_GUILD_MEMBERS = 8;
-const MAX_IDS_PER_REQUEST = 100;
-const ANSWER_TIMEOUT_MS = 10_000;
 /** More would push the other lists out of the notification. */
 const MAX_NAMES = 5;
-const INFO_COMMAND = ".serverinfo";
-const PEOPLE_COMMAND = ".serverpeople";
+const ANSWER = "The answer comes as a notification.";
 
 const FRIEND = 1;
 const BLOCKED = 2;
@@ -26,25 +23,9 @@ interface Person {
     isIgnored: boolean;
 }
 
-/** The question to Discord which of these people are in the server. */
-interface Search {
-    nonce: string;
-    unanswered: number;
-    people: Person[];
-    here: Set<string>;
-}
-
-let searches = 0;
-const accounts = perAccount(() => ({ search: null as Search | null }));
-
-async function get(context: Context, route: string) {
-    try {
-        const { status, body } = await context.rest("GET", route);
-        return status === 200 ? body : null;
-    } catch {
-        return null;
-    }
-}
+const search = memberSearch();
+/** Gives up the question before a new one. */
+const accounts = perAccount(() => ({ cancel: () => { } }));
 
 const getName = (user: any): string | undefined => user?.global_name ?? user?.username;
 
@@ -83,8 +64,7 @@ async function showInfo(context: Context, channelId: string) {
     context.notify(guild.name ?? "ServerInfo", lines.join("\n"));
 }
 
-function showPeople(context: Context, { people, here }: Search) {
-    const present = people.filter(({ id }) => here.has(id));
+function showPeople(context: Context, present: Person[]) {
     const line = (label: string, list: Person[]) => {
         const names = list.slice(0, MAX_NAMES).map(({ name }) => name).join(", ");
         const rest = list.length > MAX_NAMES ? ` and ${list.length - MAX_NAMES} more` : "";
@@ -100,14 +80,16 @@ function showPeople(context: Context, { people, here }: Search) {
 async function findPeople(context: Context, channelId: string) {
     const account = accounts(context);
     // A new question replaces the one before it, also while this one is still being prepared
-    const search: Search = account.search = { nonce: `serverinfo-${++searches}`, unanswered: 0, people: [], here: new Set() };
+    let isCancelled = false;
+    account.cancel();
+    account.cancel = () => { isCancelled = true; };
     const guildId = await getGuildId(context, channelId);
     if (!guildId) return;
     const relationships = await get(context, "/users/@me/relationships");
     if (!Array.isArray(relationships)) return context.notify("ServerInfo", "Discord did not give your friend list. Try again in a few seconds.");
-    if (account.search !== search) return;
+    if (isCancelled) return;
 
-    search.people = relationships
+    const people: Person[] = relationships
         .filter(relationship => relationship?.id != null)
         .map(({ id, type, user, user_ignored }) => ({
             id: String(id),
@@ -117,21 +99,12 @@ async function findPeople(context: Context, channelId: string) {
             isIgnored: user_ignored === true
         }))
         .filter(person => person.isFriend || person.isBlocked || person.isIgnored);
-    if (!search.people.length) return showPeople(context, search);
+    if (!people.length) return showPeople(context, []);
 
-    for (let at = 0; at < search.people.length; at += MAX_IDS_PER_REQUEST) {
-        search.unanswered++;
-        context.send(REQUEST_GUILD_MEMBERS, {
-            guild_id: [guildId],
-            user_ids: search.people.slice(at, at + MAX_IDS_PER_REQUEST).map(({ id }) => id),
-            presences: false,
-            nonce: search.nonce
-        });
-    }
-    context.after(ANSWER_TIMEOUT_MS, () => {
-        if (account.search !== search) return;
-        account.search = null;
-        context.notify("ServerInfo", "Discord did not say who is in this server. Try again later.");
+    account.cancel = search.ask(context, [guildId], people.map(({ id }) => id), members => {
+        if (!members) return context.notify("ServerInfo", "Discord did not say who is in this server. Try again later.");
+        const here = new Set(members.map(({ user }) => user.id));
+        showPeople(context, people.filter(({ id }) => here.has(id)));
     });
 }
 
@@ -139,30 +112,28 @@ async function findPeople(context: Context, channelId: string) {
 // ignored tabs are two commands that answer with a notification.
 export default definePhoenixPlugin({
     name: "ServerInfo",
-    description: `Send ${INFO_COMMAND} in a server to see its info, or ${PEOPLE_COMMAND} for which friends, blocked and ignored users are in it. Nobody else sees these messages`,
+    description: "Send .serverinfo in a server to see its info, or .serverpeople for which friends, blocked and ignored users are in it. Nobody else sees these messages",
     authors: ["n3k4a-Edu", "Ven", "Nuckyz"],
     vencord: "ServerInfo",
-    // Discord's answer to which of the asked users are in the server
-    dispatches: ["GUILD_MEMBERS_CHUNK"],
-    requests: SENT_MESSAGES,
+    dispatches: search.dispatches,
+    onDispatch: search.onDispatch,
 
-    onRequest(request, context) {
-        const run = isCommand(request, INFO_COMMAND) ? showInfo : isCommand(request, PEOPLE_COMMAND) ? findPeople : null;
-        if (!run) return;
-        const channelId = request.route.split("/")[2];
-        context.after(0, () => run(context, channelId));
-        return answerPrivately(request, "The answer comes as a notification.");
-    },
-
-    onDispatch({ d }, context) {
-        const account = accounts(context);
-        const { search } = account;
-        if (!search?.unanswered || d?.nonce !== search.nonce) return;
-        for (const member of Array.isArray(d.members) ? d.members : []) {
-            if (member?.user?.id != null) search.here.add(String(member.user.id));
+    commands: [
+        {
+            name: "serverinfo",
+            description: "Shows the info of this server",
+            run(_args, context, { channelId }) {
+                context.after(0, () => showInfo(context, channelId));
+                return ANSWER;
+            }
+        },
+        {
+            name: "serverpeople",
+            description: "Shows which friends, blocked and ignored users are in this server",
+            run(_args, context, { channelId }) {
+                context.after(0, () => findPeople(context, channelId));
+                return ANSWER;
+            }
         }
-        if (--search.unanswered) return;
-        account.search = null;
-        showPeople(context, search);
-    }
+    ]
 });

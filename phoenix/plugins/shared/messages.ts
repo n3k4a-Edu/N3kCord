@@ -4,8 +4,9 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { copyTerm, withBigintIds } from "../../engine/etf.ts";
 import type { Context, Frame, RestRequest, RestResponse } from "../../engine/types.ts";
-import { perAccount } from "../_shared.ts";
+import { get, perAccount } from "../_shared.ts";
 import { remember } from "./state.ts";
 
 /** Requests that send a new message, including the first one of a forum post. */
@@ -36,17 +37,117 @@ export function listedMessages(body: any): any[] {
     return body?.id ? [body] : [];
 }
 
+/** What a message forwards. */
+const forwardsIn = (message: any): any[] => message.message_snapshots?.map((snapshot: any) => snapshot.message) ?? [];
+
+/** A message and what it forwards. */
+export const withForwards = (message: any): any[] => [message, ...forwardsIn(message)];
+
 /** Everything in a message that is drawn like one: itself, the message it replies to and the ones it forwards. */
-export function drawnParts(message: any): any[] {
-    return [message, message.referenced_message, ...message.message_snapshots?.map((snapshot: any) => snapshot.message) ?? []].filter(Boolean);
+export const drawnParts = (message: any): any[] => [message, message.referenced_message, ...forwardsIn(message)].filter(Boolean);
+
+export { withBigintIds };
+
+/** Calls `change` for every message that the client is about to show, with the ones it replies to or forwards inside. */
+export const shownMessages = (change: (message: any, context: Context<any>) => void) => ({
+    dispatches: ["MESSAGE_CREATE", "MESSAGE_UPDATE"],
+    responses: MESSAGE_LISTS,
+    onDispatch: ({ d }: Frame, context: Context<any>) => change(d, context),
+    onResponse({ body }: RestResponse, context: Context<any>) {
+        for (const message of listedMessages(body)) change(message, context);
+    }
+});
+
+/**
+ * Whether a message is the user's own. The client edits those from what it shows, so neither their text nor their
+ * attachments may be changed. An update without an author counts as own, because it does not say, and so does every
+ * message before the account is known.
+ */
+export const isOwn = (message: any, { selfId }: Context<any>) => selfId === null || message.author?.id == null || String(message.author.id) === selfId;
+
+interface Original { content?: string; attachments?: any[]; }
+const originals = new WeakMap<object, Original>();
+
+/** Has to run before a plugin changes the text of a message or takes files out of it, so that MessageLogger does not take that for an edit. */
+export function keepOriginal(message: any) {
+    if (!originals.has(message)) originals.set(message, { content: message.content, attachments: message.attachments });
+}
+/** The text and files of a message as Discord sent them. */
+export const originalOf = (message: any): Original => originals.get(message) ?? message;
+
+/** A message and what it forwards, without the user's own, as editing sends its attachments back. */
+export const changeableParts = (message: any, context: Context<any>): any[] => isOwn(message, context) ? forwardsIn(message) : withForwards(message);
+
+/** Adds small text below a message that is shown. */
+export function addNote(message: any, note: string) {
+    keepOriginal(message);
+    const text: string = message.content ?? "";
+    // One in an open code block would be code
+    const isOpen = (text.match(/```/g)?.length ?? 0) % 2;
+    message.content = [text + (isOpen ? "\n```" : ""), ...note.split("\n").map(line => `-# ${line}`)].filter(Boolean).join("\n");
 }
 
-/** Ids are bigints on an ETF connection and strings in REST. This converts a REST message for such a connection. */
-export function withBigintIds(value: any, key = ""): any {
-    if (typeof value === "string") return /(?:^|(?<!^custom)_)id$|^(?:mention_)?roles$/.test(key) && /^\d{15,20}$/.test(value) ? BigInt(value) : value;
-    if (Array.isArray(value)) return value.map(item => withBigintIds(item, key));
-    if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).map(([name, item]) => [name, withBigintIds(item, name)]));
-    return value;
+/** For a command, when `loadMessage` gives null. */
+export const NOT_LOADED = "That message could not be loaded. Try again in a few seconds.";
+
+/** One message as Discord has it now, with fresh links to its files. Null when it is gone or cannot be read. */
+export async function loadMessage(context: Context<any>, channelId: string, id: string): Promise<any> {
+    // Only bots may ask for a single one
+    const found = await get(context, `/channels/${channelId}/messages?limit=1&around=${id}`);
+    return Array.isArray(found) ? found.find(message => String(message.id) === id) ?? null : null;
+}
+
+/** What `coverAgain` does to a message, by the plugin that needs it. For covers, which must not go when a message is shown again. */
+export const covers = new Map<Context<any>, (message: any) => void>();
+
+/** Covers what has to stay covered in a message that a plugin shows again. */
+export function coverAgain(context: Context<any>, message: any) {
+    // Not with those of another engine, of which tests have several
+    for (const [other, cover] of covers) if (other.engine.about === context.engine.about) cover(message);
+}
+
+/** Shows a message from `loadMessage`, which no other plugin has seen. */
+export function showLoaded(context: Context<any>, message: any) {
+    coverAgain(context, message);
+    context.dispatch("MESSAGE_UPDATE", message);
+}
+
+/** Remembers the newest messages of every channel that the client opened, as the plugin saw them. They stay in memory only. */
+export function recentMessages(limit = 50) {
+    const channelsOf = perAccount(() => new Map<string, Map<string, any>>());
+    const add = (messages: Map<string, any>, message: any) => {
+        messages.set(String(message.id), copyTerm(message));
+        while (messages.size > limit) {
+            const oldest = [...messages.keys()].reduce((a, b) => BigInt(a) < BigInt(b) ? a : b);
+            messages.delete(oldest);
+        }
+    };
+    return {
+        dispatches: ["MESSAGE_CREATE", "MESSAGE_UPDATE", "MESSAGE_DELETE", "MESSAGE_DELETE_BULK"],
+        responses: /^GET \/channels\/\d+\/messages$/,
+        onDispatch({ t, d }: Frame, context: Context<any>) {
+            const messages = channelsOf(context).get(String(d?.channel_id));
+            if (!messages) return;
+            const known = messages.get(String(d.id));
+            if (t === "MESSAGE_CREATE") add(messages, d);
+            else if (t === "MESSAGE_UPDATE" && known) messages.set(String(d.id), { ...known, ...copyTerm(d) });
+            else if (t === "MESSAGE_DELETE") messages.delete(String(d.id));
+            else if (t === "MESSAGE_DELETE_BULK") for (const id of d.ids) messages.delete(String(id));
+        },
+        onResponse({ route, body, status }: RestResponse, context: Context<any>) {
+            const channel = CHANNEL_HISTORY.exec(route)?.[1];
+            if (!channel || status !== 200) return;
+            const channels = channelsOf(context), messages = channels.get(channel) ?? new Map<string, any>();
+            remember(channels, channel, messages, 50);
+            for (const message of listedMessages(body)) add(messages, message);
+        },
+        /** Oldest first. Empty when the client did not open the channel. */
+        in: (context: Context<any>, channelId: string): any[] =>
+            [...channelsOf(context).get(channelId)?.values() ?? []].sort((a, b) => BigInt(a.id) < BigInt(b.id) ? -1 : 1),
+        get: (context: Context<any>, channelId: string, id: string): any => channelsOf(context).get(channelId)?.get(id),
+        /** Every channel that messages are remembered of. */
+        channels: (context: Context<any>) => [...channelsOf(context).keys()]
+    };
 }
 
 interface Late { opened: Set<string>; waiting: Map<string, any>; bigints: boolean; }
