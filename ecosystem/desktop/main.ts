@@ -8,6 +8,8 @@ import { join } from "node:path";
 
 import { app, BrowserWindow, dialog, Notification, session, shell } from "electron";
 
+import { createOverlay } from "../../phoenix/overlay/index.ts";
+
 // Electron reads .asar files as folders, but this app has to replace Discord's app.asar as a file.
 (process as any).noAsar = true;
 // Keeps this app's own browser data next to its other files.
@@ -20,6 +22,8 @@ let open: (() => Promise<void>) | undefined;
 async function start() {
     // Loaded late because its paths depend on VENCORD_FORK_RES.
     const { startManager } = await import("../manager/server.ts");
+    const { useOverlay } = await import("../lib/phoenix.ts");
+    useOverlay(createOverlay(join(import.meta.dirname, "overlay")));
     const manager = await startManager(0, {
         pickFolder: async title => (await dialog.showOpenDialog(window!, { title, properties: ["openDirectory"] })).filePaths[0] ?? null,
         notify: (title, body) => new Notification({ title, body }).show()

@@ -59,7 +59,7 @@ BLOCKED means the feature could not be exercised, usually because no test accoun
 | | Plugins |
 |---|---:|
 | Included in N3kCord's Phoenix engine | ${onPhoenix("Included")} |
-| Not yet | ${onPhoenix("Not yet")} |
+| Not included, [and why](PHOENIX.md#what-cannot-be-done) | ${onPhoenix("Not included")} |
 | Not needed, because they concern browsers, Vesktop or development | ${onPhoenix("Not needed")} |
 
 Included plugins pass automated tests against a simulated Discord. None has been checked in a signed-in Phoenix.

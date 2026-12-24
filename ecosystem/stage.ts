@@ -10,6 +10,7 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync,
 import { createRequire } from "node:module";
 import { basename, dirname, join, relative, sep } from "node:path";
 
+import { buildOverlay } from "../phoenix/overlay/build.ts";
 import { productInfo } from "./lib/product.ts";
 
 const REPO = join(import.meta.dirname, ".."), STAGE = join(REPO, "release/stage");
@@ -31,6 +32,7 @@ build("testbuild", "--dev");
 
 await esbuild.build({ entryPoints: { campaign: "ecosystem/campaign.ts" }, absWorkingDir: REPO, bundle: true, platform: "node", format: "esm", target: "node22", outdir: STAGE, outExtension: { ".js": ".mjs" } });
 await esbuild.build({ entryPoints: { main: "ecosystem/desktop/main.ts" }, absWorkingDir: REPO, bundle: true, platform: "node", format: "esm", target: "node22", external: ["electron"], outdir: "ecosystem/desktop/app", outExtension: { ".js": ".mjs" } });
+await buildOverlay(esbuild, join(REPO, "phoenix/overlay"), join(REPO, "ecosystem/desktop/app/overlay"));
 
 // The licences of everything the app ships besides Vencord, Electron (which brings its own file) and this fork
 const licenses = new Map<string, string>();

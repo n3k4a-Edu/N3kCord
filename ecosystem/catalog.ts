@@ -37,7 +37,7 @@ const onPhoenix = new Set(readdirSync(join(REPO, "phoenix/plugins")).filter(f =>
 
 function phoenixClass(id: string, target: string) {
     if (onPhoenix.has(id)) return "Included";
-    return ["web", "vesktop", "browser", "dev"].includes(target) ? "Not needed" : "Not yet";
+    return ["web", "vesktop", "browser", "dev"].includes(target) ? "Not needed" : "Not included";
 }
 
 export function generateCatalog(): CatalogEntry[] {

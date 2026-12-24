@@ -158,31 +158,58 @@ function settingInput(plugin, setting) {
     return el("label", { className: "setting" }, input, ` ${setting.description}`);
 }
 
-function renderPhoenix() {
-    const open = new Set([...document.querySelectorAll("#phoenix-plugins details[open]")].map(d => d.dataset.name));
-    $("#phoenix-plugins").replaceChildren(...state.phoenix.plugins.map(p => {
-        const toggle = el("input", { type: "checkbox", role: "switch", checked: p.enabled, ariaLabel: `Turn on ${p.name} for Phoenix` });
-        toggle.addEventListener("change", () => perform(toggle, async () => {
-            await api("POST", "phoenix/set", { name: p.name, key: "enabled", value: toggle.checked });
-            return `${p.name} is ${toggle.checked ? "on" : "off"} for Phoenix.`;
-        }));
-        const about = el("span", { className: "spacer" }, el("strong", { textContent: p.name }), el("small", { textContent: p.description }));
-        if (p.settings.length) {
-            const details = el("details", { open: open.has(p.name) }, el("summary", { textContent: "Settings" }), ...p.settings.map(s => settingInput(p, s)));
-            details.dataset.name = p.name;
-            about.append(details);
-        }
-        const tools = el("span", { className: "toolbar" }, toggle);
-        if (p.file) {
-            const remove = el("button", { textContent: "Remove", ariaLabel: `Remove ${p.name}` });
-            remove.addEventListener("click", () => perform(remove, async () => {
-                await api("POST", "phoenix/remove", { file: p.file });
-                return `Removed ${p.name}.`;
-            }));
-            tools.append(remove);
-        }
-        return el("li", {}, about, tools);
+/** Groups of Phoenix plugins that are open while nothing is searched for. */
+const openGroups = new Set();
+
+function phoenixRow(p, open) {
+    const toggle = el("input", { type: "checkbox", role: "switch", checked: p.enabled, ariaLabel: `Turn on ${p.name} for Phoenix` });
+    toggle.addEventListener("change", () => perform(toggle, async () => {
+        await api("POST", "phoenix/set", { name: p.name, key: "enabled", value: toggle.checked });
+        return `${p.name} is ${toggle.checked ? "on" : "off"} for Phoenix.`;
+    }).then(() => {
+        // It is another element now
+        if (document.activeElement === document.body) [...document.querySelectorAll("#phoenix-plugins [role=switch]")].find(other => other.ariaLabel === toggle.ariaLabel)?.focus();
     }));
+    const about = el("span", { className: "spacer" }, el("strong", { textContent: p.name }), el("small", { textContent: p.description }));
+    if (p.commands.length) about.append(el("small", { className: "commands" }, ...p.commands.map(command => el("code", { textContent: command }))));
+    if (p.settings.length) {
+        const details = el("details", { open: open.has(p.name) }, el("summary", { textContent: "Settings" }), ...p.settings.map(s => settingInput(p, s)));
+        details.dataset.name = p.name;
+        about.append(details);
+    }
+    const tools = el("span", { className: "toolbar" }, toggle);
+    if (p.file) {
+        const remove = el("button", { textContent: "Remove", ariaLabel: `Remove ${p.name}` });
+        remove.addEventListener("click", () => perform(remove, async () => {
+            await api("POST", "phoenix/remove", { file: p.file });
+            return `Removed ${p.name}.`;
+        }));
+        tools.append(remove);
+    }
+    return el("li", {}, about, tools);
+}
+
+function renderPhoenix() {
+    // Another element in its place would lose what the person is typing
+    if (document.activeElement?.closest("#phoenix-plugins .setting")) return;
+    const { groups, plugins } = state.phoenix, enabled = $("#phoenix-enabled").value, words = $("#phoenix-search").value.toLowerCase().split(/\s+/).filter(Boolean);
+    const isFiltered = enabled || words.length;
+    const shown = plugins.filter(p => {
+        const text = [p.name, p.description, p.group, ...p.commands, ...p.settings.map(s => s.description)].join(" ").toLowerCase();
+        return words.every(word => text.includes(word)) && (!enabled || p.enabled === (enabled === "on"));
+    });
+    const open = new Set([...document.querySelectorAll("#phoenix-plugins li details[open]")].map(d => d.dataset.name));
+    $("#phoenix-plugins").replaceChildren(...[null, ...groups].flatMap(group => {
+        const list = shown.filter(p => p.group === group), all = plugins.filter(p => p.group === group);
+        if (!list.length) return [];
+        const title = el("summary", {}, el("strong", { className: "spacer", textContent: group ?? "Your own" }), el("small", { textContent: `${all.filter(p => p.enabled).length} of ${all.length} on` }));
+        const details = el("details", { className: "group", open: isFiltered || openGroups.has(group) }, title, el("ul", { className: "rows" }, ...list.map(p => phoenixRow(p, open))));
+        // Not "toggle", which also comes for groups that a search opened
+        title.addEventListener("click", () => { if (!isFiltered) details.open ? openGroups.delete(group) : openGroups.add(group); });
+        return [details];
+    }));
+    $("#phoenix-count").textContent = !shown.length ? "No plugin matches. Try another word, or show all."
+        : isFiltered ? `${shown.length} of ${plugins.length} plugins` : `${plugins.length} plugins, ${plugins.filter(p => p.enabled).length} on`;
 }
 
 function renderPlugins() {
@@ -330,6 +357,7 @@ $("#export").addEventListener("click", () => {
     URL.revokeObjectURL(url);
 });
 $("#select-all").addEventListener("change", e => { for (const p of shown()) e.target.checked ? selected.add(p.id) : selected.delete(p.id); renderPlugins(); renderControls(); });
+for (const id of ["#phoenix-search", "#phoenix-enabled"]) $(id).addEventListener("input", renderPhoenix);
 for (const id of ["#search", "#status", "#enabled"]) $(id).addEventListener("input", () => { renderPlugins(); renderDetail(); });
 facts($("#legend"), Object.fromEntries(STATUSES.map(s => [s, MEANING[s]])));
 $("#status").append(...STATUSES.map(s => el("option", { value: s, textContent: s })));

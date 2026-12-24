@@ -142,7 +142,25 @@
                     Phoenix yet.
                 </p>
                 <button id="copy-phoenix" class="primary">Turn on the ones I use in Vencord</button>
-                <ul id="phoenix-plugins" class="rows"></ul>
+                <div class="toolbar filters">
+                    <label class="spacer"
+                        >Search
+                        <input
+                            id="phoenix-search"
+                            type="search"
+                            placeholder="Name, command or what it does"
+                    /></label>
+                    <label
+                        >Show
+                        <select id="phoenix-enabled">
+                            <option value="">All</option>
+                            <option value="on">Turned on</option>
+                            <option value="off">Turned off</option>
+                        </select></label
+                    >
+                </div>
+                <p id="phoenix-count" class="meta" role="status"></p>
+                <div id="phoenix-plugins"></div>
             </section>
             <section data-page="updates" hidden>
                 <h1>Installed versions</h1>

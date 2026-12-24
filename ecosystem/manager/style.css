@@ -273,6 +273,64 @@ pre {
     display: block;
     color: var(--muted);
 }
+.filters {
+    margin-top: 24px;
+}
+.filters .spacer {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.filters [type="search"] {
+    flex: 1;
+    min-width: 0;
+}
+.group {
+    margin-bottom: 8px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+.group > summary {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: var(--surface);
+    cursor: pointer;
+}
+.group > summary::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border: solid var(--muted);
+    border-width: 0 2px 2px 0;
+    transform: rotate(-45deg);
+}
+.group[open] > summary::before {
+    transform: rotate(45deg);
+}
+.group > summary:hover {
+    background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+}
+.group > summary small {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+}
+.group > .rows {
+    margin: 0;
+    padding: 0 16px;
+}
+.group li:last-child {
+    border-bottom: 0;
+}
+.commands {
+    margin-top: 4px;
+}
+.commands code {
+    display: inline-block;
+    margin-right: 12px;
+}
 .setting {
     display: block;
     margin: 6px 0;

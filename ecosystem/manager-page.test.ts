@@ -1,0 +1,68 @@
+/*
+ * N3kCord, a fork of Vencord
+ * Copyright (c) 2026 n3k4a-Edu and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
+import { join } from "node:path";
+import { test } from "node:test";
+
+import puppeteer from "puppeteer-core";
+
+import { REPO } from "./lib/paths.ts";
+
+const EDGE = join(process.env["ProgramFiles(x86)"] ?? "", String.raw`Microsoft\Edge\Application\msedge.exe`);
+const FILES: Record<string, string> = { "/": "index.html", "/app.js": "app.js", "/style.css": "style.css" };
+const TYPES: Record<string, string> = { html: "text/html", js: "text/javascript", css: "text/css" };
+
+const setting = (key: string) => ({ key, type: "string", description: `The ${key}`, default: "", value: "" });
+const plugin = { name: "<b>Music</b>", description: "<img src=x>", vencord: null, enabled: true, group: "Your status", commands: [], file: null, settings: [setting("name"), setting("key")] };
+const state = {
+    plugins: [], custom: [], versions: [], backups: [], run: null, building: false, product: { version: "1" }, vencord: { version: "1", revision: "123456789" },
+    classic: { injection: { kind: "none" }, discordVersion: null, active: null, path: "", running: false }, phoenix: { version: "1", running: false, groups: ["Your status"], plugins: [plugin] }
+};
+
+test("the Phoenix page keeps what is typed into a setting while another one is saved", { skip: !existsSync(EDGE) && "needs Microsoft Edge" }, async t => {
+    const saved: unknown[] = [];
+    const server = createServer(async (request, response) => {
+        const { pathname } = new URL(request.url!, "http://localhost"), file = FILES[pathname];
+        if (file) return void response.writeHead(200, { "content-type": TYPES[file.split(".")[1]] }).end(readFileSync(join(REPO, "ecosystem/manager", file)));
+        if (!pathname.startsWith("/api/")) return void response.writeHead(404).end();
+        if (request.method === "POST") {
+            const body = JSON.parse(Buffer.concat(await request.toArray()).toString());
+            saved.push(body);
+            plugin.settings.find(({ key }) => key === body.key)!.value = body.value;
+        }
+        setTimeout(() => response.end(JSON.stringify(state)), 50);
+    });
+    await new Promise<void>(resolve => server.listen(0, "127.0.0.1", resolve));
+    const browser = await puppeteer.launch({ executablePath: EDGE, headless: true });
+    t.after(async () => {
+        await browser.close();
+        server.closeAllConnections();
+        server.close();
+    });
+
+    const page = await browser.newPage();
+    await page.goto(`http://127.0.0.1:${(server.address() as AddressInfo).port}/#phoenix`);
+    await page.waitForSelector("#phoenix-plugins summary");
+    assert.equal(await page.$("#phoenix-plugins b, #phoenix-plugins img"), null, "a text was read as HTML");
+    for (const summary of await page.$$("#phoenix-plugins summary")) await summary.click();
+    const [name] = await page.$$("#phoenix-plugins .setting input");
+    await name.click();
+    await page.keyboard.type("ann");
+    await page.keyboard.press("Tab");
+    await page.keyboard.type("secret", { delay: 100 });
+    // Coming back from another program asks for everything again
+    await page.evaluate("dispatchEvent(new Event('focus'))");
+    await new Promise(resolve => setTimeout(resolve, 300));
+    await page.keyboard.type("!");
+    await page.keyboard.press("Tab");
+    await page.waitForNetworkIdle({ idleTime: 200 });
+    assert.deepEqual(saved, [{ name: plugin.name, key: "name", value: "ann" }, { name: plugin.name, key: "key", value: "secret!" }]);
+    assert.deepEqual(await page.$$eval("#phoenix-plugins .setting input", inputs => inputs.map(input => input.value)), ["ann", "secret!"]);
+});

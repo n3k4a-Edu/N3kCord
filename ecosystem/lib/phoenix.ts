@@ -4,24 +4,32 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { execFileSync, spawn } from "node:child_process";
-import { once } from "node:events";
+import { type ChildProcess, execFileSync, spawn } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { basename, join } from "node:path";
+import { createInterface, type Interface } from "node:readline";
 import { pathToFileURL } from "node:url";
 
+import type { OverlayHost } from "../../phoenix/engine/hub.ts";
 import { startEngine } from "../../phoenix/engine/index.ts";
 import type { PhoenixPlugin, Setting } from "../../phoenix/engine/types.ts";
+import { groups } from "../../phoenix/plugins/groups.ts";
 import { plugins as included } from "../../phoenix/plugins/index.ts";
-import { DISCORD_ROOT, HOME, PHOENIX_PROGRAMS, SOURCE } from "./paths.ts";
+import { DISCORD_ROOT, HOME, PHOENIX_PROGRAMS, PRODUCT_FILE, SOURCE } from "./paths.ts";
 
 const DIR = join(HOME, "phoenix"), SETTINGS = join(DIR, "settings.json"), CUSTOM = join(DIR, "plugins"), BUILT = join(DIR, "built");
 type Stored = Record<string, { enabled?: boolean; } & Record<string, unknown>>;
 
 let engine: Awaited<ReturnType<typeof startEngine>> | null = null;
 let client: number | null = null;
+let overlay: (OverlayHost & { follow(launcher: ChildProcess, lines: Interface): void; }) | undefined;
 let custom: { file: string; plugin: PhoenixPlugin; }[] = [];
+
+/** Lets plugins draw over Phoenix. Only the desktop app can, as this needs a window. */
+export function useOverlay(host: typeof overlay) {
+    overlay = host;
+}
 
 const read = (): Stored => existsSync(SETTINGS) ? JSON.parse(readFileSync(SETTINGS, "utf8")) : {};
 // MessageLogger stays last, because it keeps messages the way the others made them
@@ -36,9 +44,12 @@ export function phoenixVersion() {
 export function phoenixState() {
     const stored = read();
     return {
-        version: phoenixVersion(), running: isPhoenixRunning(),
+        version: phoenixVersion(), running: isPhoenixRunning(), groups: Object.keys(groups),
         plugins: all().map(p => ({
             name: p.name, description: p.description, vencord: p.vencord ?? null, enabled: !!stored[p.name]?.enabled,
+            // Null for the person's own
+            group: Object.keys(groups).find(group => groups[group].includes(p.name)) ?? null,
+            commands: p.commands?.map(({ name, options = "" }) => `.${name} ${options}`.trim()) ?? [],
             file: custom.find(c => c.plugin === p)?.file ?? null,
             settings: Object.entries<Setting>(p.settings ?? {}).map(([key, setting]) => ({ key, ...setting, value: stored[p.name]?.[key] ?? setting.default }))
         })).sort((a, b) => a.name.localeCompare(b.name, "en"))
@@ -94,20 +105,33 @@ export async function openPhoenix(notify: (title: string, body: string) => void,
     requireClosed();
     // A new one each time, so that plugins added since then are there
     closeEngine();
-    engine = await startEngine({ dir: join(DIR, "certificates"), plugins: all(), read, notify, log });
-    const launcher = spawn(join(PHOENIX_PROGRAMS, "n3kcord-phoenix.exe"), [join(DISCORD_ROOT, `phoenix-${version}`, "Discord.exe")], {
-        windowsHide: true, stdio: ["ignore", "pipe", "pipe"], env: { ...process.env, N3KCORD_PROXY: engine.proxy, N3KCORD_AUTHORITY: engine.certificate }
+    const { version: n3kcord, vencordVersion: vencord } = JSON.parse(readFileSync(PRODUCT_FILE, "utf8"));
+    const own = engine = await startEngine({
+        dir: join(DIR, "certificates"), data: join(DIR, "data"), plugins: all(), read, notify, log, overlay,
+        about: { n3kcord, vencord, phoenix: version }, setEnabled: (name, enabled) => setPhoenix(name, "enabled", enabled)
     });
-    let output = "", error = "";
-    launcher.stdout.on("data", d => { output += d; });
-    launcher.stderr.on("data", d => { error += d; });
-    // Not "close": Phoenix can inherit the pipes and would hold them open until it ends
-    const [code] = await once(launcher, "exit");
-    if (code === 0 && !output) await once(launcher.stdout, "data");
-    launcher.stdout.destroy();
-    launcher.stderr.destroy();
-    if (code !== 0) throw new Error(error.trim() || "Phoenix could not be started");
-    client = Number(output);
+    const launcher = spawn(join(PHOENIX_PROGRAMS, "n3kcord-phoenix.exe"), [...overlay ? ["--follow"] : [], join(DISCORD_ROOT, `phoenix-${version}`, "Discord.exe")], {
+        windowsHide: true, stdio: [overlay ? "pipe" : "ignore", "pipe", "pipe"], env: { ...process.env, N3KCORD_PROXY: engine.proxy, N3KCORD_AUTHORITY: engine.certificate }
+    });
+    let error = "";
+    launcher.stderr!.on("data", d => { error += d; });
+    const lines = createInterface({ input: launcher.stdout! });
+    const started = Promise.withResolvers<string>();
+    lines.once("line", pid => {
+        overlay?.follow(launcher, lines);
+        started.resolve(pid);
+    });
+    // Not "close": without an overlay Phoenix can inherit the pipes and would hold them open until it ends
+    launcher.once("error", started.reject);
+    launcher.once("exit", code => {
+        if (code) started.reject(new Error(error.trim() || "Phoenix could not be started"));
+        // With an overlay the launcher ends with Phoenix, and then plugins have nothing left to do
+        if (overlay && engine === own && !isPhoenixRunning()) closeEngine();
+    });
+    client = Number(await started.promise);
+    if (overlay) return;
+    launcher.stdout!.destroy();
+    launcher.stderr!.destroy();
 }
 
 export function closeEngine() {
