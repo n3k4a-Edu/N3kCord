@@ -117,6 +117,9 @@ function writePrivate(path: string, text: string) {
             const options: ExecFileSyncOptionsWithStringEncoding = { encoding: "utf8", windowsHide: true, stdio: ["ignore", "pipe", "pipe"] };
             const user = execFileSync(join(system, "whoami.exe"), ["/user", "/fo", "csv", "/nh"], options).match(/S-1-[\d-]+/)![0];
             execFileSync(join(system, "icacls.exe"), [draft, "/inheritance:r", "/grant:r", `*${user}:F`], options);
+            // An elevated process gives new files rules of their own for SYSTEM and Administrators, which are not inherited
+            const others = ["S-1-5-18", "S-1-5-32-544", "S-1-5-32-545", "S-1-5-11", "S-1-1-0"].filter(id => id !== user);
+            execFileSync(join(system, "icacls.exe"), [draft, "/remove:g", ...others.map(id => `*${id}`)], options);
         }
         writeFileSync(draft, text);
         renameSync(draft, path);
