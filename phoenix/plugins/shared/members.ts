@@ -118,7 +118,7 @@ export function memberSearch() {
     const searchesOf = perAccount(() => new Map<string, Search>());
     return {
         dispatches: ["GUILD_MEMBERS_CHUNK"],
-        /** Calls `done` with the members that Discord found, or with null when it did not answer in 10 seconds. Returns a function that gives up. */
+        /** Calls `done` with the members that Discord found, or with null when it did not answer in 10 seconds. */
         ask(context: Context<any>, guildIds: string[], userIds: string[], done: Search["done"]) {
             const running = searchesOf(context), nonce = `n3kcord-${++searches}`;
             const search: Search = {
@@ -133,10 +133,6 @@ export function memberSearch() {
                 search.unanswered += guildIds.length;
                 context.send(REQUEST_GUILD_MEMBERS, { guild_id: guildIds, user_ids: userIds.slice(at, at + MAX_IDS_PER_REQUEST), presences: false, nonce });
             }
-            return () => {
-                running.delete(nonce);
-                search.cancelTimer();
-            };
         },
         onDispatch({ d }: Frame, context: Context<any>) {
             const running = searchesOf(context), search = running.get(d?.nonce);

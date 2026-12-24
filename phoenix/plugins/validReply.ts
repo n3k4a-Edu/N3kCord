@@ -12,12 +12,12 @@ import { lateMessages, listedMessages, withBigintIds } from "./shared/messages.t
 const REPLY = 19;
 
 /** Messages by "channel/id". Null means that Discord deleted it. */
-const originals = lookups<any>(async (key, context) => {
+const originals = lookups<any>(async (key, context, refused) => {
     const [channel, id] = key.split("/");
-    const { status, body } = await context.rest("GET", `/channels/${channel}/messages?limit=1&around=${id}`);
+    const reply = await context.rest("GET", `/channels/${channel}/messages?limit=1&around=${id}`);
     // Says nothing about the message, so it is tried again when a reply to it is shown next
-    if (status !== 200 || !Array.isArray(body)) return undefined;
-    const found = body.find(message => String(message.id) === id);
+    if (reply.status !== 200 || !Array.isArray(reply.body)) return refused(reply);
+    const found = reply.body.find((message: any) => String(message.id) === id);
     return found ? original(found) : null;
 }, { limit: 500 });
 

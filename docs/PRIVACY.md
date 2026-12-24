@@ -1,13 +1,14 @@
 # Privacy
 
-N3kCord has no server, account, analytics or telemetry. Vencord's own blocking of Discord analytics is unchanged.
+N3kCord has no server, account, analytics or telemetry. In Discord Classic, Vencord's own blocking of Discord analytics is unchanged.
 
 ## What stays on your computer
 
-| What                                                            | Where                           |
-| --------------------------------------------------------------- | ------------------------------- |
-| Vencord settings and themes                                     | `%APPDATA%\Vencord`             |
-| Builds, your own plugins, backups, Phoenix settings and the log | `%LOCALAPPDATA%\N3kCordManager` |
+| What                                                                                                                                   | Where                                   |
+| -------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
+| Vencord settings and themes                                                                                                            | `%APPDATA%\Vencord`                     |
+| Builds, your own plugins, backups and the log                                                                                          | `%LOCALAPPDATA%\N3kCordManager`         |
+| Settings and data of Phoenix plugins, such as API keys, names you gave people, pinned chats, and the names of your friends and servers | `%LOCALAPPDATA%\N3kCordManager\phoenix` |
 
 The log lists actions and errors. It does not contain messages, tokens or passwords.
 
@@ -26,6 +27,8 @@ GitHub sees your IP address, as with any download.
 ## Discord Phoenix
 
 When you open Phoenix from N3kCord, its connection to Discord passes through the N3kCord app on your computer. It goes from there straight to where Phoenix sent it. See [Security](SECURITY.md#discord-phoenix).
+
+Discord's own analytics are not blocked there until you turn on the NoTrack plugin.
 
 ## Test results
 

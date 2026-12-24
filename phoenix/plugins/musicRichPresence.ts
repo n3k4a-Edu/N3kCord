@@ -28,7 +28,7 @@ const settings = {
         options: [{ label: "Last.FM", value: "lastfm" }, { label: "ListenBrainz", value: "listenbrainz" }, { label: "ListenBrainz Compatible (self-hosted)", value: "listenbrainz-compatible" }]
     },
     username: { type: "string", description: "Username", default: "" },
-    apiKey: { type: "string", description: "Last.fm API key. Last.fm needs one, which you create at https://www.last.fm/api/account/create", default: "" },
+    apiKey: { type: "string", description: "Last.fm API key. Last.fm needs one, which you create at https://www.last.fm/api/account/create", default: "", secret: true },
     instanceBaseURL: { type: "string", description: "The base url of your ListenBrainz instance, such as https://example.org (only for the self-hosted one)", default: "" },
     instanceAPIBaseUrl: { type: "string", description: "The base url of your ListenBrainz API, such as https://api.example.org (only for the self-hosted one)", default: "" },
     shareUsername: { type: "boolean", description: "Show link to scrobbler profile", default: false },

@@ -4,26 +4,67 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { isDeepStrictEqual } from "node:util";
+
 import { type Context, definePhoenixPlugin } from "../engine/types.ts";
 import { perAccount } from "./_shared.ts";
 
 const FRIEND = 1, INCOMING_REQUEST = 3, GROUP_DM = 3;
+/** Many events can follow each other, and each save writes a file. */
+const SAVE_DELAY_MS = 1000;
+/** Of each kind. What does not fit is only not noticed. */
+const MAX_SAVED = 5000;
 
-interface State {
+interface Known {
     users: Map<string, string>;
     relationships: Map<string, number>;
     guilds: Map<string, string>;
     groups: Map<string, string>;
+}
+interface State extends Known {
     /** Ids that this client is removing itself. */
     manual: Set<string>;
+    /** Whether it has everything, and not only what happened since the plugin was switched on. */
+    isComplete: boolean;
+    isSaving: boolean;
 }
 
 const stateOf = perAccount<State>(() => ({
-    users: new Map(), relationships: new Map(), guilds: new Map(), groups: new Map(), manual: new Set()
+    users: new Map(), relationships: new Map(), guilds: new Map(), groups: new Map(), manual: new Set(), isComplete: false, isSaving: false
 }));
 
-/** The states by account. A client that has to sign in again gets a new context, but what changed meanwhile should be noticed. */
-const lastStates = new Map<string, State>();
+const keyOf = ({ selfId }: Context<any>) => `state of ${selfId}`;
+
+/** The last state of this account, also from before N3kCord was closed. */
+function load(context: Context<any>): Known | undefined {
+    const saved = context.store.get(keyOf(context));
+    return saved && {
+        users: new Map(Object.entries(saved.users)), relationships: new Map(Object.entries(saved.relationships)),
+        guilds: new Map(Object.entries(saved.guilds)), groups: new Map(Object.entries(saved.groups))
+    };
+}
+
+function save(context: Context<any>) {
+    const { users, relationships, guilds, groups, isComplete } = stateOf(context);
+    if (!isComplete) return;
+    const toObject = (entries: Iterable<[string, unknown]>) => Object.fromEntries([...entries].slice(0, MAX_SAVED));
+    const people = [...relationships].filter(([, type]) => type === FRIEND || type === INCOMING_REQUEST);
+    const next = {
+        users: toObject(people.flatMap(([id]) => users.has(id) ? [[id, users.get(id)]] : [])),
+        relationships: toObject(people), guilds: toObject(guilds), groups: toObject(groups)
+    };
+    if (!isDeepStrictEqual(next, context.store.get(keyOf(context)))) context.store.set(keyOf(context), next);
+}
+
+function saveSoon(context: Context<any>) {
+    const state = stateOf(context);
+    if (state.isSaving) return;
+    state.isSaving = true;
+    context.after(SAVE_DELAY_MS, () => {
+        state.isSaving = false;
+        save(context);
+    });
+}
 
 const userName = (user: any): string => user.discriminator && user.discriminator !== "0" ? `${user.username}#${user.discriminator}` : user.username;
 
@@ -32,18 +73,22 @@ function groupName(channel: any, users: Map<string, string>) {
     return channel.name || names?.join(", ") || "Unnamed";
 }
 
-function readReady(d: any, state: State, last?: State) {
+/** A list that Discord left out says nothing about what is gone. */
+const readList = <T>(list: any[] | undefined, last: Map<string, T> | undefined, read: (item: any) => T) =>
+    list ? new Map(list.map(item => [String(item.id), read(item)])) : last ?? new Map<string, T>();
+
+function readReady(d: any, state: State, last?: Known) {
     // Someone who removed you is no longer in what Discord sends, but the notification needs their name.
     if (last) state.users = new Map(last.users);
     for (const user of d.users ?? []) state.users.set(String(user.id), userName(user));
     for (const { user } of d.relationships ?? []) if (user) state.users.set(String(user.id), userName(user));
 
-    state.relationships = new Map(d.relationships?.map((r: any) => [String(r.id), r.type]));
+    state.relationships = readList(d.relationships, last?.relationships, ({ type }) => type);
     // An unavailable server is only down, and has no name while it is.
-    state.guilds = new Map(d.guilds?.filter((guild: any) => guild.joined_at !== null)
-        .map((guild: any) => [String(guild.id), guild.properties?.name ?? guild.name ?? last?.guilds.get(String(guild.id)) ?? "Unknown server"]));
-    state.groups = new Map(d.private_channels?.filter((channel: any) => channel.type === GROUP_DM)
-        .map((channel: any) => [String(channel.id), groupName(channel, state.users)]));
+    state.guilds = readList(d.guilds?.filter((guild: any) => guild.joined_at !== null), last?.guilds,
+        ({ id, properties, name }) => properties?.name ?? name ?? last?.guilds.get(String(id)) ?? "Unknown server");
+    state.groups = readList(d.private_channels?.filter((channel: any) => channel.type === GROUP_DM), last?.groups, channel => groupName(channel, state.users));
+    state.isComplete = true;
 }
 
 async function lostRelationship(id: string, type: number | undefined, context: Context<any>, text: (name: string) => string) {
@@ -64,7 +109,7 @@ export default definePhoenixPlugin({
     authors: ["nick"],
     vencord: "RelationshipNotifier",
     settings: {
-        offlineRemovals: { type: "boolean", description: "Notify you after a reconnect if you were removed while the connection was lost.", default: true },
+        offlineRemovals: { type: "boolean", description: "Notify you if you were removed while N3kCord was closed or the connection was lost", default: true },
         friends: { type: "boolean", description: "Notify when a friend removes you", default: true },
         friendRequestCancels: { type: "boolean", description: "Notify when a friend request is cancelled", default: true },
         servers: { type: "boolean", description: "Notify when removed from a server", default: true },
@@ -75,6 +120,17 @@ export default definePhoenixPlugin({
         "RELATIONSHIP_ADD", "RELATIONSHIP_UPDATE", "RELATIONSHIP_REMOVE"
     ],
     requests: /^(?:DELETE \/users\/@me\/(?:relationships|guilds)\/\d+|DELETE \/channels\/\d+|POST \/guilds\/\d+\/delete)$/,
+
+    start(context) {
+        // Switched on during a session, whose READY it did not see
+        const last = context.selfId !== null && load(context);
+        if (last) Object.assign(stateOf(context), last, { isComplete: true });
+    },
+
+    stop(context) {
+        // Only what is not saved yet, as another connection of this account may have saved something newer
+        if (stateOf(context).isSaving) save(context);
+    },
 
     onRequest({ route }, context) {
         const { manual } = stateOf(context), id = /\d+/.exec(route)![0];
@@ -87,12 +143,12 @@ export default definePhoenixPlugin({
         const state = stateOf(context), { settings } = context;
         const notify = (text: string) => context.notify("Relationship Notifier", text);
         const report = (lost: Promise<void>) => void lost.catch(() => context.log("The name of a user could not be loaded."));
+        saveSoon(context);
 
         switch (t) {
             case "READY": {
-                const last = lastStates.get(context.selfId!);
+                const last = load(context);
                 readReady(d, state, last);
-                lastStates.set(context.selfId!, state);
                 if (!last || !settings.offlineRemovals) break;
                 const { relationships, guilds, groups } = last;
                 for (const [id, name] of guilds) if (settings.servers && !state.guilds.has(id)) notify(`You are no longer in the server ${name}.`);

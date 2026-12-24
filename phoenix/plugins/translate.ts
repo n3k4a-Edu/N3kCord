@@ -28,8 +28,8 @@ const settings = {
     receivedOutput: { type: "string", description: "Language incoming messages are translated to", default: "en" },
     sentInput: { type: "string", description: "Language your messages are translated from", default: "auto" },
     sentOutput: { type: "string", description: "Language your messages are translated to", default: "en" },
-    deeplApiKey: { type: "string", description: "Your DeepL API key (from deepl.com/your-account)", default: "" },
-    kagiSession: { type: "string", description: "Your Kagi session token (from kagi.com/settings?p=user_details)", default: "" },
+    deeplApiKey: { type: "string", description: "Your DeepL API key (from deepl.com/your-account)", default: "", secret: true },
+    kagiSession: { type: "string", description: "Your Kagi session token (from kagi.com/settings?p=user_details)", default: "", secret: true },
     autoTranslate: { type: "boolean", description: "Automatically translate your messages before sending", default: false }
 } satisfies Settings;
 

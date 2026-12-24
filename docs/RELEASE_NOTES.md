@@ -4,7 +4,7 @@ N3kCord is a fork of [Vencord](https://github.com/Vencord/Vencord) with a Window
 
 **New: 108 of Vencord's plugins now have a version for Discord Phoenix**, up from 27.
 
-- Commands that you type as a message, such as `.serverinfo` or `.toolbox`. Only you see the answer
+- Commands that you type as a message, such as `.permissions` or `.toolbox`. While their plugin is on, only you see the answer
 - An overlay that draws over Phoenix, for example oneko and a call timer
 - A Phoenix page with a search box, a filter, and groups
 

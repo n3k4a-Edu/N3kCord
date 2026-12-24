@@ -999,7 +999,7 @@ describe("ValidUser", () => {
         mentions(t, { content: `<@${LOST}>` });
         await t.pass();
         assert.equal(t.calls.length, 1);
-        mentions(t, { content: Array.from({ length: 30 }, (_, i) => `<@${id(200 + i)}>`).join(" ") });
+        t.response("GET", MESSAGES, Array.from({ length: 30 }, (_, i) => message({ id: id(300 + i), content: `<@${id(200 + i)}>` })));
         await t.pass();
         assert.deepEqual([t.calls.length, t.dispatched], [10, []]);
     });

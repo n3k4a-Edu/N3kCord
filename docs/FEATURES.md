@@ -16,7 +16,7 @@ A Windows app around Vencord. After installing, Discord does not need it.
 | Plugins | Read what each plugin does and switch it on or off                   |
 | Phoenix | Choose plugins for Discord Phoenix                                   |
 | Updates | Update Vencord and N3kCord separately, and go back to an older build |
-| Backups | Save and restore your settings                                       |
+| Backups | Save and restore your Vencord settings                               |
 | Tests   | Check plugins in a separate copy of Discord. For developers          |
 | Logs    | See what the app did                                                 |
 
@@ -30,7 +30,7 @@ Vencord comes from its official repository, not from this fork's releases. [More
 
 ### Undo
 
-Settings are backed up before every plugin you switch in N3kCord, and older versions are one click away. [More](BACKUP_RESTORE.md)
+Your Vencord settings are backed up before every Vencord plugin you switch in N3kCord, and older versions are one click away. [More](BACKUP_RESTORE.md)
 
 ## Discord Phoenix (preview)
 
@@ -38,4 +38,4 @@ An engine for Discord's new native app, with 108 of Vencord's plugins, their com
 
 ## A public test record
 
-Each official plugin was loaded on its own in a real Discord client. In all 167 that apply to Discord Classic, every patch matched, alone and all together. That checks loading, not every feature: only one plugin's feature has been verified so far, because most need a signed-in account. [How testing works](TESTING_GUIDE.md) · [All results](PLUGIN_TEST_MATRIX.md)
+Each official plugin was loaded on its own in a real Discord client. For all 166 that work in Discord on Windows, and one for developers, every patch matched, alone and all together. That checks loading, not every feature: only one plugin's feature has been verified so far, because most need a signed-in account. [How testing works](TESTING_GUIDE.md) · [All results](PLUGIN_TEST_MATRIX.md)

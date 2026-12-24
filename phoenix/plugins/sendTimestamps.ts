@@ -21,7 +21,7 @@ function parseTime(time: string) {
 
 export default definePhoenixPlugin({
     name: "SendTimestamps",
-    description: "Send timestamps easily: write a time between backticks, such as `17:59` or `3:51 PM`, and everyone sees it in their own time zone",
+    description: "Send timestamps easily: write a time between backticks, such as `17:59` or `3:51 PM`, and everyone sees it in their own time zone. There is no date picker",
     authors: ["V", "\\\\GGTyler\\\\", "Grzesiek11"],
     vencord: "SendTimestamps",
     requests: NEW_MESSAGE,

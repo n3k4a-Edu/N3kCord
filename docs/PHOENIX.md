@@ -33,13 +33,13 @@ Phoenix has to be installed already. N3kCord does not unlock it for accounts tha
 | Notifications and typing | NoPendingCount, NoTypingAnimation, OnePingPerDM, PinDMs, ReadAllNotificationsButton, TypingIndicator, TypingTweaks, XSOverlay                                                                                                                                                                               |
 | Privacy and the app      | BetterSessions, LoadingQuotes, NoF1, NoTrack, oneko, StartupTimings, SupportHelper, VencordToolbox                                                                                                                                                                                                          |
 
-All of them are off until you turn them on. Many differ from the original, because the engine cannot change Phoenix's window. It works with what Phoenix and Discord say to each other, with commands, and with an overlay. Each description says what is different.
+All of them are off until you turn them on. Many differ from the original, because the engine cannot change Phoenix's window. It works with what Phoenix and Discord say to each other, with commands, and with an overlay. Most descriptions say what is different.
 
 The [test matrix](PLUGIN_TEST_MATRIX.md) shows for every Vencord plugin whether it is here.
 
 ### Commands
 
-Where Vencord adds a button or a menu entry, you type a command as a message here. It starts with a dot or a slash. Discord does not get the command, and only you see the answer.
+Where Vencord adds a button or a menu entry, you type a command as a message here. It starts with a dot or a slash. Discord does not get the command, and only you see the answer. This works only while the plugin is on and Phoenix was opened from N3kCord. If you misspell a command or its plugin is off, it is sent as a normal message that everyone sees.
 
 Some commands change something for everybody, such as `.greet`, `.embeds` or `.emojidelete`. petpet, SpotifyShareCommands, CustomCommands and Translate turn your command into another message and send that.
 
@@ -140,8 +140,8 @@ These ask a service other than Discord. No other plugin does.
 | Plugin              | Who gets what                                                                                                                                          |
 | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | ClearURLs           | GitHub is asked for the list of tracking parameters                                                                                                    |
-| Dearrow             | `sponsor.ajay.app` gets the ids of YouTube videos in messages you see                                                                                  |
-| GifProviderSwitcher | Tenor or Giphy gets what you search for in the GIF picker                                                                                              |
+| Dearrow             | `sponsor.ajay.app` gets the ids of YouTube videos in messages you see, and `dearrow-thumb.ajay.app` gets them when it replaces a picture               |
+| GifProviderSwitcher | Tenor or Giphy is asked for popular GIFs when you open the GIF picker, and gets what you search for. Tenor also gets which GIF you choose              |
 | MusicRichPresence   | Last.fm or ListenBrainz gets the user name in the settings. ListenBrainz tracks without a cover are looked up on MusicBrainz and the Cover Art Archive |
 | OpenInApp           | The site of a short link is asked where the link leads, when you use `.open`                                                                           |
 | ReviewDB            | `manti.vendicated.dev` gets the id of the user or server you ask about                                                                                 |

@@ -14,13 +14,13 @@ Every build is checked again before it is activated.
 
 ## The app
 
-It listens on `127.0.0.1` only, checks the Host header, and every action needs a token that changes on every start. Its window has no access to Node. Backups in `%LOCALAPPDATA%\N3kCordManager\backups` are copies of your Vencord settings and can hold API keys that you gave to plugins.
+It listens on `127.0.0.1` only, checks the Host header, and every action needs a token that changes on every start. Its window has no access to Node. Backups in `%LOCALAPPDATA%\N3kCordManager\backups` are copies of your Vencord settings and can hold API keys that you gave to plugins. API keys that you give to Phoenix plugins are saved as plain text in `%LOCALAPPDATA%\N3kCordManager\phoenix\settings.json`.
 
 ## Discord Phoenix
 
 To have plugins there, N3kCord reads the connection between Phoenix and Discord. That connection carries your account's token, so this is what protects it:
 
-- The engine runs on your computer and sends nothing to N3kCord or its author. It reads only the connections to Discord's API and gateway, and passes others on unread. Discord's certificate is checked as usual. Dearrow and ClearURLs also contact other services, see [Privacy](PRIVACY.md).
+- The engine runs on your computer and sends nothing to N3kCord or its author. It reads only the connections to Discord's API and gateway, and passes others on unread. Discord's certificate is checked as usual. Eight plugins also contact other services when they are on. Translate, for example, sends the text you translate. [Which, and what they get](PHOENIX.md#what-they-send-to-others).
 - **Windows is not changed.** No certificate is added to its store, and its proxy settings stay as they are. Only the Phoenix that N3kCord starts trusts the engine.
 - The certificate is made on your computer. The key that signed it is thrown away at once, and the other one can be read only by your Windows account.
 - The engine's port needs a password that is new each time and that only Phoenix gets, so other programs cannot use it.

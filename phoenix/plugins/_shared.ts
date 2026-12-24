@@ -24,10 +24,6 @@ export function perAccount<T>(create: () => T) {
 /** When a Discord id was made, in milliseconds. */
 export const idToTime = (id: string) => Number(BigInt(id) >> 22n) + DISCORD_EPOCH;
 
-/** Whether the user sent exactly this text. For new plugins, `commands` does this and more. */
-export const isCommand = ({ body }: RestRequest, command: string) =>
-    typeof body?.content === "string" && body.content.trim() === command;
-
 /** Answers a sent message with one that only the user sees. Discord never gets theirs. */
 export const answerPrivately = ({ route, body }: RestRequest, content: string): RestReply =>
     ({ status: 200, body: { ...privateMessages(route.split("/")[2], content)[0], nonce: body.nonce } });

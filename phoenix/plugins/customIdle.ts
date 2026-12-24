@@ -5,11 +5,10 @@
  */
 
 import { type Context, definePhoenixPlugin } from "../engine/types.ts";
-import { answerPrivately, isCommand, perAccount, SENT_MESSAGES } from "./_shared.ts";
+import { perAccount } from "./_shared.ts";
 
 const PRESENCE = 3;
 const CLIENT_TIMEOUT = 10;
-const EXIT_COMMAND = ".exitidle";
 
 type State =
     | { is: "active"; }
@@ -84,13 +83,17 @@ function startTimer(context: IdleContext) {
 // decides after its 10 minutes and only a longer wait is possible.
 export default definePhoenixPlugin({
     name: "CustomIdle",
-    description: "Allows you to set the time before Discord goes idle (or disable auto-idle)",
+    description: "Allows you to set the time before Discord goes idle (or disable auto-idle). Only times longer than Discord's own 10 minutes work",
     authors: ["n3k4a-Edu", "newwares"],
     vencord: "CustomIdle",
     settings,
     sends: [PRESENCE],
     dispatches: ["READY"],
-    requests: SENT_MESSAGES,
+    commands: [{
+        name: "exitidle",
+        description: "Goes online again after you were idle",
+        run: (_args, context) => goOnline(context) ? "You are online again." : "You are not idle."
+    }],
 
     onSend({ d }, context) {
         if (typeof d?.status !== "string") return;
@@ -103,7 +106,7 @@ export default definePhoenixPlugin({
         if (!isIdle || !isAway) {
             account.hasChosenIdle = isIdle;
             if (state.is === "idle" && d.status === "online" && context.settings.remainInIdle) {
-                if (!state.back) context.notify("CustomIdle", `Welcome back! You are still idle. To go online, send ${EXIT_COMMAND} in any chat. Nobody else will see it.`);
+                if (!state.back) context.notify("CustomIdle", "Welcome back! You are still idle. To go online, send .exitidle in any chat. Nobody else will see it.");
                 state.back = { since: d.since };
                 d.status = "idle";
                 d.since = state.since;
@@ -139,11 +142,6 @@ export default definePhoenixPlugin({
         account.hasChosenIdle = last.hasChosenIdle;
         account.state = last.state;
         startTimer(context);
-    },
-
-    onRequest(request, context) {
-        if (!isCommand(request, EXIT_COMMAND)) return;
-        return answerPrivately(request, goOnline(context) ? "You are online again." : "You are not idle.");
     },
 
     onSettingsChange(context) {

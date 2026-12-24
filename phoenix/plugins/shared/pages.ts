@@ -73,16 +73,17 @@ export async function showPage(context: Context<any>, { title, body, script, med
 
     const server = createServer(async (request, response) => {
         const { port } = server.address() as AddressInfo, host = `127.0.0.1:${port}`;
-        const { pathname, searchParams } = new URL(request.url ?? "/", `http://${host}`);
+        // Null for one like "//"
+        const url = URL.parse(request.url ?? "/", `http://${host}`);
         const answer = (status: number, text = "") => void response.writeHead(status, { "Content-Type": "text/plain; charset=utf-8" }).end(text);
         // Other websites can ask for this address too, but not with this host, path and origin
-        if (request.headers.host !== host || pathname !== `/${secret}`) return answer(404);
+        if (request.headers.host !== host || url?.pathname !== `/${secret}`) return answer(404);
         if (request.method === "GET") return void response.writeHead(200, headers).end(html);
         if (request.method !== "POST" || !onPost || request.headers.origin !== `http://${host}`) return answer(405);
         try {
             const data = await readBody(request, 30_000_000);
             if (!data) return answer(413, "This is too big.");
-            const { text, isDone } = await onPost(data, searchParams);
+            const { text, isDone } = await onPost(data, url.searchParams);
             answer(isDone ? 200 : 400, text);
             if (isDone) closePage(context, server);
         } catch {

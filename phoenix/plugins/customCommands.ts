@@ -60,7 +60,7 @@ function readValues(text: string, args: Custom["args"]) {
 
 export default definePhoenixPlugin({
     name: "CustomCommands",
-    description: "Make commands of your own in the settings, for example: greet = Hello {{user}}! I am feeling {{mood=great}}. Then .greet Ann, or .greet user=Ann mood=\"very good\", sends the finished text. With --private at the end only you see it. .commands lists them. Typed as messages, so there is no list while you type",
+    description: "Make commands of your own in the settings, for example: hello = Hello {{user}}! I am feeling {{mood=great}}. Then .hello Ann, or .hello user=Ann mood=\"very good\", sends the finished text. With --private at the end only you see it. .commands lists them. Typed as messages, so there is no list while you type",
     authors: ["n3k4a-Edu", "Ven", "Luny"],
     vencord: "CustomCommands",
     settings: {

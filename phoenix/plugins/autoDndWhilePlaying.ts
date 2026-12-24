@@ -21,7 +21,7 @@ const accounts = perAccount(() => ({
 // client shares it.
 export default definePhoenixPlugin({
     name: "AutoDNDWhilePlaying",
-    description: "Shows another status, such as Do Not Disturb, while you play a game. Activity sharing has to be on in Discord's settings",
+    description: "Shows another status, such as Do Not Disturb, while you play a game. Activity sharing has to be on in Discord's settings. There are no rules for single games",
     authors: ["n3k4a-Edu", "thororen"],
     vencord: "AutoDNDWhilePlaying",
     settings: {

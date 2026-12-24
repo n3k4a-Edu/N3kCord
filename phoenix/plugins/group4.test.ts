@@ -11,6 +11,7 @@ import { afterEach, mock, test } from "node:test";
 import { deflateSync } from "node:zlib";
 
 import { NOW, runPlugin, runPlugins } from "../engine/testing.ts";
+import type { Setting } from "../engine/types.ts";
 import { escapeText } from "./_shared.ts";
 import callTimer from "./callTimer.ts";
 import imageZoom from "./imageZoom.ts";
@@ -90,7 +91,7 @@ test("every plugin has what the settings page needs", () => {
         assert.equal(plugin.vencord, plugin.name);
         assert.equal(plugin.authors[0], "n3k4a-Edu");
         assert.ok(plugin.authors.length > 1 && plugin.description);
-        for (const [key, setting] of Object.entries(plugin.settings ?? {})) {
+        for (const [key, setting] of Object.entries<Setting>(plugin.settings ?? {})) {
             assert.ok(setting.description, key);
             if (setting.type === "select") assert.ok(setting.options.some(({ value }) => value === setting.default), key);
         }
@@ -611,8 +612,8 @@ test("petpet reads every kind of PNG that Discord makes", () => {
     assert.throws(() => readPng(toPng(100_000, 100_000, 8, 2, [])), /could not be read/);
 });
 
-test("petpet makes ten frames in which the picture is squeezed under the hand", () => {
-    const { width, frames, colorAt } = readGif(createGif(readPng(BLUE_PNG), 64, 40));
+test("petpet makes ten frames in which the picture is squeezed under the hand", async () => {
+    const { width, frames, colorAt } = readGif(await createGif(readPng(BLUE_PNG), 64, 40));
     assert.equal(width, 64);
     assert.deepEqual(frames.map(({ delay, indexes }) => [delay, indexes.length]), Array(10).fill([40, 64 * 64]));
     const top = (frame: number) => Array.from({ length: 64 }, (_, y) => colorAt(frame, 60, y)).findIndex(color => color?.[2] === 255 && color[0] === 0);
@@ -623,10 +624,10 @@ test("petpet makes ten frames in which the picture is squeezed under the hand", 
     assert.deepEqual(colorAt(0, 32, 2), [255, 255, 255]);
 });
 
-test("petpet writes a big GIF that can be read again", () => {
+test("petpet writes a big GIF that can be read again", async () => {
     // Many colours fill the table of the compression more than once
     const noise = { width: 200, height: 200, data: Uint8Array.from({ length: 160_000 }, (_, i) => i % 4 === 3 ? 255 : (i * 7919 + (i >> 5) * 31) & 255) };
-    assert.deepEqual(readGif(createGif(noise, 200, 20)).frames.map(({ indexes }) => indexes.length), Array(10).fill(40_000));
+    assert.deepEqual(readGif(await createGif(noise, 200, 20)).frames.map(({ indexes }) => indexes.length), Array(10).fill(40_000));
 });
 
 /** An account in which files can be uploaded. */

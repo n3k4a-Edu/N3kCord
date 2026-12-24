@@ -458,7 +458,7 @@ describe("a session with every plugin on", () => {
             const { discord, logs, event, post, sent } = await start(t, mode);
             await event("READY", ready());
             const declared = new Set(plugins.flatMap(plugin => plugin.commands?.map(({ name }) => name) ?? []));
-            for (const name of [...declared, "translate", "petpet", "track", "album", "artist", "exitidle"]) {
+            for (const name of [...declared, "translate", "petpet", "track", "album", "artist"]) {
                 for (const [content, more] of [[`.${name}`, {}], [`.${name}`, { message_reference: { channel_id: CHANNEL, message_id: snowflake(101) } }]] as const) {
                     const { status, body } = await post(content, more);
                     assert.deepEqual([status, body.author?.username === "N3kCord" || body.author?.username === "me", body.flags & 64, body.nonce], [200, true, 64, "1"], content);

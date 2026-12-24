@@ -148,7 +148,7 @@ function renderCustom() {
 
 function settingInput(plugin, setting) {
     const kind = { boolean: "checkbox", number: "number", string: "text" }[setting.type];
-    const input = kind ? el("input", { type: kind }) : el("select", {}, ...setting.options.map(o => el("option", { value: o.value, textContent: o.label })));
+    const input = kind ? el("input", { type: setting.secret ? "password" : kind, autocomplete: "off" }) : el("select", {}, ...setting.options.map(o => el("option", { value: o.value, textContent: o.label })));
     if (kind === "checkbox") input.checked = setting.value;
     else input.value = setting.value;
     if (kind === "number") Object.assign(input, { min: setting.min ?? "", max: setting.max ?? "", step: "any" });

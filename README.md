@@ -22,7 +22,7 @@ A fork of [Vencord](https://github.com/Vencord/Vencord), with a Windows app arou
 
 **Vencord's updates, straight from Vencord.** The app downloads the official source itself, so you normally do not wait for this fork. N3kCord's own updates are separate. [Updates](docs/UPDATE_GUIDE.md)
 
-**Undo.** N3kCord backs up your settings before every plugin you switch in it, and older versions are one click away. [Backups](docs/BACKUP_RESTORE.md)
+**Undo.** N3kCord backs up your Vencord settings before every Vencord plugin you switch in it, and older versions are one click away. [Backups](docs/BACKUP_RESTORE.md)
 
 <img src="docs/images/plugins.gif" alt="Searching for a plugin and turning it on" width="700">
 
@@ -56,7 +56,7 @@ export default definePhoenixPlugin({
 | Official plugins, themes, QuickCSS | All | The same: 166 plugins in Discord for Windows. The other 9 are for browsers, Vesktop or development |
 | Your own plugins | Build from source with Git, Node and pnpm | Pick a folder |
 | Updates | From Vencord, by themselves | From Vencord, built with your plugins, when you choose to |
-| Settings backup | Export, or cloud sync | The same, and automatic before changes made in N3kCord |
+| Settings backup | Export, or cloud sync | The same, and automatic before changes to Vencord plugins made in N3kCord |
 | Going back to an older build | By hand | One click |
 | Discord Phoenix | Not supported. Keeps Discord on the classic app unless you turn that off | Preview, 108 plugins, not tried signed in yet |
 | Windows, macOS, Linux, browsers | All | Windows only |
@@ -66,7 +66,7 @@ If you do not need the extras, use [official Vencord](https://vencord.dev).
 
 ## Load-tested in the open
 
-All 167 official plugins that apply to Discord Classic were loaded in a real, signed-out client, one by one and all together, and every patch matched. That only checks loading. Whether a plugin's feature works has been checked for one so far, because the others need a signed-in account. [Every result](docs/PLUGIN_TEST_MATRIX.md) · [How testing works](docs/TESTING_GUIDE.md)
+All 166 official plugins for Discord on Windows, and one for developers, were loaded in a real, signed-out client, one by one and all together, and every patch matched. That only checks loading. Whether a plugin's feature works has been checked for one so far, because the others need a signed-in account. [Every result](docs/PLUGIN_TEST_MATRIX.md) · [How testing works](docs/TESTING_GUIDE.md)
 
 ## Before you install
 

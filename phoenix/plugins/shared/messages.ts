@@ -150,17 +150,20 @@ export function recentMessages(limit = 50) {
     };
 }
 
-interface Late { opened: Set<string>; waiting: Map<string, any>; bigints: boolean; }
+/** How many of the channels that were opened last get live messages changed. */
+const MAX_OPENED = 5;
+
+interface Late { opened: Map<string, true>; waiting: Map<string, any>; bigints: boolean; }
 
 /**
- * For plugins that look something up before they can change a message. Only messages in channels that the client opened
- * are looked at, since a lookup for every message of every server would be far more than Vencord does.
+ * For plugins that look something up before they can change a message. Only messages in the channels that the client opened
+ * last are looked at, since a lookup for every message of every server would be far more than Vencord does.
  *
  * `handle` changes the message at once from what it knows. If something is missing it returns a promise that says whether
  * the lookup found anything, and is called again then.
  */
 export function lateMessages(handle: (message: any, context: Context<any>) => Promise<boolean> | void) {
-    const stateOf = perAccount<Late>(() => ({ opened: new Set(), waiting: new Map(), bigints: false }));
+    const stateOf = perAccount<Late>(() => ({ opened: new Map(), waiting: new Map(), bigints: false }));
 
     function look(message: any, context: Context<any>, fromRest: boolean) {
         const state = stateOf(context), id = String(message.id);
@@ -190,7 +193,7 @@ export function lateMessages(handle: (message: any, context: Context<any>) => Pr
         onResponse({ route, body, status }: RestResponse, context: Context<any>) {
             const channel = CHANNEL_HISTORY.exec(route)?.[1];
             if (!channel || status !== 200) return;
-            stateOf(context).opened.add(channel);
+            remember(stateOf(context).opened, channel, true, MAX_OPENED);
             for (const message of listedMessages(body)) look(message, context, true);
         }
     };

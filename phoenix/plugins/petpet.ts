@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { setImmediate } from "node:timers/promises";
 import { inflateSync } from "node:zlib";
 
 import { parseCommand } from "../engine/commands.ts";
@@ -20,7 +21,8 @@ const DEFAULT_DELAY = 20;
 const DEFAULT_RESOLUTION = 128;
 const MAX_RESOLUTION = 512;
 const MAX_BYTES = 8_000_000;
-const MAX_PIXELS = 4096 * 4096;
+/** For when Discord did not make the picture smaller. */
+const MAX_PIXELS = 2048 * 2048;
 /** The engine sends the command as it was typed after 10 seconds. */
 const MAX_WAIT_MS = 8500;
 /** The last colour stands for no colour. */
@@ -143,10 +145,10 @@ export function drawFrame(picture: Picture, size: number, frame: number) {
 
 const toKey = (r: number, g: number, b: number) => (r & 0xF8) << 8 | (g & 0xFC) << 3 | b >> 3;
 
-/** Up to 255 colours that fit the pictures, by halving the group with the widest range again and again. */
-function getPalette(frames: Uint8Array[]) {
+/** Up to 255 colours that fit the picture, by halving the group with the widest range again and again. */
+function getPalette(data: Uint8Array) {
     const counts = new Map<number, number[]>();
-    for (const data of frames) for (let i = 0; i < data.length; i += 4) {
+    for (let i = 0; i < data.length; i += 4) {
         if (data[i + 3] < 128) continue;
         const key = toKey(data[i], data[i + 1], data[i + 2]), known = counts.get(key);
         if (known) known[3]++;
@@ -225,21 +227,29 @@ function compress(indexes: Uint8Array) {
 }
 
 /** Makes the GIF, which repeats forever. */
-export function createGif(picture: Picture, size: number, delay: number) {
-    const frames = Array.from({ length: FRAMES }, (_, i) => drawFrame(picture, size, i));
-    // The picture and the hand are fully visible in the first one
-    const palette = getPalette([frames[0]]), cache = new Map<number, number>();
+export async function createGif(picture: Picture, size: number, delay: number) {
     const word = (value: number) => [value & 0xFF, value >> 8];
-    const colors = Buffer.alloc(256 * 3);
-    palette.forEach((color, i) => colors.set(color, i * 3));
-    return Buffer.concat([
-        Buffer.from("GIF89a"), Buffer.from([...word(size), ...word(size), 0xF7, TRANSPARENT, 0]), colors,
-        Buffer.from([0x21, 0xFF, 11]), Buffer.from("NETSCAPE2.0"), Buffer.from([3, 1, 0, 0, 0]),
-        ...frames.flatMap(frame => [
+    const colors = Buffer.alloc(256 * 3), cache = new Map<number, number>(), frames: Buffer[] = [];
+    let palette: number[][] = [];
+    for (let i = 0; i < FRAMES; i++) {
+        // All of Phoenix's traffic goes through this process, so it gets its turn before each frame
+        await setImmediate();
+        const frame = drawFrame(picture, size, i);
+        // The picture and the hand are fully visible in the first one
+        if (i === 0) {
+            palette = getPalette(frame);
+            palette.forEach((color, n) => colors.set(color, n * 3));
+        }
+        frames.push(
             // Cleared before the next one, and with a colour that is transparent
             Buffer.from([0x21, 0xF9, 4, 2 << 2 | 1, ...word(Math.round(delay / 10)), TRANSPARENT, 0]),
             Buffer.from([0x2C, 0, 0, 0, 0, ...word(size), ...word(size), 0]), compress(toIndexes(frame, palette, cache))
-        ]),
+        );
+    }
+    return Buffer.concat([
+        Buffer.from("GIF89a"), Buffer.from([...word(size), ...word(size), 0xF7, TRANSPARENT, 0]), colors,
+        Buffer.from([0x21, 0xFF, 11]), Buffer.from("NETSCAPE2.0"), Buffer.from([3, 1, 0, 0, 0]),
+        ...frames,
         Buffer.from([0x3B])
     ]);
 }
@@ -254,6 +264,12 @@ function asPng(address: string, width?: number, height?: number) {
         url.searchParams.set("height", String(Math.max(1, Math.round(height * scale))));
     }
     return url.href;
+}
+
+async function loadPicture(address: string) {
+    const file = await loadFile(address, MAX_BYTES), [width, height] = [file.readUInt32BE(16), file.readUInt32BE(20)];
+    // The size of a linked picture is only known now
+    return Math.max(width, height) > MAX_RESOLUTION ? loadFile(asPng(address, width, height), MAX_BYTES) : file;
 }
 
 async function findPicture(context: Context<any>, channelId: string, word: string | undefined, replyTo: string | null, isServerPictureWanted: boolean, size: number) {
@@ -288,7 +304,7 @@ async function pet(context: Context<any>, channelId: string, args: string[], bod
 
     const replyTo = body.message_reference?.message_id == null ? null : String(body.message_reference.message_id);
     const address = await findPicture(context, channelId, words[0], replyTo, !args.includes("no-server-pfp"), resolution);
-    const gif = createGif(readPng(await loadFile(address, MAX_BYTES)), resolution, delay);
+    const gif = await createGif(readPng(await loadPicture(address)), resolution, delay);
     const upload = await uploadFile(context, channelId, "petpet.gif", gif);
     if ("problem" in upload) throw new Problem(upload.problem);
     return { content: "", attachments: [{ id: "0", filename: "petpet.gif", uploaded_filename: upload.name }] };

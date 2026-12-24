@@ -5,6 +5,7 @@
  */
 
 import { execFile, spawn } from "node:child_process";
+import { randomBytes } from "node:crypto";
 import { createWriteStream } from "node:fs";
 import { mkdir, open, rename, rm, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
@@ -16,6 +17,8 @@ import { promisify } from "node:util";
 const SYSTEM = join(process.env.SystemRoot ?? "C:\\Windows", "System32");
 const DOWNLOADS = "{374DE290-123F-4565-9164-39C4925E467B}";
 const READ_AND_COPY = "Set-Clipboard -Value ([IO.StreamReader]::new([Console]::OpenStandardInput(), [Text.Encoding]::UTF8).ReadToEnd())";
+/** What Explorer reads by itself to draw a folder, or opens without showing what it is. */
+const ACTIVE_NAME = /^desktop\.ini$|\.(?:lnk|url|scf|local|library-ms|searchconnector-ms|search-ms|settingcontent-ms|website|pif)$/i;
 const FILE_HOSTS = ["cdn.discordapp.com", "media.discordapp.net"];
 
 /** Whether an address is one of Discord's for files that people sent. Nothing else may be loaded because a message says so. */
@@ -52,7 +55,8 @@ export function toFileName(name: string) {
         .replace(/[\p{Cc}\p{Cf}<>:"/\\|?*]/gu, "_")
         .replace(/[. ]+$/, ""));
     const isReserved = /^(?:con|prn|aux|nul|com\d|lpt\d)(?:\.|$)/i.test(stem);
-    return `${isReserved ? "_" : ""}${stem.slice(0, 150) || "file"}${ext.slice(0, 20)}`;
+    const safe = `${isReserved ? "_" : ""}${stem.slice(0, 150) || "file"}${ext.slice(0, 20)}`;
+    return ACTIVE_NAME.test(safe) ? `${safe}.download` : safe;
 }
 
 async function downloadsFolder() {
@@ -95,9 +99,10 @@ async function download(address: string, name: string, folder?: string) {
             if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
         }
     }
-    const part = `${path}.part`;
+    // Random, as the user can have a file with a name like this too
+    const part = `${path}.${randomBytes(6).toString("hex")}.part`;
     try {
-        await pipeline(Readable.fromWeb(body as any), createWriteStream(part));
+        await pipeline(Readable.fromWeb(body as any), createWriteStream(part, { flags: "wx" }));
         // Marks it as a file from the internet, like browsers do. Not every disk can keep that
         if (process.platform === "win32") await writeFile(`${part}:Zone.Identifier`, "[ZoneTransfer]\r\nZoneId=3\r\n").catch(() => { });
         await rename(part, path);

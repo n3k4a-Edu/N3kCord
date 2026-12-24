@@ -239,10 +239,11 @@ export async function startManager(port = 0, desktop: Desktop | null = null) {
             });
             res.end(data);
         };
-        const { pathname } = new URL(req.url ?? "/", "http://localhost");
 
         // Other websites must not reach this server through DNS rebinding or cross-site requests.
         if (req.headers.host !== host) return send(403, "text/plain", "Forbidden");
+        const pathname = URL.parse(req.url ?? "/", "http://localhost")?.pathname;
+        if (!pathname) return send(404, "text/plain", "Not found");
         if (assets[pathname]) return send(200, `${assets[pathname]}; charset=utf-8`, readFileSync(pathname === "/logo.svg" ? LOGO : join(MANAGER_ASSETS, pathname === "/" ? "index.html" : pathname)));
         if (pathname.startsWith("/assets/")) {
             const file = join(MANAGER_ASSETS, "assets", fileName(pathname.slice(8))), type = ({ svg: "image/svg+xml", png: "image/png", ttf: "font/ttf" } as Record<string, string>)[pathname.split(".").at(-1)!];

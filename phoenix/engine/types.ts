@@ -16,7 +16,7 @@ export interface RestReply { status: number; body: any; }
 interface SettingBase<T> { description: string; default: T; }
 export type Setting =
     | SettingBase<boolean> & { type: "boolean"; }
-    | SettingBase<string> & { type: "string"; }
+    | SettingBase<string> & { type: "string"; /** For keys and passwords, which the settings page hides. */ secret?: true; }
     | SettingBase<number> & { type: "number"; min?: number; max?: number; }
     | SettingBase<string> & { type: "select"; options: { label: string; value: string; }[]; };
 export type Settings = Record<string, Setting>;

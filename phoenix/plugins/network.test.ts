@@ -5,7 +5,7 @@
  */
 
 import assert from "node:assert/strict";
-import { afterEach, mock, test } from "node:test";
+import { afterEach, describe, mock, test } from "node:test";
 
 import { createHub } from "../engine/hub.ts";
 import { NOW, runPlugin } from "../engine/testing.ts";
@@ -422,9 +422,129 @@ test("RelationshipNotifier finds what changed while the connection was lost", as
     run.signIn("9004", relations);
     run.close();
     const next = run.connect();
-    next.signIn("9004", { guilds: [{ id: GUILD, unavailable: true }], relationships: [relationship(OTHER, 1, "omar")] });
+    next.signIn("9004", { guilds: [{ id: GUILD, unavailable: true }], relationships: [relationship(OTHER, 1, "omar")], private_channels: [] });
     await run.pass();
     assert.deepEqual(run.notifications.map(({ body }) => body).sort(), ["You are no longer friends with ali.", "You are no longer in the group ali."]);
+});
+
+describe("RelationshipNotifier between two starts of N3kCord", () => {
+    type Saved = ReturnType<typeof start>["saved"];
+    /** Starts N3kCord with what the last one saved. */
+    function startWith(saved: Saved = {}, settings = {}) {
+        const run = start(relationshipNotifier, settings);
+        Object.assign(run.saved, saved);
+        return { ...run, texts: () => run.notifications.splice(0).map(({ body }) => body).sort() };
+    }
+    /** What is saved after a sign-in with everything. */
+    function savedBefore() {
+        const run = startWith();
+        run.signIn("1", relations);
+        assert.deepEqual(run.texts(), [], "nothing is known on the first start");
+        run.hub.close();
+        return run.saved;
+    }
+
+    test("tells what happened meanwhile, once", async () => {
+        const run = startWith(savedBefore());
+        run.signIn("1", { relationships: [], private_channels: [] });
+        await run.pass();
+        assert.deepEqual(run.texts(), [
+            "Friend request from omar has been revoked.", "You are no longer friends with ali.", "You are no longer in the group ali.", "You are no longer in the server Club."
+        ]);
+        run.hub.close();
+
+        const next = startWith(run.saved);
+        next.signIn("1", { relationships: [], private_channels: [] });
+        await next.pass();
+        assert.deepEqual(next.texts(), []);
+    });
+
+    test("says nothing about another account, with the setting off, or in an outage", async () => {
+        const saved = savedBefore(), none = { relationships: [], private_channels: [] };
+        for (const [id, ready, settings] of [
+            ["2", none, {}], ["1", none, { offlineRemovals: false }],
+            ["1", { ...relations, guilds: [{ id: GUILD, unavailable: true }] }, {}],
+            ["1", { guilds: undefined }, {}]
+        ] as const) {
+            const run = startWith(structuredClone(saved), settings);
+            run.signIn(id, ready);
+            await run.pass();
+            assert.deepEqual(run.texts(), []);
+        }
+
+        // The server is still known by its name after an outage
+        const run = startWith(saved);
+        run.signIn("1", { ...relations, guilds: [{ id: GUILD, unavailable: true }] });
+        run.dispatch("GUILD_DELETE", { id: GUILD, unavailable: true });
+        run.hub.close();
+        assert.deepEqual(Object.values(run.saved.RelationshipNotifier["state of 1"].guilds), ["Club"]);
+    });
+
+    test("does not repeat what was told, or tell what the user did", async () => {
+        const run = startWith();
+        run.signIn("1", relations);
+        run.dispatch("RELATIONSHIP_REMOVE", { id: FRIEND, type: 1 });
+        run.request("DELETE", `/users/@me/guilds/${GUILD}`);
+        run.dispatch("GUILD_DELETE", { id: GUILD });
+        await run.pass();
+        assert.deepEqual(run.texts(), ["ali removed you as a friend."]);
+        run.hub.close();
+
+        const next = startWith(run.saved);
+        next.signIn("1", { ...relations, guilds: [], relationships: relations.relationships.filter(({ id }) => String(id) !== FRIEND) });
+        await next.pass();
+        assert.deepEqual(next.texts(), []);
+    });
+
+    test("saves only ids and names, once for many events and only what changed", async () => {
+        const run = startWith(), written = () => run.saved.RelationshipNotifier;
+        run.signIn("1", { ...relations, users: [user("99", "stranger")] });
+        for (let i = 0; i < 200; i++) run.dispatch("GUILD_CREATE", { id: String(1000 + i), name: `Server ${i}` });
+        await run.pass(999);
+        assert.equal(written(), undefined);
+        await run.pass(1);
+        const first = written(), { guilds, ...others } = first["state of 1"];
+        assert.deepEqual(others, { users: { [FRIEND]: "ali", [OTHER]: "omar" }, relationships: { [FRIEND]: 1, [OTHER]: 3 }, groups: { [CHANNEL]: "ali" } });
+        assert.equal(Object.keys(guilds).length, 201);
+
+        run.dispatch("GUILD_UPDATE", { id: GUILD, name: "Club" });
+        await run.pass(1000);
+        assert.equal(written(), first, "not written again");
+        run.dispatch("GUILD_UPDATE", { id: GUILD, name: "Cafe" });
+        await run.pass(1000);
+        assert.equal(written()["state of 1"].guilds[GUILD], "Cafe");
+    });
+
+    test("a connection that ends late does not save its old state over a newer one", async () => {
+        const run = startWith();
+        run.signIn("1", relations);
+        await run.pass(1000);
+        const next = run.connect();
+        next.signIn("1", { ...relations, guilds: [] });
+        await run.pass(1000);
+        run.close();
+        await run.pass(10 * 60_000);
+        assert.deepEqual(run.saved.RelationshipNotifier["state of 1"].guilds, {});
+    });
+
+    test("a plugin that is switched on during a session keeps what was saved", async () => {
+        const run = startWith(savedBefore());
+        run.set("enabled", false);
+        run.signIn("1", relations);
+        run.set("enabled", true);
+        run.dispatch("GUILD_DELETE", { id: GUILD });
+        await run.pass(1000);
+        assert.deepEqual(run.texts(), ["You were removed from the server Club."]);
+        assert.deepEqual(Object.keys(run.saved.RelationshipNotifier["state of 1"].groups), [CHANNEL]);
+
+        const fresh = startWith();
+        fresh.set("enabled", false);
+        fresh.signIn("1", relations);
+        fresh.set("enabled", true);
+        fresh.dispatch("GUILD_CREATE", { id: OTHER, name: "New" });
+        await fresh.pass(1000);
+        assert.deepEqual(fresh.saved, {}, "one new server is not everything");
+    });
 });
 
 test("NewGuildSettings sets up a server after every way to join it", async () => {

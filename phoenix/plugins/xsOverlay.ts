@@ -82,22 +82,25 @@ function isAllowed({ type }: Item, { dmNotifications, groupDmNotifications, serv
     return type === DM ? dmNotifications : type === GROUP_DM ? groupDmNotifications : serverNotifications;
 }
 
+/** Text from others, in which XSOverlay must find no formatting. Discord's own mentions and emojis stay. */
+const plain = (text: string) => text.replace(/(?!<@[!&]?\d{15,20}>|<#\d{15,20}>|<a?:\w+:\d+>)</g, "<\u200b");
+
 /** The names of a private channel. */
 const nameOf = ({ name, recipient_ids }: Item, { cache }: OverlayContext): string =>
-    name?.trim() || (recipient_ids ?? []).map((id: string) => cache.users.get(id)?.username).filter(Boolean).join(", ") || "Someone";
+    plain(name?.trim() || (recipient_ids ?? []).map((id: string) => cache.users.get(id)?.username).filter(Boolean).join(", ") || "Someone");
 
 function describe(message: any, channel: Item, context: OverlayContext) {
-    const { cache, settings: { pingColor, channelPingColor } } = context, guild = cache.guilds.get(channel.guild_id), name: string = message.author.username;
-    const colored = (color: string, text: string) => `<b><color=#${color.replaceAll("#", "").trim()}>${text}</color></b>`;
+    const { cache, settings: { pingColor, channelPingColor } } = context, guild = cache.guilds.get(channel.guild_id), name = plain(message.author.username);
+    const colored = (color: string, text: string) => `<b><color=#${color.replaceAll("#", "").trim()}>${plain(text)}</color></b>`;
     let title = name;
-    if (guild) title = `${name} (${guild.name}, #${channel.name})`;
+    if (guild) title = `${name} (${plain(`${guild.name}, #${channel.name}`)})`;
     else if (channel.type === GROUP_DM) title = `${name} (${nameOf(channel, context)})`;
     if (message.referenced_message) title += " (reply)";
 
-    let content: string = message.content ?? "";
+    let content = plain(message.content ?? "");
     if (message.embeds?.length) content = content ? `${content} [embed]` : "sent message embed(s)";
     if (message.sticker_items?.length) content = content ? `${content} [sticker]` : "sent a sticker";
-    for (const { content_type, filename } of message.attachments ?? []) content += ` [${content_type?.startsWith("image") ? "image" : "attachment"}: ${filename}]`;
+    for (const { content_type, filename } of message.attachments ?? []) content += ` [${content_type?.startsWith("image") ? "image" : "attachment"}: ${plain(filename)}]`;
     content = content.trim()
         .replace(/<@!?(\d{15,20})>/g, (_, id) => {
             const user = message.mentions?.find((mentioned: any) => String(mentioned.id) === id) ?? cache.users.get(id);

@@ -478,9 +478,21 @@ describe("CustomIdle", () => {
         assert.deepEqual(t.sent, [], "already online");
     });
 
+    test("the command is private in every form", () => {
+        const t = run();
+        sees(t, AUTO_IDLE, AUTO_IDLE);
+        sees(t, ONLINE, REMAINING);
+        assert.match(command(t, ".exitidle --help"), /^`\.exitidle`\nGoes online again/);
+        assert.match(command(t, ".exitidle now"), /nothing was done/);
+        assert.deepEqual(t.sent, []);
+        assert.equal(command(t, "/exitidle"), "You are online again.");
+        assert.deepEqual(takeSent(t), ONLINE);
+        assert.equal(command(t, ".Exitidle"), "You are not idle.");
+    });
+
     test("other messages are sent as they are", () => {
         const t = run();
-        for (const body of [{ content: "exitidle" }, { content: ".exitidle now" }, { content: 1 }, {}, null]) {
+        for (const body of [{ content: "exitidle" }, { content: ". exitidle" }, { content: 1 }, {}, null]) {
             assert.deepEqual(t.request("POST", "/channels/5/messages", body), { outcome: "pass", body });
         }
     });
@@ -995,59 +1007,56 @@ describe("ServerInfo", () => {
     const relationship = (id: number | string, type: number, username: string, user_ignored = false) =>
         ({ id: String(id), type, user_ignored, user: { id: String(id), username, global_name: null } });
 
-    /** Sends a command in a channel of the server, with these answers to GET. */
+    const user = (id: string, username: string) => ({ id, username, global_name: null });
+
+    /** Sends a command in a channel of the server, with these answers to GET. `answer` comes once Discord told everything. */
     async function commanded(content: string, answers: Record<string, unknown> = {}) {
         const t = runPlugin(serverInfo);
         for (const [route, answer] of Object.entries({ [`/channels/${CHANNEL}`]: { id: CHANNEL, guild_id: GUILD }, ...answers })) t.answers[`GET ${route}`] = answer;
         t.signIn("7");
-        assert.equal(command(t, content, CHANNEL), "The answer comes as a notification.");
+        const answer = t.command(content);
         await t.pass();
-        return t;
+        return { ...t, answer };
     }
     const withRelationships = (list: unknown) => commanded(".serverpeople", { "/users/@me/relationships": list });
-    const chunk = (t: Tester, nonce: unknown, ids: unknown[]) => assert.equal(t.dispatch("GUILD_MEMBERS_CHUNK", {
+    const chunk = (t: Pick<Tester, "dispatch">, nonce: unknown, ids: unknown[]) => assert.equal(t.dispatch("GUILD_MEMBERS_CHUNK", {
         guild_id: GUILD, members: ids.map(id => ({ user: { id }, roles: [] })), chunk_index: 0, chunk_count: 1, nonce
     }).outcome, "pass");
+    const linesOf = (message: any) => message.embeds[0].description.split("\n");
+    const fieldsOf = (message: any) => Object.fromEntries(message.embeds[0].fields.map(({ name, value }: any) => [name, value]));
 
     test("info shows every field", async () => {
         const t = await commanded(".serverinfo", {
             [`/guilds/${GUILD}?with_counts=true`]: guild(),
-            [`/users/${OWNER}`]: { id: OWNER, username: "vending.machine", global_name: "V" },
+            [`/users/${OWNER}`]: user(OWNER, "vending.machine"),
             [`/guilds/${GUILD}/members/7`]: { joined_at: "2023-02-09T18:01:02.345000+00:00" },
             [`/guilds/${GUILD}/channels`]: [{ id: "1", type: 4 }, { id: "2", type: 0 }]
         });
-        assert.deepEqual(t.notifications, [{
-            title: "Vencord", body: [
-                "Owner: V | Created: 2022-09-02 | Joined: 2023-02-09",
-                "Members: 61234 | Channels: 2 | Roles: 2",
-                "Boosts: 14 (Level 3) | Verification: High",
-                "Vanity: discord.gg/vencord | Locale: en-US",
-                "A client mod"
-            ].join("\n")
-        }]);
-        assert.deepEqual(t.sent, []);
+        const answer = await t.answer;
+        assert.deepEqual([answer!.flags, answer!.mentions, answer!.embeds[0].title, answer!.embeds[0].description], [64, [user(OWNER, "vending.machine")], "Vencord", "A client mod"]);
+        assert.deepEqual(fieldsOf(answer), {
+            Owner: `<@${OWNER}>`, Created: "2022-09-02", Joined: "2023-02-09", Members: "61234", Channels: "2", Roles: "2",
+            Boosts: "14 (Level 3)", Verification: "High", Vanity: "discord.gg/vencord", Locale: "en-US"
+        });
+        assert.deepEqual([t.sent, t.notifications], [[], []]);
     });
 
     test("info marks what is missing", async () => {
         const bare = guild({ vanity_url_code: null, description: null, premium_subscription_count: null, verification_level: 9 });
-        const t = await commanded(".serverinfo", { [`/guilds/${GUILD}?with_counts=true`]: bare });
-        assert.deepEqual(t.notifications, [{
-            title: "Vencord", body: [
-                `Owner: ${OWNER} | Created: 2022-09-02 | Joined: ?`,
-                "Members: 61234 | Channels: ? | Roles: 2",
-                "Boosts: 0 (Level 3) | Verification: ?",
-                "Vanity: - | Locale: en-US"
-            ].join("\n")
-        }]);
+        const answer = await (await commanded(".serverinfo", { [`/guilds/${GUILD}?with_counts=true`]: bare })).answer;
+        const { Joined, Channels, Boosts, Verification, Vanity } = fieldsOf(answer);
+        assert.deepEqual([answer!.mentions, answer!.embeds[0].description, Joined, Channels, Boosts, Verification, Vanity], [[], "", "?", "?", "0 (Level 3)", "?", "-"]);
     });
 
     test("says so when Discord refuses, and outside servers", async () => {
         for (const content of [".serverinfo", ".serverpeople"]) {
-            for (const answers of [{}, { [`/channels/${CHANNEL}`]: 403 }, { [`/channels/${CHANNEL}`]: { id: CHANNEL, type: 1 } }]) {
+            for (const [answers, expected] of [
+                [{}, /^Discord did not give/], [{ [`/channels/${CHANNEL}`]: 403 }, /^Discord did not say which server/],
+                [{ [`/channels/${CHANNEL}`]: { id: CHANNEL, type: 1 } }, /^This is not a server\.$/]
+            ] as const) {
                 const t = await commanded(content, answers);
-                assert.deepEqual(t.notifications.map(({ title }) => title), ["ServerInfo"]);
-                await t.pass(MINUTE);
-                assert.deepEqual([t.sent.length, t.notifications.length], [0, 1]);
+                assert.match((await t.answer)!.content, expected);
+                assert.deepEqual(t.sent, []);
             }
         }
     });
@@ -1063,75 +1072,72 @@ describe("ServerInfo", () => {
         // The client's own requests are answered with the same event
         chunk(t, "client", ["14"]);
         chunk(t, null, ["14"]);
-        assert.deepEqual(t.notifications, []);
-
         chunk(t, d.nonce, ["11", "12", "13"]);
-        const answer = { title: "People you know in this server", body: "Friends (2): ann, ben\nBlocked (1): cat\nIgnored (1): ben" };
-        assert.deepEqual(t.notifications, [answer]);
-        await t.pass(MINUTE);
-        assert.equal(t.notifications.length, 1, "nothing is said when the time is up after the answer");
+        const answer = await t.answer;
+        assert.deepEqual(linesOf(answer), ["**Friends (2)**: <@11> <@12>", "**Blocked (1)**: <@13>", "**Ignored (1)**: <@12>"]);
+        assert.deepEqual(answer!.mentions.map(({ username }: any) => username), ["ann", "ben", "cat"]);
+        assert.deepEqual([answer!.flags, t.notifications], [64, []]);
     });
 
-    test("asks in hundreds and waits for every answer", async () => {
+    test("asks in hundreds, waits for every answer and names up to 50", async () => {
         const t = await withRelationships(Array.from({ length: 150 }, (_, i) => relationship(i + 1, 1, `u${i + 1}`)));
         assert.deepEqual(t.sent.map(({ d }) => d.user_ids.length), [100, 50]);
         const { nonce } = t.sent[0].d;
         assert.ok(Buffer.byteLength(nonce) <= 32, "Discord's limit");
-        chunk(t, nonce, ["1", "2", "3", "4"]);
-        assert.equal(t.notifications.length, 0);
+        chunk(t, nonce, Array.from({ length: 49 }, (_, i) => String(i + 1)));
         chunk(t, nonce, ["101", "102", "103"]);
-        assert.equal(t.notifications[0].body, "Friends (7): u1, u2, u3, u4, u101 and 2 more\nBlocked (0)\nIgnored (0)");
+        const [friends, ...others] = linesOf(await t.answer);
+        assert.match(friends, /^\*\*Friends \(52\)\*\*: <@1> .* <@101> and 2 more$/);
+        assert.deepEqual(others, ["**Blocked (0)**", "**Ignored (0)**"]);
     });
 
     test("no relationships need no question", async () => {
         const t = await withRelationships([]);
         assert.deepEqual(t.sent, []);
-        assert.equal(t.notifications[0].body, "Friends (0)\nBlocked (0)\nIgnored (0)");
+        assert.deepEqual(linesOf(await t.answer), ["**Friends (0)**", "**Blocked (0)**", "**Ignored (0)**"]);
     });
 
-    test("says so when no answer comes and ignores a late one", async () => {
+    test("says so when no answer comes, and ignores a late one", async () => {
         const t = await withRelationships([relationship(11, 1, "ann")]);
         const { nonce } = takeSent(t, 8);
-        await t.pass(9999);
-        assert.deepEqual(t.notifications, []);
-        await t.pass(1);
-        assert.equal(t.notifications.length, 1);
+        await t.pass(5000);
+        const placeholder = await t.answer;
+        assert.match(placeholder!.content, /still working/);
+        await t.pass(5000);
         chunk(t, nonce, ["11"]);
-        assert.equal(t.notifications.length, 1);
+        assert.deepEqual(t.dispatched.map(({ t: event, d }) => [event, d.id, d.content]), [["MESSAGE_UPDATE", placeholder!.id, "Discord did not say who is in this server. Try again later."]]);
     });
 
-    test("a new command replaces the question before it", async () => {
+    test("every question gets its own answer", async () => {
         const t = await withRelationships([relationship(11, 1, "ann")]);
-        await t.pass(5000);
-        command(t, ".serverpeople", CHANNEL);
+        const later = t.command(".serverpeople");
         await t.pass();
         const [first, second] = t.sent.map(({ d }) => d.nonce);
-        chunk(t, first, ["11"]);
-        await t.pass(5000);
-        assert.deepEqual(t.notifications, []);
         chunk(t, second, []);
-        assert.deepEqual(t.notifications.map(({ body }) => body), ["Friends (0)\nBlocked (0)\nIgnored (0)"]);
+        chunk(t, first, ["11"]);
+        assert.deepEqual([linesOf(await t.answer)[0], linesOf(await later)[0]], ["**Friends (1)**: <@11>", "**Friends (0)**"]);
     });
 
     test("odd answers do no harm", async () => {
         for (const content of [".serverinfo", ".serverpeople"]) {
             for (const body of [null, [null, {}, 1, { id: null, type: 1 }, { id: "x", user: null }], { roles: null, owner_id: null }]) {
                 const t = await commanded(content, { "/users/@me/relationships": body, [`/guilds/${GUILD}?with_counts=true`]: body });
-                assert.deepEqual([t.notifications.length, t.sent.length], [1, 0]);
+                const answer = await t.answer;
+                assert.ok(answer!.content || answer!.embeds.length);
+                assert.deepEqual(t.sent, []);
             }
         }
-        const t = await withRelationships([relationship(11, 1, "ann")]);
+        const t = await withRelationships([{ ...relationship(11, 1, "ann"), user: null }]);
         const { nonce } = takeSent(t, 8);
         for (const d of [undefined, null, { nonce: 1, members: null }]) t.dispatch("GUILD_MEMBERS_CHUNK", d);
-        assert.equal(t.notifications.length, 0);
         t.dispatch("GUILD_MEMBERS_CHUNK", { nonce, members: [null, { user: null }, { user: { id: "11" } }] });
-        assert.equal(t.notifications[0].body, "Friends (1): ann\nBlocked (0)\nIgnored (0)");
+        assert.equal(linesOf(await t.answer)[0], "**Friends (1)**: <@11>");
     });
 
     test("works with what ETF frames hold", async () => {
         const t = await withRelationships([relationship(OWNER, 1, "ven"), relationship(12, 2, "ben")]);
         chunk(t, takeSent(t, 8).nonce, [BigInt(OWNER)]);
-        assert.equal(t.notifications[0].body, "Friends (1): ven\nBlocked (0)\nIgnored (0)");
+        assert.equal(linesOf(await t.answer)[0], `**Friends (1)**: <@${OWNER}>`);
     });
 
     test("members the client asked for pass quickly", async () => {
