@@ -13,9 +13,9 @@ English · [العربية](docs/README.ar.md)
 
 ### [Download for Windows](https://github.com/n3k4a-Edu/N3kCord/releases/latest)
 
-[<img src="docs/images/demo.webp" alt="N3kCord in 17 seconds: plugins fly into Discord, the app builds and installs them, and 108 plugins appear for Discord Phoenix" width="860">](docs/videos/N3kCord-en.mp4)
+[<img src="docs/images/demo.webp" alt="N3kCord in 17 seconds: plugins fly into Discord, the app builds and installs them, and 108 plugins appear for Discord Phoenix" width="860">](https://n3k4a-edu.github.io/N3kCord/#en)
 
-[▶ Watch with sound (45 seconds)](docs/videos/N3kCord-en.mp4) · [▶ اتفرّج بالعربي](docs/videos/N3kCord-ar.mp4)
+[▶ Watch with sound (45 seconds)](https://n3k4a-edu.github.io/N3kCord/#en) · [▶ اتفرّج بالعربي](https://n3k4a-edu.github.io/N3kCord/#ar)
 
 [Quick start](docs/QUICK_START.md) · [Features](docs/FEATURES.md) · [Phoenix](docs/PHOENIX.md) · [FAQ](docs/FAQ.md)
 

@@ -12,13 +12,13 @@
 
 ### [حمّله لويندوز](https://github.com/n3k4a-Edu/N3kCord/releases/latest)
 
-[<img src="images/demo.webp" alt="N3kCord في 17 ثانية" width="820">](videos/N3kCord-ar.mp4)
+[<img src="images/demo-ar.webp" alt="N3kCord في 17 ثانية" width="820">](https://n3k4a-edu.github.io/N3kCord/#ar)
 
-[▶ اتفرّج على الفيديو بالصوت (45 ثانية)](videos/N3kCord-ar.mp4)
+[▶ اتفرّج على الفيديو بالصوت (45 ثانية)](https://n3k4a-edu.github.io/N3kCord/#ar)
 
 </div>
 
-N3kCord مشروع مستقل، مبني على [Vencord](https://github.com/Vencord/Vencord). فريق Vencord مش بيعمله، ولا معتمده، ولا بيدعمه.
+ده مشروع مستقل، مبني على [Vencord](https://github.com/Vencord/Vencord). فريق Vencord مش بيعمله، ولا معتمده، ولا بيدعمه.
 
 | إيه؟ | شغّال ولا لسه؟ |
 | --- | --- |
@@ -63,8 +63,8 @@ N3kCord مشروع مستقل، مبني على [Vencord](https://github.com/Ven
 
 ## شكر
 
-[Vencord](https://github.com/Vencord/Vencord) عمله [Vendicated](https://github.com/Vendicated) و[ناس كتير ساعدوه](https://github.com/Vencord/Vencord/graphs/contributors)، وكل الإضافات الرسمية شغلهم. لو عجبتك، [ادعم Vendicated](https://github.com/sponsors/Vendicated).
+مشروع [Vencord](https://github.com/Vencord/Vencord) عمله [Vendicated](https://github.com/Vendicated) و[ناس كتير ساعدوه](https://github.com/Vencord/Vencord/graphs/contributors)، وكل الإضافات الرسمية شغلهم. لو عجبتك، [ادعم Vendicated](https://github.com/sponsors/Vendicated).
 
-N3kCord مجاني ومفتوح المصدر، برخصة [GPL-3.0-or-later](../LICENSE)، وملوش علاقة رسمية بـ Vencord ولا بـ Discord.
+البرنامج مجاني ومفتوح المصدر، برخصة [GPL-3.0-or-later](../LICENSE)، وملوش علاقة رسمية بـ Vencord ولا بـ Discord.
 
 </div>
