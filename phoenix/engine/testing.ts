@@ -7,8 +7,8 @@
 import { mock } from "node:test";
 import { setImmediate } from "node:timers/promises";
 
-import { type Caller, createHub, type Stored } from "./hub.ts";
-import type { Frame, PhoenixPlugin, RestReply } from "./types.ts";
+import { type Caller, createHub, type Stored, type Verdict } from "./hub.ts";
+import type { About, Frame, OverlayItem, PhoenixPlugin, RestReply } from "./types.ts";
 
 /** 2025-12-24T10:00:00Z, the time at which every test starts. */
 export const NOW = 1_766_570_400_000;
@@ -27,12 +27,33 @@ export function runPlugins(plugins: PhoenixPlugin<any>[], settings: Record<strin
     const calls: { call: string; body: unknown; }[] = [];
     const notifications: { title: string; body: string; }[] = [];
     const logs: string[] = [];
+    /** What the overlay shows now, by "Plugin/id". */
+    const overlay: Record<string, OverlayItem> = {};
+    /** What plugins stored, by plugin name. A test can also put something there before the plugin reads it for the first time. */
+    const saved: Record<string, Record<string, any>> = {};
+    const about: About = { n3kcord: "1.15.23-n3k.1", vencord: "1.15.23", phoenix: "2.0.102170" };
 
     const hub = createHub({
         plugins,
         read: () => structuredClone(stored),
         notify: (title, body) => notifications.push({ title, body }),
-        log: text => logs.push(text)
+        log: text => logs.push(text),
+        overlay: {
+            show: (plugin, item) => void (overlay[`${plugin}/${item.id}`] = structuredClone(item)),
+            hide: (plugin, id) => void delete overlay[`${plugin}/${id}`],
+            clear(plugin) {
+                for (const key of Object.keys(overlay)) if (key.startsWith(`${plugin}/`)) delete overlay[key];
+            }
+        },
+        files: {
+            read: plugin => structuredClone(saved[plugin] ?? {}),
+            write: (plugin, data) => void (saved[plugin] = structuredClone(data))
+        },
+        about,
+        setEnabled(plugin, enabled) {
+            stored[plugin].enabled = enabled;
+            hub.reload();
+        }
     });
 
     const caller: Caller = async (method, route, body): Promise<RestReply> => {
@@ -83,6 +104,26 @@ export function runPlugins(plugins: PhoenixPlugin<any>[], settings: Record<strin
         };
     }
 
+    const now = <T extends { outcome: Verdict | Promise<Verdict>; }>(result: T) => {
+        if (result.outcome instanceof Promise) throw new Error("A plugin waits for something, so use requestLater or responseLater");
+        return result as T & { outcome: Verdict; };
+    };
+    const later = async <T extends { outcome: Verdict | Promise<Verdict>; }>(message: object, result: T) => {
+        const outcome = await result.outcome;
+        return checked({ ...result, ...message, outcome });
+    };
+
+    function send(method: string, route: string, body: unknown, query: string) {
+        const request = { method, route, query: new URLSearchParams(query), body: structuredClone(body) as any };
+        const outcome = hub.wantsRequest(method, route) ? hub.request(request, caller) : "pass";
+        return { request, outcome };
+    }
+    function receive(method: string, route: string, body: unknown, status: number, query: string) {
+        const response = { method, route, query: new URLSearchParams(query), status, body: structuredClone(body) as any };
+        const outcome = hub.wantsResponse(method, route) ? hub.response(response, caller) : "pass";
+        return { response, outcome };
+    }
+
     return {
         ...connect(),
         connect,
@@ -91,22 +132,41 @@ export function runPlugins(plugins: PhoenixPlugin<any>[], settings: Record<strin
         calls,
         notifications,
         logs,
+        overlay,
+        saved,
         /** Changes a setting of the first plugin, or of another one by its name. */
         set(key: string, value: unknown, plugin = plugins[0].name) {
             stored[plugin][key] = value;
             checked(hub.reload());
         },
         /** The client calls Discord's API. Returns what plugins made of it. */
-        request(method: string, route: string, body: unknown = null) {
-            const request = { method, route, query: new URLSearchParams(), body: structuredClone(body) };
-            const outcome = hub.wantsRequest(method, route) ? hub.request(request, caller) : "pass";
+        request(method: string, route: string, body: unknown = null, query = "") {
+            const { request, outcome } = now(send(method, route, body, query));
             return checked({ outcome, body: request.body });
         },
+        /** Like `request`, for plugins that wait for something. Also returns the route and the query. */
+        requestLater(method: string, route: string, body: unknown = null, query = "") {
+            const { request, outcome } = send(method, route, body, query);
+            return later(request, { outcome }) as Promise<typeof request & { outcome: Verdict; }>;
+        },
         /** Discord answers a call of the client. Returns what the client gets. */
-        response(method: string, route: string, body: unknown, status = 200) {
-            const response = { method, route, query: new URLSearchParams(), status, body: structuredClone(body) };
-            const outcome = hub.wantsResponse(method, route) ? hub.response(response, caller) : "pass";
+        response(method: string, route: string, body: unknown, status = 200, query = "") {
+            const { response, outcome } = now(receive(method, route, body, status, query));
             return checked({ outcome, body: response.body });
+        },
+        /** Like `response`, for plugins that wait for something. */
+        responseLater(method: string, route: string, body: unknown, status = 200, query = "") {
+            const { response, outcome } = receive(method, route, body, status, query);
+            return later(response, { outcome }) as Promise<typeof response & { outcome: Verdict; }>;
+        },
+        /**
+         * The user sends a message with a command. Returns the message that only they see, or null when the command was
+         * sent to Discord. `more` has other fields of the sent message, and `replyTo` is short for a reply to that id.
+         */
+        async command(content: string, { channel = "5", replyTo, ...more }: { channel?: string; replyTo?: string; } & Record<string, unknown> = {}): Promise<Record<string, any> | null> {
+            const reply = replyTo && { message_reference: { channel_id: channel, message_id: replyTo } };
+            const { outcome } = await this.requestLater("POST", `/channels/${channel}/messages`, { content, nonce: "77", ...reply, ...more });
+            return typeof outcome === "object" ? outcome.body : null;
         },
         /** Lets time pass, with the answers that plugins wait for before and after it. */
         async pass(ms = 0) {

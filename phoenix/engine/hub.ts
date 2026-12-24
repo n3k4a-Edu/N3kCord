@@ -8,8 +8,10 @@ import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 import { deserialize, serialize } from "node:v8";
 
-import { copyTerm } from "./etf.ts";
-import type { Context, Frame, PhoenixPlugin, RestReply, RestRequest, RestResponse, Settings } from "./types.ts";
+import { CACHE_EVENTS, createCache } from "./cache.ts";
+import { parseCommand, privateMessages, problemWith, SENT_MESSAGES } from "./commands.ts";
+import { copyTerm, withBigintIds } from "./etf.ts";
+import type { About, Answer, Command, CommandMessage, Context, Frame, OverlayItem, PhoenixPlugin, RestReply, RestRequest, RestResponse, Settings } from "./types.ts";
 
 /** Calls Discord's API with the headers of the client that is connected now. */
 export type Caller = (method: string, route: string, body?: unknown) => Promise<RestReply>;
@@ -17,6 +19,10 @@ export type Caller = (method: string, route: string, body?: unknown) => Promise<
 export const ownerOf = (token: string) => createHash("sha256").update(token).digest("base64");
 /** The two ends of a gateway connection. */
 export interface Link { send(frame: Frame): void; dispatch(frame: Frame): void; }
+/** What the app draws above Phoenix for each plugin. `clear` removes everything of a plugin. */
+export interface OverlayHost { show(plugin: string, item: OverlayItem): void; hide(plugin: string, id: string): void; clear(plugin: string): void; }
+/** Where the plugins' own files are kept, by plugin name. */
+export interface Files { read(plugin: string): Record<string, unknown>; write(plugin: string, data: Record<string, unknown>): void; }
 export type Stored = Record<string, { enabled?: boolean; } & Record<string, unknown>>;
 export type Hub = ReturnType<typeof createHub>;
 export type Session = ReturnType<Hub["open"]>;
@@ -24,10 +30,14 @@ export type Session = ReturnType<Hub["open"]>;
 type Plugin = PhoenixPlugin<any>;
 type Handler = "onSend" | "onDispatch" | "onRequest" | "onResponse";
 type Message = Frame | RestRequest | RestResponse;
+/** What plugins made of a message. An object is an answer in the place of Discord's. */
+export type Verdict = RestReply | "drop" | "pass" | "changed";
 
 interface Runner {
     context: Context<any>;
     timers: Set<NodeJS.Timeout>;
+    /** What it shows in the overlay, by id. */
+    items: Map<string, OverlayItem>;
 }
 
 interface Account {
@@ -41,6 +51,8 @@ interface Account {
     isSignedIn: boolean;
     waiting: Frame[];
     runners: Map<Plugin, Runner>;
+    /** Also those of plugins that stopped, for messages that wait while the client signs in anew. */
+    contexts: Map<Plugin, Context<any>>;
     caller: Caller | null;
     callerArrived: PromiseWithResolvers<void>;
     expiry?: NodeJS.Timeout;
@@ -48,6 +60,11 @@ interface Account {
     presence: unknown;
     /** The presence that Discord has. */
     shown: unknown;
+    learned: ReturnType<typeof createCache>;
+    /** Whether ids are numbers on its gateway connection, as they are in ETF. */
+    usesBigints: boolean;
+    /** The last request of each kind that a plugin still works on. A later one waits, so that messages arrive in the order they were sent. */
+    queues: Map<string, Promise<unknown>>;
 }
 
 const IDENTIFY = 2;
@@ -55,6 +72,13 @@ const PRESENCE = 3;
 const RESUME = 6;
 const MAX_FAILURES = 3;
 const RESUMABLE_MS = 5 * 60_000;
+/** How long a REST message waits for the promises of plugins. */
+const MAX_WAIT_MS = 10_000;
+/** After this long the user is told that a command still runs. */
+const COMMAND_WAIT_MS = 5000;
+const LATE = Symbol();
+/** The plugin that may switch others. */
+const SWITCHER = "VencordToolbox";
 /** setTimeout fires at once when it is asked for more. */
 const MAX_TIMEOUT_MS = 2 ** 31 - 1;
 /** Signing in, where passwords, codes and new account tokens are sent. No plugin gets to see these. */
@@ -71,6 +95,17 @@ function readValues(settings: Settings, stored: Record<string, unknown>) {
         }
         return [key, value];
     }));
+}
+
+/** Resolves to LATE when the work takes longer. */
+async function inTime<T>(work: Promise<T>, ms: number) {
+    const { promise, resolve } = Promise.withResolvers<typeof LATE>();
+    const timer = setTimeout(resolve, ms, LATE);
+    try {
+        return await Promise.race([work, promise]);
+    } finally {
+        clearTimeout(timer);
+    }
 }
 
 /** Where an error was thrown. Its message, with which the stack begins, is left out as it can quote what the plugin was reading. */
@@ -94,17 +129,40 @@ function restore(message: Message, packed: Buffer) {
  * Runs the plugins on what passes between the client and Discord. A plugin has one context for each signed-in account,
  * which it keeps when the client resumes its gateway session on another connection.
  */
-export function createHub({ plugins, read, notify, log }: {
+export function createHub({ plugins, read, notify, log, overlay, files, about = {}, setEnabled }: {
     plugins: Plugin[];
     read(): Stored;
     notify(title: string, body: string): void;
     log(text: string): void;
+    overlay?: OverlayHost;
+    /** Without it, what plugins store is gone after a restart. */
+    files?: Files;
+    about?: About;
+    /** Saves the switch of a plugin and calls `reload`. */
+    setEnabled?(plugin: string, enabled: boolean): void;
 }) {
     const accounts = new Set<Account>();
     const enabled = new Set<Plugin>();
     const values = new Map<Plugin, Record<string, unknown>>();
     const failures = new Map<Plugin, number>();
+    const stores = new Map<Plugin, Record<string, unknown>>();
+    const hasCache = plugins.some(plugin => plugin.needsCache);
     let isReloading = false;
+
+    function storeOf(plugin: Plugin) {
+        if (!stores.has(plugin)) stores.set(plugin, files?.read(plugin.name) ?? {});
+        return stores.get(plugin)!;
+    }
+
+    const isOn = (plugin: Plugin) => enabled.has(plugin) && (failures.get(plugin) ?? 0) < MAX_FAILURES;
+    const commandsIn = (plugin: Plugin) => plugin.commands ?? [];
+    const listPlugins = () => plugins.map(plugin => ({
+        name: plugin.name,
+        description: plugin.description,
+        enabled: enabled.has(plugin),
+        running: isOn(plugin),
+        commands: commandsIn(plugin).map(({ name, description, options }) => ({ name, description, options }))
+    }));
 
     function fail(plugin: Plugin, error: unknown) {
         const count = (failures.get(plugin) ?? 0) + 1;
@@ -127,13 +185,53 @@ export function createHub({ plugins, read, notify, log }: {
         }
     }
 
+    /** There is one overlay for all accounts. The one that connected last is in front, and one that the client left is not there. */
+    function draw(plugin: Plugin, id: string) {
+        const all = [...accounts], isLeft = all.some(({ link, selfId }) => link && selfId !== null);
+        const item = all.filter(({ link }) => link || !isLeft).map(({ runners }) => runners.get(plugin)?.items.get(id)).findLast(Boolean);
+        if (item) overlay?.show(plugin.name, item);
+        else overlay?.hide(plugin.name, id);
+    }
+    function drawAll() {
+        for (const { runners } of accounts) for (const [plugin, { items }] of runners) for (const id of items.keys()) draw(plugin, id);
+    }
+
     function start(account: Account, plugin: Plugin) {
         if ((failures.get(plugin) ?? 0) >= MAX_FAILURES) return;
-        const timers: Runner["timers"] = new Set();
+        const timers: Runner["timers"] = new Set(), items: Runner["items"] = new Map();
         const isRunning = () => account.runners.get(plugin)?.context === context;
         const context: Context<any> = {
             get settings() { return values.get(plugin) as any; },
             get selfId() { return account.selfId; },
+            // Missing instead of empty, so that a forgotten needsCache shows in the first test
+            cache: plugin.needsCache ? account.learned.cache : undefined!,
+            store: {
+                get: key => structuredClone(storeOf(plugin)[key]),
+                set(key, value) {
+                    const data = storeOf(plugin);
+                    data[key] = structuredClone(value);
+                    files?.write(plugin.name, data);
+                }
+            },
+            overlay: {
+                show(item) {
+                    if (!isRunning()) return;
+                    items.set(item.id, item);
+                    draw(plugin, item.id);
+                },
+                hide(id) {
+                    if (isRunning() && items.delete(id)) draw(plugin, id);
+                }
+            },
+            engine: {
+                about,
+                plugins: listPlugins,
+                setEnabled(name, isEnabled) {
+                    if (plugin.name !== SWITCHER || !setEnabled || !plugins.some(other => other.name === name)) return false;
+                    setEnabled(name, isEnabled);
+                    return true;
+                }
+            },
             send(op, d) {
                 if (!isRunning()) return;
                 // All plugins are shown the presence once more at the end, and Discord allows only a few
@@ -142,7 +240,7 @@ export function createHub({ plugins, read, notify, log }: {
                 else account.waiting.push({ op, d });
             },
             dispatch(t, d) {
-                if (isRunning()) account.link?.dispatch({ op: 0, t, s: null, d });
+                if (isRunning()) show(account, t, d);
             },
             async rest(method, route, body) {
                 if (!account.caller) await account.callerArrived.promise;
@@ -165,7 +263,8 @@ export function createHub({ plugins, read, notify, log }: {
             },
             log: text => log(`${plugin.name}: ${text}`)
         };
-        account.runners.set(plugin, { context, timers });
+        account.contexts.set(plugin, context);
+        account.runners.set(plugin, { context, timers, items });
         guard(plugin, () => plugin.start?.(context));
     }
 
@@ -175,12 +274,19 @@ export function createHub({ plugins, read, notify, log }: {
         guard(plugin, () => plugin.stop?.(runner.context));
         account.runners.delete(plugin);
         runner.timers.forEach(clearTimeout);
+        if (!runner.items.size) return;
+        if ([...accounts].some(({ runners }) => runners.has(plugin))) for (const id of runner.items.keys()) draw(plugin, id);
+        else overlay?.clear(plugin.name);
     }
+
+    const show = (account: Account, t: string, d: unknown) =>
+        account.link?.dispatch({ op: 0, t, s: null, d: account.usesBigints ? withBigintIds(d) : d });
 
     function addAccount(link: Link | null) {
         const account: Account = {
             owners: new Set(), selfId: null, sessionId: null, link, isSignedIn: false, waiting: [],
-            runners: new Map(), caller: null, callerArrived: Promise.withResolvers(), presence: null, shown: null
+            runners: new Map(), contexts: new Map(), caller: null, callerArrived: Promise.withResolvers(), presence: null, shown: null,
+            learned: createCache(), usesBigints: false, queues: new Map()
         };
         accounts.add(account);
         for (const plugin of enabled) start(account, plugin);
@@ -211,7 +317,7 @@ export function createHub({ plugins, read, notify, log }: {
             ?? all.findLast(account => !account.link && account.sessionId === null);
     }
     /** The client uses the API before anyone signed in too. That starts an account without a connection, which the next connection takes over. */
-    const accountOf = (owner?: string | null) => findAccount(owner) ?? addAccount(null);
+    const accountOf = (from?: Account | string | null) => from && typeof from === "object" ? from : findAccount(from) ?? addAccount(null);
 
     function wanting(account: Account, wants: (plugin: Plugin) => boolean | undefined) {
         return plugins.filter(plugin => account.runners.has(plugin) && wants(plugin));
@@ -221,38 +327,128 @@ export function createHub({ plugins, read, notify, log }: {
         wanting(account, plugin => op !== IDENTIFY && op !== RESUME && !!plugin.onSend && plugin.sends?.includes(op));
     const wantingDispatch = (account: Account, t: string) =>
         wanting(account, plugin => !!plugin.onDispatch && plugin.dispatches?.includes(t));
-    function wantingRest(handler: "onRequest" | "onResponse", method: string, route: string, owner?: string | null) {
+    function wantingRest(handler: "onRequest" | "onResponse", method: string, route: string, from?: Account | string | null) {
         const wants = (plugin: Plugin) => {
             const pattern = handler === "onRequest" ? plugin.requests : plugin.responses;
             return !!plugin[handler] && !!pattern && `${method} ${route}`.search(pattern) !== -1;
         };
         // Not to start an account for nothing
-        return SIGN_IN.test(route) || ![...enabled].some(wants) ? [] : wanting(accountOf(owner), wants);
+        return SIGN_IN.test(route) || ![...enabled].some(wants) ? [] : wanting(accountOf(from), wants);
     }
 
-    function handle(account: Account, wanted: Plugin[], handler: Handler, message: Message): RestReply | "drop" | "pass" | "changed" {
+    /** Only a handler for REST can wait, so for others this never returns a promise. */
+    function handle(account: Account, wanted: Plugin[], handler: Handler, message: Message): Verdict | Promise<Verdict> {
         if (!wanted.length) return "pass";
-        let before = pack(message);
+        const canWait = handler === "onRequest" || handler === "onResponse";
+        const end = Date.now() + MAX_WAIT_MS;
+        // A plugin that took too long may still change what it was given, so that is not the message itself
+        let own = canWait ? { ...message } : message;
+        let before = pack(own);
         let outcome: "pass" | "changed" = "pass";
-        for (const plugin of wanted) {
-            // One that ran before it can have stopped it by failing
-            const context = account.runners.get(plugin)?.context;
-            if (!context) continue;
-            try {
-                const result = (plugin[handler] as (message: Message, context: Context) => unknown)(message, context);
-                if (result instanceof Promise) result.catch(error => fail(plugin, error));
-                else if (result === false && handler !== "onResponse") return "drop";
-                else if (result && handler === "onRequest") return result as RestReply;
 
-                const after = pack(message);
-                if (!after.equals(before)) outcome = "changed";
-                before = after;
+        function finish(verdict: Verdict) {
+            if (canWait) Object.assign(message, own);
+            return verdict;
+        }
+        function undo() {
+            if (canWait) own = { ...own };
+            restore(own, before);
+        }
+        /** Takes what a handler returned. Undefined when the message goes on to the next plugin. */
+        function take(result: unknown): Verdict | undefined {
+            if (result === false && handler !== "onResponse") return "drop";
+            if (result && handler === "onRequest") return result as RestReply;
+            const after = pack(own);
+            if (!after.equals(before)) outcome = "changed";
+            before = after;
+        }
+
+        async function wait(plugin: Plugin, work: Promise<unknown>, next: number): Promise<Verdict> {
+            try {
+                const result = await inTime(work, Math.max(end - Date.now(), 0));
+                if (result === LATE) {
+                    log(`${plugin.name} took too long`);
+                    undo();
+                } else {
+                    const verdict = take(result);
+                    if (verdict) return finish(verdict);
+                }
             } catch (error) {
-                restore(message, before);
+                undo();
                 fail(plugin, error);
             }
+            return goOn(next);
         }
-        return outcome;
+
+        function goOn(from: number): Verdict | Promise<Verdict> {
+            for (let i = from; i < wanted.length; i++) {
+                const plugin = wanted[i];
+                // One that ran before it can have stopped it by failing
+                const context = isOn(plugin) && account.contexts.get(plugin);
+                if (!context) continue;
+                try {
+                    const result = (plugin[handler] as (message: Message, context: Context) => unknown)(own, context);
+                    if (result instanceof Promise && canWait) return wait(plugin, result, i + 1);
+                    if (result instanceof Promise) result.catch(error => fail(plugin, error));
+                    const verdict = take(result instanceof Promise ? undefined : result);
+                    if (verdict) return finish(verdict);
+                } catch (error) {
+                    undo();
+                    fail(plugin, error);
+                }
+            }
+            return finish(outcome);
+        }
+        return goOn(0);
+    }
+
+    /** Runs a command that the user sent as a message. Returns null if it is none of a running plugin. */
+    function runCommand(account: Account, { method, route, body }: RestRequest): RestReply | Promise<RestReply> | null {
+        const parsed = SENT_MESSAGES.test(`${method} ${route}`) ? parseCommand(body?.content) : null;
+        const plugin = parsed && wanting(account, other => commandsIn(other).some(({ name }) => name === parsed.name))[0];
+        if (!plugin) return null;
+        const command: Command<any> = commandsIn(plugin).find(({ name }) => name === parsed.name)!;
+        const channelId = route.split("/")[2], guildId = account.learned.cache.channels.get(channelId)?.guild_id;
+        const message: CommandMessage = { channelId, text: parsed.text, replyTo: body.message_reference?.message_id == null ? null : String(body.message_reference.message_id), body, send };
+
+        async function send(own: Record<string, unknown>): Promise<RestReply> {
+            const context = account.runners.get(plugin!)?.context;
+            if (!context) throw new Error("The plugin was stopped");
+            const sent: RestRequest = { method, route, query: new URLSearchParams(), body: structuredClone(own) };
+            const verdict = await handleRest("onRequest", sent, account);
+            if (typeof verdict === "object") return verdict;
+            return verdict === "drop" ? { status: 204, body: null } : context.rest(method, route, sent.body);
+        }
+
+        const toGateway = (shown: object) => ({ ...shown, ...guildId && { guild_id: guildId } });
+        function messagesOf(answer: Answer) {
+            const text = answer === false ? problemWith(command, "--help", null)! : answer;
+            const [first, ...others] = privateMessages(channelId, text);
+            others.forEach(other => show(account, "MESSAGE_CREATE", toGateway(other)));
+            return first;
+        }
+        const reply = (first: object): RestReply => ({ status: 200, body: { ...first, nonce: body.nonce } });
+        function broken(error: unknown) {
+            // Not counted as a failure, as it is often only the connection
+            log(`${plugin!.name} failed: ${describe(error)}`);
+            return messagesOf(`\`.${command.name}\` did not work. Try again in a few seconds.`);
+        }
+
+        const problem = problemWith(command, message.text, message.replyTo);
+        if (problem !== null) return reply(messagesOf(problem));
+        try {
+            const answer = command.run(parsed.args, account.runners.get(plugin)!.context, message);
+            if (!(answer instanceof Promise)) return reply(messagesOf(answer));
+            const work = answer.then(messagesOf).catch(broken);
+            return inTime(work, COMMAND_WAIT_MS).then(first => {
+                if (first !== LATE) return reply(first);
+                const placeholder = messagesOf(`\`.${command.name}\` is still working. The answer comes here.`);
+                work.then(late => show(account, "MESSAGE_UPDATE", toGateway({ ...late, id: placeholder.id })));
+                return reply(placeholder);
+            });
+        } catch (error) {
+            return reply(broken(error));
+        }
     }
 
     function sendTo(account: Account, frame: Frame) {
@@ -275,9 +471,22 @@ export function createHub({ plugins, read, notify, log }: {
         if (!handlePresence(account, frame).isSame) account.link.send(frame);
     }
 
-    function handleRest(handler: "onRequest" | "onResponse", message: RestRequest | RestResponse, owner?: string | null) {
-        const wanted = wantingRest(handler, message.method, message.route, owner);
-        return wanted.length ? handle(accountOf(owner), wanted, handler, message) : "pass";
+    function handleRest(handler: "onRequest" | "onResponse", message: RestRequest | RestResponse, from?: Account | string | null) {
+        const wanted = wantingRest(handler, message.method, message.route, from);
+        if (!wanted.length) return "pass";
+        const account = accountOf(from);
+        if (handler === "onResponse" || message.method === "GET") return handle(account, wanted, handler, message);
+
+        const { queues } = account, kind = `${message.method} ${message.route}`;
+        const run = () => handle(account, wanted, handler, message);
+        const result = queues.get(kind)?.then(run) ?? run();
+        if (result instanceof Promise) {
+            const done = result.then(() => {
+                if (queues.get(kind) === done) queues.delete(kind);
+            });
+            queues.set(kind, done);
+        }
+        return result;
     }
 
     function setCaller(call: Caller, owner?: string | null) {
@@ -319,6 +528,9 @@ export function createHub({ plugins, read, notify, log }: {
 
     reload();
 
+    const wantsCommand = (method: string, route: string, owner?: string | null) =>
+        SENT_MESSAGES.test(`${method} ${route}`) && [...enabled].some(plugin => plugin.commands?.length) && wanting(accountOf(owner), plugin => !!plugin.commands?.length).length > 0;
+
     return {
         /**
          * Also wants a request without a body while plugins have no way yet to call Discord's API. `owner` is `ownerOf` the
@@ -326,25 +538,28 @@ export function createHub({ plugins, read, notify, log }: {
          */
         wantsRequest(method: string, route: string, owner?: string | null) {
             const account = findAccount(owner);
-            return method === "GET" && owner !== null && !!account?.link && !account.caller || wantingRest("onRequest", method, route, owner).length > 0;
+            return method === "GET" && owner !== null && !!account?.link && !account.caller
+                || wantsCommand(method, route, owner) || wantingRest("onRequest", method, route, owner).length > 0;
         },
         /** Also wants the answer to a new password, as it has a new token. */
         wantsResponse(method: string, route: string, owner?: string | null) {
             return method === "PATCH" && route === "/users/@me" || wantingRest("onResponse", method, route, owner).length > 0;
         },
-        request(request: RestRequest, call: Caller, owner?: string | null) {
+        /** Returns a promise when a plugin does. */
+        request(request: RestRequest, call: Caller, owner?: string | null): Verdict | Promise<Verdict> {
             setCaller(call, owner);
             // Many settings of the account ask for the password. A new one is answered with a new account token
             if (typeof request.body?.password === "string") return "pass";
-            return handleRest("onRequest", request, owner);
+            return wantsCommand(request.method, request.route, owner) && runCommand(accountOf(owner), request)
+                || handleRest("onRequest", request, owner);
         },
-        response(response: RestResponse, call: Caller, owner?: string | null) {
+        response(response: RestResponse, call: Caller, owner?: string | null): "pass" | "changed" | Promise<"pass" | "changed"> {
             setCaller(call, owner);
             if (typeof response.body?.token === "string") {
                 if (owner) findAccount(owner)?.owners.add(ownerOf(response.body.token));
                 return "pass";
             }
-            return handleRest("onResponse", response, owner) as "pass" | "changed";
+            return handleRest("onResponse", response, owner) as "pass" | "changed" | Promise<"pass" | "changed">;
         },
         /** Starts the plugins for a new gateway connection. */
         open(link: Link) {
@@ -363,6 +578,15 @@ export function createHub({ plugins, read, notify, log }: {
                 account = known;
                 account.link = link;
                 account.isSignedIn = false;
+                drawAll();
+            }
+
+            function learn({ t, d }: Frame) {
+                try {
+                    account.learned.learn(t!, d);
+                } catch (error) {
+                    log(`Could not remember ${t}: ${describe(error)}`);
+                }
             }
 
             function signIn(d: any) {
@@ -378,10 +602,12 @@ export function createHub({ plugins, read, notify, log }: {
                     if (!isSignedIn) Object.assign(account, { presence, shown });
                 }
                 account.selfId = String(d.user.id);
+                account.usesBigints = typeof d.user.id !== "string";
                 account.sessionId = String(d.session_id);
                 for (const other of accounts) {
                     if (!other.link && other.selfId === account.selfId) removeAccount(other);
                 }
+                drawAll();
             }
 
             /** `d` only has the presence of an Identify, so that the hub does not get the token. */
@@ -399,7 +625,7 @@ export function createHub({ plugins, read, notify, log }: {
 
             return {
                 wantsDispatch(t: string) {
-                    return t === "READY" || t === "RESUMED" || wantingDispatch(account, t).length > 0;
+                    return t === "READY" || t === "RESUMED" || hasCache && CACHE_EVENTS.has(t) || wantingDispatch(account, t).length > 0;
                 },
                 /**
                  * Wants Resume for the name of the session in it. Neither Identify nor Resume gets to a plugin. `onSend` also
@@ -414,6 +640,7 @@ export function createHub({ plugins, read, notify, log }: {
                     if (newToken !== undefined) delete frame.d.auth_token;
                     if (frame.t === "READY") signIn(frame.d);
                     if (typeof newToken === "string") account.owners.add(ownerOf(newToken));
+                    if (hasCache && CACHE_EVENTS.has(frame.t ?? "")) learn(frame);
                     const outcome = handle(account, wantingDispatch(account, frame.t ?? ""), "onDispatch", frame);
                     if (newToken !== undefined) frame.d.auth_token = newToken;
                     if (frame.t === "READY" || frame.t === "RESUMED") {
@@ -450,6 +677,7 @@ export function createHub({ plugins, read, notify, log }: {
                     const { sessionId } = account;
                     if (sessionId === null) removeAccount(account);
                     else account.expiry = setTimeout(removeAccount, RESUMABLE_MS, account);
+                    drawAll();
                 }
             };
         },

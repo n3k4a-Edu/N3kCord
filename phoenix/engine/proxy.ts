@@ -114,6 +114,8 @@ export function startProxy({ authority, hub, connect }: { authority: Pick<Author
     };
     const sockets = new Set<Duplex>();
     const hosts = new WeakMap<Duplex, string>();
+    /** Ends when the last request of a connection went to Discord, so that the next one does not overtake it while a plugin works on it. */
+    const turns = new WeakMap<Duplex, Promise<void>>();
     let client: Client | null = null;
 
     const agent = new https.Agent({ keepAlive: true, timeout: 30_000, rejectUnauthorized: true, ALPNProtocols: ["http/1.1"] });
@@ -162,6 +164,16 @@ export function startProxy({ authority, hub, connect }: { authority: Pick<Author
     };
 
     async function relay(req: IncomingMessage, res: ServerResponse) {
+        const before = turns.get(req.socket), { promise, resolve } = Promise.withResolvers<void>();
+        turns.set(req.socket, promise);
+        try {
+            await relayInTurn(req, res, before, resolve);
+        } finally {
+            resolve();
+        }
+    }
+
+    async function relayInTurn(req: IncomingMessage, res: ServerResponse, before: Promise<void> | undefined, sent: () => void) {
         const host = hosts.get(req.socket)!;
         const method = req.method!;
         const gone = new AbortController();
@@ -191,7 +203,7 @@ export function startProxy({ authority, hub, connect }: { authority: Pick<Author
             if (decoded) {
                 const request: RestRequest = { method, route, query: new URLSearchParams(search), body: decoded.value };
                 const query = String(request.query);
-                const result = hub.request(request, call, owner);
+                const result = await hub.request(request, call, owner);
                 if (result === "drop") return finish(res, 204, [], null);
                 if (typeof result === "object") return finish(res, result.status, ["Content-Type", "application/json"], result.body);
                 if (result === "changed") {
@@ -209,7 +221,10 @@ export function startProxy({ authority, hub, connect }: { authority: Pick<Author
             headers = [...headers, "Content-Length", "0"];
         }
 
-        const { response } = await ask(host, { method, path, headers, body, signal: gone.signal });
+        await before;
+        const asked = ask(host, { method, path, headers, body, signal: gone.signal });
+        sent();
+        const { response } = await asked;
         let answer: Readable = response;
         const status = response.statusCode!;
         res.statusMessage = response.statusMessage!;
@@ -221,7 +236,7 @@ export function startProxy({ authority, hub, connect }: { authority: Pick<Author
             const decoded = Buffer.isBuffer(raw) ? decode(raw, response.headers) : undefined;
             if (decoded) {
                 const reply: RestResponse = { method, route, query: new URLSearchParams(search), status, body: decoded.value };
-                if (hub.response(reply, call, owner) === "changed") {
+                if (await hub.response(reply, call, owner) === "changed") {
                     if (reply.status !== status) res.statusMessage = http.STATUS_CODES[reply.status] ?? "";
                     const changed = without(response.rawHeaders, BODY_HEADERS);
                     if (reply.body != null && !response.headers["content-type"]) changed.push("Content-Type", "application/json");

@@ -763,3 +763,35 @@ test("a gateway address that makes no sense opens nothing at the server", { time
     await once(socket.resume(), "close");
     assert.deepEqual(connected, []);
 });
+
+test("requests of one connection reach the server in order, also when a plugin takes its time with the first", { timeout: 5000 }, async t => {
+    const urls: string[] = [];
+    const slow = Promise.withResolvers<"changed">();
+    const { openTls } = await setup(t, {
+        wantsRequest: (_method, route) => route === "/slow",
+        async request(req) {
+            await slow.promise;
+            req.query.set("late", "1");
+            return "changed" as const;
+        },
+        wantsResponse: (_method, route) => route === "/slow",
+        async response(res) {
+            await sleep(5);
+            res.body = { slow: true };
+            return "changed" as const;
+        }
+    }, (req, res) => {
+        urls.push(req.url!);
+        json(res, { url: req.url });
+    });
+    const socket = await openTls("discord.com");
+    let received = "";
+    socket.on("data", data => received += data);
+    for (const route of ["slow", "fast"]) socket.write(`GET /api/v9/${route} HTTP/1.1\r\nHost: discord.com\r\n\r\n`);
+    await sleep(50);
+    assert.deepEqual(urls, []);
+    slow.resolve("changed");
+    while (!received.includes("/fast")) await sleep(5);
+    assert.deepEqual(urls, ["/api/v9/slow?late=1", "/api/v9/fast"]);
+    assert.ok(received.indexOf("{\"slow\":true}") < received.indexOf("/fast") && received.includes("{\"slow\":true}"));
+});

@@ -17,7 +17,7 @@ const noCaller: Caller = async () => ({ status: 200, body: null });
 afterEach(() => mock.timers.reset());
 
 function setup(plugins: PhoenixPlugin<any>[], stored: Stored = Object.fromEntries(plugins.map(({ name }) => [name, { enabled: true }]))) {
-    mock.timers.enable({ apis: ["setTimeout"] });
+    mock.timers.enable({ apis: ["setTimeout", "Date"], now: Date.now() });
     const logs: string[] = [];
     const notifications: string[][] = [];
     const hub = createHub({
@@ -507,4 +507,133 @@ test("an error that quotes a message does not bring it into the log", () => {
 test("the second factor, which can be the password, never gets to a plugin", () => {
     const { hub } = setup([plugin({ requests: /./, onRequest() { }, responses: /./, onResponse() { } })]);
     assert.ok(!hub.wantsRequest("POST", "/mfa/finish") && !hub.wantsResponse("POST", "/mfa/finish"));
+});
+
+const HOLD = Symbol();
+/** A plugin whose handlers wait until the test says so. */
+function waiting(name = "Waiting") {
+    const holds: PromiseWithResolvers<any>[] = [];
+    const wait = () => {
+        const hold = Promise.withResolvers<any>();
+        holds.push(hold);
+        return hold.promise;
+    };
+    return {
+        holds,
+        plugin: plugin({
+            name, requests: /messages/, responses: /messages/,
+            async onRequest({ body, query }) {
+                const result = await wait();
+                if (result !== HOLD) return result;
+                body.list.push(name);
+                query.set(name, "1");
+            },
+            async onResponse({ body }) {
+                await wait();
+                body.list.push(name);
+            }
+        })
+    };
+}
+
+test("a REST message waits for plugins, one after another", async () => {
+    const a = waiting("A"), b = waiting("B");
+    const { hub, connect } = setup([a.plugin, b.plugin]);
+    connect();
+    const sent = request({ list: [] });
+    const result = hub.request(sent, noCaller);
+    assert.ok(result instanceof Promise);
+    a.holds[0].resolve(HOLD);
+    await setImmediate();
+    b.holds[0].resolve(HOLD);
+    assert.equal(await result, "changed");
+    assert.deepEqual([sent.body, String(sent.query)], [{ list: ["A", "B"] }, "A=1&B=1"]);
+
+    const answered = hub.request(request({ list: [] }), noCaller);
+    a.holds[1].resolve({ status: 200, body: "mine" });
+    assert.deepEqual(await answered, { status: 200, body: "mine" });
+    const dropped = hub.request(request({ list: [] }), noCaller);
+    a.holds[2].resolve(false);
+    assert.equal(await dropped, "drop");
+
+    const got = { ...request({ list: [] }), status: 200 };
+    const response = hub.response(got, noCaller);
+    a.holds[3].resolve(null);
+    await setImmediate();
+    b.holds[1].resolve(null);
+    assert.equal(await response, "changed");
+    assert.deepEqual(got.body, { list: ["A", "B"] });
+});
+
+test("a plugin that takes too long changes nothing, not even afterwards", async () => {
+    const slow = waiting();
+    const quick = plugin({ name: "Quick", requests: /messages/, onRequest({ body }) { body.quick = true; } });
+    const { hub, connect, logs } = setup([slow.plugin, quick]);
+    connect();
+    const sent = request({ list: [] }, "a=1");
+    const result = hub.request(sent, noCaller);
+    mock.timers.tick(9999);
+    await setImmediate();
+    assert.deepEqual(logs, []);
+    mock.timers.tick(1);
+    assert.equal(await result, "changed");
+    slow.holds[0].resolve(HOLD);
+    await setImmediate();
+    assert.deepEqual([sent.body, String(sent.query), logs], [{ list: [], quick: true }, "a=1", ["Waiting took too long"]]);
+});
+
+test("a plugin that fails while a message waits leaves it as it was", async () => {
+    const bad = plugin({ name: "Bad", requests: /messages/, async onRequest({ body }) { body.half = true; await null; throw new Error("secret"); } });
+    const { hub, connect, logs } = setup([bad]);
+    connect();
+    const sent = request({ a: 1 });
+    assert.equal(await hub.request(sent, noCaller), "pass");
+    assert.deepEqual(sent.body, { a: 1 });
+    assert.match(logs[0], /^Bad failed: Error at /);
+});
+
+test("messages to one channel keep their order, and other requests do not wait", async () => {
+    const slow = waiting();
+    const { hub, connect } = setup([slow.plugin]);
+    connect();
+    const done: string[] = [];
+    const send = async (name: string, route = "/channels/1/messages") => {
+        await hub.request({ ...request({ list: [] }), route }, noCaller);
+        done.push(name);
+    };
+    const all = [send("first"), send("second"), send("elsewhere", "/channels/2/messages")];
+    await setImmediate();
+    assert.equal(slow.holds.length, 2, "the second one waits for the first");
+    slow.holds[1].resolve(HOLD);
+    await setImmediate();
+    slow.holds[0].resolve(HOLD);
+    await setImmediate();
+    slow.holds[2].resolve(HOLD);
+    await Promise.all(all);
+    assert.deepEqual(done, ["elsewhere", "first", "second"]);
+});
+
+test("ids that a plugin shows get the form of the connection", () => {
+    let context!: Context;
+    const { connect } = setup([plugin({ start: started => void (context = started) })]);
+    const id = "300000000000000001";
+    const { session, dispatched } = connect();
+    session.onDispatch(ready({ user: { id: BigInt(id) }, session_id: "one" }));
+    context.dispatch("X", { id, recipient_ids: [id], content: id, embeds: [] });
+    assert.deepEqual(dispatched[0].d, { id: BigInt(id), recipient_ids: [BigInt(id)], content: id, embeds: [] });
+});
+
+test("a message that waits while the client signs in anew still gets to every plugin", async () => {
+    const hold = Promise.withResolvers<void>();
+    const { hub, connect } = setup([
+        plugin({ name: "Slow", requests: /messages$/, onRequest: ({ body }) => body.isSlow ? hold.promise : undefined }),
+        plugin({ name: "Private", requests: /messages$/, onRequest({ body }, { selfId }) { body.content = `hidden for ${selfId}`; } })
+    ]);
+    const { session } = connect();
+    session.onDispatch(ready());
+    const sent = [request({ content: "secret", isSlow: true }), request({ content: "secret" })], verdicts = sent.map(message => hub.request(message, noCaller));
+    session.onDispatch(ready({ ...READY, session_id: "two" }));
+    hold.resolve();
+    await Promise.all(verdicts);
+    assert.deepEqual(sent.map(({ body }) => body.content), ["hidden for 1", "hidden for 1"]);
 });

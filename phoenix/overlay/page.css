@@ -1,0 +1,163 @@
+:root {
+    --background: #2b2d31;
+    --border: #3f4147;
+    --text: #dbdee1;
+    /* Phoenix's title bar and channel header, and its message box and user panel */
+    --top: 88px;
+    --bottom: 80px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    user-select: none;
+    cursor: default;
+}
+
+html,
+body {
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+}
+
+body {
+    color: var(--text);
+    font:
+        500 13px/18px "gg sans",
+        "Noto Sans",
+        "Segoe UI",
+        "Segoe UI Emoji",
+        Arial,
+        sans-serif;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.layer {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+}
+
+.stack {
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    width: max-content;
+    max-width: min(320px, calc(100% - 24px));
+    max-height: calc(50% - var(--top));
+    overflow: hidden;
+}
+
+.top {
+    top: var(--top);
+}
+
+.bottom {
+    bottom: var(--bottom);
+    justify-content: flex-end;
+}
+
+.left {
+    left: 12px;
+    align-items: flex-start;
+}
+
+.middle {
+    left: 50%;
+    align-items: center;
+    transform: translateX(-50%);
+}
+
+.right {
+    right: 12px;
+    align-items: flex-end;
+}
+
+.mouse {
+    top: 0;
+    left: 0;
+    max-height: 50%;
+    align-items: flex-start;
+}
+
+.item {
+    --opacity: 1;
+
+    display: flex;
+    flex: none;
+    gap: 8px;
+    align-items: center;
+    max-width: 100%;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--background);
+    opacity: var(--opacity);
+    animation: appear 120ms ease-out;
+}
+
+.changed {
+    animation: none;
+}
+
+.item span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.item img {
+    flex: none;
+    max-width: 48px;
+    max-height: 48px;
+    border-radius: 4px;
+}
+
+/* An image fills the whole window, and a text is in the middle of it */
+.window .item {
+    position: absolute;
+    inset: 0;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+}
+
+.window img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    border-radius: 0;
+    object-fit: cover;
+}
+
+.window span {
+    position: relative;
+    max-width: 80%;
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--background);
+}
+
+.cat {
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    image-rendering: pixelated;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+    }
+}

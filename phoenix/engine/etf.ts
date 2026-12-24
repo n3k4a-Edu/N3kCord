@@ -224,6 +224,29 @@ export function copyTerm<T>(value: T): T {
 }
 
 /**
+ * Ids are bigints on an ETF connection and strings in REST. This converts what has ids from REST for such a connection.
+ * Parts without any are returned as they are.
+ */
+export function withBigintIds(value: any, key = ""): any {
+    if (typeof value === "string") return /(?:^|(?<!^custom)_)ids?$|^(?:mention_)?roles$/.test(key) && /^\d{15,20}$/.test(value) ? BigInt(value) : value;
+    if (value === null || typeof value !== "object" || ArrayBuffer.isView(value)) return value;
+    const entries = Object.entries(value), converted = entries.map(([name, item]) => withBigintIds(item, Array.isArray(value) ? key : name));
+    if (entries.every(([, item], i) => item === converted[i])) return value;
+    const copy = Array.isArray(value) ? converted : Object.fromEntries(entries.map(([name], i) => [name, converted[i]]));
+    const form = forms.get(value);
+    if (form) forms.set(copy, form);
+    return copy;
+}
+
+/** The other way around: a copy in which all ids are strings, whatever the connection uses. */
+export function withStringIds(value: any, key = ""): any {
+    if (typeof value === "bigint" || typeof value === "number" && /(?:^|_)ids?$|^(?:mention_)?roles$/.test(key)) return String(value);
+    if (value === null || typeof value !== "object" || ArrayBuffer.isView(value)) return value;
+    if (Array.isArray(value)) return value.map(item => withStringIds(item, key));
+    return Object.fromEntries(Object.entries(value).map(([name, item]) => [name, withStringIds(item, name)]));
+}
+
+/**
  * Writes a value as a term. What `decodeEtf` returned keeps its atoms, floats, tuples and kinds of keys.
  *
  * @param like An earlier value from the same sender. New values are written the way that sender does it. Without it,
