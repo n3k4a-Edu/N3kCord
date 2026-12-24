@@ -1,10 +1,10 @@
 # Your own plugins
 
-Vencord calls plugins that are not official _userplugins_. Normally you need Git, Node and pnpm, and have to build Vencord again after every update. N3kCord does that for you.
+Vencord calls plugins that are not official _userplugins_. With Vencord itself you need a source install for them, with Git, Node, pnpm and a terminal. With N3kCord you need none of these, and you can go back to an earlier version.
 
 ![Adding custom plugins](images/custom-plugins.gif)
 
-1. On the Home page, choose **Install custom plugins**.
+1. On the Home page, choose **Install custom plugins** and confirm that you trust them.
 2. Pick one plugin's folder, or a folder that holds many.
 3. Quit Discord, including its icon next to the clock, and turn on the ones you want. Then choose **Install N3kCord** if it is not installed yet, and open Discord.
 

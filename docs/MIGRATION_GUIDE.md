@@ -14,4 +14,4 @@ Mods with their own settings do not share them with Vencord. Other Vencord forks
 
 ## From Discord Classic to Phoenix
 
-On the **Phoenix** page, choose **Turn on the ones I use in Vencord**. [What works on Phoenix](PHOENIX.md)
+On the **Phoenix** page, choose **Turn on the ones I use in Vencord**. Those that act on their own stay off, and the app names them. [What works on Phoenix](PHOENIX.md)

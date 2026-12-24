@@ -1,6 +1,6 @@
 # How N3kCord is built
 
-One repository and one app, on top of a direct fork of Vencord.
+One repository and one app. N3kCord's app and its engine for Phoenix are written for it. The repository is a direct fork of Vencord.
 
 | Where                                       | What                                                                            |
 | ------------------------------------------- | ------------------------------------------------------------------------------- |

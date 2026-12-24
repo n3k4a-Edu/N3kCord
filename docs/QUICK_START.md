@@ -1,6 +1,6 @@
 # Quick start
 
-You need Windows 10 or 11 and the Discord desktop app.
+You need Windows 10 or 11 and the Discord desktop app. Client mods are against Discord's Terms of Service, so [read about the risk](SECURITY.md) first.
 
 1. Download `N3kCordManager-Setup` from the [latest release](https://github.com/n3k4a-Edu/N3kCord/releases/latest) and open it.
 2. Quit Discord, including its icon next to the clock.

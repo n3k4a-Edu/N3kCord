@@ -5,6 +5,8 @@
 - Discord Phoenix: 81 more plugins, so 108 of Vencord's now have a version for it. The guide says [why the others do not](PHOENIX.md#what-cannot-be-done)
 - Discord Phoenix: commands that you type as a message, and an overlay that draws over the window
 - Discord Phoenix: RelationshipNotifier also tells you what happened while N3kCord was closed, and ServerInfo answers in the channel instead of with a notification
+- Discord Phoenix: a guard limits how often plugins may ask Discord, and plugins that act on their own are marked and no longer turned on by **Turn on the ones I use in Vencord**
+- The app asks before it adds custom plugins, and notes on a few Vencord plugins what to know about them
 - The Phoenix page has a search box, a filter, and groups
 - The engine now closes together with Phoenix
 - An older release is no longer offered as an update

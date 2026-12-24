@@ -9,4 +9,4 @@ N3kCord copies your Vencord settings and QuickCSS before every change it makes t
 
 Backups are in `%LOCALAPPDATA%\N3kCordManager\backups`, one folder each. They contain your plugin settings, which can include API keys that you typed into a plugin. Do not share them.
 
-Settings and data of Phoenix plugins are not backed up. They are in `%LOCALAPPDATA%\N3kCordManager\phoenix`.
+Themes and your own plugins are not backed up, and neither are the settings and data of Phoenix plugins, which are in `%LOCALAPPDATA%\N3kCordManager\phoenix`.

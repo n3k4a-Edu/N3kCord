@@ -6,7 +6,7 @@ N3kCord is a fork of [Vencord](https://github.com/Vencord/Vencord) by Vendicated
 
 The Home page of the app follows the look of [Vencord Installer](https://github.com/Vencord/Installer), GPL-3.0, and uses its icons and colours.
 
-The plugins in `phoenix/plugins` are rewritten from Vencord's. Each names the original's authors.
+The plugins in `phoenix/plugins` are rewritten from Vencord's. Each names the plugin it is made from, and `testing/catalog.json` lists that one's authors.
 
 ## Also included
 

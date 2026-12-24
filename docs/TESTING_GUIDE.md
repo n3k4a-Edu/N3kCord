@@ -59,4 +59,4 @@ Add an entry to `ecosystem/functional.ts`. It must drive the real client and ret
 
 ## Rules for test accounts
 
-Use a dedicated account and a private server you own. Run `node ecosystem/sign-in.ts`, sign in by hand in the window it opens, then test with `--workers 1`, because only that client is signed in. Never put a password or token in a file, a command or a report.
+Use a dedicated account and a private server you own. Run `node ecosystem/sign-in.ts`, sign in by hand in the window it opens, then test with `--signed-in --only` and at most five plugins. Every test reloads Discord, so the account connects again each time, with 30 seconds between. Without `--signed-in` a signed-in copy is not used. Never put a password or token in a file, a command or a report.

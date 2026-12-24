@@ -1,7 +1,7 @@
 # Security
 
 - **Plugins are code.** They have full access to your Discord account. Ones with a `native.ts`, and all plugins for Phoenix, can also do anything on your computer that you can. N3kCord comes with official Vencord plugins and its own. You decide what else to add.
-- **Terms of Service.** Client mods are against Discord's rules.
+- **Terms of Service.** Client mods, N3kCord included, are against Discord's Terms of Service, so Discord may limit or close an account that uses one, and nobody can promise that it will not.
 - **Report a problem** privately through [GitHub's security advisories](https://github.com/n3k4a-Edu/N3kCord/security/advisories/new).
 
 ## Updates
@@ -28,7 +28,8 @@ To have plugins there, N3kCord reads the connection between Phoenix and Discord.
 
 What you should know before you use it:
 
-- **Discord could notice it.** The connection reaches its servers from N3kCord instead of from Phoenix, and does not look exactly the same. The risk for your account may be higher than with Vencord.
+- **Discord could notice it.** The connection reaches its servers from N3kCord instead of from Phoenix, and does not look exactly the same. The risk for your account may be higher than with Vencord in Discord Classic, so do not use it with an account you cannot afford to lose.
+- **A few plugins contact Discord on their own.** They are marked in the app, and [the engine limits how often](PHOENIX.md#how-often-plugins-ask-discord). None of N3kCord's own sends messages, adds friends or joins servers by itself. This only lowers the risk.
 - **Antivirus programs may block it.** `n3kcord-phoenix.exe` loads `n3kcord_hook.dll` into Phoenix when it starts it. Malware uses the same method, and the files are not signed. The source is in [`phoenix/hook`](../phoenix/hook) and [`phoenix/launcher`](../phoenix/launcher).
 - **A Windows proxy is not used** by Phoenix while it runs through N3kCord.
 

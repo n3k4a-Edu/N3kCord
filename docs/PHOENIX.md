@@ -8,7 +8,7 @@ Phoenix is Discord's new native desktop app. It is written in Rust and has no Ja
 ## Use it
 
 1. Quit Phoenix if it is open.
-2. On N3kCord's **Phoenix** page, turn on plugins, or choose **Turn on the ones I use in Vencord**.
+2. On N3kCord's **Phoenix** page, turn on plugins, or choose **Turn on the ones I use in Vencord**. That leaves off the ones that act on their own, and names them.
 3. On **Home**, select **Discord Phoenix** and choose **Open Phoenix with N3kCord**.
 
 Keep N3kCord running, because the plugins run in it. You can close its window.
@@ -133,6 +133,10 @@ CallTimer, LoadingQuotes, MemberCount, oneko, ServerListIndicators, SpotifyContr
 
 ImageZoom and NoF1 use a small Windows PowerShell helper that takes keys while Phoenix is in front. It runs only while one of them is on. An antivirus program may ask about it. PictureInPicture and VoiceMessages open a small window of Microsoft Edge.
 
+### How often plugins ask Discord
+
+All requests of plugins to Discord go through one guard, one at a time. For something you do, such as a command, plugins together may send 30 a minute and 300 an hour. By themselves it is 10 a minute and 120 an hour, at least a second apart. Discord publishes no limits for people, so these numbers are careful guesses. If Discord says to wait, plugins wait. If it wants to check your account, they stop for a day, or until you open Phoenix from N3kCord again. A status that a plugin sets is sent at most every 5 seconds. Plugins may never add friends, join servers, open direct messages or pay for you, and only delete, send, or change servers and channels when you did something that asks for it. The few that contact Discord on their own are marked in the app. This guards against mistakes. It does not stop a plugin that you add from getting around it.
+
 ### What they send to others
 
 These ask a service other than Discord. No other plugin does.
@@ -183,10 +187,9 @@ Vencord's plugins change Discord's JavaScript. Phoenix has none, but it says the
 
 1. A small launcher starts Phoenix with a hook in it. The hook answers two questions that Phoenix asks **Windows**: which proxy to use, and whether to trust one certificate.
 2. Phoenix then connects through the engine. The engine reads REST calls and gateway messages, in JSON or ETF, compressed or not, and gives them to the plugins.
-
 3. A plugin can also answer a command that you typed, or show something in the overlay. The launcher tells the app where Phoenix's window is.
 
-Discord's own code is not touched. The hook does not depend on addresses inside Discord that move with every update. If an update stops asking Windows those two questions, Phoenix is not started and N3kCord says so.
+Discord's files are not changed. In the memory of the running Phoenix, the hook replaces its links to two functions of Windows. It does not depend on addresses inside Discord that move with every update. If an update stops asking Windows those two questions, Phoenix is not started and N3kCord says so.
 
 The code is in [`phoenix/`](../phoenix). What this means for your account is in [Security](SECURITY.md#discord-phoenix).
 
