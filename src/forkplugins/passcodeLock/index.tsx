@@ -353,11 +353,14 @@ function LockScreen({ onUnlock }: LockScreenProps) {
 let overlayRoot: Root | null = null;
 let overlayElement: HTMLDivElement | null = null;
 let autoLockTimer: number | undefined;
+let blurredAt = 0;
 let isOn = false;
 
 function blockUnderlyingInput(event: Event): void {
     if (!overlayElement) return;
-    if (overlayElement.contains(event.target as Node)) return;
+    // Shortcuts of Discord and Vencord must not work from the lock screen either
+    const isShortcut = event instanceof KeyboardEvent && (event.ctrlKey || event.altKey || event.metaKey);
+    if (!isShortcut && overlayElement.contains(event.target as Node)) return;
     event.preventDefault();
     event.stopImmediatePropagation();
 }
@@ -399,6 +402,8 @@ function lock(): void {
     document.body.appendChild(overlayElement);
     overlayRoot = createRoot(overlayElement);
     overlayRoot.render(<LockScreen onUnlock={() => { unlock(); void update({ locked: false }); }} />);
+    // After React has seen them, so that Discord does not
+    for (const type of ["keydown", "keyup", "paste"]) overlayElement.addEventListener(type, event => event.stopPropagation());
     addInputGuards();
 }
 
@@ -434,6 +439,7 @@ function onGlobalKeyDown(event: KeyboardEvent): void {
 
 function onWindowBlur(): void {
     window.clearTimeout(autoLockTimer);
+    blurredAt = Date.now();
     const delay = settings.store.autoLock;
     if (!delay || overlayElement || !secret.hash) return;
     // The window also loses focus to a video or an activity inside of it, and then the document still has it
@@ -442,6 +448,10 @@ function onWindowBlur(): void {
 
 function onWindowFocus(): void {
     window.clearTimeout(autoLockTimer);
+    // The timer stands still while the computer sleeps
+    const delay = settings.store.autoLock;
+    if (delay && blurredAt && secret.hash && Date.now() - blurredAt >= delay) lock();
+    blurredAt = 0;
 }
 
 export default definePlugin({

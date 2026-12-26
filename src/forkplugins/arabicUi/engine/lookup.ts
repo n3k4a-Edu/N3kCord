@@ -971,7 +971,8 @@ function forceTranslateByPrefix(english: string): string | undefined {
 }
 
 export function getArabicByEnglish(english: string): string | undefined {
-    if (!english) return;
+    // No phrase is nearly this long, and the rules below get slow with long text
+    if (!english || english.length > 1000) return;
 
     // Keep English — subscription renewal date/price nodes reverse under RTL/BiDi
     if (/Your subscriptions? will automatically renew on/i.test(english)

@@ -5,13 +5,13 @@
   "classic": {
     "status": "PARTIAL",
     "reason": "24 Arabic words. Names: room-1 كلمة المرور Password. Page text: مرحباً بعودتك!\nنحن متحمسون جداً لرؤيتك مجدداً!\nالبريد الإلكتروني أو رقم الهاتف*\nكلمة المرور*\nهل نسيت كلمة المرور؟\nتسجيل الدخول\nNeed an account?\nRegister\nتسجيل الدخول باستخدام رمز ⁦QR⁩\nScan this with t",
-    "testedAt": "2026-12-26T21:14:01.809Z",
+    "testedAt": "2026-12-26T21:17:31.002Z",
     "client": "Discord Classic (stable, Windows)",
     "clientVersion": "1.0.9275",
     "vencordRevision": "39263b01c71bc93d0c31dab5df4d28dfc99f29aa",
     "expected": "Discovered, enables, every patch lands in the live client, starts, stops, restarts, state persists; then the plugin's own feature is observed",
     "attempts": 1,
-    "seconds": 10.2,
+    "seconds": 7.2,
     "discordBuild": "99135869e21828fca888b077da0bf5f3cf790bb2",
     "loggedIn": false,
     "screenshot": "screenshots/ArabicUI.png",
@@ -33,7 +33,7 @@
       "unmatchedPatches": [],
       "patchWarnings": [],
       "allChunksSearched": false,
-      "modulesLoaded": 18894,
+      "modulesLoaded": 18746,
       "visibleSettings": [
         "font"
       ],
