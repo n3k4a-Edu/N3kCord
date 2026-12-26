@@ -7,6 +7,7 @@
 import type { PhoenixPlugin } from "../engine/types.ts";
 import accountPanelServerProfile from "./accountPanelServerProfile.ts";
 import addAttachments from "./addAttachments.ts";
+import alwaysTrust from "./alwaysTrust.ts";
 import anonymiseFileNames from "./anonymiseFileNames.ts";
 import autoDndWhilePlaying from "./autoDndWhilePlaying.ts";
 import betterGifAltText from "./betterGifAltText.ts";
@@ -17,6 +18,7 @@ import betterSessions from "./betterSessions.ts";
 import biggerStreamPreview from "./biggerStreamPreview.ts";
 import blurNsfw from "./blurNsfw.ts";
 import callTimer from "./callTimer.ts";
+import characterCounter from "./characterCounter.ts";
 import clearURLs from "./clearURLs.ts";
 import copyEmojiMarkdown from "./copyEmojiMarkdown.ts";
 import copyFileContents from "./copyFileContents.ts";
@@ -208,6 +210,7 @@ export const plugins: PhoenixPlugin<any>[] = [
     blurNsfw,
     hideMedia,
     imageLink,
+    alwaysTrust,
     fixImagesQuality,
     imageFilename,
     noMosaic,
@@ -270,6 +273,7 @@ export const plugins: PhoenixPlugin<any>[] = [
     whoReacted,
 
     // Things of their own
+    characterCounter,
     mutedServersActivityBadge,
     imageZoom,
     noF1,

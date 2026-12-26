@@ -98,7 +98,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not included"
+      "classification": "Included"
     }
   },
   {
@@ -450,7 +450,7 @@
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
-      "classification": "Not included"
+      "classification": "Included"
     }
   },
   {

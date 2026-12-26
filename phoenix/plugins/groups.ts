@@ -8,11 +8,11 @@
 export const groups: Record<string, string[]> = {
     "Your status": ["AutoDNDWhilePlaying", "CustomIdle", "CustomRPC", "GameActivityToggle", "IgnoreActivities", "MusicRichPresence"],
     "Messages you send": [
-        "AddAttachments", "AnonymiseFileNames", "ClearURLs", "CustomCommands", "GifPaste", "GifProviderSwitcher", "GreetStickerPicker", "NoReplyMention", "petpet", "PreviewMessage",
+        "AddAttachments", "AnonymiseFileNames", "CharacterCounter", "ClearURLs", "CustomCommands", "GifPaste", "GifProviderSwitcher", "GreetStickerPicker", "NoReplyMention", "petpet", "PreviewMessage",
         "QuickMention", "QuickReply", "SendTimestamps", "SilentMessageToggle", "SilentTyping", "SpotifyShareCommands", "StickerPaste", "SuperReactionTweaks", "TextReplace", "Translate", "VoiceMessages"
     ],
     "Messages you see": [
-        "BetterSearch", "CopyEmojiMarkdown", "Dearrow", "DontRoundMyTimestamps", "FixCodeblockGap", "JumpToTop", "MessageLatency", "MessageLinkEmbeds", "MessageLogger", "NoBlockedMessages",
+        "AlwaysTrust", "BetterSearch", "CopyEmojiMarkdown", "Dearrow", "DontRoundMyTimestamps", "FixCodeblockGap", "JumpToTop", "MessageLatency", "MessageLinkEmbeds", "MessageLogger", "NoBlockedMessages",
         "OpenInApp", "ReplaceGoogleSearch", "ReplyTimestamp", "RevealAllSpoilers", "Unindent", "UnsuppressEmbeds", "ValidReply", "ValidUser", "ViewRaw", "WhoReacted"
     ],
     "Pictures and files": [

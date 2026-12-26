@@ -9,7 +9,7 @@
 | [AddAttachments](../src/plugins/addAttachments) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [AlwaysAnimate](../src/plugins/alwaysAnimate) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
 | [AlwaysExpandRoles](../src/plugins/alwaysExpandRoles) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
-| [AlwaysTrust](../src/plugins/alwaysTrust) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [AlwaysTrust](../src/plugins/alwaysTrust) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [AnonymiseFileNames](../src/plugins/anonymiseFileNames) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [AutoDNDWhilePlaying](../src/plugins/autoDndWhilePlaying.desktop) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [BetterFolders](../src/plugins/betterFolders) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
@@ -26,7 +26,7 @@
 | [BlockPhoenix](../src/plugins/_core/blockPhoenix.discordDesktop.tsx) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
 | [BlurNSFW](../src/plugins/blurNsfw) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [CallTimer](../src/plugins/callTimer) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
-| [CharacterCounter](../src/plugins/characterCounter) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [CharacterCounter](../src/plugins/characterCounter) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [ClearURLs](../src/plugins/clearURLs) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [ClientTheme](../src/plugins/clientTheme) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
 | [ColorSighted](../src/plugins/colorSighted) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |

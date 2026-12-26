@@ -1,5 +1,9 @@
 # Changelog
 
+## Not released yet
+
+- Discord Phoenix: AlwaysTrust and CharacterCounter, so 115 of Vencord's plugins now have a version for it
+
 ## 1.15.23-n3k.3
 
 - **Discord PTB and Canary**: they are in the list on the Home page when you have them, and you can install into each on its own

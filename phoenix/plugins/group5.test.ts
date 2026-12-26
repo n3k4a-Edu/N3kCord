@@ -9,14 +9,19 @@ import { afterEach, mock, test } from "node:test";
 
 import { NO_LIMITS, runPlugins } from "../engine/testing.ts";
 import type { PhoenixPlugin } from "../engine/types.ts";
+import alwaysTrust, { unmaskLinks } from "./alwaysTrust.ts";
+import characterCounter from "./characterCounter.ts";
 import clearURLs from "./clearURLs.ts";
 import customCommands from "./customCommands.ts";
 import gifPaste from "./gifPaste.ts";
 import { plugins } from "./index.ts";
+import messageLinkEmbeds from "./messageLinkEmbeds.ts";
+import messageLogger from "./messageLogger.ts";
 import mutedServersActivityBadge from "./mutedServersActivityBadge.ts";
 import noReplyMention from "./noReplyMention.ts";
 import quickMention from "./quickMention.ts";
 import quickReply from "./quickReply.ts";
+import { windows } from "./shared/keys.ts";
 import { withBigintIds } from "./shared/messages.ts";
 import { system } from "./shared/system.ts";
 import stickerPaste from "./stickerPaste.ts";
@@ -26,7 +31,7 @@ const id = (n: number) => String(300_000_000_000_000_000n + BigInt(n));
 const ME = id(1), ANN = id(2), EVE = id(3), GUILD = id(10), OTHER = id(11), CHANNEL = id(20), VOICE = id(21), HIDDEN = id(22), LOUD = id(23);
 const MESSAGES = `/channels/${CHANNEL}/messages`, HISTORY = `GET ${MESSAGES}?limit=50`;
 const GIF = "https://tenor.com/view/cat-gif-123", OTHER_GIF = "https://media.giphy.com/media/a/giphy.gif";
-const EVERYONE = { name: "@everyone", permissions: "1024", position: 0, color: 0 };
+const EVERYONE = { name: "@everyone", permissions: String(1024 + 65536), position: 0, color: 0 };
 const READY = {
     guilds: [
         {
@@ -236,3 +241,52 @@ for (const [name, form] of [["JSON", <T>(d: T) => d], ["ETF", <T>(d: T) => withB
         assert.equal(shown(), undefined);
     });
 }
+
+test("AlwaysTrust shows where links lead, and leaves code and own messages alone", () => {
+    const t = start([alwaysTrust, messageLogger]), show = (content: string, author = ANN) => t.dispatch("MESSAGE_CREATE", message(60, author, { content })).d.content;
+    assert.equal(show("see [this](https://a.example/x_(y)) and [that](<http://b.example> \"title\")"), "see this (<https://a.example/x_(y)>) and that (<http://b.example>)");
+    assert.equal(show("[https://a.example](https://a.example)"), "<https://a.example>");
+    assert.equal(show("[https://good.example](https://evil.example)"), "https://good.example (<https://evil.example>)");
+    for (const same of ["`[a](https://a.example)`", "```\n[a](https://a.example)\n```", "\\[a](https://a.example)", "\\`a\\`", "[a](discord://x)", "https://a.example [a] (b)"]) assert.equal(show(same), same);
+    assert.equal(show("[a](https://a.example)", ME), "[a](https://a.example)");
+    for (const [content, shown] of [["[[a]](https://b.example)", "[a] (<https://b.example>)"], ["\\\\[a](https://b.example)", "\\\\a (<https://b.example>)"], ["wow![a](HTTPS://b.example)", "wow!a (<HTTPS://b.example>)"], ["\\` [a]( https://b.example ) \\`", "\\` a (<https://b.example>) \\`"], ["[# Big](https://b.example)", "\\# Big (<https://b.example>)"], ["[1. One](https://b.example)", "1\\. One (<https://b.example>)"]]) assert.equal(show(content), shown);
+    // Not an edit for MessageLogger
+    const update = message(60, ANN, { content: "[a](https://a.example)" });
+    t.dispatch("MESSAGE_CREATE", update);
+    assert.equal(t.dispatch("MESSAGE_UPDATE", update).d.content, "a (<https://a.example>)");
+    const long = `[${"[".repeat(20_000)}](https://a.example`;
+    const started = performance.now();
+    unmaskLinks(long);
+    assert.ok(performance.now() - started < 500);
+});
+
+test("a masked link to a message still gets its preview with AlwaysTrust", async () => {
+    const t = start([alwaysTrust, messageLinkEmbeds]), link = `https://discord.com/channels/${GUILD}/${CHANNEL}/${id(90)}`;
+    t.answers[`GET ${MESSAGES}?limit=1&around=${id(90)}`] = [message(90, ANN, { content: "the linked one", timestamp: new Date().toISOString() })];
+    t.response("GET", MESSAGES, []);
+    t.dispatch("MESSAGE_CREATE", message(61, ANN, { content: `[this](${link})`, attachments: [], embeds: [] }));
+    await t.pass(1000);
+    const again = t.dispatched.find(({ t: name }) => name === "MESSAGE_UPDATE")?.d;
+    assert.match(JSON.stringify(again?.embeds), /the linked one/);
+    assert.equal(again.content, `this (<${link}>)`);
+});
+
+test("CharacterCounter shows the number that Windows tells, and hides it", () => {
+    let say = (_line: string) => { }, end = () => { }, isStopped = false;
+    mock.method(windows, "run", (_code: string, { onLine, onEnd }: any) => { say = onLine; end = onEnd; return { say() { }, stop() { isStopped = true; } }; });
+    const t = start([characterCounter]), shown = () => t.overlay["CharacterCounter/counter"]?.text;
+    const counts = [0, 12, 1200, 1700, 1999, 2100].map(n => { say(`count ${n}`); return shown(); });
+    assert.deepEqual(counts, [undefined, "12/2000", "🟡 1200/2000", "🟠 1700/2000", "🔴 1999/2000", "🔴 2100/2000"]);
+    t.set("colorEffects", false);
+    assert.equal(shown(), "2100/2000");
+    say("count -1");
+    assert.equal(shown(), undefined);
+    say("count 5");
+    end();
+    assert.equal(shown(), undefined, "nothing old stays when the helper ends");
+    t.set("enabled", false);
+    assert.ok(!isStopped, "it had ended by itself");
+    t.set("enabled", true);
+    t.set("enabled", false);
+    assert.ok(isStopped);
+});

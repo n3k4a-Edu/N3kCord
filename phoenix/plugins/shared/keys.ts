@@ -89,7 +89,7 @@ export interface Helper { say(line: string): void; stop(): void; }
 /** Compiles and runs C# in Windows' own PowerShell. A program's class has to be `Program`. */
 function run(code: string, { onLine, onEnd, window = PHOENIX }: { onLine?(line: string): void; onEnd?(): void; window?: string; } = {}): Helper {
     const program = join(process.env.SystemRoot ?? "C:\\Windows", String.raw`System32\WindowsPowerShell\v1.0\powershell.exe`);
-    const child = spawn(program, ["-NoProfile", "-NonInteractive", "-Command", "Add-Type -ReferencedAssemblies System.Drawing, System.Windows.Forms -TypeDefinition $env:N3KCORD_CODE; [Program]::Main()"], {
+    const child = spawn(program, ["-NoProfile", "-NonInteractive", "-Command", `Add-Type -ReferencedAssemblies System.Drawing, System.Windows.Forms${/using System\.Windows\.Automation;/.test(code) ? ", UIAutomationClient, UIAutomationTypes, WindowsBase" : ""} -TypeDefinition $env:N3KCORD_CODE; [Program]::Main()`], {
         windowsHide: true, stdio: ["pipe", "pipe", "ignore"], env: { ...process.env, N3KCORD_CODE: code, N3KCORD_WINDOW: window }
     });
     let isWanted = true, rest = "";
@@ -119,7 +119,7 @@ function run(code: string, { onLine, onEnd, window = PHOENIX }: { onLine?(line: 
 export const windows = { run };
 
 /** Keeps one helper for all accounts, from the first that starts to the last that stops. */
-export function sharedHelper(code: string, onLine: (line: string, context: Context<any>) => void = () => { }) {
+export function sharedHelper(code: string, onLine: (line: string, context: Context<any>) => void = () => { }, onEnd = () => { }) {
     const users = new Set<Context<any>>();
     let helper: Helper | null = null;
     return {
@@ -130,6 +130,7 @@ export function sharedHelper(code: string, onLine: (line: string, context: Conte
                 onLine: line => onLine(line, [...users].at(-1)!),
                 onEnd() {
                     helper = null;
+                    onEnd();
                     [...users].at(-1)?.log("Windows did not run what this needs");
                 }
             });

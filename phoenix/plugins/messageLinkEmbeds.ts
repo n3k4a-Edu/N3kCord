@@ -6,7 +6,7 @@
 
 import { type Context, definePhoenixPlugin } from "../engine/types.ts";
 import { lookups } from "./shared/lookups.ts";
-import { lateMessages, listedMessages } from "./shared/messages.ts";
+import { lateMessages, listedMessages, originalOf } from "./shared/messages.ts";
 import { can } from "./shared/roles.ts";
 import { idList } from "./shared/state.ts";
 
@@ -54,7 +54,8 @@ const late = lateMessages((message, context) => {
     const { listMode, idList: listed } = context.settings as any, ids = idList(listed);
     const missing: string[] = [], seen = new Set<string>();
 
-    for (const [link, guild, channel, id] of message.content.matchAll(LINK)) {
+    // Not what AlwaysTrust made of a link, which is one without a preview
+    for (const [link, guild, channel, id] of (originalOf(message).content ?? message.content).matchAll(LINK)) {
         if (seen.has(id) || seen.size >= 5 || !canRead(context, guild, channel)) continue;
         if ([guild, channel, String(message.author.id)].some(place => ids.has(place)) !== (listMode === "whitelist")) continue;
         seen.add(id);
