@@ -24,7 +24,7 @@ function setup({ running = false } = {}) {
     writeFileSync(join(res, "app.asar"), "ORIGINAL");
     for (const f of ["patcher.js", "preload.js", "renderer.js", "renderer.css"]) writeFileSync(join(build, f), f);
     const options = { running };
-    const dist = createDistribution({ home, discordRoot, isRunning: () => options.running });
+    const dist = createDistribution({ home, roots: { classic: discordRoot, ptb: `${discordRoot}PTB` }, isRunning: () => options.running });
     const bundle = (version: string) => createBundle(build, { version, vencordRevision: "abc", builtAt: "now" });
     return { home, res, dist, bundle, options, asar: () => readFileSync(join(res, "app.asar"), "latin1") };
 }
@@ -33,11 +33,11 @@ test("install then uninstall gives back an unmodified client", () => {
     const { dist, bundle, res, asar, home } = setup();
     dist.addBuild(bundle("1.0.0"));
     dist.activate("1.0.0");
-    dist.install();
-    assert.deepEqual(dist.status().injection, { kind: "ours" });
+    dist.install("classic");
+    assert.deepEqual(dist.status("classic").injection, { kind: "ours" });
     assert.ok(asar().includes(JSON.stringify(join(home, "loader.js"))));
-    dist.install();
-    dist.uninstall();
+    dist.install("classic");
+    dist.uninstall("classic");
     assert.equal(asar(), "ORIGINAL");
     assert.ok(!existsSync(join(res, "_app.asar")));
 });
@@ -47,12 +47,12 @@ test("uninstall gives back the mod that was there before", () => {
     const other = buildAsar({ "index.js": 'require("C:\\\\other\\\\patcher.js")', "package.json": "{}" });
     writeFileSync(join(res, "_app.asar"), "ORIGINAL");
     writeFileSync(join(res, "app.asar"), other);
-    assert.deepEqual(dist.status().injection, { kind: "other", path: "C:\\other\\patcher.js" });
+    assert.deepEqual(dist.status("classic").injection, { kind: "other", path: "C:\\other\\patcher.js" });
     dist.addBuild(bundle("1.0.0"));
     dist.activate("1.0.0");
-    dist.install();
-    assert.equal(dist.status().restoresOther, true);
-    dist.uninstall();
+    dist.install("classic");
+    assert.equal(dist.status("classic").restoresOther, true);
+    dist.uninstall("classic");
     assert.equal(asar(), other.toString("latin1"));
     assert.equal(readFileSync(join(res, "_app.asar"), "utf8"), "ORIGINAL");
 });
@@ -61,20 +61,20 @@ test("nothing changes while Discord is running", () => {
     const { dist, bundle, asar, options } = setup({ running: true });
     dist.addBuild(bundle("1.0.0"));
     dist.activate("1.0.0");
-    assert.throws(() => dist.install(), /Quit Discord/);
+    assert.throws(() => dist.install("classic"), /Quit Discord/);
     assert.equal(asar(), "ORIGINAL");
     options.running = false;
-    dist.install();
+    dist.install("classic");
     options.running = true;
-    assert.throws(() => dist.uninstall(), /Quit Discord/);
-    assert.equal(dist.status().injection.kind, "ours");
+    assert.throws(() => dist.uninstall("classic"), /Quit Discord/);
+    assert.equal(dist.status("classic").injection.kind, "ours");
 });
 
 test("update and rollback switch the loaded version", () => {
     const { dist, bundle, home } = setup();
     for (const v of ["1.9.0", "1.10.0"]) { dist.addBuild(bundle(v)); dist.activate(v); }
     assert.deepEqual(dist.versions().map(v => v.version), ["1.10.0", "1.9.0"]);
-    assert.equal(dist.status().previous, "1.9.0");
+    assert.equal(dist.status("classic").previous, "1.9.0");
     dist.activate("1.9.0");
     assert.match(readFileSync(join(home, "loader.js"), "utf8"), /versions\/1\.9\.0\/patcher/);
 });
@@ -101,9 +101,27 @@ test("a later Discord version is the one that gets installed into", () => {
     writeFileSync(join(newer, "app.asar"), "NEW");
     dist.addBuild(bundle("1.0.0"));
     dist.activate("1.0.0");
-    dist.install();
-    assert.equal(dist.status().discordVersion, "1.0.10");
+    dist.install("classic");
+    assert.equal(dist.status("classic").discordVersion, "1.0.10");
     assert.equal(readFileSync(join(newer, "_app.asar"), "utf8"), "NEW");
+});
+
+test("each Discord is installed into on its own, and loads the same build", () => {
+    const { dist, bundle, res, asar, home } = setup(), ptb = join(res, "../../../DiscordPTB/app-1.0.1241/resources"), other = buildAsar({ "index.js": 'require("C:\\\\other.js")', "package.json": "{}" });
+    mkdirSync(ptb, { recursive: true });
+    writeFileSync(join(ptb, "_app.asar"), "PTB");
+    writeFileSync(join(ptb, "app.asar"), other);
+    dist.addBuild(bundle("1.0.0"));
+    dist.activate("1.0.0");
+    dist.install("ptb");
+    assert.deepEqual([dist.status("ptb").discordVersion, dist.status("ptb").injection.kind, dist.status("classic").injection.kind, asar()], ["1.0.1241", "ours", "none", "ORIGINAL"]);
+    assert.ok(readFileSync(join(ptb, "app.asar"), "latin1").includes(JSON.stringify(join(home, "loader.js"))));
+    dist.install("classic");
+    dist.uninstall("classic");
+    assert.deepEqual([asar(), dist.status("classic").restoresOther, dist.status("ptb").restoresOther], ["ORIGINAL", false, true]);
+    dist.uninstall("ptb");
+    assert.deepEqual([readFileSync(join(ptb, "app.asar")), readFileSync(join(ptb, "_app.asar"), "utf8")], [other, "PTB"]);
+    assert.throws(() => dist.install("constructor"), /Unknown Discord|not installed/);
 });
 
 test("release downloads must match the published checksum", async () => {

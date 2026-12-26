@@ -1,8 +1,11 @@
 # Changelog
 
-## Not released yet
+## 1.15.23-n3k.3
 
+- **Discord PTB and Canary**: they are in the list on the Home page when you have them, and you can install into each on its own
 - Discord Phoenix: QuickReply, QuickMention, GifPaste, StickerPaste and MutedServersActivityBadge, so 113 of Vencord's plugins now have a version for it
+- Custom plugins can bring a version for Vencord and one for Discord Phoenix in the same folder. [VoiceTimeMachine](https://github.com/n3k4a-Edu/VoiceTimeMachine), which records your voice calls, is the first
+- Discord Phoenix: a slow translation can no longer let a message through untranslated when another plugin also takes its time
 
 ## 1.15.23-n3k.2
 

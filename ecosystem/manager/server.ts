@@ -15,11 +15,11 @@ import type { CatalogEntry } from "../catalog.ts";
 import { addCustomPlugins, CUSTOM_PLUGINS, hasCustomPlugins, listCustomPlugins, removeCustomPlugin } from "../lib/custom-plugins.ts";
 import { createBundle, createDistribution } from "../lib/distribution.ts";
 import { copyTree, removeTree } from "../lib/files.ts";
-import { CATALOG_FILE, DISCORD_ROOT, HOME, LOGO, MANAGER_ASSETS, PRODUCT_FILE, RELEASE_BUILD, REPO, REPORTS, SEED_REPORTS } from "../lib/paths.ts";
-import { addPhoenixPlugins, closeEngine, copyFromVencord, findPhoenixPlugins, loadCustomPhoenix, openPhoenix, phoenixState, removePhoenixPlugin, setPhoenix } from "../lib/phoenix.ts";
+import { CATALOG_FILE, CLASSICS, HOME, LOGO, MANAGER_ASSETS, PRODUCT_FILE, RELEASE_BUILD, REPO, REPORTS, SEED_REPORTS } from "../lib/paths.ts";
+import { closeEngine, copyFromVencord, findPhoenixPlugins, loadCustomPhoenix, openPhoenix, phoenixState, preparePhoenixPlugins, removePhoenixPlugin, setPhoenix } from "../lib/phoenix.ts";
 import { download, hasRelease, isNewer, latestRelease } from "../lib/releases.ts";
 import { restoreShortcuts } from "../lib/system-state.ts";
-import { createBackup, enabledPlugins, isUserDiscordRunning, listBackups, migrationReport, restoreBackup, setPlugins } from "../lib/user-settings.ts";
+import { createBackup, enabledPlugins, isUserDiscordRunning, listBackups, migrationReport, restoreBackup, runningDiscords, setPlugins } from "../lib/user-settings.ts";
 import { buildVencord, checkOfficial, currentSource, discardLeftovers, downloadOfficial, type Included } from "../lib/vencord-source.ts";
 
 interface Product { version: string; releaseRepo: string; vencordVersion: string; vencordRevision: string; vencordDate: string; }
@@ -31,7 +31,7 @@ const included: Included = { version: product.version, vencordVersion: product.v
 const catalog: CatalogEntry[] = JSON.parse(readFileSync(CATALOG_FILE, "utf8"));
 const known = new Set(catalog.map(p => p.id));
 const fileName = (id: string) => id.replace(/[^\w.-]/g, "_");
-const distribution = createDistribution({ home: HOME, discordRoot: DISCORD_ROOT, isRunning: isUserDiscordRunning });
+const distribution = createDistribution({ home: HOME, roots: Object.fromEntries(CLASSICS.map(({ id, root }) => [id, root])), isRunning: id => runningDiscords().includes(id) });
 
 type PickFolder = (title: string) => Promise<string | null>;
 let pickFolder: PickFolder | null = null;
@@ -100,12 +100,14 @@ async function choose(title: string, given: unknown) {
 
 function state() {
     const enabled = enabledPlugins();
-    const { vencordVersion, revision } = currentSource(included);
+    const { vencordVersion, revision } = currentSource(included), running = runningDiscords();
     const none = { status: "NOT TESTED", reason: "No test has been run" };
     return {
         product,
         vencord: { version: vencordVersion, revision },
-        versions: distribution.versions(), classic: { ...distribution.status(), path: DISCORD_ROOT, running: isUserDiscordRunning() },
+        versions: distribution.versions(),
+        // The ones for testers only when they are there
+        classics: CLASSICS.map(({ id, name, root }) => ({ id, name, ...distribution.status(id), path: root, running: running.includes(id) })).filter(({ id, discordVersion }) => id === "classic" || discordVersion),
         phoenix: phoenixState(), backups: listBackups(),
         custom: listCustomPlugins().map(p => ({ ...p, enabled: !!enabled[p.name] })), building,
         plugins: catalog.map(p => {
@@ -151,7 +153,7 @@ const updateVencord = () => exclusively(async () => {
     const { latest } = await checkOfficial(currentSource(included).revision);
     if (!latest) throw new Error("You already have the latest Vencord");
     await downloadOfficial(latest, rebuild);
-    return { version: distribution.status().active };
+    return { version: distribution.status(CLASSICS[0].id).active };
 });
 
 /** Downloads the new setup, checks it and opens it. The person's settings and own plugins are kept. */
@@ -168,12 +170,14 @@ const actions: Record<string, (input: any) => unknown> = {
     "GET /api/migration": () => migrationReport(catalog),
     "GET /api/updates": checkUpdates,
     "GET /api/logs": () => ({ text: existsSync(LOG) ? readFileSync(LOG, "utf8").slice(-50_000) : "" }),
-    "POST /api/classic/install": () => { distribution.install(); return {}; },
-    "POST /api/classic/uninstall": () => { distribution.uninstall(); return {}; },
-    "POST /api/classic/open": () => {
-        const exe = join(DISCORD_ROOT, "Discord.exe");
-        if (!existsSync(exe)) throw new Error("Discord Classic is not installed");
-        spawn(exe, ["--processStart", "Discord.exe"], { detached: true, stdio: "ignore" }).unref();
+    "POST /api/classic/install": ({ id }) => { distribution.install(String(id)); return {}; },
+    "POST /api/classic/uninstall": ({ id }) => { distribution.uninstall(String(id)); return {}; },
+    "POST /api/classic/open": ({ id }) => {
+        const { root, exe } = CLASSICS.find(classic => classic.id === id) ?? CLASSICS[0];
+        // Older installs only have Discord's updater in this place
+        const starter = [`${exe}.exe`, "Update.exe"].map(file => join(root, file)).find(existsSync);
+        if (!starter) throw new Error("This Discord is not installed");
+        spawn(starter, ["--processStart", `${exe}.exe`], { detached: true, stdio: "ignore" }).unref();
         return {};
     },
     "POST /api/phoenix/open": async () => { await openPhoenix(notify, log); return {}; },
@@ -184,8 +188,10 @@ const actions: Record<string, (input: any) => unknown> = {
         const source = await choose("Choose a plugin folder, or a folder of plugins", path);
         if (!source) return { added: [], phoenix: [] };
         const files = findPhoenixPlugins(source), hasClassic = hasCustomPlugins(source);
-        if (!files.length || hasClassic) return { added: await changeCustom(() => addCustomPlugins(source)), phoenix: files.length ? await addPhoenixPlugins(files, log) : [] };
-        return { added: [], phoenix: await addPhoenixPlugins(files, log) };
+        // Before anything changes, as both belong together
+        const addPhoenix = files.length ? await preparePhoenixPlugins(files) : null;
+        const added = hasClassic || !addPhoenix ? await changeCustom(() => addCustomPlugins(source)) : [];
+        return { added, phoenix: await addPhoenix?.(log) ?? [] };
     },
     "POST /api/custom/remove": async ({ folder }) => { await changeCustom(() => removeCustomPlugin(String(folder))); return {}; },
     "POST /api/plugins": ({ id, enabled }) => {

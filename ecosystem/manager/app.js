@@ -90,10 +90,11 @@ function counts(of) {
 
 function renderControls() {
     if (!state) return;
-    for (const bar of document.querySelectorAll("[data-client]")) bar.hidden = bar.dataset.client !== chosen();
+    const { phoenix } = state, classic = chosenClassic();
+    for (const bar of document.querySelectorAll("[data-client]")) bar.hidden = bar.dataset.client !== (chosen() === "phoenix" ? "phoenix" : "classic");
     $("#client-note").textContent = chosen() === "phoenix" ? "Preview. N3kCord's own engine runs plugins there while this app is open."
-        : state.classic.injection.kind === "ours" && state.classic.restoresOther ? "Uninstalling brings your previous mod back." : "";
-    const { classic, phoenix } = state, running = state.run?.exitCode === null, ours = classic.injection.kind === "ours";
+        : classic.injection.kind === "ours" && classic.restoresOther ? "Uninstalling brings your previous mod back." : "";
+    const running = state.run?.exitCode === null, ours = classic.injection.kind === "ours";
     $("#test-selected").disabled = running || !selected.size;
     $("#test-selected").textContent = selected.size ? `Test selected (${selected.size})` : "Test selected";
     $("#test-all").disabled = running;
@@ -108,6 +109,8 @@ function renderControls() {
 
 const icon = name => el("i", { className: `icon ${name}` });
 const chosen = () => $("#installs input:checked")?.value ?? "classic";
+/** The Discord that the buttons are for. */
+const chosenClassic = () => state.classics.find(({ id }) => id === chosen()) ?? state.classics[0];
 
 function installRow(value, name, detail, running, status, tone) {
     const input = el("input", { type: "radio", name: "client", value, checked: chosen() === value });
@@ -118,12 +121,12 @@ function installRow(value, name, detail, running, status, tone) {
 }
 
 function renderHome() {
-    const { classic, phoenix, vencord, product } = state;
+    const { classics, phoenix, vencord, product } = state;
     $("#meta").replaceChildren(`N3kCord ${product.version} · Built on `, el("a", { href: "https://github.com/Vencord/Vencord", target: "_blank", textContent: "Vencord" }), ` ${vencord.version} at ${vencord.revision?.slice(0, 9)}`);
-    const mod = { none: ["Not installed", "NOT"], ours: ["N3kCord installed", "PASS"], other: ["Another mod installed", "BLOCKED"] }[classic.discordVersion ? classic.injection.kind : "none"];
+    const mods = { none: ["Not installed", "NOT"], ours: ["N3kCord installed", "PASS"], other: ["Another mod installed", "BLOCKED"] };
     const native = !phoenix.version ? ["Not on this computer", "NOT"] : ["Preview", "BLOCKED"];
     $("#installs").replaceChildren(
-        installRow("classic", "Discord Classic", classic.discordVersion ? `${classic.discordVersion} · ${classic.path}` : "Not found on this computer", classic.running, ...mod),
+        ...classics.map(({ id, name, discordVersion, path, running, injection }) => installRow(id, name, discordVersion ? `${discordVersion} · ${path}` : "Not found on this computer", running, ...mods[injection.kind])),
         installRow("phoenix", "Discord Phoenix", phoenix.version ?? "Discord's new native app", phoenix.running, ...native));
     const optional = state.plugins.filter(p => !p.required && isInBuild(p));
     $("#home-plugins").replaceChildren(`${optional.filter(p => p.enabled).length} of the ${optional.length} plugins that come with Vencord are on. `, el("a", { href: "#plugins", textContent: "Choose plugins" }));
@@ -259,7 +262,7 @@ function row(text, label, disabled, work) {
 }
 
 function renderLists() {
-    const { active } = state.classic;
+    const { active } = state.classics[0];
     $("#versions").replaceChildren(...state.versions.map(v => row(
         `${v.version} · Vencord ${v.vencordRevision.slice(0, 9)}`, v.version === active ? "Active" : "Use this version", v.version === active,
         async () => { await api("POST", "activate", { version: v.version }); return `Version ${v.version} loads the next time Discord starts.`; })));
@@ -306,12 +309,13 @@ async function showPage() {
 }
 
 action("#install", async () => {
-    if (state.classic.injection.kind === "other" && !confirm("Discord already uses a client mod. Replace it with N3kCord? Uninstalling brings it back.")) return;
-    await api("POST", "classic/install");
+    const { id, injection } = chosenClassic();
+    if (injection.kind === "other" && !confirm("Discord already uses a client mod. Replace it with N3kCord? Uninstalling brings it back.")) return;
+    await api("POST", "classic/install", { id });
     return "Installed. Open Discord to use it.";
 });
-action("#uninstall", async () => { await api("POST", "classic/uninstall"); return "Uninstalled. Your settings were kept."; });
-action("#open-classic", async () => { await api("POST", "classic/open"); return "Discord is starting."; });
+action("#uninstall", async () => { await api("POST", "classic/uninstall", { id: chosenClassic().id }); return "Uninstalled. Your settings were kept."; });
+action("#open-classic", async () => { await api("POST", "classic/open", { id: chosenClassic().id }); return "Discord is starting."; });
 action("#open-phoenix", async () => {
     if (!confirm("Open Discord Phoenix with N3kCord? This is a preview. Phoenix's traffic passes through this app on your computer, which Discord could notice, and client mods are against its Terms of Service. Do not use an account you cannot afford to lose.")) return;
     await api("POST", "phoenix/open");
@@ -328,7 +332,7 @@ action("#add-custom", async () => {
     const { added, phoenix } = await api("POST", "custom/add");
     if (phoenix.length) say(`Added ${phoenix.join(", ")} for Phoenix. Turn them on in the Phoenix page.`);
     if (!added.length) return phoenix.length ? $("#message").textContent : "";
-    return `Added ${added.length === 1 ? added[0] : `${added.length} plugins`}. Quit Discord, turn on the ones you want, then ${state.classic.injection.kind === "ours" ? "open it again" : "choose Install"}.`;
+    return `Added ${added.length === 1 ? added[0] : `${added.length} plugins`}. Quit Discord, turn on the ones you want, then ${state.classics.some(({ injection }) => injection.kind === "ours") ? "open it again" : "choose Install"}.`;
 });
 action("#refresh", async () => { });
 action("#check", async () => {

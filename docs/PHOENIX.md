@@ -201,7 +201,7 @@ The code is in [`phoenix/`](../phoenix). What this means for your account is in 
 
 ## Write a plugin
 
-A Phoenix plugin is one TypeScript file in the shape of a Vencord plugin:
+A Phoenix plugin is a TypeScript file in the shape of a Vencord plugin:
 
 ```ts
 import { definePhoenixPlugin } from "@n3kcord/phoenix";
@@ -220,6 +220,8 @@ export default definePhoenixPlugin({
 ```
 
 A plugin can also have `commands`, which answer only you, and draw with `context.overlay`. With `needsCache`, `context.cache` has the servers, channels, people and voice states that Discord told the client about. `context.store` keeps things across restarts. Your plugins run after all others except MessageLogger.
+
+It can have several files, which N3kCord puts into one when you add it. A plugin that also exists for Vencord keeps its version for Phoenix in `phoenix/index.ts` in the same folder, and can use its `native.ts` there. [VoiceTimeMachine](https://github.com/n3k4a-Edu/VoiceTimeMachine) is an example.
 
 Put the file in a folder and choose that folder with **Install custom plugins** on the Home page. Then turn the plugin on in the **Phoenix** page and open Phoenix from N3kCord again. [`types.ts`](../phoenix/engine/types.ts) describes everything a plugin can do.
 

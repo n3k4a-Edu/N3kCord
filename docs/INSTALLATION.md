@@ -4,7 +4,7 @@ You need Windows 10 or 11 and the Discord desktop app. If you used official Venc
 
 1. Download `N3kCordManager-Setup-<version>.exe` from the [latest release](https://github.com/n3k4a-Edu/N3kCord/releases/latest) and open it. The file is not code-signed, so Windows may show a warning.
 2. Quit Discord, including its icon next to the clock.
-3. Select **Discord Classic**, then choose **Install N3kCord**.
+3. Select **Discord Classic**, or Discord PTB or Canary if you use one of those, then choose **Install N3kCord**.
 
 ![The Home page of N3kCord](images/manager-home.png)
 

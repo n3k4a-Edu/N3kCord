@@ -4,14 +4,13 @@ N3kCord is an independent project, built on [Vencord](https://github.com/Vencord
 
 **Download `N3kCordManager-Setup` below and open it.** Windows 10 or 11. The file is not code-signed, so Windows may warn about it.
 
-**New: 108 of Vencord's plugins now have a version for Discord Phoenix**, up from 27.
+**New in this version**
 
-- Commands that you type as a message, such as `.permissions` or `.toolbox`. While their plugin is on, only you see the answer
-- An overlay that draws over Phoenix, for example oneko and a call timer
-- A Phoenix page with a search box, a filter, and groups
-- A guard that limits how often plugins may ask Discord, and a mark on the ones that act on their own
+- Discord PTB and Canary. Until now N3kCord only installed into the normal Discord. Select yours on the Home page
+- Your own plugins can work on both kinds of Discord. [VoiceTimeMachine](https://github.com/n3k4a-Edu/VoiceTimeMachine), an instant replay for voice calls, is the first that does. Add its folder with **Install custom plugins**
+- Five more of Vencord's plugins for Discord Phoenix, 113 now: QuickReply (`.reply`, `.edit`), QuickMention, GifPaste, StickerPaste and MutedServersActivityBadge
 
-Many of them work differently than in Vencord, and some of Vencord's plugins cannot exist there at all. [The full list, with reasons](https://github.com/n3k4a-Edu/N3kCord/blob/main/docs/PHOENIX.md)
+Many of the Phoenix versions work differently than in Vencord, and some of Vencord's plugins cannot exist there at all. [The full list, with reasons](https://github.com/n3k4a-Edu/N3kCord/blob/main/docs/PHOENIX.md)
 
 This part is a preview. It was tested with the real client up to its sign-in screen, and against a simulated Discord after that. Please [report what you see](https://github.com/n3k4a-Edu/N3kCord/issues).
 

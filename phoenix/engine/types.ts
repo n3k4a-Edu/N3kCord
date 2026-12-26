@@ -83,6 +83,8 @@ export interface PluginInfo {
 export interface About { n3kcord?: string; vencord?: string; phoenix?: string; }
 export interface Engine {
     readonly about: About;
+    /** The process id of Phoenix, or null when it is not known. */
+    readonly client: number | null;
     plugins(): PluginInfo[];
     /** Switches a plugin like the Phoenix page does. Returns false if that is not possible. Only VencordToolbox may do it. */
     setEnabled(name: string, enabled: boolean): boolean;
@@ -144,6 +146,13 @@ export interface PhoenixPlugin<S extends Settings = Settings> {
     needsCache?: boolean;
     start?(context: Context<S>): void;
     stop?(context: Context<S>): void;
+    /**
+     * The connection of an account ended, or goes on after that. The plugin stays, as the client usually resumes within
+     * seconds. When it signs in anew instead, `stop` and `start` run.
+     */
+    onConnection?(isOpen: boolean, context: Context<S>): void;
+    /** Deletes what the plugin keeps on this computer for later. Runs after it was switched off and before it is removed, also while Phoenix is closed. */
+    forget?(): void | Promise<void>;
     onSend?(frame: Frame, context: Context<S>): void | false;
     onDispatch?(frame: Frame, context: Context<S>): void | false;
     onRequest?(request: RestRequest, context: Context<S>): void | false | RestReply | Promise<void | false | RestReply>;

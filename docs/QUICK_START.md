@@ -4,7 +4,7 @@ You need Windows 10 or 11 and the Discord desktop app. Client mods are against D
 
 1. Download `N3kCordManager-Setup` from the [latest release](https://github.com/n3k4a-Edu/N3kCord/releases/latest) and open it.
 2. Quit Discord, including its icon next to the clock.
-3. In N3kCord, select **Discord Classic** and choose **Install N3kCord**.
+3. In N3kCord, select **Discord Classic** (or Discord PTB or Canary) and choose **Install N3kCord**.
 4. Choose **Open Discord**.
 
 Plugins are on the **Plugins** page, and in Discord under User Settings > Vencord Settings.

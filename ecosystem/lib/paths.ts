@@ -15,6 +15,12 @@ export const REPO = RES ?? resolve(import.meta.dirname, "../..");
 /** Per-user data: installed builds, backups, logs. */
 export const HOME = process.env.VENCORD_FORK_HOME ?? join(LOCAL, "N3kCordManager");
 export const DISCORD_ROOT = process.env.VENCORD_FORK_DISCORD_ROOT ?? join(LOCAL, "Discord");
+/** Discord Classic, and its versions for testers, which are apps of their own with a folder of their own. */
+export const CLASSICS = [
+    { id: "classic", name: "Discord Classic", exe: "Discord", root: DISCORD_ROOT },
+    { id: "ptb", name: "Discord PTB", exe: "DiscordPTB", root: `${DISCORD_ROOT}PTB` },
+    { id: "canary", name: "Discord Canary", exe: "DiscordCanary", root: `${DISCORD_ROOT}Canary` }
+];
 export const VENCORD_SETTINGS_DIR = process.env.VENCORD_FORK_VENCORD_SETTINGS ?? join(ROAMING, "Vencord", "settings");
 
 export const TESTENV = RES ? join(HOME, "testenv") : join(REPO, ".testenv");

@@ -142,7 +142,7 @@ function restore(message: Message, packed: Buffer) {
  * Runs the plugins on what passes between the client and Discord. A plugin has one context for each signed-in account,
  * which it keeps when the client resumes its gateway session on another connection.
  */
-export function createHub({ plugins, read, notify, log, overlay, files, about = {}, setEnabled, limits = LIMITS }: {
+export function createHub({ plugins, read, notify, log, overlay, files, client = () => null, about = {}, setEnabled, limits = LIMITS }: {
     plugins: Plugin[];
     read(): Stored;
     notify(title: string, body: string): void;
@@ -151,6 +151,8 @@ export function createHub({ plugins, read, notify, log, overlay, files, about = 
     /** Without it, what plugins store is gone after a restart. */
     files?: Files;
     about?: About;
+    /** The process id of Phoenix. */
+    client?(): number | null;
     /** Saves the switch of a plugin and calls `reload`. */
     setEnabled?(plugin: string, enabled: boolean): void;
     /** Tests set others. */
@@ -241,6 +243,7 @@ export function createHub({ plugins, read, notify, log, overlay, files, about = 
             },
             engine: {
                 about,
+                get client() { return client(); },
                 plugins: listPlugins,
                 setEnabled(name, isEnabled) {
                     if (plugin.name !== SWITCHER || !setEnabled || !plugins.some(other => other.name === name)) return false;
@@ -311,6 +314,9 @@ export function createHub({ plugins, read, notify, log, overlay, files, about = 
         if ([...accounts].some(({ runners }) => runners.has(plugin))) for (const id of runner.items.keys()) draw(plugin, id);
         else overlay?.clear(plugin.name);
     }
+
+    const tellConnection = (account: Account, isOpen: boolean) =>
+        account.runners.forEach(({ context }, plugin) => byItself(() => guard(plugin, () => plugin.onConnection?.(isOpen, context))));
 
     const show = (account: Account, t: string, d: unknown) =>
         account.link?.dispatch({ op: 0, t, s: null, d: account.usesBigints ? withBigintIds(d) : d });
@@ -582,8 +588,9 @@ export function createHub({ plugins, read, notify, log, overlay, files, about = 
             if (plugin.sends?.includes(PRESENCE) && (areChanged || enabled.has(plugin) !== (isEnabled === true))) isPresenceOld = true;
 
             if (isEnabled !== true) {
-                enabled.delete(plugin);
+                const wasOn = enabled.delete(plugin);
                 for (const account of accounts) stop(account, plugin);
+                if (wasOn && plugin.forget) guard(plugin, () => plugin.forget!());
                 failures.delete(plugin);
             } else if (!enabled.has(plugin)) {
                 enabled.add(plugin);
@@ -718,6 +725,7 @@ export function createHub({ plugins, read, notify, log, overlay, files, about = 
                     if (newToken !== undefined) frame.d.auth_token = newToken;
                     if (frame.t === "READY" || frame.t === "RESUMED") {
                         account.isSignedIn = true;
+                        if (frame.t === "RESUMED") tellConnection(account, true);
                         account.waiting.splice(0).forEach(waiting => sendTo(account, waiting));
                         refreshPresence(account);
                     }
@@ -751,6 +759,7 @@ export function createHub({ plugins, read, notify, log, overlay, files, about = 
                     if (account.link !== link) return;
                     account.link = null;
                     account.isSignedIn = false;
+                    tellConnection(account, false);
                     const { sessionId } = account;
                     if (sessionId === null) removeAccount(account);
                     else account.expiry = setTimeout(removeAccount, RESUMABLE_MS, account);

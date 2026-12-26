@@ -6,7 +6,7 @@
 
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { basename, dirname, join } from "node:path";
 
 import { buildAsar } from "./asar.ts";
 import { removeTree } from "./files.ts";
@@ -38,18 +38,24 @@ export function createBundle(dir: string, info: Omit<Manifest, "files">): Bundle
     return { manifest: { ...info, files: hashes }, files };
 }
 
-/** Manages installed builds and the injection into Discord Classic. `isRunning` guards files Discord holds open. */
-export function createDistribution({ home, discordRoot, isRunning }: { home: string; discordRoot: string; isRunning(): boolean; }) {
-    const versionsDir = join(home, "versions"), loader = join(home, "loader.js"), stateFile = join(home, "state.json"), replaced = join(home, "replaced");
+/** Manages installed builds, which every Discord loads, and the injection into each. `isRunning` guards files Discord holds open. */
+export function createDistribution({ home, roots, isRunning }: { home: string; /** By name. */ roots: Record<string, string>; isRunning(name: string): boolean; }) {
+    const versionsDir = join(home, "versions"), loader = join(home, "loader.js"), stateFile = join(home, "state.json");
 
     const readState = (): State => existsSync(stateFile) ? JSON.parse(readFileSync(stateFile, "utf8")) : { active: null, previous: null };
-    const appDirs = () => existsSync(discordRoot) ? readdirSync(discordRoot).filter(d => /^app-\d/.test(d) && existsSync(join(discordRoot, d, "resources"))).sort(byVersion) : [];
-    const resources = (app: string) => join(discordRoot, app, "resources");
+    /** The folders with the program's files, the newest last. */
+    function appDirs(name: string) {
+        const root = roots[name];
+        if (!root) throw new Error("Unknown Discord");
+        return existsSync(root) ? readdirSync(root).filter(d => /^app-\d/.test(d) && existsSync(join(root, d, "resources"))).sort(byVersion).map(d => join(root, d, "resources")) : [];
+    }
+    /** The mod that was there before, for the first one where it always was. */
+    const replacedIn = (name: string) => join(home, name === Object.keys(roots)[0] ? "replaced" : `replaced-${name}`);
 
-    function injection(app: string): Injection {
-        const asar = join(resources(app), "app.asar");
+    function injection(dir: string): Injection {
+        const asar = join(dir, "app.asar");
         // Without _app.asar the client is unmodified. An injector is a tiny archive that requires one file.
-        if (!existsSync(join(resources(app), "_app.asar")) || !existsSync(asar)) return { kind: "none" };
+        if (!existsSync(join(dir, "_app.asar")) || !existsSync(asar)) return { kind: "none" };
         const target = /require\((".*?")\)/.exec(readFileSync(asar, "latin1"))?.[1];
         const path = target ? JSON.parse(target) : "unknown";
         return path === loader ? { kind: "ours" } : { kind: "other", path };
@@ -96,17 +102,17 @@ export function createDistribution({ home, discordRoot, isRunning }: { home: str
         writeAtomic(stateFile, JSON.stringify({ active: version, previous: active === version ? previous : active }));
     }
 
-    function requireClosed() {
-        if (isRunning()) throw new Error("Quit Discord first, including its icon next to the clock");
+    function requireClosed(name: string) {
+        if (isRunning(name)) throw new Error("Quit Discord first, including its icon next to the clock");
     }
 
-    function install() {
-        requireClosed();
-        const app = appDirs().at(-1);
-        if (!app) throw new Error("Discord Classic is not installed");
+    function install(name: string) {
+        requireClosed(name);
+        const dir = appDirs(name).at(-1), replaced = replacedIn(name);
+        if (!dir) throw new Error("This Discord is not installed");
         if (!readState().active) throw new Error("No build has been added yet");
         verify(readState().active!);
-        const current = injection(app), dir = resources(app), asar = join(dir, "app.asar");
+        const current = injection(dir), asar = join(dir, "app.asar");
         if (current.kind === "ours") return;
         if (current.kind === "other") {
             // Kept so that uninstalling gives the user back the mod they had.
@@ -124,22 +130,22 @@ export function createDistribution({ home, discordRoot, isRunning }: { home: str
         }
     }
 
-    function uninstall() {
-        requireClosed();
-        const saved = join(replaced, "app.asar");
-        for (const app of appDirs().filter(a => injection(a).kind === "ours")) {
-            const asar = join(resources(app), "app.asar");
+    function uninstall(name: string) {
+        requireClosed(name);
+        const replaced = replacedIn(name), saved = join(replaced, "app.asar");
+        for (const dir of appDirs(name).filter(dir => injection(dir).kind === "ours")) {
+            const asar = join(dir, "app.asar");
             if (existsSync(saved)) writeAtomic(asar, readFileSync(saved));
-            else renameSync(join(resources(app), "_app.asar"), asar);
+            else renameSync(join(dir, "_app.asar"), asar);
         }
         removeTree(replaced);
     }
 
     return {
         addBuild, activate, install, uninstall, versions,
-        status() {
-            const app = appDirs().at(-1);
-            return { discordVersion: app?.slice(4) ?? null, injection: app ? injection(app) : { kind: "none" } as Injection, restoresOther: existsSync(join(replaced, "app.asar")), ...readState() };
+        status(name: string) {
+            const dir = appDirs(name).at(-1);
+            return { discordVersion: dir ? basename(dirname(dir)).slice(4) : null, injection: dir ? injection(dir) : { kind: "none" } as Injection, restoresOther: existsSync(join(replacedIn(name), "app.asar")), ...readState() };
         }
     };
 }

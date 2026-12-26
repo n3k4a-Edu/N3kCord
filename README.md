@@ -25,7 +25,7 @@ N3kCord is an independent project, built on [Vencord](https://github.com/Vencord
 
 | What | Status |
 | --- | --- |
-| Your own plugins, and Vencord's for Windows, in the normal Discord app | ✅ Works today |
+| Your own plugins, and Vencord's for Windows, in the normal Discord app, Discord PTB and Canary | ✅ Works today |
 | Discord Phoenix, Discord's new app | 🚧 Experimental. Do not use your real account there until it is known how Discord reacts to it |
 
 ## Start in a minute

@@ -28,6 +28,8 @@ export interface EngineOptions {
     overlay?: OverlayHost;
     /** The versions that plugins can show. */
     about?: About;
+    /** The process id of Phoenix, for plugins that need it. */
+    client?(): number | null;
     /** Saves the switch of a plugin and calls `reload`, for the plugin that can do this. */
     setEnabled?(plugin: string, enabled: boolean): void;
     /** Tests set others. */

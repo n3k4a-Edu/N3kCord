@@ -20,6 +20,8 @@ If a plugin has an error, N3kCord shows it and keeps the build you had.
 | A folder of such folders, for example `src/userplugins` of a Vencord checkout                                        | All of them, and folders starting with `_`, which hold shared code |
 | A folder with one or more `.ts` files that call `definePhoenixPlugin`                                                | Plugins for [Discord Phoenix](PHOENIX.md#write-a-plugin)           |
 
+A Vencord plugin can bring a version for Phoenix in its folder, as `phoenix/index.ts`. N3kCord adds both then. [VoiceTimeMachine](https://github.com/n3k4a-Edu/VoiceTimeMachine) does this.
+
 Plugins can use everything that Vencord offers, including `native.ts`. Packages from npm, and features that only other Vencord forks have, are not available.
 
 > [!WARNING]

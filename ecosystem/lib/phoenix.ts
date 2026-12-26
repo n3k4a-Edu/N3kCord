@@ -5,11 +5,14 @@
  */
 
 import { type ChildProcess, execFileSync, spawn } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { basename, join } from "node:path";
 import { createInterface, type Interface } from "node:readline";
 import { pathToFileURL } from "node:url";
+
+import type { BuildOptions } from "esbuild";
 
 import type { OverlayHost } from "../../phoenix/engine/hub.ts";
 import { startEngine } from "../../phoenix/engine/index.ts";
@@ -75,8 +78,11 @@ export function setPhoenix(name: string, key: string, value: unknown) {
     const plugin = all().find(p => p.name === name), setting = plugin?.settings?.[key];
     if (!plugin || !(key === "enabled" ? typeof value === "boolean" : setting && check(setting, value))) throw new Error("Unknown setting or value");
     const stored = read();
+    const wasEnabled = stored[name]?.enabled;
     stored[name] = { ...stored[name], [key]: value };
     save(stored);
+    // The engine does it while Phoenix is open
+    if (key === "enabled" && wasEnabled && !value && !engine) void Promise.resolve(plugin.forget?.()).catch(() => { });
 }
 
 /** Turns on the Phoenix plugins that are off and whose Vencord originals are on. Those that act on their own are only named, in `left`. */
@@ -113,7 +119,7 @@ export async function openPhoenix(notify: (title: string, body: string) => void,
     closeEngine();
     const { version: n3kcord, vencordVersion: vencord } = JSON.parse(readFileSync(PRODUCT_FILE, "utf8"));
     const own = engine = await startEngine({
-        dir: join(DIR, "certificates"), data: join(DIR, "data"), plugins: all(), read, notify, log, overlay,
+        dir: join(DIR, "certificates"), data: join(DIR, "data"), plugins: all(), read, notify, log, overlay, client: () => client,
         about: { n3kcord, vencord, phoenix: version }, setEnabled: (name, enabled) => setPhoenix(name, "enabled", enabled)
     });
     const launcher = spawn(join(PHOENIX_PROGRAMS, "n3kcord-phoenix.exe"), [...overlay ? ["--follow"] : [], join(DISCORD_ROOT, `phoenix-${version}`, "Discord.exe")], {
@@ -147,14 +153,35 @@ export function closeEngine() {
 
 const isPhoenixPlugin = (file: string) => /\.ts$/.test(file) && !/\.(test|d)\.ts$/.test(file) && statSync(file).isFile() && /definePhoenixPlugin\(/.test(readFileSync(file, "utf8"));
 
-/** Compiles one plugin file. The interface always comes from this app, so a plugin only needs its own file. */
+const INTERFACE = /(^|\/)engine\/types(\.ts)?$|^@n3kcord\/phoenix$/, CONSTANTS = "@main/utils/constants";
+
+/**
+ * What both steps of a build share. A plugin can use the `native.ts` of a Vencord plugin, so this has what Vencord's
+ * build gives to one: `electron`, DATA_DIR and files in base64. DATA_DIR is not Vencord's, as Discord Classic may use that now.
+ */
+const bundle = (options: BuildOptions, isFinal: boolean): BuildOptions => ({
+    ...options, bundle: true, platform: "node", format: "esm", target: "node24", logLevel: "silent", charset: "utf8", external: ["electron"],
+    define: { IS_DEV: "false", ...isFinal && { __dirname: "import.meta.dirname" } },
+    plugins: [{
+        name: "n3kcord",
+        setup(build) {
+            build.onResolve({ filter: INTERFACE }, () => isFinal ? { path: join(SOURCE, "phoenix/engine/types.ts") } : { path: "@n3kcord/phoenix", external: true });
+            build.onResolve({ filter: /^@main\/utils\/constants$/ }, () => isFinal ? { path: CONSTANTS, namespace: "constants" } : { path: CONSTANTS, external: true });
+            build.onLoad({ filter: /./, namespace: "constants" }, () => ({ contents: `export const DATA_DIR = ${JSON.stringify(join(DIR, "files"))};` }));
+            build.onResolve({ filter: /^file:\/\/.+\?base64$/ }, ({ path, resolveDir }) => ({ path: join(resolveDir, path.slice("file://".length, -"?base64".length)), namespace: "base64" }));
+            build.onLoad({ filter: /./, namespace: "base64" }, ({ path }) => ({ contents: readFileSync(path), loader: "base64" }));
+        }
+    }]
+});
+const loadEsbuild = (): typeof import("esbuild") => createRequire(join(SOURCE, "package.json"))("esbuild");
+
+/** Compiles one plugin file. The interface always comes from this app. */
 async function compile(file: string) {
-    const esbuild: typeof import("esbuild") = createRequire(join(SOURCE, "package.json"))("esbuild");
-    const outfile = join(BUILT, `${basename(file, ".ts")}.${statSync(file).mtimeMs.toString(36)}.mjs`);
-    await esbuild.build({
-        entryPoints: [file], outfile, bundle: true, platform: "node", format: "esm", target: "node24", logLevel: "silent",
-        plugins: [{ name: "interface", setup(build) { build.onResolve({ filter: /(^|\/)engine\/types(\.ts)?$|^@n3kcord\/phoenix$/ }, () => ({ path: join(SOURCE, "phoenix/engine/types.ts") })); } }]
-    });
+    const { outputFiles } = await loadEsbuild().build({ ...bundle({ entryPoints: [file] }, true), write: false }), code = outputFiles![0].contents;
+    // Node keeps what it loaded by its address, so other code needs another one
+    const outfile = join(BUILT, `${createHash("sha256").update(code).digest("hex").slice(0, 24)}.mjs`);
+    mkdirSync(BUILT, { recursive: true });
+    writeFileSync(outfile, code);
     const plugin: PhoenixPlugin = (await import(pathToFileURL(outfile).href)).default;
     if (!plugin?.name) throw new Error(`${basename(file)} does not export a plugin`);
     if (included.some(p => p.name === plugin.name)) throw new Error(`${plugin.name} is already included`);
@@ -166,27 +193,65 @@ export async function loadCustomPhoenix(log: (text: string) => void) {
     custom = [];
     for (const file of existsSync(CUSTOM) ? readdirSync(CUSTOM) : []) {
         try {
-            custom.push({ file, plugin: await compile(join(CUSTOM, file)) });
+            const plugin = await compile(join(CUSTOM, file));
+            if (custom.some(other => other.plugin.name === plugin.name)) throw new Error(`There is another file with ${plugin.name}`);
+            custom.push({ file, plugin });
         } catch (e) {
             log(`Phoenix plugin ${file} did not load: ${(e as Error).message.split("\n")[0]}`);
         }
     }
 }
 
-export const findPhoenixPlugins = (source: string) => statSync(source).isDirectory() ? readdirSync(source).map(f => join(source, f)).filter(isPhoenixPlugin) : [source].filter(isPhoenixPlugin);
+/** A plugin for both kinds of Discord has its version for Phoenix here. */
+const INSIDE = "phoenix/index.ts";
 
-/** Adds plugins after compiling all of them, so a broken one changes nothing. They load the next time Phoenix is opened. */
-export async function addPhoenixPlugins(files: string[], log: (text: string) => void) {
-    const names: string[] = [];
-    for (const file of files) names.push((await compile(file)).name);
-    mkdirSync(CUSTOM, { recursive: true });
-    for (const file of files) copyFileSync(file, join(CUSTOM, basename(file)));
-    await loadCustomPhoenix(log);
-    return names;
+/** The plugins in a chosen file or folder, in the `phoenix` folder of a Vencord plugin, and in those of a folder of Vencord plugins. */
+export function findPhoenixPlugins(source: string) {
+    if (!statSync(source).isDirectory()) return [source].filter(isPhoenixPlugin);
+    const inside = readdirSync(source).filter(f => f !== "node_modules" && !f.startsWith(".")).map(f => join(source, f));
+    return [...inside, ...[source, ...inside].map(folder => join(folder, INSIDE)).filter(existsSync)].filter(isPhoenixPlugin);
+}
+
+/** Puts a plugin of several files into one, which is all that is kept of it. Null when it is only one already. */
+async function pack(file: string) {
+    const { outputFiles, metafile } = await loadEsbuild().build({ ...bundle({ entryPoints: [file] }, false), write: false, metafile: true });
+    return Object.keys(metafile!.inputs).length > 1 ? outputFiles![0].text : null;
+}
+
+/**
+ * Compiles plugins and returns a function that adds them, so that a broken one changes nothing. They load the next time
+ * Phoenix is opened. One with the name of a plugin that is there already replaces it.
+ */
+export async function preparePhoenixPlugins(files: string[]) {
+    const plugins: { name: string; file: string; text: string; }[] = [];
+    for (const file of files) {
+        const { name } = await compile(file);
+        if (plugins.some(other => other.name === name)) throw new Error(`Two of these plugins are called ${name}`);
+        plugins.push({ name, file, text: await pack(file) ?? readFileSync(file, "utf8") });
+    }
+    return async (log: (text: string) => void) => {
+        mkdirSync(CUSTOM, { recursive: true });
+        const replaced = custom.filter(({ plugin }) => plugins.some(({ name }) => name === plugin.name)).map(({ file }) => file);
+        for (const file of replaced) unlinkSync(join(CUSTOM, file));
+        const taken = new Set(custom.map(({ file }) => file).filter(file => !replaced.includes(file)).map(file => file.toLowerCase()));
+        for (const { name, file, text } of plugins) {
+            // The version for Phoenix of a Vencord plugin is always called index.ts
+            const wanted = basename(file) === "index.ts" ? name.replace(/[^\p{L}\p{N}_-]/gu, "_") : basename(file, ".ts");
+            let free = `${wanted}.ts`;
+            for (let i = 2; taken.has(free.toLowerCase()); i++) free = `${wanted}-${i}.ts`;
+            taken.add(free.toLowerCase());
+            writeFileSync(join(CUSTOM, free), text);
+        }
+        await loadCustomPhoenix(log);
+        return plugins.map(({ name }) => name);
+    };
 }
 
 export async function removePhoenixPlugin(file: string, log: (text: string) => void) {
-    if (!custom.some(c => c.file === file)) throw new Error("Unknown plugin");
+    const plugin = custom.find(c => c.file === file)?.plugin;
+    if (!plugin) throw new Error("Unknown plugin");
+    if (engine && read()[plugin.name]?.enabled) throw new Error("Turn the plugin off first, or close Phoenix");
+    await plugin.forget?.();
     unlinkSync(join(CUSTOM, file));
     await loadCustomPhoenix(log);
 }

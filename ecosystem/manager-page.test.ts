@@ -24,7 +24,7 @@ const plugin = { name: "<b>Music</b>", description: "<img src=x>", automatic: "D
 const classic = { id: "WhoReacted", description: "Shows who reacted", target: "all", authors: [], dependencies: [], origin: "vencord", classicResult: { status: "NOT TESTED" }, phoenix: { classification: "" } };
 const state = {
     plugins: [classic], custom: [], versions: [], backups: [], run: null, building: false, product: { version: "1" }, vencord: { version: "1", revision: "123456789" },
-    classic: { injection: { kind: "none" }, discordVersion: null, active: null, path: "", running: false }, phoenix: { version: "1", running: false, groups: ["Your status"], plugins: [plugin] }
+    classics: [{ id: "classic", name: "Discord Classic", injection: { kind: "none" }, discordVersion: null, active: null, path: "", running: false }, { id: "ptb", name: "Discord PTB", injection: { kind: "ours" }, discordVersion: "1.0.1", active: "1", path: "", running: false }], phoenix: { version: "1", running: false, groups: ["Your status"], plugins: [plugin] }
 };
 
 test("the page marks plugins, asks before adding one, and keeps what is typed while another setting is saved", { skip: !existsSync(EDGE) && "needs Microsoft Edge" }, async t => {
@@ -36,7 +36,8 @@ test("the page marks plugins, asks before adding one, and keeps what is typed wh
         if (request.method === "POST") {
             const body = JSON.parse(Buffer.concat(await request.toArray()).toString());
             saved.push(body);
-            plugin.settings.find(({ key }) => key === body.key)!.value = body.value;
+            const changed = plugin.settings.find(({ key }) => key === body.key);
+            if (changed) changed.value = body.value;
         }
         setTimeout(() => response.end(JSON.stringify(state)), 50);
     });
@@ -74,4 +75,16 @@ test("the page marks plugins, asks before adding one, and keeps what is typed wh
     await page.waitForNetworkIdle({ idleTime: 200 });
     assert.deepEqual(saved, [{ name: plugin.name, key: "name", value: "ann" }, { name: plugin.name, key: "key", value: "secret!" }]);
     assert.deepEqual(await page.$$eval("#phoenix-plugins .setting input", inputs => inputs.map(input => input.value)), ["ann", "secret!"]);
+
+    // The buttons are for the Discord that is chosen
+    await page.evaluate("location.hash = ''");
+    const buttons = () => page.$$eval("[data-client=classic] button", all => all.map(button => [button.id, !button.hidden && !button.disabled]));
+    await page.$eval("#installs input[value=classic]", input => (input as HTMLInputElement).click());
+    assert.deepEqual(await buttons(), [["install", false], ["open-classic", false], ["uninstall", false]]);
+    await page.$eval("#installs input[value=ptb]", input => (input as HTMLInputElement).click());
+    assert.deepEqual(await buttons(), [["install", false], ["open-classic", true], ["uninstall", true]]);
+    saved.length = 0;
+    await page.$eval("#uninstall", button => (button as HTMLButtonElement).click());
+    await page.waitForNetworkIdle({ idleTime: 200 });
+    assert.deepEqual(saved, [{ id: "ptb" }]);
 });

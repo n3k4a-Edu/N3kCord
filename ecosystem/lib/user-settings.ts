@@ -10,7 +10,7 @@ import { join } from "node:path";
 
 import type { CatalogEntry } from "../catalog.ts";
 import { copyTree, removeTree } from "./files.ts";
-import { DISCORD_ROOT, HOME, VENCORD_SETTINGS_DIR } from "./paths.ts";
+import { CLASSICS, HOME, VENCORD_SETTINGS_DIR } from "./paths.ts";
 
 /** The settings of the user's own Vencord install, never the test copy's. */
 export const USER_SETTINGS = VENCORD_SETTINGS_DIR;
@@ -26,12 +26,13 @@ export function createBackup(source = USER_SETTINGS, root = BACKUPS) {
     return name;
 }
 
-export function isUserDiscordRunning() {
-    const install = DISCORD_ROOT.replaceAll("'", "''");
-    const out = execFileSync("powershell", ["-NoProfile", "-Command",
-        `@(Get-Process Discord -ErrorAction Ignore | Where-Object Path -like '${install}\\*').Count`], { encoding: "utf8" });
-    return Number(out.trim()) > 0;
+/** Which Discords run now, by the ids in CLASSICS. All of them use the same Vencord settings. */
+export function runningDiscords() {
+    const paths = execFileSync("powershell", ["-NoProfile", "-Command",
+        `[Console]::OutputEncoding = [Text.Encoding]::UTF8; Get-Process | Where-Object Name -in ${CLASSICS.map(({ exe }) => `'${exe}'`).join(", ")} | ForEach-Object Path`], { encoding: "utf8" }).toLowerCase().split(/\r?\n/);
+    return CLASSICS.filter(({ root }) => paths.some(path => path.startsWith(`${root.toLowerCase()}\\`))).map(({ id }) => id);
 }
+export const isUserDiscordRunning = () => runningDiscords().length > 0;
 
 /** Replaces the current settings with a backup. The current settings, if there are any, are backed up first. */
 export function restoreBackup(name: string, target = USER_SETTINGS, root = BACKUPS) {
