@@ -16,7 +16,10 @@ interface Author { id: string; roles: string[]; }
 const authorsOf = perAccount(() => new Map<string, Author>());
 
 function learn(authors: Map<string, Author>, message: any) {
-    if (message.author) remember(authors, String(message.id), { id: String(message.author.id), roles: message.member?.roles?.map(String) ?? [] }, 5000);
+    const id = String(message.id);
+    // The history of a channel has no members
+    const roles = message.member?.roles?.map(String) ?? authors.get(id)?.roles ?? [];
+    if (message.author) remember(authors, id, { id: String(message.author.id), roles }, 5000);
 }
 
 export default definePhoenixPlugin({
@@ -35,6 +38,7 @@ export default definePhoenixPlugin({
             ]
         }
     },
+    needsCache: true,
     dispatches: ["MESSAGE_CREATE"],
     requests: NEW_MESSAGE,
     responses: MESSAGE_LISTS,
@@ -54,8 +58,10 @@ export default definePhoenixPlugin({
 
         const { userList, roleList, shouldPingListed } = context.settings;
         const author = authorsOf(context).get(String(reference.message_id));
+        const guildId = context.cache.channels.get(request.route.split("/")[2])?.guild_id;
+        const authorRoles: string[] = author && guildId && context.cache.member(guildId, author.id)?.roles || author?.roles || [];
         const roles = idList(roleList);
-        const isListed = !!author && (idList(userList).has(author.id) || author.roles.some(role => roles.has(role)));
+        const isListed = !!author && (idList(userList).has(author.id) || authorRoles.some(role => roles.has(role)));
         if (isListed === (shouldPingListed === "only")) return;
 
         // Without a "parse" list Discord would stop every other mention in the message too.

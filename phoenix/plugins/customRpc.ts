@@ -6,8 +6,8 @@
 
 import { isDeepStrictEqual } from "node:util";
 
-import { type Context, definePhoenixPlugin, type RestReply, type Settings, type Values } from "../engine/types.ts";
-import { perAccount } from "./_shared.ts";
+import { type Context, definePhoenixPlugin, type Settings, type Values } from "../engine/types.ts";
+import { answerOf, perAccount } from "./_shared.ts";
 
 const PRESENCE = 3;
 const TYPING_PAUSE_MS = 1000;
@@ -82,12 +82,13 @@ const accounts = perAccount(() => ({
     presence: null as any,
     activity: null as Record<string, any> | null,
     wasEnabled: false,
-    appliedAt: 0,
     failures: 0,
     /** Changes with every update, so that a slow one does not replace a newer one. */
     revision: 0,
     cancelTimer: () => { }
 }));
+/** By `engine.about`, which stays the same until Phoenix is closed, as every new sign-in can make a new account. */
+const timers = perAccount(() => ({ startedAt: Date.now() }));
 
 const isShort = (value: string) => value.length <= 128;
 const isButtonText = (value: string) => value.length <= 31;
@@ -119,36 +120,29 @@ const VALIDATORS: Partial<Record<TextKey, (value: string) => boolean>> = {
 
 const isInvalid = (values: RpcSettings, key: TextKey) => values[key] !== "" && !VALIDATORS[key]!(values[key]);
 
-/** The body of an answer, or null if Discord refused. Throws if it is worth another try. */
-async function answer(reply: Promise<RestReply>) {
-    const { status, body } = await reply;
-    if (status === 429 || status >= 500) throw new Error(`Discord answered ${status}`);
-    return status === 200 ? body : null;
-}
-
 /** What Discord wants instead of an image link or the name of an application's asset. */
 async function getImageKey(context: RpcContext, appId: string, source: string): Promise<string | null> {
     if (isUrl(source)) {
-        const assets = await answer(context.rest("POST", `/applications/${appId}/external-assets`, { urls: [source] }));
+        const assets = await answerOf(context.rest("POST", `/applications/${appId}/external-assets`, { urls: [source] }));
         const path = assets?.[0]?.external_asset_path;
         return path ? `mp:${path}` : null;
     }
-    const assets = await answer(context.rest("GET", `/oauth2/applications/${appId}/assets`));
+    const assets = await answerOf(context.rest("GET", `/oauth2/applications/${appId}/assets`));
     const asset = Array.isArray(assets) ? assets.find(({ name }) => name === source) : null;
     return asset ? String(asset.id) : null;
 }
 
-function getTimestamps({ timestampMode, startTime, endTime }: RpcSettings, now: number) {
+function getTimestamps({ timestampMode, startTime, endTime }: RpcSettings, startedAt: number) {
     switch (timestampMode) {
-        case "now": return { start: now };
-        case "time": return { start: new Date(now).setHours(0, 0, 0, 0) };
+        case "now": return { start: startedAt };
+        case "time": return { start: new Date().setHours(0, 0, 0, 0) };
         case "custom": return { ...startTime && { start: startTime }, ...endTime && { end: endTime } };
     }
     return {};
 }
 
 /** An image that could not be looked up is left out, and `isComplete` is false if it is worth another try. */
-async function createActivity(context: RpcContext, appliedAt: number) {
+async function createActivity(context: RpcContext) {
     const values = context.settings;
     const valid = (key: TextKey) => isInvalid(values, key) ? "" : values[key];
     const appId = valid("appID") || "0";
@@ -179,7 +173,7 @@ async function createActivity(context: RpcContext, appliedAt: number) {
     const withoutEmpty = (object: Record<string, unknown>) => Object.fromEntries(Object.entries(object).filter(([, value]) => value));
     const [large, small] = await Promise.all([getAssets("large", "imageBig"), getAssets("small", "imageSmall")]);
     const assets = withoutEmpty({ ...large, ...small });
-    const timestamps = getTimestamps(values, appliedAt);
+    const timestamps = getTimestamps(values, timers(context.engine.about).startedAt);
 
     const activity = {
         type,
@@ -220,7 +214,7 @@ async function update(context: RpcContext) {
     const revision = ++account.revision;
     if (!enablePresence || !appName || isInvalid(context.settings, "appName")) return show(context, null);
 
-    const { activity, isComplete } = await createActivity(context, account.appliedAt);
+    const { activity, isComplete } = await createActivity(context);
     if (revision !== account.revision) return;
     // After the last one it waits for changed settings or the next sign-in
     if (!isComplete && account.failures < MAX_RETRIES) account.cancelTimer = context.after(FIRST_RETRY_MS << account.failures++, () => update(context));
@@ -229,7 +223,6 @@ async function update(context: RpcContext) {
 
 function apply(context: RpcContext) {
     const account = accounts(context);
-    account.appliedAt = Date.now();
     account.failures = 0;
     if (context.settings.enablePresence) {
         for (const key of Object.keys(VALIDATORS) as TextKey[]) {
@@ -274,6 +267,9 @@ export default definePhoenixPlugin({
         account.wasEnabled = context.settings.enablePresence;
         account.cancelTimer();
         // A text that is still being typed must not cause a lookup and a presence for every letter
-        account.cancelTimer = context.after(isSwitched ? 0 : TYPING_PAUSE_MS, () => apply(context));
+        account.cancelTimer = context.after(isSwitched ? 0 : TYPING_PAUSE_MS, () => {
+            timers(context.engine.about).startedAt = Date.now();
+            return apply(context);
+        });
     }
 });

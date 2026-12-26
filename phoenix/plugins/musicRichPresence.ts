@@ -7,7 +7,7 @@
 import { isDeepStrictEqual } from "node:util";
 
 import { type Context, definePhoenixPlugin, type Settings } from "../engine/types.ts";
-import { get, perAccount } from "./_shared.ts";
+import { answerOf, perAccount } from "./_shared.ts";
 import { remember } from "./shared/state.ts";
 
 const PRESENCE = 3;
@@ -16,6 +16,7 @@ const INSTANCE = 1 << 0;
 const POLL_MS = 16_000;
 const TIMEOUT_MS = 10_000;
 const TYPING_PAUSE_MS = 1000;
+const MAX_RETRIES = 5;
 /** Vencord's application, which has the logos. */
 const APP_ID = "1108588077900898414";
 const LASTFM_PLACEHOLDER_IMAGE_HASH = "2a96cbd8b46e442fc41c2b86b821562f";
@@ -90,9 +91,9 @@ const accounts = perAccount(() => ({
     /** The activity of what is playing now. It can be hidden. */
     current: null as Record<string, any> | null,
     /** The last track with its activity. */
-    last: null as { playing: unknown; activity: Record<string, any>; } | null,
-    /** Discord's names for covers, by link. */
-    covers: new Map<string, string>(),
+    last: null as { playing: unknown; track: Track; activity: Record<string, any> | null; failures: number; retryAt: number; } | null,
+    /** Discord's names for covers, by link. Undefined for those it refused. */
+    covers: new Map<string, string | undefined>(),
     logos: null as Promise<any> | null,
     refusedKey: "",
     /** Changes with every update, so that a slow one does not replace a newer one. */
@@ -193,18 +194,18 @@ const listenBrainz: Backend = {
 async function coverKey(url: string, context: MusicContext) {
     const { covers } = accounts(context);
     if (!covers.has(url)) {
-        const { status, body } = await context.rest("POST", `/applications/${APP_ID}/external-assets`, { urls: [url] });
-        const path = status === 200 && body?.[0]?.external_asset_path;
-        if (!path) return undefined;
-        remember(covers, url, `mp:${path}`, 100);
+        const path = (await answerOf(context.rest("POST", `/applications/${APP_ID}/external-assets`, { urls: [url] })))?.[0]?.external_asset_path;
+        remember(covers, url, path ? `mp:${path}` : undefined, 100);
     }
     return covers.get(url);
 }
 
-async function logoKey(name: string, context: MusicContext) {
-    const account = accounts(context), logos = await (account.logos ??= get(context, `/oauth2/applications/${APP_ID}/assets`));
-    if (!logos) account.logos = null;
-    return Array.isArray(logos) ? logos.find(logo => logo.name === name)?.id as string | undefined : undefined;
+function loadLogos(context: MusicContext): Promise<any> {
+    const account = accounts(context);
+    return account.logos ??= answerOf(context.rest("GET", `/oauth2/applications/${APP_ID}/assets`)).catch(error => {
+        account.logos = null;
+        throw error;
+    });
 }
 
 function nameOf(track: Track, { nameFormat, statusName }: MusicContext["settings"]) {
@@ -222,18 +223,23 @@ function nameOf(track: Track, { nameFormat, statusName }: MusicContext["settings
 
 const withoutEmpty = (object: Record<string, unknown>) => Object.fromEntries(Object.entries(object).filter(([, value]) => value !== undefined && value !== ""));
 
+/** An image that could not be looked up is left out, and `isComplete` is false if it is worth another try. */
 async function createActivity(track: Track, backend: Backend, context: MusicContext) {
     const { settings } = context, cut = (text: string) => text.slice(0, MAX_TEXT);
     const hasCover = settings.showAlbumCover && track.imageURL && !track.imageURL.includes(LASTFM_PLACEHOLDER_IMAGE_HASH);
-    const cover = hasCover ? await coverKey(track.imageURL!, context) : undefined;
-    const large = cover ?? (settings.missingArt === "placeholder" ? await logoKey("placeholder", context) : undefined);
+    let isComplete = true;
+    const fail = () => void (isComplete = false);
+    const cover = hasCover ? await coverKey(track.imageURL!, context).catch(fail) : undefined;
+    const logos = cover && !settings.showLogo ? null : await loadLogos(context).catch(fail);
+    const logoKey = (name: string): string | undefined => Array.isArray(logos) ? logos.find(logo => logo.name === name)?.id : undefined;
+    const large = cover ?? (settings.missingArt === "placeholder" ? logoKey("placeholder") : undefined);
     const assets = withoutEmpty({
-        large_image: large ?? await logoKey(`${backend.logo}-large`, context),
+        large_image: large ?? logoKey(`${backend.logo}-large`),
         large_text: cut(track.album),
         large_url: settings.clickableLinks && track.album ? track.albumURL : undefined,
-        ...large && settings.showLogo && { small_image: await logoKey(`${backend.logo}-small`, context), small_text: backend.name }
+        ...large && settings.showLogo && { small_image: logoKey(`${backend.logo}-small`), small_text: backend.name }
     });
-    return withoutEmpty({
+    const activity = withoutEmpty({
         application_id: APP_ID,
         type: settings.useListeningStatus ? LISTENING : PLAYING,
         flags: INSTANCE,
@@ -245,6 +251,7 @@ async function createActivity(track: Track, backend: Backend, context: MusicCont
         assets,
         ...settings.shareUsername && { buttons: [`${backend.name} Profile`], metadata: { button_urls: [backend.profile(context)] } }
     });
+    return { activity, isComplete };
 }
 
 function isHidden(context: MusicContext) {
@@ -265,17 +272,22 @@ function show(context: MusicContext, activity: Record<string, any> | null) {
     context.send(PRESENCE, presence);
 }
 
-/** The activity for what is playing now, or null. It is only made again for another track. */
+/** The activity for what is playing now, or null. It is only made again for another track, or a few times when an image is missing. */
 async function currentActivity(context: MusicContext) {
     const account = accounts(context), backend = context.settings.scrobblerBackend === "lastfm" ? lastfm : listenBrainz;
     const playing = await backend.playing(context);
     if (!playing) return null;
     if (!isDeepStrictEqual(playing, account.last?.playing)) {
         const details = await backend.details?.(playing, context).catch(() => null);
-        const activity = await createActivity({ ...playing.track, ...details }, backend, context);
-        account.last = { playing, activity };
+        account.last = { playing, track: { ...playing.track, ...details }, activity: null, failures: 0, retryAt: 0 };
     }
-    return account.last!.activity;
+    const last = account.last!;
+    if (Date.now() >= last.retryAt) {
+        const { activity, isComplete } = await createActivity(last.track, backend, context);
+        last.activity = activity;
+        last.retryAt = isComplete || last.failures >= MAX_RETRIES ? Infinity : Date.now() + (POLL_MS << last.failures++);
+    }
+    return last.activity;
 }
 
 async function update(context: MusicContext) {

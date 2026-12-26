@@ -96,3 +96,10 @@ export const escapeText = (text: string) => text.toWellFormed().replace(/[\p{Cc}
 
 /** Waits, but never after the plugin or connection stopped. */
 export const wait = (context: Context<any>, ms: number) => new Promise<void>(resolve => context.after(ms, resolve));
+
+/** The body of an answer, or null if Discord refused. Throws if it is worth another try. */
+export async function answerOf(reply: Promise<RestReply>) {
+    const { status, body } = await reply;
+    if (status === 429 || status >= 500) throw new Error(`Discord answered ${status}`);
+    return status === 200 ? body : null;
+}

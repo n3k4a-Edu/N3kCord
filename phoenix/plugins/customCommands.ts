@@ -41,18 +41,24 @@ function problemOf({ name }: Custom, { engine }: Context<any>) {
 const usageOf = ({ name, args }: Custom) =>
     ["`." + name, ...args.map(({ name, fallback }) => fallback === null ? `<${name}>` : `[${name}]`)].join(" ") + "`";
 
-/** The value of each argument: those written as name=value, and then the others in their order. The last one takes all words that are left. */
+/** The value of each argument: those written as name=value, and then the others in their order. The last one takes all text that is left, as it was written. */
 function readValues(text: string, args: Custom["args"]) {
-    const values = new Map<string, string>(), words: string[] = [];
-    for (const [word, name, quoted, plain] of text.matchAll(/(?:([^\s="]+)=)?(?:"([^"]*)"|(\S+))/g)) {
+    const values = new Map<string, string>(), words: { value: string; start: number; }[] = [];
+    let unnamed = "", end = 0;
+    for (const { 0: word, 1: name, 2: quoted, 3: plain, index } of text.matchAll(/(?:([^\s="]+)=)?(?:"([^"]*)"|(\S+))/g)) {
         const isNamed = name !== undefined && args.some(argument => argument.name === name.toLowerCase());
-        if (isNamed) values.set(name.toLowerCase(), quoted ?? plain);
-        else words.push(name === undefined ? quoted ?? plain : word);
+        if (isNamed) {
+            values.set(name.toLowerCase(), quoted ?? plain);
+            unnamed += text.slice(end, index).trimEnd();
+            end = index + word.length;
+        } else words.push({ value: name === undefined ? quoted ?? plain : word, start: unnamed.length + index - end });
     }
+    unnamed += text.slice(end);
     const open = args.filter(({ name }) => !values.has(name));
     if (words.length && !open.length) return null;
     open.forEach(({ name }, i) => {
-        const value = i === open.length - 1 ? words.slice(i).join(" ") : words[i];
+        const isRest = i === open.length - 1 && words.length > open.length;
+        const value = isRest ? unnamed.slice(words[i].start).trim() : words[i]?.value;
         if (value) values.set(name, value);
     });
     return values;
