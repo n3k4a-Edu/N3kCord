@@ -55,8 +55,8 @@ export function clock() {
     return time + lostTime;
 }
 
-/** Discord counts by route, and by the channel or server that it begins with. */
-const routeOf = (method: string, route: string) => `${method} ${route.split("?")[0].replace(/(?<!^\/(?:channels|guilds))\/\d{15,}/g, "/:id")}`;
+/** Discord counts by route, and by the channel or server that it begins with. All emojis of a message share one count. */
+const routeOf = (method: string, route: string) => `${method} ${route.split("?")[0].replace(/(?<!^\/(?:channels|guilds))\/\d{15,}/g, "/:id").replace(/(\/reactions)\/[^/]+/, "$1/:emoji")}`;
 const refuse = (ms: number, message: string): RestReply => ({ status: 429, body: { message, retry_after: Math.ceil(ms / SECOND), n3kcord: true } });
 /** The text of an answer that is N3kCord's own. */
 export function refusalText({ status, body }: RestReply) {

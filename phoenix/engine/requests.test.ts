@@ -152,6 +152,18 @@ test("the last request that Discord allows stays for the client", async () => {
     assert.equal((await reply).status, 200, "a command waits when it is short");
 });
 
+test("all emojis of a message share one limit", async () => {
+    const { calls, start, pass } = setup();
+    const react = (emoji: string, left: string) => asUser(() => start(`/channels/${CHANNEL}/messages/${MESSAGE}/reactions/${emoji}/@me`, { status: 204, headers: { "x-ratelimit-remaining": left, "x-ratelimit-reset-after": "1" } }, { method: "PUT" }));
+    const first = react("a%3A1", "0");
+    await pass(0.25);
+    const second = react("%F0%9F%91%8D", "5");
+    await pass(0.5);
+    assert.equal(calls.length, 1, "the second one waits");
+    await pass(1.5);
+    assert.deepEqual([(await first).status, (await second).status, calls.length], [204, 204, 2]);
+});
+
 test("some things are never allowed, and others only when the person asked for them", async () => {
     const { calls, logs, send } = setup();
     for (const [method, route] of [
