@@ -6,9 +6,12 @@ N3kCord is an independent project, built on [Vencord](https://github.com/Vencord
 
 **New in this version, all for Discord Phoenix**
 
-- Seven more of Vencord's plugins, 120 now: AlwaysTrust, CharacterCounter, AlwaysExpandRoles, BetterGifPicker, BetterUploadButton, MessageClickActions and StreamerModeOnStream
-- Some of these press buttons for you, through what Phoenix offers to screen readers. Nothing in Phoenix is changed for that. When it is not sure that a button is the right one, it does nothing
-- `.debug window` copies which buttons Phoenix has, without anything you wrote, for people who [want to help](https://github.com/n3k4a-Edu/N3kCord/issues/4)
+- **Fixed:** BetterGifPicker never opened your favorites in 1.15.23-n3k.4
+- Four more of Vencord's plugins, 124 now:
+  - VoiceChatDoubleClick joins a voice channel with two clicks instead of one
+  - NoMaskedUrlPaste lets a link that you paste replace the selected text
+  - MoreQuickReactions adds up to 5 reactions at once, with `.react 👍 🔥` as a reply
+  - ShikiCodeblocks opens the code of a message in the colors of VS Code, with `.code` as a reply
 
 If you only use the normal Discord, PTB or Canary, nothing changes for you.
 

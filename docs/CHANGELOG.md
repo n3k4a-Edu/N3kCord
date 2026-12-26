@@ -1,6 +1,6 @@
 # Changelog
 
-## Not released yet
+## 1.15.23-n3k.5
 
 - Discord Phoenix: MoreQuickReactions, NoMaskedUrlPaste, ShikiCodeblocks and VoiceChatDoubleClick, so 124 of Vencord's plugins now have a version for it
 - Discord Phoenix: BetterGifPicker never opened the favorites, because it did not recognize the search field of the GIF picker
