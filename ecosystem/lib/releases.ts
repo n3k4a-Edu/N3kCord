@@ -8,7 +8,9 @@ import { createHash } from "node:crypto";
 
 export interface Release { tag: string; notes: string; name: string; url: string; size: number; digest: string; }
 
-const HEADERS = { accept: "application/vnd.github+json", "user-agent": "N3kCordManager" };
+// Only the workflows set the token. Without one, GitHub allows few requests from an address that many share
+const TOKEN = process.env.N3KCORD_WORKFLOW_TOKEN;
+const HEADERS = { accept: "application/vnd.github+json", "user-agent": "N3kCordManager", ...TOKEN && { authorization: `Bearer ${TOKEN}` } };
 
 export async function getJson(url: string) {
     const res = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(15_000) });

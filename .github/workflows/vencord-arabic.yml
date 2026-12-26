@@ -20,13 +20,16 @@ jobs:
               with:
                   node-version: 24
             - name: Open an issue when there is something new
+              # Also fails when the script before a pipe does
+              shell: bash
               env:
                   GH_TOKEN: ${{ github.token }}
+                  N3KCORD_WORKFLOW_TOKEN: ${{ github.token }}
                   GH_REPO: ${{ github.repository }}
                   TITLE: Vencord Arabic has new changes
               run: |
                   node ecosystem/check-arabic.ts | tee "$RUNNER_TEMP/arabic.txt"
                   grep -q '^changes=' "$RUNNER_TEMP/arabic.txt" || exit 0
                   if gh issue list --state open --json title -q '.[].title' | grep -Fxq "$TITLE"; then echo "Already reported"; exit 0; fi
-                  { sed '/^changes=/d' "$RUNNER_TEMP/arabic.txt"; echo; echo "Read the changes, bring over what is safe, then run \`node ecosystem/check-arabic.ts --seen\`."; } > "$RUNNER_TEMP/body.md"
+                  { echo '```'; sed '/^changes=/d' "$RUNNER_TEMP/arabic.txt" | tr -d '`'; echo '```'; } > "$RUNNER_TEMP/body.md"
                   gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"

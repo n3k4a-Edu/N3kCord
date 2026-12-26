@@ -51,7 +51,7 @@ function shareable(log: string, { knownPlugins, ownCount }: ReportFacts) {
         if (/^[\w/]+ ok$/.test(text) || isKnown.test(text)) return [`${time} ${text}`];
         const failed = /^([\w/]+) failed: /.exec(text)?.[1];
         const isApp = failed && (failed === "build" || failed.includes("/") || ["state", "edition", "updates", "backup", "restore", "plugins", "activate", "test", "migration", "logs", "report"].includes(failed));
-        if (isApp && !(hadOwn && /^(?:build|custom\/|update\/|phoenix\/remove)/.test(failed))) return [`${time} ${text}`];
+        if (isApp && !(hadOwn && /^(?:build|edition|custom\/|update\/|phoenix\/remove)/.test(failed))) return [`${time} ${text}`];
         return [`${time} ${isApp ? `${failed} failed, but the reason may name own plugins and is left out` : "(about an own plugin)"}`];
     });
 }

@@ -2,6 +2,7 @@
     "repo": "viciouscal/Vencord",
     "revision": "6ac77e829626b0581ec2f7019abad3d2772ec5ca",
     "text": "f4bf8f2e47c39a6043e6250c8ff0e4cd0074c1fc",
+    "arabicCode": "d7ea8545f3a8c7174a956c014bf3e093992f66cb",
     "plugins": {
         "arabicUi": {
             "id": "ArabicUI",

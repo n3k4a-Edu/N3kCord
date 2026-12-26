@@ -23,19 +23,21 @@ const gitId = (text: string) => createHash("sha1").update(`blob ${Buffer.byteLen
 const phrases = (last: unknown) => JSON.stringify({ ...Object.fromEntries(Array.from({ length: 1000 }, (_, i) => [`Phrase ${i}`, "نص"])), last });
 
 /** Answers like GitHub does for a Vencord Arabic with this text and these folders. */
-function github(text: string, folders: Record<string, string> = {}, id = gitId(text)) {
+function github(text: string, folders: Record<string, string> = {}, id = gitId(text), code = "1") {
     const now = { ...Object.fromEntries(Object.entries(seen.plugins).map(([folder, { tree }]) => [folder, tree])), ...folders };
-    const list = (entries: Record<string, string>) => Response.json({ tree: Object.entries(entries).map(([path, sha]) => ({ path, sha })) });
+    const list = (entries: Record<string, string>) => Response.json({ tree: Object.entries(entries).map(([path, sha]) => ({ path, sha, type: /\.(ts|json)$/.test(path) ? "blob" : "tree" })) });
     mock.restoreAll();
     mock.method(globalThis, "fetch", async (url: string) => {
         if (url.endsWith("/commits/main")) return Response.json({ sha: REVISION });
         if (url.endsWith(":src/plugins")) return list({ ...now, "betterNotes": "1", "_misc": "1", "noTrack.ts": "1" });
-        if (url.endsWith("/en-text")) return list({ "_all.json": id });
+        if (url.endsWith("/arabicUi?recursive=1")) return list({ "engine/lookup.ts": code, "locales/discord/en-text/_all.json": id });
         if (url === `https://raw.githubusercontent.com/${seen.repo}/${REVISION}/src/plugins/arabicUi/locales/discord/en-text/_all.json`) return new Response(text);
         throw new Error(`Unexpected request to ${url}`);
     });
 }
-const check = () => checkArabic(join(REPO, "src/plugins"));
+/** As if the code that `github` answers with was the one that was read. */
+const arabicCode = createHash("sha1").update("engine/lookup.ts 1\n").digest("hex");
+const check = () => checkArabic(join(REPO, "src/plugins"), "main", { ...seen, arabicCode });
 
 test("the Arabic plugins are the same in every list, and a version says which edition it is", () => {
     const catalog: CatalogEntry[] = JSON.parse(readFileSync(CATALOG_FILE, "utf8")), arabic = catalog.filter(({ origin }) => origin === "arabic");
@@ -50,13 +52,16 @@ test("new text and new code in Vencord Arabic are told apart", async () => {
     const nothing = await check();
     assert.deepEqual([nothing.changed, nothing.added, nothing.text], [[], [], null]);
 
-    github(phrases("a"), { SmoothType: "2", newOne: "3" });
+    github(phrases("a"), { SmoothType: "2", newOne: "3", "other.desktop": "4", "@someone](x)": "5" });
     const code = await check();
-    assert.deepEqual([code.changed, code.added, code.text], [["SmoothType"], ["newOne"], null]);
+    assert.deepEqual([code.changed, code.added, code.text], [["SmoothType"], ["newOne", "other.desktop", "(a folder with an unusual name)"], null]);
 
     github(phrases("a"), { arabicUi: "2" });
     const text = await check();
-    assert.deepEqual([text.changed, text.text], [["ArabicUI"], { sha: gitId(phrases("a")), revision: REVISION }]);
+    assert.deepEqual([text.changed, text.text], [[], { sha: gitId(phrases("a")), revision: REVISION }]);
+
+    github(phrases("a"), { arabicUi: "2" }, undefined, "another");
+    assert.deepEqual((await check()).changed, ["ArabicUI"]);
 });
 
 test("Arabic text is only used when it is what GitHub named and has the right form", async () => {

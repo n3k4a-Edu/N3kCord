@@ -22,7 +22,7 @@ If a Vencord download or build fails, nothing changes. If your own plugins do no
 
 `node ecosystem/sync-vencord.ts` merges official Vencord into a branch of this repository. A daily workflow runs it, so that new releases start from recent Vencord source. When there is something new, it pushes a branch and opens an issue with a link that opens the pull request. If the merge conflicts or a check fails, nothing is pushed, and an issue says so.
 
-`node ecosystem/check-arabic.ts` says what changed in Vencord Arabic since it was last read, and a daily workflow opens an issue about it. Read the changes, bring over what is safe, then run it with `--seen`.
+`node ecosystem/check-arabic.ts` says what changed in Vencord Arabic since it was last read, and a daily workflow opens an issue about it. Read the changes, bring over what is safe, then run it with `--seen` and the commit that you read.
 
 The scripts need the official repository as a remote named `upstream`.
 

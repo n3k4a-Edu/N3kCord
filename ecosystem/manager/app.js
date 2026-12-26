@@ -361,7 +361,8 @@ action("#check", async () => {
             return `Vencord is up to date (${version}). Restart Discord to use it.`;
         })
     ] : [el("p", { textContent: "You have the latest official Vencord." })]);
-    if (arabic) {
+    if (arabic?.error) $("#arabic-updates").replaceChildren(el("p", { textContent: `Its repository could not be checked: ${arabic.error}` }));
+    else if (arabic) {
         const news = [arabic.changed.length && `Changed there: ${arabic.changed.join(", ")}.`, arabic.added.length && `New there: ${arabic.added.join(", ")}.`].filter(Boolean).join(" ");
         $("#arabic-updates").replaceChildren(
             ...arabic.hasText ? [el("p", { textContent: "There is new Arabic text." }), updateButton("Update the Arabic text", async () => {

@@ -51,6 +51,7 @@ test("nothing about an own plugin gets out, also when it was removed or never lo
         assert.ok(report([line]).endsWith("Z (about an own plugin)"), line);
     const failed = "build failed: src/userplugins/Hidden/index.ts: error";
     assert.ok(report(["custom/add ok", failed]).endsWith("build failed, but the reason may name own plugins and is left out"));
+    assert.ok(report(["custom/add ok", String.raw`edition failed: EPERM userplugins\Hidden\a.ts`]).endsWith("edition failed, but the reason may name own plugins and is left out"));
     assert.ok(report([failed], { ownCount: 1 }).endsWith("is left out"));
     assert.ok(report(["build failed: No space left\nmore Hidden lines"]).endsWith("build failed: No space left"));
 });

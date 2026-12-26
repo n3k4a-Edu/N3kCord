@@ -28,6 +28,7 @@ import { buildVencord, checkOfficial, currentSource, discardLeftovers, downloadO
 interface Product { version: string; releaseRepo: string; vencordVersion: string; vencordRevision: string; vencordDate: string; }
 
 const LOG = join(HOME, "manager.log");
+const ARABIC_USED = join(HOME, "arabic-used");
 const CLOSE_DISCORD = "Quit Discord first, including its icon next to the clock. A running client would overwrite the change.";
 const product: Product = JSON.parse(readFileSync(PRODUCT_FILE, "utf8"));
 const included: Included = { version: product.version, vencordVersion: product.vencordVersion, revision: product.vencordRevision, date: product.vencordDate };
@@ -53,7 +54,9 @@ const currentEdition = () => editionOf(distribution.status(CLASSICS[0].id).activ
 /** Adds the builds that ship with this app once. An updated app therefore brings its builds, and a later rollback is kept. */
 function addBundledBuilds() {
     const edition = currentEdition(), has = (version: string) => distribution.versions().some(v => v.version === version && v.vencordRevision === product.vencordRevision);
-    const missing = EDITIONS.filter(e => existsSync(join(RELEASE_BUILDS[e], "patcher.js")) && !has(versionFor(product.version, e)));
+    const missing = EDITIONS.filter(e => existsSync(join(RELEASE_BUILDS[e], "patcher.js")) && !has(versionFor(product.version, e)))
+        // The one in use comes last, so that a start that was cut off is made up for by the next one
+        .sort((a, b) => Number(a === edition) - Number(b === edition));
     for (const e of missing) {
         distribution.addBuild(createBundle(RELEASE_BUILDS[e], { version: versionFor(product.version, e), vencordRevision: product.vencordRevision, builtAt: new Date().toISOString() }));
     }
@@ -106,9 +109,17 @@ const changeEdition = (edition: Edition) => exclusively(async () => {
     if (!EDITIONS.includes(edition)) throw new Error("Unknown edition");
     requireClosed();
     await rebuild(edition);
-    // Only the first time, as the person may have turned it off since
-    if (edition === "arabic" && !("ArabicUI" in enabledPlugins())) setPlugins({ ArabicUI: true });
+    if (edition === "arabic") turnOnArabic();
 });
+
+/** Only the first time, as the person may turn it off later. Vencord's settings do not tell, because it also stores what is off by default. */
+function turnOnArabic() {
+    if (existsSync(ARABIC_USED)) return;
+    // Someone may have opened it while Vencord was built
+    requireClosed();
+    setPlugins({ ArabicUI: true });
+    writeFileSync(ARABIC_USED, "");
+}
 
 async function choose(title: string, given: unknown) {
     if (typeof given === "string" && given) return given;
@@ -178,14 +189,17 @@ function requireClosed() {
 
 const appRelease = () => latestRelease(product.releaseRepo, /^N3kCordManager-Setup-.+\.exe$/);
 
+const officialPlugins = () => join(currentSource(included).dir, "src/plugins");
+
 async function checkUpdates() {
     // Separate tracks: Vencord from its official repository, Vencord Arabic from its own, this app from its own releases.
     const [vencord, arabic, release] = await Promise.all([
         checkOfficial(currentSource(included).revision),
-        currentEdition() === "arabic" ? checkArabic() : null,
+        // Their repository must not be able to stop the other updates
+        currentEdition() === "arabic" ? checkArabic(officialPlugins()).then(({ changed, added, text }) => ({ changed, added, hasText: !!text }), e => ({ error: e.message as string })) : null,
         hasRelease(product.releaseRepo).then(exists => exists ? appRelease() : null)
     ]);
-    return { vencord, arabic: arabic && { changed: arabic.changed, added: arabic.added, hasText: !!arabic.text }, app: { current: product.version, release: release && { tag: release.tag, notes: release.notes, isNew: isNewer(release.tag, product.version) } } };
+    return { vencord, arabic, app: { current: product.version, release: release && { tag: release.tag, notes: release.notes, isNew: isNewer(release.tag, product.version) } } };
 }
 
 const updateVencord = () => exclusively(async () => {
@@ -197,7 +211,7 @@ const updateVencord = () => exclusively(async () => {
 
 const updateArabic = () => exclusively(async () => {
     if (currentEdition() !== "arabic") throw new Error("Vencord Arabic is not selected");
-    const { text } = await checkArabic();
+    const { text } = await checkArabic(officialPlugins());
     if (!text) throw new Error("You already have the latest Arabic text");
     await downloadText(text, () => rebuild());
     return { version: distribution.status(CLASSICS[0].id).active };
@@ -251,7 +265,11 @@ const actions: Record<string, (input: any) => unknown> = {
         return {};
     },
     "POST /api/edition": async ({ edition }) => { await changeEdition(edition); return {}; },
-    "POST /api/activate": ({ version }) => { distribution.activate(String(version)); return {}; },
+    "POST /api/activate": ({ version }) => {
+        if (editionOf(String(version)) === "arabic") turnOnArabic();
+        distribution.activate(String(version));
+        return {};
+    },
     "POST /api/update/vencord": updateVencord,
     "POST /api/update/arabic": updateArabic,
     "POST /api/update/app": updateApp,
