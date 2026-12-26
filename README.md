@@ -9,7 +9,7 @@ English · [العربية](docs/README.ar.md)
 **Your own Vencord plugins in Discord, without a terminal. Pick a folder, and the Windows app does the rest.**
 
 [![Latest release](https://img.shields.io/github/v/release/n3k4a-Edu/N3kCord?label=release&color=ff6b3d)](https://github.com/n3k4a-Edu/N3kCord/releases/latest)
-[![Stars](https://img.shields.io/github/stars/n3k4a-Edu/VoiceTimeMachine?color=ffb35c)](https://github.com/n3k4a-Edu/VoiceTimeMachine/stargazers)
+[![Stars](https://img.shields.io/github/stars/n3k4a-Edu/N3kCord?color=ffb35c)](https://github.com/n3k4a-Edu/N3kCord/stargazers)
 [![Checks](https://github.com/n3k4a-Edu/N3kCord/actions/workflows/distribution-checks.yml/badge.svg)](https://github.com/n3k4a-Edu/N3kCord/actions/workflows/distribution-checks.yml)
 
 ### [Download for Windows](https://github.com/n3k4a-Edu/N3kCord/releases/latest)
