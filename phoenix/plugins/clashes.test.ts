@@ -55,6 +55,7 @@ function start(some: PhoenixPlugin<any>[], settings = {}) {
     return t;
 }
 const load = (t: ReturnType<typeof start>, sent: any) => t.response("GET", MESSAGES, [sent]).body[0];
+const loadLater = async (t: ReturnType<typeof start>, sent: any) => (await t.responseLater("GET", MESSAGES, [sent])).body[0];
 
 afterEach(() => mock.restoreAll());
 
@@ -71,10 +72,11 @@ test("hidden media stays hidden with MessageLogger, also when the message is del
     t.dispatch("MESSAGE_CREATE", sent);
     t.dispatch("MESSAGE_CREATE", { ...sent, id: id(51) });
     t.answers[LOAD] = [sent];
+    t.answers[`GET /channels/${CHANNEL}`] = { id: CHANNEL, type: 0, nsfw: false };
     await t.command(".hidemedia", at);
     const deleted = t.dispatch("MESSAGE_DELETE", { id: MESSAGE, channel_id: CHANNEL, guild_id: GUILD }).d;
     assert.deepEqual([deleted.attachments, deleted.content], [[], "hello\n-# (deleted)\n-# Media hidden"]);
-    for (const shown of [t.dispatch("MESSAGE_UPDATE", sent).d, load(t, sent)]) assert.deepEqual([shown.attachments, shown.content], [[], "hello\n-# Media hidden"]);
+    for (const shown of [t.dispatch("MESSAGE_UPDATE", sent).d, await loadLater(t, sent)]) assert.deepEqual([shown.attachments, shown.content], [[], "hello\n-# Media hidden"]);
 
     mock.method(globalThis, "fetch", async () => Response.json({ translation: "hallo", sourceLanguage: "en" }));
     t.dispatched.splice(0);

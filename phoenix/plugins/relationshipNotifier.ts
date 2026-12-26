@@ -24,13 +24,15 @@ interface Known {
 interface State extends Known {
     /** Ids that this client is removing itself. */
     manual: Set<string>;
+    /** Saved groups that were not in READY. Discord can send them a moment later. */
+    missingGroups: Set<string>;
     /** Whether it has everything, and not only what happened since the plugin was switched on. */
     isComplete: boolean;
     isSaving: boolean;
 }
 
 const stateOf = perAccount<State>(() => ({
-    users: new Map(), relationships: new Map(), guilds: new Map(), groups: new Map(), manual: new Set(), isComplete: false, isSaving: false
+    users: new Map(), relationships: new Map(), guilds: new Map(), groups: new Map(), manual: new Set(), missingGroups: new Set(), isComplete: false, isSaving: false
 }));
 
 const keyOf = ({ selfId }: Context<any>) => `state of ${selfId}`;
@@ -88,6 +90,12 @@ function readReady(d: any, state: State, last?: Known) {
     state.guilds = readList(d.guilds?.filter((guild: any) => guild.joined_at !== null), last?.guilds,
         ({ id, properties, name }) => properties?.name ?? name ?? last?.guilds.get(String(id)) ?? "Unknown server");
     state.groups = readList(d.private_channels?.filter((channel: any) => channel.type === GROUP_DM), last?.groups, channel => groupName(channel, state.users));
+    state.missingGroups = new Set();
+    for (const [id, name] of last?.groups ?? []) {
+        if (state.groups.has(id)) continue;
+        state.groups.set(id, name);
+        state.missingGroups.add(id);
+    }
     state.isComplete = true;
 }
 
@@ -110,7 +118,7 @@ export default definePhoenixPlugin({
         groups: { type: "boolean", description: "Notify when removed from a group chat", default: true }
     },
     dispatches: [
-        "READY", "GUILD_CREATE", "GUILD_UPDATE", "GUILD_DELETE", "CHANNEL_CREATE", "CHANNEL_UPDATE", "CHANNEL_DELETE",
+        "READY", "READY_SUPPLEMENTAL", "GUILD_CREATE", "GUILD_UPDATE", "GUILD_DELETE", "CHANNEL_CREATE", "CHANNEL_UPDATE", "CHANNEL_DELETE",
         "RELATIONSHIP_ADD", "RELATIONSHIP_UPDATE", "RELATIONSHIP_REMOVE"
     ],
     requests: /^(?:DELETE \/users\/@me\/(?:relationships|guilds)\/\d+|DELETE \/channels\/\d+|POST \/guilds\/\d+\/delete)$/,
@@ -143,15 +151,26 @@ export default definePhoenixPlugin({
                 const last = load(context);
                 readReady(d, state, last);
                 if (!last || !settings.offlineRemovals) break;
-                const { relationships, guilds, groups } = last;
+                const { relationships, guilds } = last;
                 for (const [id, name] of guilds) if (settings.servers && !state.guilds.has(id)) notify(`You are no longer in the server ${name}.`);
-                for (const [id, name] of groups) if (settings.groups && !state.groups.has(id)) notify(`You are no longer in the group ${name}.`);
                 for (const [id, type] of relationships) {
                     if (state.relationships.has(id)) continue;
                     lostRelationship(id, type, context, name => type === FRIEND ? `You are no longer friends with ${name}.` : `Friend request from ${name} has been revoked.`);
                 }
                 break;
             }
+            case "READY_SUPPLEMENTAL":
+                for (const channel of d.lazy_private_channels ?? []) {
+                    if (channel.type !== GROUP_DM) continue;
+                    state.groups.set(String(channel.id), groupName(channel, state.users));
+                    state.missingGroups.delete(String(channel.id));
+                }
+                for (const id of state.missingGroups) {
+                    if (settings.offlineRemovals && settings.groups) notify(`You are no longer in the group ${state.groups.get(id)}.`);
+                    state.groups.delete(id);
+                }
+                state.missingGroups.clear();
+                break;
             case "GUILD_CREATE":
             case "GUILD_UPDATE": {
                 const name = d.properties?.name ?? d.name;
@@ -168,11 +187,13 @@ export default definePhoenixPlugin({
             case "CHANNEL_CREATE":
             case "CHANNEL_UPDATE":
                 if (d.type === GROUP_DM) state.groups.set(String(d.id), groupName(d, state.users));
+                state.missingGroups.delete(String(d.id));
                 break;
             case "CHANNEL_DELETE": {
                 const id = String(d.id), name = state.groups.get(id);
                 if (!name) break;
                 state.groups.delete(id);
+                state.missingGroups.delete(id);
                 if (!state.manual.delete(id) && settings.groups) notify(`You were removed from the group ${name}.`);
                 break;
             }

@@ -144,19 +144,20 @@ function update(log: Map<string, Entry>, next: any, context: Options) {
         return;
     }
 
+    // The client edits your own messages from what it shows, so nothing may be added to them until they are deleted
+    const isOwn = String(original.author?.id) === context.selfId;
     if (options.logEdits && before.content && entry.content !== before.content) history.push(before.content);
     if (options.logEdits && options.logDeletedAttachments && next.attachments) {
         const files = entry.attachments ?? [], missing = before.attachments?.filter(old => !files.some(file => String(file.id) === String(old.id))) ?? [];
         if (missing.length) {
             entry.attachments = [...files, ...missing];
-            original.attachments = next.attachments = [...next.attachments, ...missing];
+            original.attachments = [...next.attachments, ...missing];
+            if (!isOwn) next.attachments = original.attachments;
         }
     }
     entry.message = original;
 
-    // Editing starts from the text the client has, so earlier versions must not be added to your own messages.
-    if (history.length && typeof next.content === "string" && String(original.author?.id) !== context.selfId)
-        next.content = withHistory(history, next.content);
+    if (history.length && typeof next.content === "string" && !isOwn) next.content = withHistory(history, next.content);
 }
 
 const withHistory = (history: string[], content: string) => [...history.map(text => small(text, "edited")), content].join("\n");

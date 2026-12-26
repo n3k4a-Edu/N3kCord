@@ -421,6 +421,7 @@ test("RelationshipNotifier finds what changed while the connection was lost", as
     run.close();
     const next = run.connect();
     next.signIn("9004", { guilds: [{ id: GUILD, unavailable: true }], relationships: [relationship(OTHER, 1, "omar")], private_channels: [] });
+    next.dispatch("READY_SUPPLEMENTAL", { guilds: [] });
     await run.pass();
     assert.deepEqual(run.notifications.map(({ body }) => body).sort(), ["You are no longer friends with ali.", "You are no longer in the group ali."]);
 });
@@ -445,6 +446,7 @@ describe("RelationshipNotifier between two starts of N3kCord", () => {
     test("tells what happened meanwhile, once", async () => {
         const run = startWith(savedBefore());
         run.signIn("1", { relationships: [], private_channels: [] });
+        run.dispatch("READY_SUPPLEMENTAL", { guilds: [] });
         await run.pass();
         assert.deepEqual(run.texts(), [
             "Friend request from omar has been revoked.", "You are no longer friends with ali.", "You are no longer in the group ali.", "You are no longer in the server Club."
@@ -453,6 +455,7 @@ describe("RelationshipNotifier between two starts of N3kCord", () => {
 
         const next = startWith(run.saved);
         next.signIn("1", { relationships: [], private_channels: [] });
+        next.dispatch("READY_SUPPLEMENTAL", { guilds: [] });
         await next.pass();
         assert.deepEqual(next.texts(), []);
     });
@@ -466,6 +469,7 @@ describe("RelationshipNotifier between two starts of N3kCord", () => {
         ] as const) {
             const run = startWith(structuredClone(saved), settings);
             run.signIn(id, ready);
+            run.dispatch("READY_SUPPLEMENTAL", { guilds: [] });
             await run.pass();
             assert.deepEqual(run.texts(), []);
         }

@@ -115,7 +115,7 @@ export function createCache() {
         else if (voiceStates.get(id)?.guild_id === guildId) voiceStates.delete(id);
     }
 
-    function addGuild(guild: any) {
+    function addGuild(guild: any, isUpdate = false) {
         const id = idOf(guild?.id);
         if (id === null || guild.unavailable) return;
         const known = guilds.get(id), changes = guild.partial_updates ?? {};
@@ -123,7 +123,8 @@ export function createCache() {
         for (const role of [...guild.roles ?? [], ...changes.roles ?? []]) roles.set(String(role.id), withStringIds(role));
         guilds.set(id, {
             ...known, ...withStringIds({ ...without(guild, LISTS), ...guild.properties && without(guild.properties, LISTS) }),
-            id, roles, isComplete: known?.isComplete || guild.data_mode === undefined || guild.data_mode === "full"
+            // An update never has the channels
+            id, roles, isComplete: known?.isComplete || !isUpdate && (guild.data_mode === undefined || guild.data_mode === "full")
         });
         for (const channel of [guild.channels, guild.threads, changes.channels].flatMap(list => list ?? [])) addChannel(channel, id);
         guild.members?.forEach((member: any) => addMember(id, member));
@@ -182,7 +183,7 @@ export function createCache() {
                 });
                 return d.lazy_private_channels?.forEach((late: any) => addChannel(late, null));
             case "GUILD_CREATE":
-            case "GUILD_UPDATE": return addGuild(d);
+            case "GUILD_UPDATE": return addGuild(d, t === "GUILD_UPDATE");
             case "GUILD_DELETE": return d.unavailable ? undefined : removeGuild(String(d.id));
             case "GUILD_ROLE_CREATE":
             case "GUILD_ROLE_UPDATE": return void guild?.roles.set(String(d.role.id), withStringIds(d.role));

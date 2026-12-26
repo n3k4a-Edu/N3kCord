@@ -6,6 +6,7 @@
 
 import { definePhoenixPlugin } from "../engine/types.ts";
 import { perAccount } from "./_shared.ts";
+import { listedMessages } from "./shared/messages.ts";
 import { remember } from "./shared/state.ts";
 
 const NORMAL = 0;
@@ -40,6 +41,7 @@ export default definePhoenixPlugin({
     },
     needsCache: true,
     dispatches: ["MESSAGE_REACTION_ADD", "MESSAGE_REACTION_REMOVE"],
+    responses: /^GET \/channels\/\d+\/messages$/,
     requests: /^PUT \/channels\/\d+\/messages\/\d+\/reactions\/[^/]+\/(?:@|%40)me$/,
 
     onDispatch({ t, d }, context) {
@@ -59,6 +61,12 @@ export default definePhoenixPlugin({
         if (state.times.length < context.settings.superReactionPlayingLimit) return void state.times.push(now);
         remember(state.calmed, key, true, 1000);
         calm(d);
+    },
+
+    onResponse({ body }, context) {
+        // The client shows them as they really are from now on
+        const { calmed } = stateOf(context), loaded = new Set(listedMessages(body).map(({ id }) => String(id)));
+        for (const key of calmed.keys()) if (loaded.has(key.split("/", 1)[0])) calmed.delete(key);
     },
 
     onRequest({ route, query }, context) {

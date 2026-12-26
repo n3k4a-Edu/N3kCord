@@ -37,11 +37,13 @@ export const ROLE_EVENTS = ["READY", "GUILD_CREATE", "GUILD_UPDATE"];
  */
 export function addColorRoles({ t, d }: Frame, colors: number[], isAbove: (guildId: string) => boolean = () => false) {
     for (const guild of t === "READY" ? d.guilds ?? [] : [d]) {
-        if (!Array.isArray(guild?.roles)) continue;
-        const known = new Set(guild.roles.map((role: any) => String(role.id)));
-        const top = guild.roles.reduce((max: number, role: any) => isColorRole(role.id) ? max : Math.max(max, role.position), 0);
+        // A partial server only has what changed since the client's last start
+        const roles = guild?.data_mode === "partial" && !guild.roles ? (guild.partial_updates ??= {}).roles ??= [] : guild?.roles;
+        if (!Array.isArray(roles)) continue;
+        const known = new Set(roles.map((role: any) => String(role.id)));
+        const top = roles.reduce((max: number, role: any) => isColorRole(role.id) ? max : Math.max(max, role.position), 0);
         const position = isAbove(String(guild.id)) ? top + 1 : 0;
-        for (const color of colors) if (!known.has(colorRoleId(color))) guild.roles.push(createRole(color, position, typeof guild.id === "bigint"));
+        for (const color of colors) if (!known.has(colorRoleId(color))) roles.push(createRole(color, position, typeof guild.id === "bigint"));
     }
 }
 

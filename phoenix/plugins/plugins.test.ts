@@ -68,7 +68,7 @@ test("every plugin is listed once and has what the settings page needs", () => {
 
 test("plugins that contact Discord without a command say so", () => {
     assert.deepEqual(plugins.filter(({ automatic }) => automatic).map(({ name }) => name).toSorted(), [
-        "BetterSessions", "CustomIdle", "CustomRPC", "MessageLinkEmbeds", "MusicRichPresence", "NewGuildSettings", "ValidReply", "ValidUser"
+        "BetterSessions", "BlurNSFW", "CustomIdle", "CustomRPC", "MessageLinkEmbeds", "MusicRichPresence", "NewGuildSettings", "ValidReply", "ValidUser"
     ]);
 });
 
