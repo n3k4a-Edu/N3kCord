@@ -140,7 +140,7 @@
             }
         },
         {
-            "files": ["ecosystem/**", "src/forkplugins/**"],
+            "files": ["ecosystem/**", "src/forkplugins/forkInfo/**"],
             "rules": {
                 "simple-header/header": ["error", { "files": ["scripts/header-n3kcord.txt"] }]
             }
