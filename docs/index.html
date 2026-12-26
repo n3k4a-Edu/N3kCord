@@ -3,313 +3,90 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>N3kCord: your own plugins in Discord</title>
+        <title
+            data-en="N3kCord: your own plugins in Discord"
+            data-ar="N3kCord: إضافاتك على Discord"
+        >
+            N3kCord: your own plugins in Discord
+        </title>
         <meta
             name="description"
-            content="A Windows app that puts your own Vencord plugins into Discord. Pick a folder, no terminal."
+            content="A Windows app that puts your own Vencord plugins into Discord, in English or Arabic, with an engine of its own for Discord Phoenix."
         />
-        <meta property="og:title" content="N3kCord" />
+        <meta property="og:title" content="N3kCord: your own plugins in Discord" />
         <meta
             property="og:description"
-            content="Your own plugins in Discord, without a terminal."
+            content="A Windows app that puts your own Vencord plugins into Discord, in English or Arabic, with an engine of its own for Discord Phoenix."
         />
         <meta property="og:image" content="https://n3k4a-edu.github.io/N3kCord/brand/social.png" />
         <meta property="og:url" content="https://n3k4a-edu.github.io/N3kCord/" />
         <meta name="twitter:card" content="summary_large_image" />
         <link rel="icon" href="brand/n3kcord.svg" />
-        <style>
-            :root {
-                color-scheme: light dark;
-                --page: #fbfaf9;
-                --text: #1b1d1f;
-                --soft: #55595d;
-                --line: #dcdad7;
-                --accent: #ff6b3d;
-                --link: #b33a10;
-            }
-            @media (prefers-color-scheme: dark) {
-                :root {
-                    --page: #141617;
-                    --text: #f4efe9;
-                    --soft: #b3aea8;
-                    --line: #34373a;
-                    --link: #ff9a78;
-                }
-            }
-            * {
-                box-sizing: border-box;
-                margin: 0;
-            }
-            body {
-                background: var(--page);
-                color: var(--text);
-                font:
-                    1.0625rem/1.6 Inter,
-                    "Segoe UI",
-                    system-ui,
-                    sans-serif;
-            }
-            .wrap {
-                max-width: 1280px;
-                margin: 0 auto;
-                padding: 0 24px;
-            }
-            header {
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                height: 72px;
-                font-weight: 700;
-            }
-            header img {
-                width: 36px;
-                height: 36px;
-            }
-            header nav {
-                margin-inline-start: auto;
-                display: flex;
-                gap: 20px;
-                font-weight: 500;
-            }
-            a {
-                color: var(--link);
-                text-underline-offset: 3px;
-            }
-            header a {
-                color: inherit;
-                text-decoration: none;
-            }
-            header a:hover {
-                text-decoration: underline;
-            }
-            :focus-visible {
-                outline: 3px solid var(--accent);
-                outline-offset: 3px;
-                border-radius: 4px;
-            }
-            main {
-                display: grid;
-                grid-template-columns: minmax(300px, 4fr) 7fr;
-                gap: 48px;
-                align-items: center;
-                padding: 32px 0 56px;
-            }
-            h1 {
-                font-size: clamp(2.1rem, 3.6vw, 3.1rem);
-                line-height: 1.12;
-                letter-spacing: -0.025em;
-                text-wrap: balance;
-            }
-            [dir="rtl"] h1 {
-                letter-spacing: 0;
-                line-height: 1.35;
-            }
-            main p {
-                margin: 18px 0 28px;
-                color: var(--soft);
-                max-width: 42ch;
-            }
-            .actions {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 12px;
-            }
-            .button {
-                display: inline-block;
-                padding: 13px 22px;
-                border-radius: 12px;
-                border: 1px solid var(--line);
-                color: var(--text);
-                font-weight: 650;
-                text-decoration: none;
-                white-space: nowrap;
-                transition: transform 0.15s;
-            }
-            .button:hover {
-                border-color: var(--accent);
-            }
-            .button:active {
-                transform: scale(0.98);
-            }
-            .main {
-                background: var(--accent);
-                border-color: var(--accent);
-                color: #1b0d06;
-            }
-            video {
-                display: block;
-                width: 100%;
-                aspect-ratio: 16 / 9;
-                border-radius: 12px;
-                background: #141617;
-            }
-            .status {
-                border-top: 1px solid var(--line);
-                padding: 40px 0 56px;
-                display: grid;
-                grid-template-columns: 1fr 1fr;
-                gap: 24px 48px;
-            }
-            .status h2 {
-                font-size: 1.25rem;
-                line-height: 1.4;
-            }
-            .status p {
-                color: var(--soft);
-                max-width: 52ch;
-                margin-top: 6px;
-            }
-            .update a {
-                color: var(--accent);
-            }
-            footer {
-                border-top: 1px solid var(--line);
-                padding: 24px 0 48px;
-                color: var(--soft);
-                font-size: 0.95rem;
-            }
-            [hidden] {
-                display: none !important;
-            }
-            @media (max-width: 900px) {
-                main {
-                    grid-template-columns: 1fr;
-                    gap: 28px;
-                    padding-top: 16px;
-                }
-                .film {
-                    order: -1;
-                }
-            }
-            @media (max-width: 640px) {
-                .wrap {
-                    padding: 0 16px;
-                }
-                .status {
-                    grid-template-columns: 1fr;
-                }
-            }
-            @media (prefers-reduced-motion: reduce) {
-                .button {
-                    transition: none;
-                }
-            }
-        </style>
+        <link rel="stylesheet" href="site.css" />
     </head>
     <body>
-        <div class="wrap" id="en" lang="en" dir="ltr">
-            <header>
-                <img src="brand/n3kcord.svg" alt="" />N3kCord
+        <header class="top">
+            <div class="wrap">
+                <a class="brand" href="index.html"
+                    ><img src="brand/n3kcord.svg" alt="" width="34" height="34" />N3kCord</a
+                >
                 <nav>
-                    <a href="https://github.com/n3k4a-Edu/N3kCord">GitHub</a
-                    ><a href="#ar" lang="ar">العربية</a>
+                    <a href="plugins.html#discord"
+                        ><span class="en">Plugins</span><span class="ar">الإضافات</span></a
+                    ><a href="plugins.html#phoenix"
+                        ><span class="en">Phoenix plugins</span
+                        ><span class="ar">إضافات Phoenix</span></a
+                    ><a href="index.html#downloads"
+                        ><span class="en">Downloads</span><span class="ar">التحميل</span></a
+                    ><a href="https://github.com/n3k4a-Edu/N3kCord"
+                        ><span class="en">GitHub</span><span class="ar">GitHub</span></a
+                    >
                 </nav>
-            </header>
-            <main>
+                <button id="language" type="button" lang="ar">العربية</button>
+            </div>
+        </header>
+        <main>
+            <section class="wrap hero">
                 <div>
-                    <h1>Your own plugins in Discord, without a terminal</h1>
-                    <p>
-                        Pick a folder. N3kCord builds Vencord with your plugins on your own computer
-                        and installs it.
+                    <h1>
+                        <span class="en">Your own plugins in Discord, without a terminal</span
+                        ><span class="ar">إضافاتك إنت على Discord، من غير وجع دماغ</span>
+                    </h1>
+                    <p class="lead">
+                        <span class="en"
+                            >Pick a folder. N3kCord builds Vencord with your plugins on your own
+                            computer and installs it.</span
+                        ><span class="ar"
+                            >اختار الفولدر وخلاص. البرنامج بيجهّز Vencord ومعاه إضافاتك على جهازك،
+                            ويثبّته.</span
+                        >
                     </p>
                     <div class="actions">
                         <a
                             class="button main"
                             href="https://github.com/n3k4a-Edu/N3kCord/releases/latest"
-                            >Download for Windows</a
-                        >
-                        <a class="button" href="https://github.com/n3k4a-Edu/N3kCord"
-                            >Star on GitHub</a
+                            ><span class="en">Download for Windows</span
+                            ><span class="ar">حمّله لويندوز</span></a
+                        ><a class="button" href="plugins.html#phoenix"
+                            ><span class="en">See the plugins</span
+                            ><span class="ar">شوف الإضافات</span></a
                         >
                     </div>
                 </div>
                 <div class="film">
                     <video
+                        class="en"
+                        lang="en"
                         controls
                         playsinline
-                        preload="metadata"
+                        preload="none"
                         poster="videos/cover-en.jpg"
                         src="videos/N3kCord-en.mp4"
                         aria-label="A 45 second film about N3kCord"
-                    ></video>
-                </div>
-            </main>
-            <section class="status update">
-                <div>
-                    <h2>New: Vencord or Vencord Arabic</h2>
-                    <p>
-                        Choose what to install: official Vencord alone, or Vencord Arabic, with
-                        Discord in Arabic and eight more plugins. Each has updates of its own.
-                    </p>
-                    <p>
-                        <a
-                            href="https://github.com/n3k4a-Edu/N3kCord/blob/main/docs/VENCORD_ARABIC.md"
-                            >What each one does, and all official downloads</a
-                        >
-                    </p>
-                </div>
-                <video
-                    controls
-                    playsinline
-                    preload="none"
-                    poster="videos/1.15.23-n3k.7-en.jpg"
-                    src="videos/1.15.23-n3k.7-en.mp4"
-                    aria-label="A 29 second film about version 1.15.23-n3k.7"
-                ></video>
-            </section>
-            <section class="status">
-                <div>
-                    <h2>Works today: the normal Discord app</h2>
-                    <p>
-                        Your own plugins, together with Vencord's for Windows. Updates come from the
-                        official Vencord source.
-                    </p>
-                </div>
-                <div>
-                    <h2>Experimental: Discord Phoenix</h2>
-                    <p>
-                        An engine of its own with 126 plugins. Do not use your real account there
-                        until it is known how Discord reacts to it.
-                    </p>
-                </div>
-            </section>
-            <footer>
-                N3kCord is an independent project, built on
-                <a href="https://github.com/Vencord/Vencord">Vencord</a> and not affiliated with its
-                team or with Discord. Client mods are against Discord's Terms of Service, so
-                <a href="https://github.com/n3k4a-Edu/N3kCord#before-you-install"
-                    >read about the risk</a
-                >
-                first.
-            </footer>
-        </div>
-        <div class="wrap" id="ar" lang="ar" dir="rtl" hidden>
-            <header>
-                <img src="brand/n3kcord.svg" alt="" />N3kCord
-                <nav>
-                    <a href="https://github.com/n3k4a-Edu/N3kCord/blob/main/docs/README.ar.md"
-                        >GitHub</a
-                    ><a href="#en" lang="en">English</a>
-                </nav>
-            </header>
-            <main>
-                <div>
-                    <h1>إضافاتك إنت على Discord، من غير وجع دماغ</h1>
-                    <p>
-                        اختار الفولدر وخلاص. البرنامج بيجهّز Vencord ومعاه إضافاتك على جهازك،
-                        ويثبّته.
-                    </p>
-                    <div class="actions">
-                        <a
-                            class="button main"
-                            href="https://github.com/n3k4a-Edu/N3kCord/releases/latest"
-                            >حمّله لويندوز</a
-                        >
-                        <a class="button" href="https://github.com/n3k4a-Edu/N3kCord">اديله نجمة</a>
-                    </div>
-                </div>
-                <div class="film">
-                    <video
+                    ></video
+                    ><video
+                        class="ar"
+                        lang="ar"
                         controls
                         playsinline
                         preload="none"
@@ -318,73 +95,272 @@
                         aria-label="فيديو 45 ثانية عن N3kCord"
                     ></video>
                 </div>
-            </main>
-            <section class="status update">
-                <div>
-                    <h2>جديد: الرسمي أو فينكورد العرب</h2>
-                    <p>
-                        اختار اللي تثبّته: Vencord الرسمي لوحده، أو فينكورد العرب، ومعاه Discord
-                        بالعربي و8 إضافات تانية. وكل واحد ليه تحديثاته.
+            </section>
+            <section class="block">
+                <div class="wrap">
+                    <h2>
+                        <span class="en">Vencord or Vencord Arabic, you choose</span
+                        ><span class="ar">الرسمي ولا فينكورد العرب؟ إنت تختار</span>
+                    </h2>
+                    <p class="lead">
+                        <span class="en"
+                            >Pick one on the Home page of the app. You can change it at any time,
+                            and each has updates of its own.</span
+                        ><span class="ar"
+                            >اختار واحد من الصفحة الرئيسية في البرنامج. تقدر تبدّل في أي وقت، وكل
+                            واحد ليه تحديثاته.</span
+                        >
                     </p>
-                    <p>
-                        <a href="https://github.com/n3k4a-Edu/N3kCord/blob/main/docs/README.ar.md"
-                            >التفاصيل وروابط التحميل الرسمية</a
+                    <div class="editions">
+                        <div>
+                            <h3>Vencord</h3>
+                            <p>
+                                <span class="en"
+                                    >The official one, straight from the Vencord team, with nothing
+                                    from other projects.</span
+                                ><span class="ar"
+                                    >النسخة الرسمية من فريق Vencord على طول، من غير أي حاجة من
+                                    مشاريع تانية.</span
+                                >
+                            </p>
+                            <a href="plugins.html#discord"
+                                ><span class="en">Its plugins</span
+                                ><span class="ar">إضافاته</span></a
+                            >
+                        </div>
+                        <div class="arabic">
+                            <h3>
+                                <span class="en">Vencord Arabic</span
+                                ><span class="ar">Vencord Arabic (فينكورد العرب)</span>
+                            </h3>
+                            <p>
+                                <span class="en"
+                                    >Vencord with Discord in Arabic and eight more plugins from the
+                                    Vencord Arabic project. What is risky for your account or
+                                    computer was left out.</span
+                                ><span class="ar"
+                                    >نفس Vencord، ومعاه Discord بالعربي و8 إضافات تانية من مشروع
+                                    فينكورد العرب. اللي فيه خطر على حسابك أو جهازك اتساب.</span
+                                >
+                            </p>
+                            <a href="plugins.html#discord/Vencord%20Arabic"
+                                ><span class="en">The nine plugins</span
+                                ><span class="ar">الإضافات التسعة</span></a
+                            >
+                        </div>
+                    </div>
+                    <video
+                        class="en"
+                        lang="en"
+                        controls
+                        playsinline
+                        preload="none"
+                        poster="videos/1.15.23-n3k.7-en.jpg"
+                        src="videos/1.15.23-n3k.7-en.mp4"
+                        aria-label="A 29 second film about choosing between Vencord and Vencord Arabic"
+                    ></video
+                    ><video
+                        class="ar"
+                        lang="ar"
+                        controls
+                        playsinline
+                        preload="none"
+                        poster="videos/1.15.23-n3k.7-ar.jpg"
+                        src="videos/1.15.23-n3k.7-ar.mp4"
+                        aria-label="فيديو 30 ثانية عن الاختيار بين Vencord وفينكورد العرب"
+                    ></video>
+                </div>
+            </section>
+            <section class="block">
+                <div class="wrap">
+                    <div class="phoenix">
+                        <div class="count">126</div>
+                        <div>
+                            <h2>
+                                <span class="en">plugins for Discord Phoenix</span
+                                ><span class="ar">إضافة على Discord Phoenix</span>
+                            </h2>
+                            <p class="lead">
+                                <span class="en"
+                                    >Phoenix is Discord&#39;s new app. Vencord cannot run there, so
+                                    N3kCord has an engine of its own. Choose a group to see what is
+                                    in it.</span
+                                ><span class="ar"
+                                    >Phoenix هو برنامج Discord الجديد. Vencord مش بيشتغل هناك، فـ
+                                    N3kCord ليه محرّك خاص بيه. اختار قسم وشوف فيه إيه.</span
+                                >
+                            </p>
+                        </div>
+                    </div>
+                    <ul class="groups">
+                        <li>
+                            <a href="plugins.html#phoenix/Your%20status"
+                                ><span class="en">Your status</span><span class="ar">حالتك</span
+                                ><b>6</b></a
+                            >
+                        </li>
+                        <li>
+                            <a href="plugins.html#phoenix/Messages%20you%20send"
+                                ><span class="en">Messages you send</span
+                                ><span class="ar">رسايل بتبعتها</span><b>27</b></a
+                            >
+                        </li>
+                        <li>
+                            <a href="plugins.html#phoenix/Messages%20you%20see"
+                                ><span class="en">Messages you see</span
+                                ><span class="ar">رسايل بتشوفها</span><b>22</b></a
+                            >
+                        </li>
+                        <li>
+                            <a href="plugins.html#phoenix/Pictures%20and%20files"
+                                ><span class="en">Pictures and files</span
+                                ><span class="ar">الصور والملفات</span><b>14</b></a
+                            >
+                        </li>
+                        <li>
+                            <a href="plugins.html#phoenix/People"
+                                ><span class="en">People</span><span class="ar">الناس</span
+                                ><b>18</b></a
+                            >
+                        </li>
+                        <li>
+                            <a href="plugins.html#phoenix/Servers"
+                                ><span class="en">Servers</span><span class="ar">السيرفرات</span
+                                ><b>14</b></a
+                            >
+                        </li>
+                        <li>
+                            <a href="plugins.html#phoenix/Voice%20and%20music"
+                                ><span class="en">Voice and music</span
+                                ><span class="ar">الصوت والمزيكا</span><b>7</b></a
+                            >
+                        </li>
+                        <li>
+                            <a href="plugins.html#phoenix/Notifications%20and%20typing"
+                                ><span class="en">Notifications and typing</span
+                                ><span class="ar">الإشعارات والكتابة</span><b>9</b></a
+                            >
+                        </li>
+                        <li>
+                            <a href="plugins.html#phoenix/Privacy%20and%20the%20app"
+                                ><span class="en">Privacy and the app</span
+                                ><span class="ar">الخصوصية والبرنامج</span><b>9</b></a
+                            >
+                        </li>
+                    </ul>
+                    <p class="warning">
+                        <span class="en"
+                            >This part is experimental. Do not use your real account there until it
+                            is known how Discord reacts to it.</span
+                        ><span class="ar"
+                            >الجزء ده تحت التجربة. متجرّبوش على حسابك الحقيقي لحد ما نعرف Discord
+                            هيتعامل معاه إزاي.</span
                         >
                     </p>
                 </div>
-                <video
-                    controls
-                    playsinline
-                    preload="none"
-                    poster="videos/1.15.23-n3k.7-ar.jpg"
-                    src="videos/1.15.23-n3k.7-ar.mp4"
-                    aria-label="فيديو 30 ثانية عن نسخة 1.15.23-n3k.7"
-                ></video>
             </section>
-            <section class="status">
-                <div>
-                    <h2>شغّال من دلوقتي: Discord العادي</h2>
-                    <p>
-                        إضافاتك إنت، ومعاها إضافات Vencord بتاعة ويندوز. والتحديثات من مصدر Vencord
-                        الرسمي.
+            <section class="block" id="downloads">
+                <div class="wrap">
+                    <h2>
+                        <span class="en">Official downloads</span
+                        ><span class="ar">روابط التحميل الرسمية</span>
+                    </h2>
+                    <p class="lead">
+                        <span class="en"
+                            >You only need N3kCord, which brings the others with it. They are
+                            separate projects, and N3kCord does not check their downloads.</span
+                        ><span class="ar"
+                            >مش محتاج غير N3kCord، وهو بيجيب الباقي معاه. دي مشاريع منفصلة، وإحنا مش
+                            بنراجع ملفات التحميل بتاعتها.</span
+                        >
                     </p>
-                </div>
-                <div>
-                    <h2>تحت التجربة: Discord Phoenix</h2>
-                    <p>
-                        محرّك معمول من الصفر وعليه 126 إضافة. متجرّبوش على حسابك الحقيقي لحد ما نعرف
-                        Discord هيتعامل معاه إزاي.
-                    </p>
+                    <div class="downloads">
+                        <div>
+                            <h3>N3kCord</h3>
+                            <p>
+                                <span class="en"
+                                    >This project: the Windows app and the engine for Phoenix.</span
+                                ><span class="ar">المشروع ده: برنامج ويندوز ومحرّك Phoenix.</span>
+                            </p>
+                            <a href="https://github.com/n3k4a-Edu/N3kCord/releases/latest"
+                                ><span class="en">Download page</span
+                                ><span class="ar">صفحة التحميل</span></a
+                            ><a href="https://github.com/n3k4a-Edu/N3kCord"
+                                ><span class="en">Source code</span><span class="ar">الكود</span></a
+                            >
+                        </div>
+                        <div>
+                            <h3>Vencord</h3>
+                            <p>
+                                <span class="en"
+                                    >The official client mod, by Vendicated and contributors.</span
+                                ><span class="ar"
+                                    >التعديل الرسمي على Discord، من Vendicated واللي معاه.</span
+                                >
+                            </p>
+                            <a href="https://vencord.dev/download/"
+                                ><span class="en">Download page</span
+                                ><span class="ar">صفحة التحميل</span></a
+                            ><a href="https://github.com/Vendicated/Vencord"
+                                ><span class="en">Source code</span><span class="ar">الكود</span></a
+                            >
+                        </div>
+                        <div>
+                            <h3>Vencord Arabic</h3>
+                            <p>
+                                <span class="en">The whole Arabic project by viciouscal.</span
+                                ><span class="ar">مشروع فينكورد العرب كامل، من viciouscal.</span>
+                            </p>
+                            <a href="https://vencordar.com/download"
+                                ><span class="en">Download page</span
+                                ><span class="ar">صفحة التحميل</span></a
+                            ><a href="https://github.com/viciouscal/Vencord"
+                                ><span class="en">Source code</span><span class="ar">الكود</span></a
+                            >
+                        </div>
+                        <div>
+                            <h3>VoiceTimeMachine</h3>
+                            <p>
+                                <span class="en"
+                                    >A plugin that records voice calls, by the maker of
+                                    N3kCord.</span
+                                ><span class="ar"
+                                    >إضافة بتسجّل المكالمات الصوتية، من نفس صاحب N3kCord.</span
+                                >
+                            </p>
+                            <a href="https://github.com/n3k4a-Edu/VoiceTimeMachine/releases/latest"
+                                ><span class="en">Download page</span
+                                ><span class="ar">صفحة التحميل</span></a
+                            ><a href="https://github.com/n3k4a-Edu/VoiceTimeMachine"
+                                ><span class="en">Source code</span><span class="ar">الكود</span></a
+                            >
+                        </div>
+                    </div>
                 </div>
             </section>
-            <footer>
-                مشروع مستقل، مبني على <a href="https://github.com/Vencord/Vencord">Vencord</a>، ومش
-                تابع لفريقه ولا لـ Discord. وأي تعديل على Discord ضد شروط استخدامه، فاقرا
-                <a href="https://github.com/n3k4a-Edu/N3kCord/blob/main/docs/README.ar.md"
-                    >"قبل ما تثبّت"</a
+        </main>
+        <footer>
+            <div class="wrap">
+                <span class="en"
+                    >N3kCord is an independent project, built on
+                    <a href="https://github.com/Vencord/Vencord">Vencord</a>. It is not affiliated
+                    with Vencord, Vencord Arabic or Discord. Client mods are against Discord&#39;s
+                    Terms of Service, so
+                    <a href="https://github.com/n3k4a-Edu/N3kCord#before-you-install"
+                        >read about the risk</a
+                    >
+                    first.</span
+                ><span class="ar"
+                    >مشروع مستقل، مبني على <a href="https://github.com/Vencord/Vencord">Vencord</a>،
+                    ومش تابع لـ Vencord ولا لفينكورد العرب ولا لـ Discord. وأي تعديل على Discord ضد
+                    شروط استخدامه، فاقرا
+                    <a href="https://github.com/n3k4a-Edu/N3kCord/blob/main/docs/README.ar.md"
+                        >"قبل ما تثبّت"</a
+                    >
+                    الأول.</span
                 >
-                الأول.
-            </footer>
-        </div>
-        <script>
-            const names = ["en", "ar"];
-            function show() {
-                const asked = location.hash.slice(1),
-                    lang = names.includes(asked)
-                        ? asked
-                        : navigator.language.startsWith("ar")
-                          ? "ar"
-                          : "en";
-                for (const name of names) {
-                    const page = document.getElementById(name);
-                    page.hidden = name !== lang;
-                    if (page.hidden) page.querySelector("video").pause();
-                }
-                document.documentElement.lang = lang;
-                scrollTo(0, 0);
-            }
-            addEventListener("hashchange", show);
-            show();
-        </script>
+            </div>
+        </footer>
+        <script src="site.js"></script>
     </body>
 </html>

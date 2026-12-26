@@ -30,6 +30,7 @@ jobs:
                   git remote add upstream https://github.com/Vencord/Vencord
                   git fetch --no-tags upstream main
                   node ecosystem/catalog.ts --check
+                  node ecosystem/site.ts --check
             - name: Published reports match the recorded results
               run: node ecosystem/report.ts --check
             - name: No private files are tracked

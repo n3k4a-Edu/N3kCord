@@ -21,6 +21,8 @@ Phoenix has to be installed already. N3kCord does not unlock it for accounts tha
 
 ## Plugins
 
+[Search them on the website](https://n3k4a-edu.github.io/N3kCord/plugins.html#phoenix), with what each one does, in English and Arabic.
+
 | About                    | Plugins                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Your status              | AutoDNDWhilePlaying, CustomIdle, CustomRPC, GameActivityToggle, IgnoreActivities, MusicRichPresence                                                                                                                                                                                                                                                                                                                                                     |

@@ -5,6 +5,7 @@
 - **Choose what to install** on the Home page: official **Vencord** alone, or **Vencord Arabic**. That is Vencord with Discord in Arabic and eight more plugins from [Vencord Arabic](VENCORD_ARABIC.md) by viciouscal: CopyUserMention, CustomUserColors, HomeTyping, IRememberYou, PasscodeLock, ShowBadgesInChat, SmoothType and WhosWatching
 - **Vencord Arabic has its own updates.** New Arabic text comes straight from its repository. New plugin code is announced, and comes with N3kCord after it was read
 - Discord Phoenix: HomeTyping and IRememberYou, with the command `.remembered`
+- The [website](https://n3k4a-edu.github.io/N3kCord/plugins.html) lists every plugin for Discord and for Phoenix, with a search, in English and Arabic
 - The README lists the official download of N3kCord, Vencord, Vencord Arabic and VoiceTimeMachine
 
 ## 1.15.23-n3k.6

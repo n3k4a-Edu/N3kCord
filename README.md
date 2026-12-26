@@ -18,7 +18,7 @@ English · [العربية](docs/README.ar.md)
 
 [▶ Watch with sound (45 seconds)](https://n3k4a-edu.github.io/N3kCord/#en) · [▶ اتفرّج بالعربي](https://n3k4a-edu.github.io/N3kCord/#ar)
 
-[Quick start](docs/QUICK_START.md) · [Features](docs/FEATURES.md) · [Phoenix](docs/PHOENIX.md) · [FAQ](docs/FAQ.md)
+[Website](https://n3k4a-edu.github.io/N3kCord/) · [All plugins](https://n3k4a-edu.github.io/N3kCord/plugins.html) · [Quick start](docs/QUICK_START.md) · [Features](docs/FEATURES.md) · [Phoenix](docs/PHOENIX.md) · [FAQ](docs/FAQ.md)
 
 </div>
 

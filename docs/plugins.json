@@ -1,0 +1,3222 @@
+{
+    "groups": [
+        "Your status",
+        "Messages you send",
+        "Messages you see",
+        "Pictures and files",
+        "People",
+        "Servers",
+        "Voice and music",
+        "Notifications and typing",
+        "Privacy and the app"
+    ],
+    "discord": [
+        {
+            "name": "AccountPanelServerProfile",
+            "description": "Right click your account panel in the bottom left to view your profile in the current server",
+            "ar": "كليك يمين على لوحة حسابك أسفل اليسار عشان تشوف ملفك في السيرفر الحالي",
+            "authors": ["Nuckyz", "Relitrix"],
+            "tags": ["Appearance", "Servers"],
+            "source": "src/plugins/accountPanelServerProfile",
+            "phoenix": true
+        },
+        {
+            "name": "AddAttachments",
+            "description": "Allows you to add new attachments while editing messages",
+            "ar": "تضيف ملفات جديدة وإنت بتعدّل رسالة",
+            "authors": ["Lumap"],
+            "tags": [],
+            "source": "src/plugins/addAttachments",
+            "phoenix": true
+        },
+        {
+            "name": "AlwaysAnimate",
+            "description": "Animates anything that can be animated",
+            "ar": "تحريك أي شيء يمكن تحريكه",
+            "authors": ["Fiery"],
+            "tags": ["Appearance", "Fun"],
+            "source": "src/plugins/alwaysAnimate"
+        },
+        {
+            "name": "AlwaysExpandRoles",
+            "description": "Always expands the role list in profile popouts",
+            "ar": "توسيع قائمة الأدوار دائماً في النوافذ المنبثقة",
+            "authors": ["Chloe"],
+            "tags": ["Appearance", "Roles"],
+            "source": "src/plugins/alwaysExpandRoles",
+            "phoenix": true
+        },
+        {
+            "name": "AlwaysTrust",
+            "description": "Removes the annoying untrusted domain and suspicious file popup",
+            "ar": "يزيل نافذة النطاق غير الموثوق عند فتح الروابط",
+            "authors": ["zt", "trey"],
+            "tags": ["Utility"],
+            "source": "src/plugins/alwaysTrust",
+            "phoenix": true
+        },
+        {
+            "name": "AnonymiseFileNames",
+            "description": "Anonymise uploaded file names",
+            "ar": "إخفاء أسماء الملفات المرفوعة",
+            "authors": ["fawn"],
+            "tags": ["Privacy", "Utility"],
+            "source": "src/plugins/anonymiseFileNames",
+            "phoenix": true
+        },
+        {
+            "name": "ArabicUI",
+            "description": "Shows Discord and Vencord in Arabic. Text without a translation stays in English",
+            "ar": "عربي لدسكورد وفينكورد. شغّله وأعد التشغيل مرة. اللي ما ترجمناه يظل إنجليزي.",
+            "authors": ["mar", "nyiq"],
+            "tags": ["Appearance"],
+            "source": "src/forkplugins/arabicUi",
+            "arabic": true
+        },
+        {
+            "name": "AutoDNDWhilePlaying",
+            "description": "Automatically updates your online status when launching games",
+            "ar": "الحالة أثناء اللعب",
+            "authors": ["thororen", "Guliveer"],
+            "tags": ["Activity", "Utility"],
+            "source": "src/plugins/autoDndWhilePlaying.desktop",
+            "phoenix": true
+        },
+        {
+            "name": "BetterFolders",
+            "description": "Shows server folders on dedicated sidebar and adds folder related improvements",
+            "ar": "يعرض مجلدات السيرفرات في شريط جانبي مخصص ويحسّن تجربة المجلدات",
+            "authors": ["Juby210", "AutumnVN", "Nuckyz"],
+            "tags": ["Organisation", "Servers", "Appearance"],
+            "source": "src/plugins/betterFolders"
+        },
+        {
+            "name": "BetterGifAltText",
+            "description": "Change GIF alt text from simply being 'GIF' to containing the gif tags / filename",
+            "ar": "تغيير النص البديل لصور متحركة",
+            "authors": ["V"],
+            "tags": ["Media", "Accessibility", "Customisation"],
+            "source": "src/plugins/betterGifAltText",
+            "phoenix": true
+        },
+        {
+            "name": "BetterGifPicker",
+            "description": "Makes the gif picker open the favourite category by default",
+            "ar": "فتح منتقي صورة متحركة على فئة المفضلة افتراضياً",
+            "authors": ["Samwich"],
+            "tags": ["Emotes", "Customisation"],
+            "source": "src/plugins/betterGifPicker",
+            "phoenix": true
+        },
+        {
+            "name": "BetterRoleContext",
+            "description": "Adds options to copy role color / edit role / view role icon when right clicking roles in the user profile or in the member list",
+            "ar": "تنسيق الملف لعرض أيقونات الأدوار",
+            "authors": ["V", "goodbee", "NightmareSan"],
+            "tags": ["Roles", "Appearance"],
+            "source": "src/plugins/betterRoleContext",
+            "phoenix": true
+        },
+        {
+            "name": "BetterRoleDot",
+            "description": "Copy role colour on RoleDot (accessibility setting) click. Also allows using both RoleDot and coloured names simultaneously",
+            "ar": "إظهار نقطة الدور والأسماء الملونة معاً",
+            "authors": ["V", "AutumnVN"],
+            "tags": ["Roles", "Appearance"],
+            "source": "src/plugins/betterRoleDot",
+            "phoenix": true
+        },
+        {
+            "name": "BetterSearch",
+            "description": "Allows you to use channel message search options that aren't normally available",
+            "ar": "بتزود اختيارات بحث في رسايل القناة مش موجودة في العادي",
+            "authors": ["theo"],
+            "tags": [],
+            "source": "src/plugins/betterSearch",
+            "phoenix": true
+        },
+        {
+            "name": "BetterSessions",
+            "description": "Enhances the sessions (devices) menu. Allows you to view exact timestamps, give each session a custom name, and receive notifications about new sessions.",
+            "ar": "التحقق من الجلسات الجديدة في الخلفية وعرض إشعارات عند اكتشافها",
+            "authors": ["amia"],
+            "tags": ["Notifications", "Customisation", "Utility"],
+            "source": "src/plugins/betterSessions",
+            "phoenix": true
+        },
+        {
+            "name": "BetterSettings",
+            "description": "Enhances your settings-menu-opening experience",
+            "ar": "تعطيل رسوم الانتقال التدريجي",
+            "authors": ["Kyuuhachi"],
+            "tags": ["Appearance", "Customisation", "Organisation"],
+            "source": "src/plugins/betterSettings"
+        },
+        {
+            "name": "BetterUploadButton",
+            "description": "Upload with a single click, open menu with right click",
+            "ar": "رفع بنقرة واحدة، فتح القائمة بالنقر الأيمن",
+            "authors": ["fawn", "V"],
+            "tags": ["Utility", "Shortcuts"],
+            "source": "src/plugins/betterUploadButton",
+            "phoenix": true
+        },
+        {
+            "name": "BetterYouTubeEmbeds",
+            "description": "Block ads & bypass UMG blocks",
+            "ar": "بتشيل الإعلانات من فيديوهات YouTube، وبتشغّل اللي ممنوع يتشغل جوه Discord",
+            "authors": ["coolelectronics", "lillith <3", "V"],
+            "tags": ["Media", "Utility"],
+            "source": "src/plugins/betterYoutubeEmbeds.desktop"
+        },
+        {
+            "name": "BiggerStreamPreview",
+            "description": "This plugin allows you to enlarge stream previews",
+            "ar": "تكبير معاينات البث",
+            "authors": ["phil"],
+            "tags": ["Media", "Appearance"],
+            "source": "src/plugins/biggerStreamPreview",
+            "phoenix": true
+        },
+        {
+            "name": "BlurNSFW",
+            "description": "Blur attachments in NSFW channels until hovered",
+            "ar": "مقدار الطمس (بالبكسل)",
+            "authors": ["V"],
+            "tags": ["Privacy", "Appearance"],
+            "source": "src/plugins/blurNsfw",
+            "phoenix": true
+        },
+        {
+            "name": "CallTimer",
+            "description": "Adds a timer to vcs",
+            "ar": "يضيف مؤقت مكالمة لكل المستخدمين في القنوات الصوتية وفي حالة الاتصال.",
+            "authors": ["V"],
+            "tags": ["Voice", "Utility"],
+            "source": "src/plugins/callTimer",
+            "phoenix": true
+        },
+        {
+            "name": "CharacterCounter",
+            "description": "Adds a character counter to the chat input",
+            "ar": "تفعيل التلوين الأصفر/الأحمر عند الاقتراب من حد الأحرف",
+            "authors": ["thororen", "creations"],
+            "tags": ["Utility"],
+            "source": "src/plugins/characterCounter",
+            "phoenix": true
+        },
+        {
+            "name": "ClearURLs",
+            "description": "Automatically removes tracking elements from URLs you send",
+            "ar": "إزالة عناصر التتبع تلقائياً من الروابط المرسلة",
+            "authors": ["adryd", "thororen"],
+            "tags": ["Privacy", "Utility"],
+            "source": "src/plugins/clearURLs",
+            "phoenix": true
+        },
+        {
+            "name": "ClientTheme",
+            "description": "Recreation of the old client theme experiment. Add a color to your Discord client theme",
+            "ar": "إعادة تجربة سمة العميل القديمة. أضف لوناً لسمة دسكورد",
+            "authors": ["Nuckyz"],
+            "tags": ["Appearance", "Customisation"],
+            "source": "src/plugins/clientTheme"
+        },
+        {
+            "name": "ColorSighted",
+            "description": "Removes the colorblind-friendly icons from statuses, just like 2015-2017 Discord",
+            "ar": "إزالة أيقونات الحالة المخصصة لعمى الألوان كما في دسكورد 2015-2017",
+            "authors": ["lewisakura"],
+            "tags": ["Appearance", "Accessibility"],
+            "source": "src/plugins/colorSighted"
+        },
+        {
+            "name": "ConsoleJanitor",
+            "description": "Disables annoying console messages/errors",
+            "ar": "تعطيل سجلات دسكورد",
+            "authors": ["Nuckyz", "sadan"],
+            "tags": ["Developers", "Console", "Utility"],
+            "source": "src/plugins/consoleJanitor"
+        },
+        {
+            "name": "ConsoleShortcuts",
+            "description": "Adds shorter Aliases for many things on the window. Run `shortcutList` for a list.",
+            "ar": "إضافة اختصارات أقصر لأشياء كثيرة. شغّل",
+            "authors": ["V"],
+            "tags": ["Developers", "Console", "Shortcuts", "Utility"],
+            "source": "src/plugins/consoleShortcuts"
+        },
+        {
+            "name": "CopyEmojiMarkdown",
+            "description": "Allows you to copy emojis as formatted string (<:blobcatcozy:1026533070955872337>)",
+            "ar": "نسخ حرف Unicode بدلاً من :الاسم: للايموجي الافتراضية",
+            "authors": ["Happy enderman", "Vishnya"],
+            "tags": ["Emotes", "Utility"],
+            "source": "src/plugins/copyEmojiMarkdown",
+            "phoenix": true
+        },
+        {
+            "name": "CopyFileContents",
+            "description": "Adds a button to text file attachments to copy their contents",
+            "ar": "إضافة زر لنسخ محتويات المرفقات النصية",
+            "authors": ["Obsidian", "Nuckyz"],
+            "tags": ["Utility"],
+            "source": "src/plugins/copyFileContents",
+            "phoenix": true
+        },
+        {
+            "name": "CopyUserMention",
+            "description": "Adds an item to the menu of a user that copies their mention",
+            "ar": "انسخ منشن المستخدم بسهولة.",
+            "authors": ["Cortex", "castdrian"],
+            "tags": [],
+            "source": "src/forkplugins/copyUserMention",
+            "arabic": true
+        },
+        {
+            "name": "CopyUserURLs",
+            "description": "Adds a 'Copy User URL' option to the user context menu.",
+            "ar": "إضافة",
+            "authors": ["castdrian"],
+            "tags": ["Utility", "Friends"],
+            "source": "src/plugins/copyUserURLs",
+            "phoenix": true
+        },
+        {
+            "name": "CrashHandler",
+            "description": "Utility plugin for handling and possibly recovering from crashes without a restart",
+            "ar": "محاولة منع أعطال دسكورد",
+            "authors": ["Nuckyz"],
+            "tags": ["Utility", "Developers"],
+            "source": "src/plugins/crashHandler"
+        },
+        {
+            "name": "CustomCommands",
+            "description": "Allows you to create custom slash commands / tags",
+            "ar": "تعمل أوامر بتاعتك (Slash commands)",
+            "authors": ["V", "Luny"],
+            "tags": ["Commands", "Customisation", "Utility"],
+            "source": "src/plugins/customCommands",
+            "phoenix": true
+        },
+        {
+            "name": "CustomIdle",
+            "description": "Allows you to set the time before Discord goes idle (or disable auto-idle)",
+            "ar": "الدقائق قبل خمول دسكورد (0 للتعطيل)",
+            "authors": ["newwares"],
+            "tags": ["Activity", "Customisation"],
+            "source": "src/plugins/customIdle",
+            "phoenix": true
+        },
+        {
+            "name": "CustomRPC",
+            "description": "Add a fully customisable Rich Presence (Game status) to your Discord profile",
+            "ar": "إضافة حالة النشاط قابل للتخصيص بالكامل لملفك الشخصي",
+            "authors": ["Captain", "AutumnVN", "nin0dev", "c0nnorgg"],
+            "tags": ["Activity", "Customisation"],
+            "source": "src/plugins/customRPC",
+            "phoenix": true
+        },
+        {
+            "name": "CustomUserColors",
+            "description": "Lets you choose the name color of any person. Only you see it. While IrcColors is on, names in chat keep its colors",
+            "ar": "لون خاص لكل مستخدم.",
+            "authors": ["mochie"],
+            "tags": [],
+            "source": "src/forkplugins/customUserColors",
+            "arabic": true
+        },
+        {
+            "name": "Dearrow",
+            "description": "Makes YouTube embed titles and thumbnails less sensationalist, powered by Dearrow",
+            "ar": "إخفاء زر Dearrow من تضمينات يوتيوب",
+            "authors": ["V"],
+            "tags": ["Media", "Utility"],
+            "source": "src/plugins/dearrow",
+            "phoenix": true
+        },
+        {
+            "name": "Decor",
+            "description": "Create and use your own custom avatar decorations, or pick your favorite from the presets.",
+            "ar": "إنشاء واستخدام زخارف صور رمزية مخصصة أو اختر من الإعدادات المسبقة",
+            "authors": ["Fiery"],
+            "tags": ["Appearance", "Customisation"],
+            "source": "src/plugins/decor"
+        },
+        {
+            "name": "DirectFileDownload",
+            "description": "Directly download files from Discord instead of opening them in the browser",
+            "ar": "بتنزّل الملف من Discord على طول بدل ما يفتح في المتصفح",
+            "authors": ["I'm not playing in real life"],
+            "tags": [],
+            "source": "src/plugins/directFileDownload.desktop",
+            "phoenix": true
+        },
+        {
+            "name": "DisableCallIdle",
+            "description": "Disables automatically getting kicked from a DM voice call after 3 minutes and being moved to an AFK voice channel.",
+            "ar": "تعطيل الطرد التلقائي من مكالمة صوتية خاصة بعد 3 دقائق",
+            "authors": ["Nuckyz"],
+            "tags": ["Voice", "Utility"],
+            "source": "src/plugins/disableCallIdle",
+            "phoenix": true
+        },
+        {
+            "name": "DontRoundMyTimestamps",
+            "description": "Always rounds relative timestamps down, so 7.6y becomes 7y instead of 8y",
+            "ar": "تقريب الطوابع الزمنية النسبية للأسفل دائماً",
+            "authors": ["Lexi"],
+            "tags": ["Appearance", "Utility"],
+            "source": "src/plugins/dontRoundMyTimestamps",
+            "phoenix": true
+        },
+        {
+            "name": "EditUsers",
+            "description": "Customize how users appear in your Discord client.",
+            "ar": "تغيّر شكل الناس عندك في Discord",
+            "authors": ["V"],
+            "tags": ["Appearance", "Customisation"],
+            "source": "src/plugins/editUsers",
+            "phoenix": true
+        },
+        {
+            "name": "Experiments",
+            "description": "Enable Access to Experiments & other dev-only features in Discord!",
+            "ar": "تغيير زر المساعدة (؟) في شريط الأدوات",
+            "authors": ["Megumin", "V", "Nickyux", "BanTheNons", "Nuckyz"],
+            "tags": ["Developers", "Utility"],
+            "source": "src/plugins/experiments"
+        },
+        {
+            "name": "ExpressionManager",
+            "description": "Clone Emotes & Stickers. Adds context menu options to quickly clone, edit, or delete them. Also adds Copy & Save options for stickers",
+            "ar": "تنسخ الإيموجي والستيكرز أو تعدّلها أو تمسحها بسرعة من القايمة، وتحفظ الستيكرز",
+            "authors": ["V", "Nuckyz", "Amelia", "sadan"],
+            "tags": ["Emotes", "Servers"],
+            "source": "src/plugins/expressionManager",
+            "phoenix": true
+        },
+        {
+            "name": "F8Break",
+            "description": "Pause the client when you press F8 with DevTools (+ breakpoints) open.",
+            "ar": "إيقاف العميل مؤقتاً عند ضغط F8 مع فتح DevTools",
+            "authors": ["lewisakura"],
+            "tags": ["Developers", "Shortcuts"],
+            "source": "src/plugins/f8break"
+        },
+        {
+            "name": "FakeNitro",
+            "description": "Allows you to send fake emojis/stickers, use nitro themes, and stream in nitro quality",
+            "ar": "إرسال واستقبال ايموجي وستيكرات نيترو المزيفة، وتحسين جودة البث",
+            "authors": [
+                "ArjixWasTaken",
+                "D3SOX",
+                "V",
+                "fawn",
+                "Captain",
+                "Nuckyz",
+                "AutumnVN",
+                "sadan"
+            ],
+            "tags": ["Emotes", "Appearance", "Customisation", "Chat"],
+            "source": "src/plugins/fakeNitro"
+        },
+        {
+            "name": "FakeProfileThemes",
+            "description": "Allows profile theming by hiding the colors in your bio thanks to invisible 3y3 encoding",
+            "ar": "مصدر اللون الافتراضي عند وجود كليهما",
+            "authors": ["Alyxia Sother", "Remty"],
+            "tags": ["Appearance", "Customisation"],
+            "source": "src/plugins/fakeProfileThemes"
+        },
+        {
+            "name": "FavoriteEmojiFirst",
+            "description": "Puts your favorite emoji first in the emoji autocomplete.",
+            "ar": "وضع الايموجي المفضلة أولاً في الإكمال التلقائي",
+            "authors": ["Syncxv", "V"],
+            "tags": ["Emotes", "Customisation"],
+            "source": "src/plugins/favEmojiFirst"
+        },
+        {
+            "name": "FixCodeblockGap",
+            "description": "Removes the gap between codeblocks and text below it",
+            "ar": "إزالة الفراغ بين كتل الكود والنص أسفلها",
+            "authors": ["Grzesiek11"],
+            "tags": ["Appearance"],
+            "source": "src/plugins/fixCodeblockGap",
+            "phoenix": true
+        },
+        {
+            "name": "FixImagesQuality",
+            "description": "Improves quality of images by loading them at their original resolution",
+            "ar": "تحميل الصورة الأصلية في الدردشة. تحذير: اقرأ التنبيهات أعلاه",
+            "authors": ["Nuckyz", "V"],
+            "tags": ["Media", "Appearance"],
+            "source": "src/plugins/fixImagesQuality",
+            "phoenix": true
+        },
+        {
+            "name": "FixSpotifyEmbeds",
+            "description": "Fixes spotify embeds being incredibly loud by letting you customise the volume",
+            "ar": "نسبة الصوت لتضمينات سبوتفاي. أي شيء فوق 10% عالٍ جداً",
+            "authors": ["V"],
+            "tags": ["Media", "Customisation"],
+            "source": "src/plugins/fixSpotifyEmbeds.desktop"
+        },
+        {
+            "name": "ForceOwnerCrown",
+            "description": "Force the owner crown next to usernames even if the server is large.",
+            "ar": "إظهار تاج المالك حتى لو كان السيرفر كبيراً",
+            "authors": ["D3SOX", "Nickyux"],
+            "tags": ["Roles", "Appearance", "Servers"],
+            "source": "src/plugins/forceOwnerCrown",
+            "phoenix": true
+        },
+        {
+            "name": "FriendInvites",
+            "description": "Create and manage friend invite links via slash commands (/create friend invite, /view friend invites, /revoke friend invites).",
+            "ar": "إنشاء وإدارة روابط دعوة الأصدقاء عبر أوامر الشرطة المائلة",
+            "authors": ["afn", "Dziurwa"],
+            "tags": ["Friends", "Commands"],
+            "source": "src/plugins/friendInvites",
+            "phoenix": true
+        },
+        {
+            "name": "FullSearchContext",
+            "description": "Makes the message context menu in message search results have all options you'd expect",
+            "ar": "جعل قائمة سياق الرسائل في نتائج البحث تحتوي على جميع الخيارات",
+            "authors": ["V", "Syncxv"],
+            "tags": ["Utility"],
+            "source": "src/plugins/fullSearchContext"
+        },
+        {
+            "name": "GameActivityToggle",
+            "description": "Adds a button next to the mic and deafen button to toggle game activity. Right click it to toggle Spotify activity.",
+            "ar": "استخدام نمط الأيقونة القديم قبل إعادة تصميم أيقونات دسكورد",
+            "authors": ["Nuckyz", "RuukuLada"],
+            "tags": ["Activity", "Shortcuts"],
+            "source": "src/plugins/gameActivityToggle",
+            "phoenix": true
+        },
+        {
+            "name": "GifPaste",
+            "description": "Makes picking a gif in the gif picker insert a link into the chatbox instead of instantly sending it",
+            "ar": "إدراج رابط صورة متحركة في صندوق الدردشة بدلاً من الإرسال الفوري",
+            "authors": ["V"],
+            "tags": ["Media", "Chat"],
+            "source": "src/plugins/gifPaste",
+            "phoenix": true
+        },
+        {
+            "name": "GifProviderSwitcher",
+            "description": "Allows you to use Tenor or Giphy GIF search instead of Klipy",
+            "ar": "تدوّر على الصور المتحركة في Tenor أو Giphy بدل Klipy",
+            "authors": ["Lunascape", "V"],
+            "tags": ["Media", "Chat", "Emotes"],
+            "source": "src/plugins/gifProviderSwitcher",
+            "phoenix": true
+        },
+        {
+            "name": "GreetStickerPicker",
+            "description": "Allows you to use any greet sticker instead of only the random one by right-clicking the 'Wave to say hi!' button",
+            "ar": "اختيار وضع الترحيب",
+            "authors": ["V"],
+            "tags": ["Emotes", "Customisation"],
+            "source": "src/plugins/greetStickerPicker",
+            "phoenix": true
+        },
+        {
+            "name": "HideMedia",
+            "description": "Hide attachments and embeds for individual messages via hover button",
+            "ar": "إخفاء المرفقات والتضمينات للرسائل الفردية عبر زر التحويم",
+            "authors": ["V", "c0nnorgg"],
+            "tags": ["Chat", "Appearance"],
+            "source": "src/plugins/hideAttachments",
+            "phoenix": true
+        },
+        {
+            "name": "HomeTyping",
+            "description": "Turns the home button into a typing indicator while someone types in your DMs, and shows who it is",
+            "ar": "يحوّل زر الرئيسية لمؤشر كتابة إذا أحد يكتب في الخاص، ويعرض إشعارات الكتابة",
+            "authors": ["Samwich", "viciouscal"],
+            "tags": [],
+            "source": "src/forkplugins/homeTyping",
+            "arabic": true,
+            "phoenix": true
+        },
+        {
+            "name": "IgnoreActivities",
+            "description": "Ignore activities from showing up on your status ONLY. You can configure which ones are specifically ignored from the Registered Games and Activities tabs, or use the general settings below",
+            "ar": "تغيير وضع قائمة الفلتر",
+            "authors": ["Nuckyz", "Cookie"],
+            "tags": ["Activity", "Privacy", "Customisation"],
+            "source": "src/plugins/ignoreActivities",
+            "phoenix": true
+        },
+        {
+            "name": "iLoveSpam",
+            "description": "Do not hide messages from 'likely spammers'",
+            "ar": "عدم إخفاء الرسائل من",
+            "authors": ["botato", "nyako"],
+            "tags": ["Utility", "Chat"],
+            "source": "src/plugins/iLoveSpam"
+        },
+        {
+            "name": "ImageFilename",
+            "description": "Display the file name of images & GIFs as a tooltip when hovering over them",
+            "ar": "إظهار رابط الصورة الكامل بدلاً من اسم الملف فقط",
+            "authors": ["V"],
+            "tags": ["Media", "Utility"],
+            "source": "src/plugins/imageFilename",
+            "phoenix": true
+        },
+        {
+            "name": "ImageLink",
+            "description": "Never hide image links in messages, even if it's the only content",
+            "ar": "عدم إخفاء روابط الصور في الرسائل أبداً",
+            "authors": ["Kyuuhachi", "Sqaaakoi"],
+            "tags": ["Media", "Appearance"],
+            "source": "src/plugins/imageLink",
+            "phoenix": true
+        },
+        {
+            "name": "ImageZoom",
+            "description": "Lets you zoom in to images and gifs. Use scroll wheel to zoom in and shift + scroll wheel to increase lens radius / size",
+            "ar": "يكبّر الصور والصور المتحركة. عجلة الماوس للتكبير و Shift مع العجلة لتكبير حجم العدسة",
+            "authors": ["Syncxv"],
+            "tags": ["Media", "Utility"],
+            "source": "src/plugins/imageZoom",
+            "phoenix": true
+        },
+        {
+            "name": "ImplicitRelationships",
+            "description": "Shows your implicit relationships in the Friends tab.",
+            "ar": "ترتيب العلاقات الضمنية حسب القرب منك",
+            "authors": ["Dolfies"],
+            "tags": ["Friends", "Servers"],
+            "source": "src/plugins/implicitRelationships",
+            "phoenix": true
+        },
+        {
+            "name": "IrcColors",
+            "description": "Makes username colors in chat unique, like in IRC clients",
+            "ar": "الإضاءة بالنسبة المئوية. غيّر إذا كانت الألوان فاتحة أو داكنة جداً",
+            "authors": ["Grzesiek11", "jamesbt365"],
+            "tags": ["Appearance", "Customisation"],
+            "source": "src/plugins/ircColors",
+            "phoenix": true
+        },
+        {
+            "name": "IRememberYou",
+            "description": "Keeps a list on this computer of the people you write to in direct messages, mention or reply to, the owners of your servers and members of servers you own, in case you lose contact",
+            "ar": "تذكير بمين شفت قبل.",
+            "authors": ["zoodogood", "Key"],
+            "tags": ["Chat", "Servers"],
+            "source": "src/forkplugins/iRememberYou",
+            "arabic": true,
+            "phoenix": true
+        },
+        {
+            "name": "JumpToTop",
+            "description": "Adds a button to jump to the first message in a channel",
+            "ar": "زرار بيوديك لأول رسالة في القناة",
+            "authors": ["Kaerion"],
+            "tags": ["Chat", "Utility"],
+            "source": "src/plugins/jumpToTop",
+            "phoenix": true
+        },
+        {
+            "name": "KeepCurrentChannel",
+            "description": "Attempt to navigate to the channel you were in before switching accounts or loading Discord.",
+            "ar": "محاولة الانتقال للقناة التي كنت فيها قبل تبديل الحسابات",
+            "authors": ["Nuckyz"],
+            "tags": ["Utility", "Organisation"],
+            "source": "src/plugins/keepCurrentChannel"
+        },
+        {
+            "name": "LoadingQuotes",
+            "description": "Replace Discords loading quotes",
+            "ar": "هل تُطبق الإضافة أيضاً أثناء الأحداث ذات الاقتباسات المخصصة؟ (مثل الهالوين)",
+            "authors": ["V", "KraXen72", "UlyssesZhan"],
+            "tags": ["Appearance", "Fun", "Customisation"],
+            "source": "src/plugins/loadingQuotes",
+            "phoenix": true
+        },
+        {
+            "name": "MemberCount",
+            "description": "Shows the number of online members, total members, and users in voice channels on the server — in the member list and tooltip.",
+            "ar": "إظهار عدد الأعضاء في تلميح السيرفر",
+            "authors": ["V", "Commandtechno", "Apexo"],
+            "tags": ["Servers", "Utility"],
+            "source": "src/plugins/memberCount",
+            "phoenix": true
+        },
+        {
+            "name": "MentionAvatars",
+            "description": "Shows user avatars and role icons inside mentions",
+            "ar": "إظهار رمز @ على إشارات المستخدمين",
+            "authors": ["V", "SerStars"],
+            "tags": ["Appearance", "Customisation"],
+            "source": "src/plugins/mentionAvatars"
+        },
+        {
+            "name": "MessageClickActions",
+            "description": "Hold Backspace and click to delete, double click to edit/reply",
+            "ar": "اضغط مطولاً على Backspace مع النقر للحذف، أو نقر مزدوج للتعديل/الرد",
+            "authors": ["V"],
+            "tags": ["Chat", "Shortcuts"],
+            "source": "src/plugins/messageClickActions",
+            "phoenix": true
+        },
+        {
+            "name": "MessageLatency",
+            "description": "Displays an indicator for messages that took ≥n seconds to send",
+            "ar": "عرض مؤشر للرسائل التي استغرقت ≥ ثانية للإرسال",
+            "authors": ["arHSM"],
+            "tags": ["Chat", "Utility"],
+            "source": "src/plugins/messageLatency",
+            "phoenix": true
+        },
+        {
+            "name": "MessageLinkEmbeds",
+            "description": "Adds a preview to messages that link another message",
+            "ar": "يضيف معاينة للرسائل اللي فيها رابط لرسالة ثانية",
+            "authors": ["sunnie", "V", "RyanCaoDev"],
+            "tags": ["Chat", "Appearance"],
+            "source": "src/plugins/messageLinkEmbeds",
+            "phoenix": true
+        },
+        {
+            "name": "MessageLogger",
+            "description": "Temporarily logs deleted and edited messages.",
+            "ar": "يسجّل مؤقتاً الرسائل المحذوفة والمعدّلة.",
+            "authors": ["rushii", "V", "AutumnVN", "Nickyux", "Kyuuhachi", "sadan", "f3tch"],
+            "tags": ["Chat", "Utility"],
+            "source": "src/plugins/messageLogger",
+            "phoenix": true
+        },
+        {
+            "name": "MoreQuickReactions",
+            "description": "Increases the number of reactions available in the Quick React hover menu",
+            "ar": "يزيد عدد التفاعلات في قائمة التفاعل السريع عند التمرير",
+            "authors": ["i am me"],
+            "tags": ["Emotes", "Reactions", "Customisation", "Shortcuts"],
+            "source": "src/plugins/moreQuickReactions",
+            "phoenix": true
+        },
+        {
+            "name": "MusicRichPresence",
+            "description": "Rich Presence for Last.FM/Listenbrainz",
+            "ar": "حالة نشاط للموسيقى من Last.fm أو ListenBrainz",
+            "authors": ["rini", "V", "angelcube", "RuiNtD", "blahaj.zip", "archer_uwu"],
+            "tags": ["Activity", "Media"],
+            "source": "src/plugins/musicRichPresence",
+            "phoenix": true
+        },
+        {
+            "name": "MutedServersActivityBadge",
+            "description": "Keeps the servers activity badge visible even when server is muted.",
+            "ar": "بتخلي علامة النشاط ظاهرة حتى لو السيرفر معموله ميوت",
+            "authors": ["NiNoX"],
+            "tags": ["Servers", "Appearance", "Activity", "Voice"],
+            "source": "src/plugins/mutedServersActivityBadge",
+            "phoenix": true
+        },
+        {
+            "name": "MutualGroupDMs",
+            "description": "Shows mutual group dms in profiles",
+            "ar": "إظهار مجموعات الرسائل الخاصة المشتركة في الملفات الشخصية",
+            "authors": ["amia"],
+            "tags": ["Friends", "Appearance"],
+            "source": "src/plugins/mutualGroupDMs",
+            "phoenix": true
+        },
+        {
+            "name": "NewGuildSettings",
+            "description": "Automatically mute new servers and change various other settings upon joining",
+            "ar": "ميوت السيرفرات الجديدة تلقائياً وتغيير إعدادات أخرى عند الانضمام",
+            "authors": ["Glitchy", "Nuckyz", "carince", "Mopi", "GabiRP"],
+            "tags": ["Servers", "Customisation"],
+            "source": "src/plugins/newGuildSettings",
+            "phoenix": true
+        },
+        {
+            "name": "NoBlockedMessages",
+            "description": "Hides all blocked/ignored messages from chat completely",
+            "ar": "تجاهل رسائل المحظورين والمتجاهَلين تماماً",
+            "authors": ["rushii", "Samu", "jamesbt365"],
+            "tags": ["Accessibility", "Chat"],
+            "source": "src/plugins/noBlockedMessages",
+            "phoenix": true
+        },
+        {
+            "name": "NoDevtoolsWarning",
+            "description": "Disables the 'HOLD UP' banner in the console. As a side effect, also prevents Discord from hiding your token, which prevents random logouts.",
+            "ar": "تعطيل",
+            "authors": ["V"],
+            "tags": ["Developers", "Console"],
+            "source": "src/plugins/noDevtoolsWarning"
+        },
+        {
+            "name": "NoF1",
+            "description": "Disables F1 help bind.",
+            "ar": "تعطيل ربط مفتاح F1 للمساعدة",
+            "authors": ["Cynosphere"],
+            "tags": ["Utility"],
+            "source": "src/plugins/noF1",
+            "phoenix": true
+        },
+        {
+            "name": "NoMaskedUrlPaste",
+            "description": "Pasting a link while having text selected will not paste as masked URL",
+            "ar": "لصق رابط أثناء تحديد نص لن يلصقه كرابط مقنّع",
+            "authors": ["CatNoir"],
+            "tags": ["Chat", "Utility"],
+            "source": "src/plugins/noMaskedUrlPaste",
+            "phoenix": true
+        },
+        {
+            "name": "NoMiddleClickPaste",
+            "description": "Disable Linux middle-click paste - Linux only",
+            "ar": "تعطيل اللصق بالنقر الأوسط - لينكس فقط",
+            "authors": ["Darxoon"],
+            "tags": [],
+            "source": "src/plugins/noMiddleClickPaste"
+        },
+        {
+            "name": "NoMosaic",
+            "description": "Removes Discord image mosaic",
+            "ar": "تشغيل الفيديوهات بدون نافذة العرض الدوّار",
+            "authors": ["AutumnVN"],
+            "tags": ["Media", "Appearance", "Chat"],
+            "source": "src/plugins/noMosaic",
+            "phoenix": true
+        },
+        {
+            "name": "NoOnboardingDelay",
+            "description": "Skips the slow and annoying onboarding delay",
+            "ar": "تخطي تأخير الإعداد البطيء والمزعج",
+            "authors": ["nekohaxx"],
+            "tags": ["Utility", "Servers"],
+            "source": "src/plugins/noOnboardingDelay"
+        },
+        {
+            "name": "NoPendingCount",
+            "description": "Removes the ping count of incoming friend requests, message requests, and nitro offers.",
+            "ar": "يشيل عداد البنق لطلبات الصداقة وطلبات الرسائل وعروض نيترو.",
+            "authors": ["amia"],
+            "tags": ["Notifications", "Appearance"],
+            "source": "src/plugins/noPendingCount",
+            "phoenix": true
+        },
+        {
+            "name": "NoProfileThemes",
+            "description": "Completely removes Nitro profile themes from everyone but yourself",
+            "ar": "إزالة سمات ملفات نيترو الشخصية من الجميع عداك",
+            "authors": ["TheKodeToad"],
+            "tags": ["Appearance"],
+            "source": "src/plugins/noProfileThemes",
+            "phoenix": true
+        },
+        {
+            "name": "NoReplyMention",
+            "description": "Disables reply pings by default",
+            "ar": "قائمة معرّفات المستخدمين للسماح أو الإعفاء من الإشعارات",
+            "authors": ["DustyAngel47", "rae", "pylix", "outfoxxed"],
+            "tags": ["Chat", "Notifications"],
+            "source": "src/plugins/noReplyMention",
+            "phoenix": true
+        },
+        {
+            "name": "NoServerEmojis",
+            "description": "Do not show server emojis in the autocomplete menu.",
+            "ar": "أنواع الايموجي المعروضة في قائمة الإكمال التلقائي",
+            "authors": ["UlyssesZhan"],
+            "tags": ["Emotes", "Servers"],
+            "source": "src/plugins/noServerEmojis",
+            "phoenix": true
+        },
+        {
+            "name": "NoSystemBadge",
+            "description": "Disables the taskbar and system tray unread count badge.",
+            "ar": "تعطيل شارة عدد غير المقروء في شريط المهام",
+            "authors": ["rushii"],
+            "tags": ["Notifications", "Appearance"],
+            "source": "src/plugins/noSystemBadge.discordDesktop"
+        },
+        {
+            "name": "NotificationVolume",
+            "description": "Save your ears and set a separate volume for notifications and in-app sounds",
+            "ar": "مستوى صوت الإشعارات",
+            "authors": ["philipbry"],
+            "tags": ["Notifications", "Voice"],
+            "source": "src/plugins/notificationVolume"
+        },
+        {
+            "name": "NoTypingAnimation",
+            "description": "Disables the CPU-intensive typing dots animation",
+            "ar": "تعطيل رسوم نقاط الكتابة المكثفة لوحدة المعالجة",
+            "authors": ["AutumnVN"],
+            "tags": ["Appearance"],
+            "source": "src/plugins/noTypingAnimation",
+            "phoenix": true
+        },
+        {
+            "name": "NoUnblockToJump",
+            "description": "Allows you to jump to messages of blocked or ignored users and likely spammers without unblocking them",
+            "ar": "الانتقال لرسائل المحظورين والمتجاهَلين بدون إلغاء الحظر",
+            "authors": ["rini"],
+            "tags": ["Utility"],
+            "source": "src/plugins/noUnblockToJump"
+        },
+        {
+            "name": "oneko",
+            "description": "cat follow mouse (real)",
+            "ar": "القطة تتبع الماوس (حقيقي)",
+            "authors": ["V", "adryd"],
+            "tags": ["Fun", "Appearance"],
+            "source": "src/plugins/oneko",
+            "phoenix": true
+        },
+        {
+            "name": "OnePingPerDM",
+            "description": "If unread messages are sent by a user in DMs multiple times, you'll only receive one audio ping. Read the messages to reset the limit",
+            "ar": "إذا أرسل مستخدم رسائل غير مقروءة في الخاص أكثر من مرة، توصلك رنة صوتية واحدة فقط. اقرأ الرسائل عشان يعيد الحد",
+            "authors": ["ProffDea"],
+            "tags": ["Notifications", "Customisation"],
+            "source": "src/plugins/onePingPerDM",
+            "phoenix": true
+        },
+        {
+            "name": "OpenInApp",
+            "description": "Open links in their respective apps instead of your browser",
+            "ar": "فتح روابط سبوتفاي في تطبيق سبوتفاي",
+            "authors": ["V", "Chloe"],
+            "tags": ["Utility"],
+            "source": "src/plugins/openInApp",
+            "phoenix": true
+        },
+        {
+            "name": "OverrideForumDefaults",
+            "description": "Allows you to override default forum layout/sort order. you can still change it on a per-channel basis",
+            "ar": "التخطيط الافتراضي المستخدم",
+            "authors": ["Inbestigator"],
+            "tags": ["Servers", "Organisation", "Customisation"],
+            "source": "src/plugins/overrideForumDefaults",
+            "phoenix": true
+        },
+        {
+            "name": "PasscodeLock",
+            "description": "Locks Discord with a passcode that stays on this computer. It keeps people out who pass by, not a determined one",
+            "ar": "بتقفل Discord برقم سري بيفضل على جهازك. بتمنع اللي معدّي جنبك، مش اللي مصمم يدخل",
+            "authors": ["Yazan"],
+            "tags": [],
+            "source": "src/forkplugins/passcodeLock",
+            "arabic": true
+        },
+        {
+            "name": "PauseInvitesForever",
+            "description": "Brings back the option to pause invites indefinitely that stupit Discord removed.",
+            "ar": "إعادة خيار إيقاف الدعوات مؤقتاً الذي أزاله دسكورد",
+            "authors": ["Dolfies", "amia"],
+            "tags": ["Servers"],
+            "source": "src/plugins/pauseInvitesForever",
+            "phoenix": true
+        },
+        {
+            "name": "PermissionFreeWill",
+            "description": "Disables the client-side restrictions for channel permission management.",
+            "ar": "تجاوز منع قفل الصلاحيات",
+            "authors": ["lewisakura"],
+            "tags": ["Servers", "Roles"],
+            "source": "src/plugins/permissionFreeWill"
+        },
+        {
+            "name": "PermissionsViewer",
+            "description": "View the permissions a user or channel has, and the roles of a server",
+            "ar": "طريقة الترتيب لتحديد أي دور يمنح المستخدم صلاحية معينة",
+            "authors": ["Nuckyz", "V"],
+            "tags": ["Servers", "Roles", "Utility"],
+            "source": "src/plugins/permissionsViewer",
+            "phoenix": true
+        },
+        {
+            "name": "petpet",
+            "description": "Adds a /petpet slash command to create headpet gifs from any image",
+            "ar": "إضافة أمر /petpet لإنشاء صور متحركة للربت على الرأس من أي صورة",
+            "authors": ["V", "u32"],
+            "tags": ["Fun", "Commands"],
+            "source": "src/plugins/petpet",
+            "phoenix": true
+        },
+        {
+            "name": "PictureInPicture",
+            "description": "Adds picture in picture to videos (next to the Download button)",
+            "ar": "تكرار فيديو صورة داخل صورة أم لا",
+            "authors": ["Lumap"],
+            "tags": ["Media", "Utility"],
+            "source": "src/plugins/pictureInPicture",
+            "phoenix": true
+        },
+        {
+            "name": "PinDMs",
+            "description": "Allows you to pin private channels to the top of your DM list. To pin/unpin or re-order pins, right click DMs",
+            "ar": "ترتيب عرض الرسائل الخاصة المثبتة",
+            "authors": ["V", "Syncxv"],
+            "tags": ["Friends", "Organisation"],
+            "source": "src/plugins/pinDms",
+            "phoenix": true
+        },
+        {
+            "name": "PlainFolderIcon",
+            "description": "Dont show the small guild icons in folders",
+            "ar": "عدم إظهار أيقونات السيرفرات الصغيرة في المجلدات",
+            "authors": ["botato"],
+            "tags": ["Appearance", "Customisation"],
+            "source": "src/plugins/plainFolderIcon"
+        },
+        {
+            "name": "PlatformIndicators",
+            "description": "Adds platform indicators (Desktop, Mobile, Web...) to users",
+            "ar": "يضيف مؤشرات المنصة (كمبيوتر، جوال، ويب…) للمستخدمين",
+            "authors": ["kemo", "sunnie", "Nuckyz", "V"],
+            "tags": ["Appearance"],
+            "source": "src/plugins/platformIndicators",
+            "phoenix": true
+        },
+        {
+            "name": "PreviewMessage",
+            "description": "Lets you preview your message before sending it.",
+            "ar": "معاينة رسالتك قبل إرسالها",
+            "authors": ["Syncxv"],
+            "tags": ["Chat", "Utility"],
+            "source": "src/plugins/previewMessage",
+            "phoenix": true
+        },
+        {
+            "name": "QuickMention",
+            "description": "Adds a quick mention button to the message actions bar",
+            "ar": "إضافة زر إشارة سريعة إلى شريط إجراءات الرسائل",
+            "authors": ["kemo"],
+            "tags": ["Chat", "Shortcuts"],
+            "source": "src/plugins/quickMention",
+            "phoenix": true
+        },
+        {
+            "name": "QuickReply",
+            "description": "Reply to (ctrl + up/down) and edit (ctrl + shift + up/down) messages via keybinds",
+            "ar": "تفعيل الإشارة في الرد افتراضياً",
+            "authors": ["fawn", "V", "pylix"],
+            "tags": ["Chat", "Shortcuts"],
+            "source": "src/plugins/quickReply",
+            "phoenix": true
+        },
+        {
+            "name": "ReactErrorDecoder",
+            "description": "Replaces \"Minified React Error\" with the actual error.",
+            "ar": "يستبدل",
+            "authors": ["Cynosphere", "maisy"],
+            "tags": ["Developers"],
+            "source": "src/plugins/reactErrorDecoder"
+        },
+        {
+            "name": "ReadAllNotificationsButton",
+            "description": "Read all server notifications with a single button click!",
+            "ar": "قراءة جميع إشعارات السيرفرات بنقرة زر واحدة!",
+            "authors": ["kemo"],
+            "tags": ["Notifications", "Shortcuts"],
+            "source": "src/plugins/readAllNotificationsButton",
+            "phoenix": true
+        },
+        {
+            "name": "RelationshipNotifier",
+            "description": "Notifies you when a friend, group chat, or server removes you.",
+            "ar": "يُعلمك عندما يزيلك صديق أو مجموعة أو سيرفر",
+            "authors": ["nick"],
+            "tags": ["Friends", "Notifications"],
+            "source": "src/plugins/relationshipNotifier",
+            "phoenix": true
+        },
+        {
+            "name": "ReplaceGoogleSearch",
+            "description": "Replaces the Google search with different Engine(s)",
+            "ar": "يستبدل بحث Google بمحركات بحث ثانية",
+            "authors": ["Moxxie", "Ethan"],
+            "tags": ["Utility", "Customisation"],
+            "source": "src/plugins/replaceGoogleSearch",
+            "phoenix": true
+        },
+        {
+            "name": "ReplyTimestamp",
+            "description": "Shows a timestamp on replied-message previews",
+            "ar": "إظهار طابع زمني على معاينات الرسائل المردود عليها",
+            "authors": ["Kyuuhachi"],
+            "tags": ["Chat", "Appearance"],
+            "source": "src/plugins/replyTimestamp",
+            "phoenix": true
+        },
+        {
+            "name": "RevealAllSpoilers",
+            "description": "Reveal all spoilers in a message by Ctrl-clicking a spoiler, or in the chat with Ctrl+Shift-click",
+            "ar": "اكشف كل الحرق في الرسالة بـ Ctrl+نقر على الحرق، أو في الدردشة كاملة بـ Ctrl+Shift+نقر",
+            "authors": ["whqwert"],
+            "tags": ["Accessibility", "Chat", "Shortcuts", "Utility"],
+            "source": "src/plugins/revealAllSpoilers",
+            "phoenix": true
+        },
+        {
+            "name": "ReverseImageSearch",
+            "description": "Adds ImageSearch to image context menus",
+            "ar": "إضافة البحث بالصور إلى قوائم سياق الصور",
+            "authors": ["V", "Nuckyz"],
+            "tags": ["Media", "Utility"],
+            "source": "src/plugins/reverseImageSearch",
+            "phoenix": true
+        },
+        {
+            "name": "ReviewDB",
+            "description": "Review other users (Adds a new settings to profiles)",
+            "ar": "مراجعة المستخدمين الآخرين (إضافة إعدادات جديدة للملفات الشخصية)",
+            "authors": ["mantikafasi", "V"],
+            "tags": ["Friends", "Servers"],
+            "source": "src/plugins/reviewDB",
+            "phoenix": true
+        },
+        {
+            "name": "RoleColorEverywhere",
+            "description": "Adds the top role color anywhere possible",
+            "ar": "إظهار ألوان الأدوار في إشارات الدردشة",
+            "authors": ["King Fish", "lewisakura", "AutumnVN", "Kyuuhachi", "jamesbt365"],
+            "tags": ["Roles", "Appearance"],
+            "source": "src/plugins/roleColorEverywhere"
+        },
+        {
+            "name": "SecretRingToneEnabler",
+            "description": "Always play the secret version of the discord ringtone (except during special ringtone events)",
+            "ar": "تشغيل نسخة السرية من نغمة اتصال دسكورد دائماً (ما عدا فعاليات النغمات الخاصة)",
+            "authors": ["Andrew-DLO", "Fiery", "RamziAH"],
+            "tags": ["Notifications", "Fun"],
+            "source": "src/plugins/secretRingTone"
+        },
+        {
+            "name": "SendTimestamps",
+            "description": "Send timestamps easily via chat box button & text shortcuts. Read the extended description!",
+            "ar": "أرسل طوابع زمنية بسهولة من زر الشات واختصارات نصية. اقرأ الوصف الموسّع!",
+            "authors": ["V", "\\\\GGTyler\\\\", "Grzesiek11"],
+            "tags": ["Chat", "Commands"],
+            "source": "src/plugins/sendTimestamps",
+            "phoenix": true
+        },
+        {
+            "name": "ServerInfo",
+            "description": "Allows you to view info about a server",
+            "ar": "يسمح لك بعرض معلومات عن سيرفر",
+            "authors": ["V", "Nuckyz"],
+            "tags": ["Servers", "Utility"],
+            "source": "src/plugins/serverInfo",
+            "phoenix": true
+        },
+        {
+            "name": "ServerListIndicators",
+            "description": "Add online friend count or server count in the server list",
+            "ar": "يعرض عدد الأصدقاء الاونلاين أو عدد السيرفرات في قائمة السيرفرات",
+            "authors": ["rini"],
+            "tags": ["Servers", "Appearance"],
+            "source": "src/plugins/serverListIndicators",
+            "phoenix": true
+        },
+        {
+            "name": "ShikiCodeblocks",
+            "description": "Brings vscode-style codeblocks into Discord, powered by Shiki",
+            "ar": "يجيب كتل كود بأسلوب VSCode إلى دسكورد، مدعومة بـ Shiki",
+            "authors": ["Vap0r1ze"],
+            "tags": ["Appearance", "Chat", "Customisation"],
+            "source": "src/plugins/shikiCodeblocks.desktop",
+            "phoenix": true
+        },
+        {
+            "name": "ShowAllMessageButtons",
+            "description": "Always show all message buttons no matter if you are holding the shift key or not.",
+            "ar": "إظهار جميع أزرار الرسائل دائماً سواء ضغطت Shift أم لا",
+            "authors": ["Nuckyz"],
+            "tags": ["Chat", "Utility"],
+            "source": "src/plugins/showAllMessageButtons"
+        },
+        {
+            "name": "ShowBadgesInChat",
+            "description": "Shows the message author's badges beside their name in chat.",
+            "ar": "اعرض الشارات جنب الرسائل.",
+            "authors": ["Inbestigator", "krystalskullofficial"],
+            "tags": ["Appearance", "Chat"],
+            "source": "src/forkplugins/showBadgesInChat",
+            "arabic": true
+        },
+        {
+            "name": "ShowConnections",
+            "description": "Show connected accounts in user popouts and the DM sidebar",
+            "ar": "حجم الأيقونة (بكسل)",
+            "authors": ["TheKodeToad"],
+            "tags": ["Friends", "Appearance"],
+            "source": "src/plugins/showConnections",
+            "phoenix": true
+        },
+        {
+            "name": "ShowHiddenChannels",
+            "description": "Shows hidden channels. Discord heavily limited this functionality. More info in the plugin settings.",
+            "ar": "يعرض القنوات اللي ما عندك صلاحية تشوفها.",
+            "authors": [
+                "BigDuck",
+                "Average React Enjoyer",
+                "D3SOX",
+                "V",
+                "Nuckyz",
+                "Nickyux",
+                "rini"
+            ],
+            "tags": ["Servers", "Utility"],
+            "source": "src/plugins/showHiddenChannels"
+        },
+        {
+            "name": "ShowHiddenThings",
+            "description": "Displays various hidden & moderator-only things regardless of permissions.",
+            "ar": "عرض الأشياء المخفية والمخصصة للمشرفين بغض النظر عن الصلاحيات",
+            "authors": ["Dolfies"],
+            "tags": ["Servers", "Utility"],
+            "source": "src/plugins/showHiddenThings"
+        },
+        {
+            "name": "ShowMeYourName",
+            "description": "Display usernames next to nicks, or no nicks at all",
+            "ar": "طريقة عرض أسماء المستخدمين والألقاب",
+            "authors": ["rini", "TheKodeToad", "rae"],
+            "tags": ["Appearance", "Customisation"],
+            "source": "src/plugins/showMeYourName",
+            "phoenix": true
+        },
+        {
+            "name": "ShowTimeoutDuration",
+            "description": "Shows how much longer a user's timeout will last, either in the timeout icon tooltip or next to it",
+            "ar": "طريقة عرض مدة الإيقاف المؤقت",
+            "authors": ["V", "Sqaaakoi"],
+            "tags": ["Servers", "Utility"],
+            "source": "src/plugins/showTimeoutDuration",
+            "phoenix": true
+        },
+        {
+            "name": "SilentMessageToggle",
+            "description": "Adds a button to the chat bar to toggle sending a silent message.",
+            "ar": "حفظ حالة تبديل الرسائل الصامتة عند تغيير القنوات",
+            "authors": ["Nuckyz", "CatNoir"],
+            "tags": ["Chat", "Utility"],
+            "source": "src/plugins/silentMessageToggle",
+            "phoenix": true
+        },
+        {
+            "name": "SilentTyping",
+            "description": "Hide that you are typing",
+            "ar": "إظهار أيقونة لتبديل الإضافة",
+            "authors": ["V", "rini", "Im_Banana"],
+            "tags": ["Chat", "Privacy"],
+            "source": "src/plugins/silentTyping",
+            "phoenix": true
+        },
+        {
+            "name": "SmoothType",
+            "description": "Moves the text cursor smoothly while you type, with a color, width and speed you choose",
+            "ar": "خلِّ الكتابة تطلع أنعم وأوضح.",
+            "authors": ["pluckerpilple", "viciouscal", "stealingweed"],
+            "tags": ["Chat", "Appearance"],
+            "source": "src/forkplugins/smoothType",
+            "arabic": true
+        },
+        {
+            "name": "SortFriendRequests",
+            "description": "Sorts friend requests by date of receipt",
+            "ar": "إظهار التواريخ على طلبات الصداقة",
+            "authors": ["Megumin"],
+            "tags": ["Friends", "Organisation"],
+            "source": "src/plugins/sortFriendRequests",
+            "phoenix": true
+        },
+        {
+            "name": "SpotifyControls",
+            "description": "Adds a Spotify player above the account panel",
+            "ar": "إظهار عناصر التحكم عند التحويم",
+            "authors": ["V", "afn", "KraXen72", "Av32000", "nin0dev"],
+            "tags": ["Media", "Activity"],
+            "source": "src/plugins/spotifyControls",
+            "phoenix": true
+        },
+        {
+            "name": "SpotifyCrack",
+            "description": "Free listen along, no auto-pausing in voice chat, and allows activity to continue playing when idling",
+            "ar": "استماع مشترك مجاني، بدون إيقاف تلقائي في الصوت، ويخلي النشاط يكمل لما تكون خامل",
+            "authors": ["Cynosphere", "Nuckyz"],
+            "tags": ["Media", "Utility", "Activity"],
+            "source": "src/plugins/spotifyCrack"
+        },
+        {
+            "name": "SpotifyShareCommands",
+            "description": "Share your current Spotify track, album or artist via slash command (/track, /album, /artist)",
+            "ar": "مشاركة سبوتفاي الحالي في الدردشة",
+            "authors": ["katlyn"],
+            "tags": ["Media", "Commands"],
+            "source": "src/plugins/spotifyShareCommands",
+            "phoenix": true
+        },
+        {
+            "name": "StartupTimings",
+            "description": "Adds Startup Timings to the Settings menu",
+            "ar": "إضافة توقيتات بدء التشغيل إلى قائمة الإعدادات",
+            "authors": ["Megumin"],
+            "tags": ["Developers"],
+            "source": "src/plugins/startupTimings",
+            "phoenix": true
+        },
+        {
+            "name": "StickerPaste",
+            "description": "Makes picking a sticker in the sticker picker insert it into the chatbox instead of instantly sending",
+            "ar": "إدراج الستيكر في صندوق الدردشة بدلاً من الإرسال الفوري",
+            "authors": ["Im_Banana"],
+            "tags": ["Emotes", "Chat"],
+            "source": "src/plugins/stickerPaste",
+            "phoenix": true
+        },
+        {
+            "name": "StreamerModeOnStream",
+            "description": "Automatically enables streamer mode when you start streaming in Discord",
+            "ar": "تفعيل وضع البث تلقائياً عند بدء البث في دسكورد",
+            "authors": ["icedmarina"],
+            "tags": ["Privacy", "Utility"],
+            "source": "src/plugins/streamerModeOnStream",
+            "phoenix": true
+        },
+        {
+            "name": "SuperReactionTweaks",
+            "description": "Customize the limit of Super Reactions playing at once, and super react by default",
+            "ar": "منتقي التفاعلات سيفتح على التفاعلات الخارقة افتراضياً",
+            "authors": ["Fiery", "ant0n"],
+            "tags": ["Reactions", "Emotes"],
+            "source": "src/plugins/superReactionTweaks",
+            "phoenix": true
+        },
+        {
+            "name": "TextReplace",
+            "description": "Replace text in your messages. You can find pre-made rules in the #textreplace-rules channel in Vencord's Server",
+            "ar": "استبدل نص في رسائلك. تلقى قواعد جاهزة في قناة #textreplace-rules في فينكورد",
+            "authors": ["AutumnVN", "TheKodeToad"],
+            "tags": ["Chat", "Customisation", "Utility"],
+            "source": "src/plugins/textReplace",
+            "phoenix": true
+        },
+        {
+            "name": "ThemeAttributes",
+            "description": "Adds data attributes to various elements for theming purposes",
+            "ar": "إضافة سمات بيانات لعناصر مختلفة لأغراض التخصيص",
+            "authors": ["V", "BoardTM"],
+            "tags": ["Appearance", "Customisation"],
+            "source": "src/plugins/themeAttributes"
+        },
+        {
+            "name": "Translate",
+            "description": "Translate messages with Google Translate, DeepL or Kagi.",
+            "ar": "ترجم الرسائل بـ Google Translate أو DeepL أو Kagi",
+            "authors": ["V", "AshtonMemer", "koish1"],
+            "tags": ["Chat", "Utility"],
+            "source": "src/plugins/translate",
+            "phoenix": true
+        },
+        {
+            "name": "TypingIndicator",
+            "description": "Adds an indicator if someone is typing on a channel.",
+            "ar": "إظهار مؤشر الكتابة للقناة المحددة حالياً",
+            "authors": ["Nuckyz", "fawn", "Sqaaakoi"],
+            "tags": ["Notifications", "Appearance", "Servers"],
+            "source": "src/plugins/typingIndicator",
+            "phoenix": true
+        },
+        {
+            "name": "TypingTweaks",
+            "description": "Show avatars and role colours in the typing indicator",
+            "ar": "إظهار الصور الرمزية في مؤشر الكتابة",
+            "authors": ["zt", "sadan"],
+            "tags": ["Appearance", "Customisation"],
+            "source": "src/plugins/typingTweaks",
+            "phoenix": true
+        },
+        {
+            "name": "Unindent",
+            "description": "Trims leading indentation from codeblocks",
+            "ar": "إزالة المسافات البادئة من كتل الكود",
+            "authors": ["V"],
+            "tags": ["Chat", "Utility"],
+            "source": "src/plugins/unindent",
+            "phoenix": true
+        },
+        {
+            "name": "UnlockedAvatarZoom",
+            "description": "Allows you to zoom in further in the image crop tool when changing your avatar",
+            "ar": "يخليك تكبّر أكثر في أداة قص الصورة عند تغيير الأفاتار",
+            "authors": ["nakoyasha"],
+            "tags": ["Media", "Utility"],
+            "source": "src/plugins/unlockedAvatarZoom"
+        },
+        {
+            "name": "UnsuppressEmbeds",
+            "description": "Allows you to unsuppress embeds in messages",
+            "ar": "يسمح لك بإلغاء إخفاء التضمينات في الرسائل",
+            "authors": ["rad", "HypedDomi"],
+            "tags": ["Chat", "Utility"],
+            "source": "src/plugins/unsuppressEmbeds",
+            "phoenix": true
+        },
+        {
+            "name": "UserMessagesPronouns",
+            "description": "Adds pronouns to chat user messages",
+            "ar": "إضافة الضمائر إلى رسائل المستخدمين في الدردشة",
+            "authors": ["Tyman", "TheKodeToad", "V", "Elvyra"],
+            "tags": ["Chat", "Appearance"],
+            "source": "src/plugins/userMessagesPronouns",
+            "phoenix": true
+        },
+        {
+            "name": "UserVoiceShow",
+            "description": "Shows an indicator when a user is in a Voice Channel",
+            "ar": "إظهار مستخدم",
+            "authors": ["Nuckyz", "LordElias"],
+            "tags": ["Voice", "Appearance", "Friends"],
+            "source": "src/plugins/userVoiceShow",
+            "phoenix": true
+        },
+        {
+            "name": "USRBG",
+            "description": "Displays user banners from USRBG, allowing anyone to get a banner without Nitro",
+            "ar": "الشعار المستخدم عند وجود شعاري نيترو و USRBG",
+            "authors": ["AutumnVN", "katlyn", "pylix", "TheKodeToad"],
+            "tags": ["Appearance", "Customisation"],
+            "source": "src/plugins/usrbg"
+        },
+        {
+            "name": "ValidReply",
+            "description": "Fixes \"Message could not be loaded\" upon hovering over the reply",
+            "ar": "يُصلح",
+            "authors": ["newwares"],
+            "tags": ["Chat", "Utility"],
+            "source": "src/plugins/validReply",
+            "phoenix": true
+        },
+        {
+            "name": "ValidUser",
+            "description": "Fix mentions for unknown users showing up as '@unknown-user' (hover over a mention to fix it)",
+            "ar": "مطوّر نشط",
+            "authors": ["V", "Dolfies"],
+            "tags": ["Chat", "Utility"],
+            "source": "src/plugins/validUser",
+            "phoenix": true
+        },
+        {
+            "name": "VcNarrator",
+            "description": "Announces when users join, leave, or move voice channels via narrator",
+            "ar": "الإعلان عندما ينضم المستخدمون أو يغادرون أو ينتقلون في القنوات الصوتية عبر الراوي",
+            "authors": ["V"],
+            "tags": ["Voice", "Accessibility"],
+            "source": "src/plugins/vcNarrator",
+            "phoenix": true
+        },
+        {
+            "name": "VencordToolbox",
+            "description": "Adds a button to the titlebar that houses Vencord quick actions",
+            "ar": "إظهار قائمة الإضافات في صندوق الأدوات",
+            "authors": ["V", "AutumnVN"],
+            "tags": ["Utility", "Developers"],
+            "source": "src/plugins/vencordToolbox",
+            "phoenix": true
+        },
+        {
+            "name": "ViewIcons",
+            "description": "Makes avatars and banners in user profiles clickable, adds View Icon/Banner/Avatar Decoration entries in the user, server and group channel context menu.",
+            "ar": "اختيار تنسيق الصور الثابتة. الصور المتحركة تستخدم دائماً.صورة متحركة",
+            "authors": ["V", "TheKodeToad", "Nuckyz", "verticalsync."],
+            "tags": ["Media", "Servers", "Appearance"],
+            "source": "src/plugins/viewIcons",
+            "phoenix": true
+        },
+        {
+            "name": "ViewRaw",
+            "description": "Copy and view the raw content/data of any message, channel or guild",
+            "ar": "تشوف وتنسخ البيانات الأصلية لأي رسالة أو قناة أو سيرفر",
+            "authors": ["King Fish", "V", "rad", "lillith <3"],
+            "tags": ["Chat", "Developers"],
+            "source": "src/plugins/viewRaw",
+            "phoenix": true
+        },
+        {
+            "name": "VoiceChatDoubleClick",
+            "description": "Join voice chats via double click instead of single click",
+            "ar": "الانضمام إلى الدردشات الصوتية بالنقر المزدوج بدلاً من النقر الواحد",
+            "authors": ["V", "D3SOX"],
+            "tags": ["Voice"],
+            "source": "src/plugins/vcDoubleClick",
+            "phoenix": true
+        },
+        {
+            "name": "VoiceDownload",
+            "description": "Adds a download to voice messages. (Opens a new browser tab)",
+            "ar": "إضافة تحميل للرسائل الصوتية. (يفتح تبويب متصفح جديد)",
+            "authors": ["puv"],
+            "tags": ["Voice", "Media"],
+            "source": "src/plugins/voiceDownload",
+            "phoenix": true
+        },
+        {
+            "name": "VoiceMessages",
+            "description": "Allows you to send voice messages like on mobile. To do so, right click the upload button and click Send Voice Message",
+            "ar": "يسمح لك بإرسال رسائل صوتية كما في الهاتف. للقيام بذلك، انقر بزر الماوس الأيمن على زر الرفع واختر إرسال رسالة صوتية",
+            "authors": ["V", "Vap0r1ze", "Nickyux"],
+            "tags": ["Voice"],
+            "source": "src/plugins/voiceMessages",
+            "phoenix": true
+        },
+        {
+            "name": "VolumeBooster",
+            "description": "Allows you to set the user and stream volume above the default maximum",
+            "ar": "يخليك ترفع صوت المستخدم والبث فوق الحد الافتراضي",
+            "authors": ["Nuckyz", "sadan"],
+            "tags": ["Voice", "Utility"],
+            "source": "src/plugins/volumeBooster",
+            "phoenix": true
+        },
+        {
+            "name": "WhoReacted",
+            "description": "Renders the avatars of users who reacted to a message",
+            "ar": "عرض الصور الرمزية للمستخدمين الذين تفاعلوا مع رسالة",
+            "authors": ["V", "Kanna", "newwares", "paige", "BioTomateDE"],
+            "tags": ["Reactions", "Chat", "Appearance"],
+            "source": "src/plugins/whoReacted",
+            "phoenix": true
+        },
+        {
+            "name": "WhosWatching",
+            "description": "Shows who is watching your stream, under the screen share panel and when you point at its icon",
+            "ar": "شوف مين يتفرّج على البث عن طريق التحويم على أيقونة مشاركة الشاشة.",
+            "authors": ["fres", "thororen"],
+            "tags": ["Activity"],
+            "source": "src/forkplugins/whosWatching",
+            "arabic": true
+        },
+        {
+            "name": "XSOverlay",
+            "description": "Forwards discord notifications to XSOverlay, for easy viewing in VR",
+            "ar": "يحوّل إشعارات دسكورد لـ XSOverlay عشان تشوفها بسهولة في VR",
+            "authors": ["nyako"],
+            "tags": ["Notifications"],
+            "source": "src/plugins/xsOverlay",
+            "phoenix": true
+        }
+    ],
+    "phoenix": [
+        {
+            "name": "AccountPanelServerProfile",
+            "description": "Send .serverprofile in a server to see your profile as it is there. A command, because a right click on your account panel cannot be added here. Click your name in the answer to open the profile itself",
+            "ar": "ابعت .serverprofile في أي سيرفر عشان تشوف بروفايلك زي ما هو باين هناك. ده أمر، لأن الكليك اليمين على لوحة حسابك مينفعش يتضاف هنا. دوس على اسمك في الرد عشان تفتح البروفايل نفسه.",
+            "authors": ["n3k4a-Edu", "Nuckyz", "Relitrix"],
+            "group": "Servers",
+            "settings": 0,
+            "commands": [
+                {
+                    "name": "serverprofile",
+                    "description": "Shows your profile in this server",
+                    "ar": "بيوريك بروفايلك في السيرفر ده"
+                }
+            ]
+        },
+        {
+            "name": "AddAttachments",
+            "description": "Reply to your own message with .attach and new files to add them to it. The reply itself is not sent. Vencord has a button for this while you edit",
+            "ar": "رد على رسالتك إنت بـ .attach ومعاها ملفات جديدة عشان تضيفها للرسالة. الرد نفسه مش بيتبعت. في Vencord فيه زرار لده وإنت بتعدل الرسالة.",
+            "authors": ["n3k4a-Edu", "Lumap"],
+            "group": "Messages you send",
+            "settings": 0,
+            "commands": [
+                {
+                    "name": "attach",
+                    "description": "Adds the files you send with it to your own message",
+                    "ar": "بيضيف الملفات اللي بتبعتها معاه لرسالتك إنت"
+                }
+            ]
+        },
+        {
+            "name": "AlwaysExpandRoles",
+            "description": "Expands the list of roles when you open someone's profile. Not seen in Phoenix's main window yet",
+            "ar": "بتفتح قايمة الرولات كاملة لما تفتح بروفايل حد. لسه ماشفناهاش شغالة في الشباك الرئيسي بتاع Phoenix.",
+            "authors": ["n3k4a-Edu", "surgedevs"],
+            "group": "Servers",
+            "settings": 2,
+            "commands": []
+        },
+        {
+            "name": "AlwaysTrust",
+            "description": "Shows the real address of links that hide it behind a text, so that Discord does not ask before it opens them. Links in embeds, in your own messages and in the old versions that MessageLogger shows stay as they are, and Discord still warns about websites that it blocks",
+            "ar": "بتوريك العنوان الحقيقي للينكات اللي مستخبية ورا كلام، عشان Discord مايسألكش قبل ما يفتحها. اللينكات اللي في الـ embeds وفي رسايلك إنت وفي النسخ القديمة اللي MessageLogger بيعرضها بتفضل زي ما هي، وDiscord لسه بيحذرك من المواقع اللي هو حاظرها.",
+            "authors": ["n3k4a-Edu", "zt", "Trwy"],
+            "group": "Messages you see",
+            "settings": 0,
+            "commands": []
+        },
+        {
+            "name": "AnonymiseFileNames",
+            "description": "Anonymise uploaded file names",
+            "ar": "بتخفي الأسماء الأصلية للملفات اللي بترفعها.",
+            "authors": ["fawn"],
+            "group": "Messages you send",
+            "settings": 3,
+            "commands": []
+        },
+        {
+            "name": "AutoDNDWhilePlaying",
+            "description": "Shows another status, such as Do Not Disturb, while you play a game. Activity sharing has to be on in Discord's settings. There are no rules for single games",
+            "ar": "بتغير حالتك اللي باينة للناس لحالة تانية، زي Do Not Disturb، طول ما إنت بتلعب. لازم مشاركة النشاط تكون شغالة في إعدادات Discord، ومفيش قواعد لكل لعبة لوحدها.",
+            "authors": ["n3k4a-Edu", "thororen", "Guliveer"],
+            "group": "Your status",
+            "settings": 1,
+            "commands": []
+        },
+        {
+            "name": "BetterGifAltText",
+            "description": "Change GIF alt text from simply being 'GIF' to containing the gif tags / filename",
+            "ar": "بتغير النص البديل للـ GIF، فبدل ما يكون كلمة 'GIF' بس يبقى فيه الـ tags بتاعته أو اسم الملف.",
+            "authors": ["V"],
+            "group": "Pictures and files",
+            "settings": 0,
+            "commands": []
+        },
+        {
+            "name": "BetterGifPicker",
+            "description": "Opens your favourites when you open the GIF picker. Not seen in Phoenix's main window yet",
+            "ar": "بتفتحلك المفضلة على طول لما تفتح قايمة الـ GIF. لسه ماشفناهاش شغالة في الشباك الرئيسي بتاع Phoenix.",
+            "authors": ["n3k4a-Edu", "Samwich"],
+            "group": "Messages you send",
+            "settings": 1,
+            "commands": []
+        },
+        {
+            "name": "BetterRoleContext",
+            "description": "Send .role with a role's mention or name to see its colour, id, position and icon. A command instead of a menu on a right click, without the shortcuts to edit the role and to list its members",
+            "ar": "ابعت .role ومعاه منشن الرول أو اسمها عشان تشوف لونها والـ id بتاعها وترتيبها وأيقونتها. ده أمر بدل قايمة الكليك اليمين، ومن غير اختصارات تعديل الرول وعرض أعضائها.",
+            "authors": ["n3k4a-Edu", "Ven", "goodbee", "NightmareSan"],
+            "group": "Servers",
+            "settings": 2,
+            "commands": [
+                {
+                    "name": "role",
+                    "options": "<role>",
+                    "description": "Shows the colour, id, position and icon of a role in this server",
+                    "ar": "بيوريك لون رول في السيرفر ده والـ id بتاعها وترتيبها وأيقونتها"
+                }
+            ]
+        },
+        {
+            "name": "BetterRoleDot",
+            "description": "Send .rolecolor @user to copy the colour that their roles give them. A command instead of a click on the role dot. Role dots and coloured names at the same time are not possible here",
+            "ar": "ابعت .rolecolor @user عشان تنسخ اللون اللي الشخص واخده من رولاته. ده أمر بدل ما تدوس على نقطة الرول. ومينفعش هنا تظهر نقط الرولات والأسماء الملونة في نفس الوقت.",
+            "authors": ["n3k4a-Edu", "Ven", "AutumnVN"],
+            "group": "Servers",
+            "settings": 0,
+            "commands": [
+                {
+                    "name": "rolecolor",
+                    "options": "<@user>",
+                    "description": "Copies the role colour of someone in this server",
+                    "ar": "بينسخ لون الرول بتاع حد في السيرفر ده"
+                }
+            ]
+        },
+        {
+            "name": "BetterSearch",
+            "description": "Lets you type search filters that Discord does not offer: embedType:image, embedProvider:YouTube, repliedToUserId:, repliedToMessageId:, mentionsRoleId:, mentionEveryone:true, commandId:, commandName: and slop:. They are plain text here, so nothing is suggested while you type. Vencord's includeNsfw is left out",
+            "ar": "بتخليك تكتب فلاتر بحث مش موجودة في Discord: embedType:image و embedProvider:YouTube و repliedToUserId: و repliedToMessageId: و mentionsRoleId: و mentionEveryone:true و commandId: و commandName: و slop:. هنا بتتكتب ككلام عادي، فمفيش اقتراحات بتظهر وإنت بتكتب. وفلتر includeNsfw بتاع Vencord مش موجود.",
+            "authors": ["n3k4a-Edu", "theo"],
+            "group": "Messages you see",
+            "settings": 0,
+            "commands": []
+        },
+        {
+            "name": "BetterSessions",
+            "description": "Send .sessions to see your devices with exact times, and .sessionname to give one a name of your own. It can also tell you about devices it has not seen before, when Discord starts or says that a login changed. Commands instead of changes to the Devices page, and no check every few minutes",
+            "ar": "ابعت .sessions عشان تشوف أجهزتك بالأوقات المظبوطة، و .sessionname عشان تسمي جهاز باسم من عندك. وممكن كمان تقولك على أجهزة ماشافتهاش قبل كده، لما Discord يفتح أو يقول إن فيه تسجيل دخول اتغير. دي أوامر بدل التعديل على صفحة Devices، ومفيش فحص كل كام دقيقة.",
+            "authors": ["n3k4a-Edu", "amia"],
+            "group": "Privacy and the app",
+            "settings": 1,
+            "automatic": {
+                "en": "Looks at your list of devices when Discord starts or a login changes",
+                "ar": "بتبص على قايمة أجهزتك لما Discord يفتح أو لما تسجيل دخول يتغير"
+            },
+            "commands": [
+                {
+                    "name": "sessions",
+                    "description": "Shows the devices on which you are signed in",
+                    "ar": "بيوريك الأجهزة اللي إنت مسجل دخول عليها"
+                },
+                {
+                    "name": "sessionname",
+                    "options": "<number> [name]",
+                    "description": "Names a device by its number in .sessions. Without a name it gets its own one back",
+                    "ar": "بيسمي جهاز برقمه في .sessions. ولو ماكتبتش اسم، الجهاز بيرجع لاسمه الأصلي"
+                }
+            ]
+        },
+        {
+            "name": "BetterUploadButton",
+            "description": "The plus button beside the message box chooses a file right away. Hold Shift while you click it to get the menu, which Vencord opens with a right click. Not seen in Phoenix's main window yet",
+            "ar": "زرار الزائد اللي جنب خانة الكتابة بيخليك تختار ملف على طول. دوس عليه وإنت ماسك Shift عشان تفتح القايمة، اللي في Vencord بتفتح بكليك يمين. لسه ماشفناهاش شغالة في الشباك الرئيسي بتاع Phoenix.",
+            "authors": ["n3k4a-Edu", "fawn", "Ven"],
+            "group": "Messages you send",
+            "settings": 1,
+            "commands": []
+        },
+        {
+            "name": "BiggerStreamPreview",
+            "description": "Send .streampreview @user to see the preview of their stream as a big picture, without joining it. A command instead of an entry in the menu of a user or stream",
+            "ar": "ابعت .streampreview @user عشان تشوف معاينة البث بتاع الشخص ده كصورة كبيرة، من غير ما تدخل البث. ده أمر بدل اختيار في قايمة الشخص أو البث.",
+            "authors": ["n3k4a-Edu", "phil"],
+            "group": "Voice and music",
+            "settings": 0,
+            "commands": [
+                {
+                    "name": "streampreview",
+                    "options": "<@user>",
+                    "description": "Shows the preview of someone's stream",
+                    "ar": "بيوريك معاينة البث بتاع حد"
+                }
+            ]
+        },
+        {
+            "name": "BlurNSFW",
+            "description": "Covers pictures and videos in NSFW channels until you click them. Restart Discord after switching it on",
+            "ar": "بتغطي الصور والفيديوهات في قنوات NSFW لحد ما تدوس عليها. اقفل Discord وافتحه تاني بعد ما تشغلها.",
+            "authors": ["n3k4a-Edu", "Ven"],
+            "group": "Pictures and files",
+            "settings": 1,
+            "automatic": {
+                "en": "Looks up channels you open that Discord left out when it started",
+                "ar": "بتجيب بيانات القنوات اللي بتفتحها لو Discord ماجابهاش وهو بيفتح"
+            },
+            "commands": []
+        },
+        {
+            "name": "CallTimer",
+            "description": "Shows how long you have been in a voice channel or call. It is in a corner of the window instead of the voice panel, and there is no time in other people's hover cards",
+            "ar": "بتوريك بقالك قد إيه في قناة صوتية أو مكالمة. الوقت بيظهر في ركن من الشباك بدل لوحة الصوت، ومفيش وقت في الكروت اللي بتظهر لما تقف بالماوس على حد تاني.",
+            "authors": ["n3k4a-Edu", "Ven"],
+            "group": "Voice and music",
+            "settings": 2,
+            "commands": []
+        },
+        {
+            "name": "CharacterCounter",
+            "description": "Shows how many letters are in the message box, above its right end. It asks Windows for the wide text field that you type in, like a screen reader, and keeps nothing but the number. Mentions and emojis of servers count as they look, but Discord counts their longer form",
+            "ar": "بتوريك عدد الحروف اللي في خانة الكتابة، فوق طرفها اليمين. بتطلب من Windows خانة النص العريضة اللي بتكتب فيها، زي قارئ الشاشة، ومش بتحتفظ بحاجة غير الرقم. المنشن وإيموجي السيرفرات بيتحسبوا زي ما هم باينين، بس Discord بيحسب شكلهم الأطول.",
+            "authors": ["n3k4a-Edu", "thororen", "creations"],
+            "group": "Messages you send",
+            "settings": 1,
+            "commands": []
+        },
+        {
+            "name": "ClearURLs",
+            "description": "Automatically removes tracking elements from URLs you send",
+            "ar": "بتشيل أجزاء التتبع لوحدها من اللينكات اللي بتبعتها.",
+            "authors": ["adryd", "thororen"],
+            "group": "Messages you send",
+            "settings": 0,
+            "commands": []
+        },
+        {
+            "name": "CopyEmojiMarkdown",
+            "description": "Send .emoji with emojis, or reply with .emoji to a message that has some, to copy them as text such as <:blobcatcozy:1026533070955872337>. Vencord does it from the emoji picker's menu. Default emojis are always copied as the character, not as :name:",
+            "ar": "ابعت .emoji ومعاه إيموجي، أو رد بـ .emoji على رسالة فيها إيموجي، عشان تنسخها كنص زي <:blobcatcozy:1026533070955872337>. في Vencord ده بيتعمل من قايمة اختيار الإيموجي. الإيموجي العادية دايما بتتنسخ كرمز، مش بشكل :name:.",
+            "authors": ["n3k4a-Edu", "Happy enderman", "Vishnya"],
+            "group": "Messages you see",
+            "settings": 0,
+            "commands": [
+                {
+                    "name": "emoji",
+                    "options": "[emojis]",
+                    "description": "Copies emojis as text, from your text or from the message you reply to",
+                    "ar": "بينسخ الإيموجي كنص، من كلامك أو من الرسالة اللي بترد عليها"
+                }
+            ]
+        },
+        {
+            "name": "CopyFileContents",
+            "description": "Reply to a message with .copyfile to copy the contents of its text file, up to 1 MB. With several files, use .copyfile 2. Vencord adds a button to the file instead",
+            "ar": "رد على رسالة بـ .copyfile عشان تنسخ محتوى الملف النصي اللي فيها، لحد 1 MB. لو فيها كذا ملف، استخدم .copyfile 2. في Vencord بيتضاف زرار على الملف بدل الأمر.",
+            "authors": ["n3k4a-Edu", "Obsidian", "Nuckyz"],
+            "group": "Pictures and files",
+            "settings": 0,
+            "commands": [
+                {
+                    "name": "copyfile",
+                    "options": "[number]",
+                    "description": "Copies the contents of a text file",
+                    "ar": "بينسخ محتوى ملف نصي"
+                }
+            ]
+        },
+        {
+            "name": "CopyUserURLs",
+            "description": "Send .userurl @user, or reply to someone with .userurl, to copy the link to their profile. A command instead of an entry in the menu of a user",
+            "ar": "ابعت .userurl @user، أو رد على حد بـ .userurl، عشان تنسخ لينك بروفايله. ده أمر بدل اختيار في قايمة الشخص.",
+            "authors": ["n3k4a-Edu", "castdrian"],
+            "group": "People",
+            "settings": 0,
+            "commands": [
+                {
+                    "name": "userurl",
+                    "options": "[@user]",
+                    "description": "Copies the link to someone's profile. Without a user it takes the author of the message you reply to",
+                    "ar": "بينسخ لينك بروفايل حد. لو ماحددتش شخص، بياخد صاحب الرسالة اللي بترد عليها"
+                }
+            ]
+        },
+        {
+            "name": "CustomCommands",
+            "description": "Make commands of your own in the settings, for example: hello = Hello {{user}}! I am feeling {{mood=great}}. Then .hello Ann, or .hello user=Ann mood=\"very good\", sends the finished text. With --private at the end only you see it. .commands lists them. Typed as messages, so there is no list while you type",
+            "ar": "اعمل أوامر من عندك في الإعدادات، مثلا: hello = Hello {{user}}! I am feeling {{mood=great}}. بعدها .hello Ann أو .hello user=Ann mood=\"very good\" بيبعت الكلام جاهز. لو حطيت --private في الآخر، إنت بس اللي هتشوفه. و .commands بيعرضلك أوامرك. الأوامر بتتكتب كرسايل، فمفيش قايمة بتظهر وإنت بتكتب.",
+            "authors": ["n3k4a-Edu", "Ven", "Luny"],
+            "group": "Messages you send",
+            "settings": 1,
+            "commands": [
+                {
+                    "name": "commands",
+                    "description": "Lists the commands you made",
+                    "ar": "بيعرض الأوامر اللي إنت عملتها"
+                }
+            ]
+        },
+        {
+            "name": "CustomIdle",
+            "description": "Allows you to set the time before Discord goes idle (or disable auto-idle). Only times longer than Discord's own 10 minutes work",
+            "ar": "بتخليك تحدد الوقت اللي بعده Discord يحولك لحالة idle، أو تقفل التحويل التلقائي خالص. مش بينفع غير وقت أطول من الـ 10 دقايق بتوع Discord نفسه.",
+            "authors": ["n3k4a-Edu", "newwares"],
+            "group": "Your status",
+            "settings": 2,
+            "automatic": {
+                "en": "Changes when Discord shows you as idle",
+                "ar": "بتغير إمتى Discord يظهرك idle"
+            },
+            "commands": [
+                {
+                    "name": "exitidle",
+                    "description": "Goes online again after you were idle",
+                    "ar": "بيرجعك أونلاين بعد ما كنت idle"
+                }
+            ]
+        },
+        {
+            "name": "CustomRPC",
+            "description": "Add a fully customisable Rich Presence (Game status) to your Discord profile",
+            "ar": "بتضيف لبروفايلك في Discord حالة لعبة (Rich Presence) تقدر تتحكم في كل حاجة فيها.",
+            "authors": ["n3k4a-Edu", "Captain", "AutumnVN", "nin0dev", "c0nnorgg"],
+            "group": "Your status",
+            "settings": 24,
+            "automatic": {
+                "en": "Sets your status and registers its images with Discord",
+                "ar": "بتحط الحالة بتاعتك وبتسجل صورها عند Discord"
+            },
+            "commands": []
+        },
+        {
+            "name": "Dearrow",
+            "description": "Makes YouTube embed titles and thumbnails less sensationalist, powered by Dearrow",
+            "ar": "بتقلل التهويل في عناوين فيديوهات YouTube وصورها المصغرة اللي بتظهر في الـ embeds، عن طريق Dearrow.",
+            "authors": ["V"],
+            "group": "Messages you see",
+            "settings": 1,
+            "commands": []
+        },
+        {
+            "name": "DirectFileDownload",
+            "description": "Reply to a message with .download to save its file into your Downloads folder without a browser. With several files, use .download 2 or .download all. Discord's own download button still opens the browser",
+            "ar": "رد على رسالة بـ .download عشان تحفظ الملف بتاعها في فولدر Downloads من غير متصفح. لو فيها كذا ملف، استخدم .download 2 أو .download all. زرار التحميل بتاع Discord نفسه لسه بيفتح المتصفح.",
+            "authors": ["n3k4a-Edu", "I'm not playing in real life"],
+            "group": "Pictures and files",
+            "settings": 0,
+            "commands": [
+                {
+                    "name": "download",
+                    "options": "[number | all]",
+                    "description": "Saves the file of a message into your Downloads folder",
+                    "ar": "بيحفظ ملف الرسالة في فولدر Downloads عندك"
+                }
+            ]
+        },
+        {
+            "name": "DisableCallIdle",
+            "description": "Stops Discord from moving you to a server's AFK voice channel. Servers that you may manage are left alone, as their settings would look wrong. Unlike in Vencord, Discord still ends a direct call in which you are alone. Restart Discord after switching it on or off",
+            "ar": "بتمنع Discord ينقلك لقناة الـ AFK الصوتية بتاعة السيرفر. السيرفرات اللي ليك صلاحية تديرها مش بتلمسها، عشان إعداداتها كانت هتبان غلط. وعلى عكس Vencord، Discord لسه بيقفل المكالمة الخاصة لو إنت فيها لوحدك. اقفل Discord وافتحه تاني بعد ما تشغلها أو تقفلها.",
+            "authors": ["n3k4a-Edu", "Nuckyz"],
+            "group": "Voice and music",
+            "settings": 0,
+            "commands": []
+        },
+        {
+            "name": "DontRoundMyTimestamps",
+            "description": "Rounds relative timestamps in other people's messages down, so 7.6 years ago becomes 7 years ago instead of 8, with the date behind it. Only for those more than a day old, and not for the times that Discord draws itself, as in profiles",
+            "ar": "بتقرب الأوقات النسبية في رسايل الناس التانية لتحت، يعني حاجة من 7.6 سنة تتكتب من 7 سنين بدل 8، والتاريخ مكتوب بعدها. ده بس للأوقات اللي عدى عليها أكتر من يوم، ومش للأوقات اللي Discord بيرسمها بنفسه زي اللي في البروفايلات.",
+            "authors": ["n3k4a-Edu", "Lexi"],
+            "group": "Messages you see",
+            "settings": 0,
+            "commands": []
+        },
+        {
+            "name": "EditUsers",
+            "description": "Customize how users appear in your Discord client: their name, name color in servers, pronouns and About Me. You do it with the command .edituser instead of a menu. Avatars, banners, tags and decorations cannot be changed here",
+            "ar": "بتغير شكل الناس عندك في Discord: الاسم، ولون الاسم في السيرفرات، والـ pronouns، والـ About Me. بتعمل ده بأمر .edituser بدل قايمة. الصور الشخصية والبانرات والـ tags والزينة مينفعش تتغير هنا.",
+            "authors": ["n3k4a-Edu", "V"],
+            "group": "People",
+            "settings": 2,
+            "commands": [
+                {
+                    "name": "edituser",
+                    "options": "<@user> [name=...] [color=#...] [pronouns=...] [bio=...] | reset",
+                    "description": "Changes how someone looks to you, for example `.edituser @user name=Bob color=#ff8800`. An empty value like `name=` takes one change back, `reset` takes all of them back, and nothing shows what you changed",
+                    "ar": "بيغير شكل حد عندك إنت، مثلا `.edituser @user name=Bob color=#ff8800`. لو سبت القيمة فاضية زي `name=` بيرجع التغيير ده، و `reset` بيرجعهم كلهم، ولو ماكتبتش حاجة بعد الشخص بيوريك إنت غيرت إيه"
+                }
+            ]
+        },
+        {
+            "name": "ExpressionManager",
+            "description": "Reply to a message with .clone <server> [new name] to copy its emoji to a server of yours, or with .stickerlink to copy the link to its sticker. .emojirename and .emojidelete change the emojis of the server you are in. Discord checks your permissions. Commands instead of menus. Stickers cannot be cloned or changed here, and nothing can be taken out of the frequently used ones",
+            "ar": "رد على رسالة بـ .clone <server> [new name] عشان تنسخ الإيموجي بتاعها لسيرفر عندك، أو بـ .stickerlink عشان تنسخ لينك الستيكر. و .emojirename و .emojidelete بيغيروا إيموجي السيرفر اللي إنت فيه. Discord بيتأكد من صلاحياتك. دي أوامر بدل القوايم. الستيكرات مينفعش تتنسخ لسيرفر أو تتغير هنا، ومينفعش تشيل حاجة من المستخدمة كتير.",
+            "authors": ["n3k4a-Edu", "Ven", "Nuckyz", "Amelia", "sadan"],
+            "group": "Servers",
+            "settings": 0,
+            "commands": [
+                {
+                    "name": "clone",
+                    "options": "<server> [new name]",
+                    "description": "Copies the first emoji of the message to a server of yours",
+                    "ar": "بينسخ أول إيموجي في الرسالة لسيرفر عندك"
+                },
+                {
+                    "name": "emojirename",
+                    "options": "<emoji> <new name>",
+                    "description": "Gives an emoji of this server another name",
+                    "ar": "بيدي إيموجي في السيرفر ده اسم تاني"
+                },
+                {
+                    "name": "emojidelete",
+                    "options": "<emoji>, and then confirm",
+                    "description": "Deletes an emoji of this server, after you confirmed it",
+                    "ar": "بيمسح إيموجي من السيرفر ده، بعد ما تأكد"
+                },
+                {
+                    "name": "stickerlink",
+                    "description": "Copies the link to the sticker of the message",
+                    "ar": "بينسخ لينك الستيكر اللي في الرسالة"
+                }
+            ]
+        },
+        {
+            "name": "FixCodeblockGap",
+            "description": "Removes the gap between codeblocks and text below it in messages from others",
+            "ar": "بتشيل المسافة الفاضية بين الـ codeblock والكلام اللي تحته في رسايل الناس التانية.",
+            "authors": ["Grzesiek11"],
+            "group": "Messages you see",
+            "settings": 0,
+            "commands": []
+        },
+        {
+            "name": "FixImagesQuality",
+            "description": "Loads the original of pictures in other people's messages instead of a smaller copy. This takes more memory, and animated ones may always play. Discord's own copy is used for pictures above the size limit",
+            "ar": "بتحمل الصورة الأصلية في رسايل الناس التانية بدل نسخة أصغر. ده بياخد ذاكرة أكتر، والصور المتحركة ممكن تفضل شغالة على طول. الصور اللي أكبر من الحد المسموح بتظهر بنسخة Discord العادية.",
+            "authors": ["n3k4a-Edu", "Nuckyz", "V"],
+            "group": "Pictures and files",
+            "settings": 1,
+            "commands": []
+        },
+        {
+            "name": "ForceOwnerCrown",
+            "description": "Shows a crown next to the name of a server's owner, even if the server is large. It is an emoji in the name instead of Discord's icon, so small servers can show both. Your own name has none",
+            "ar": "بتحط تاج جنب اسم صاحب السيرفر، حتى لو السيرفر كبير. التاج إيموجي في الاسم بدل أيقونة Discord، فالسيرفرات الصغيرة ممكن يظهر فيها الاتنين. واسمك إنت مش بيظهر عليه تاج.",
+            "authors": ["n3k4a-Edu", "D3SOX", "Nickyux"],
+            "group": "People",
+            "settings": 0,
+            "commands": []
+        },
+        {
+            "name": "FriendInvites",
+            "description": "Create and manage friend invite links with .createfriendinvite, .friendinvites and .revokefriendinvites. Only you see the links",
+            "ar": "اعمل لينكات دعوة صداقة وتحكم فيها بـ .createfriendinvite و .friendinvites و .revokefriendinvites. إنت بس اللي بتشوف اللينكات.",
+            "authors": ["n3k4a-Edu", "afn", "Dziurwa"],
+            "group": "People",
+            "settings": 0,
+            "commands": [
+                {
+                    "name": "createfriendinvite",
+                    "description": "Generates a friend invite link.",
+                    "ar": "بيعمل لينك دعوة صداقة"
+                },
+                {
+                    "name": "friendinvites",
+                    "description": "View a list of all generated friend invites.",
+                    "ar": "بيوريك قايمة بكل دعوات الصداقة اللي اتعملت"
+                },
+                {
+                    "name": "revokefriendinvites",
+                    "description": "Revokes all generated friend invites.",
+                    "ar": "بيلغي كل دعوات الصداقة اللي اتعملت"
+                }
+            ]
+        },
+        {
+            "name": "GameActivityToggle",
+            "description": "Send .gameactivity to switch whether others see the game you play, and .spotifyactivity for what you hear on Spotify. This changes the settings of your account, as Discord's own switches do. Commands instead of a button next to mute and deafen",
+            "ar": "ابعت .gameactivity عشان تشغل أو تقفل إن الناس تشوف اللعبة اللي بتلعبها، و .spotifyactivity للي بتسمعه على Spotify. ده بيغير إعدادات حسابك، زي ما مفاتيح Discord نفسها بتعمل. دي أوامر بدل زرار جنب الـ mute والـ deafen.",
+            "authors": ["n3k4a-Edu", "Nuckyz", "RuukuLada"],
+            "group": "Your status",
+            "settings": 0,
+            "commands": [
+                {
+                    "name": "gameactivity",
+                    "description": "Switches game activity on or off",
+                    "ar": "بيشغل أو يقفل ظهور نشاط الألعاب"
+                },
+                {
+                    "name": "spotifyactivity",
+                    "description": "Switches Spotify activity on or off",
+                    "ar": "بيشغل أو يقفل ظهور نشاط Spotify"
+                }
+            ]
+        },
+        {
+            "name": "GifPaste",
+            "description": "Makes picking a gif in the gif picker copy its link instead of instantly sending it, so that you can paste it into your message. Pick it again to send it alone. This is also so for a gif link that you type. Replies and favourites that are not from Tenor, Giphy or Klipy are sent at once",
+            "ar": "لما تختار GIF من القايمة، اللينك بتاعه بيتنسخ بدل ما يتبعت على طول، عشان تلزقه في رسالتك. اختاره تاني لو عايز تبعته لوحده. ونفس الكلام لو كتبت لينك GIF بإيدك. الردود بتتبعت على طول، وكمان المفضلة اللي مش من Tenor أو Giphy أو Klipy.",
+            "authors": ["n3k4a-Edu", "Ven"],
+            "group": "Messages you send",
+            "settings": 0,
+            "commands": []
+        },
+        {
+            "name": "GifProviderSwitcher",
+            "description": "Allows you to use Tenor or Giphy GIF search instead of Klipy. Your searches then go from your computer to them. You choose the provider here instead of in the GIF picker, which can still say Klipy",
+            "ar": "بتخليك تستخدم بحث الـ GIF بتاع Tenor أو Giphy بدل Klipy. ساعتها بحثك بيروح من جهازك ليهم. بتختار المصدر من هنا مش من قايمة الـ GIF، والقايمة ممكن تفضل كاتبة Klipy.",
+            "authors": ["n3k4a-Edu", "Lunascape", "V"],
+            "group": "Messages you send",
+            "settings": 1,
+            "commands": []
+        },
+        {
+            "name": "GreetStickerPicker",
+            "description": "Reply to a welcome message with .greet and a name to wave with that sticker instead of a random one: wumpus, nelly, clyde, choco, doggo, peach. Discord's own limit of greets stays. Vencord's mode for more greets is left out",
+            "ar": "رد على رسالة ترحيب بـ .greet ومعاه اسم عشان ترحب بالستيكر ده بدل واحد عشوائي: wumpus, nelly, clyde, choco, doggo, peach. حد الترحيبات بتاع Discord نفسه لسه موجود، والوضع اللي في Vencord لترحيبات أكتر مش موجود هنا.",
+            "authors": ["n3k4a-Edu", "V"],
+            "group": "Messages you send",
+            "settings": 0,
+            "commands": [
+                {
+                    "name": "greet",
+                    "options": "<name>",
+                    "description": "Greets a new member with a sticker: wumpus, nelly, clyde, choco, doggo, peach",
+                    "ar": "بيرحب بعضو جديد بستيكر: wumpus, nelly, clyde, choco, doggo, peach"
+                }
+            ]
+        },
+        {
+            "name": "HideMedia",
+            "description": "Reply to a message with .hidemedia to hide its attachments, embeds and stickers, and again to show them. The newest 500 stay hidden after a restart. Vencord has a button for this on each message",
+            "ar": "رد على رسالة بـ .hidemedia عشان تخفي المرفقات والـ embeds والستيكرات بتاعتها، وابعته تاني عشان تظهرهم. أحدث 500 بيفضلوا مخفيين بعد ما تقفل وتفتح. في Vencord فيه زرار لده على كل رسالة.",
+            "authors": ["n3k4a-Edu", "V", "c0nnorgg"],
+            "group": "Pictures and files",
+            "settings": 0,
+            "commands": [
+                {
+                    "name": "hidemedia",
+                    "description": "Hides the attachments, embeds and stickers of a message, or shows them again",
+                    "ar": "بيخفي المرفقات والـ embeds والستيكرات بتاعة رسالة، أو بيظهرهم تاني"
+                }
+            ]
+        },
+        {
+            "name": "HomeTyping",
+            "description": "Shows who is typing in your direct messages, in a corner above Phoenix instead of on the home button. The chat that you opened last is left out",
+            "ar": "بتوريك مين بيكتب في رسايلك الخاصة، في ركن فوق Phoenix بدل ما يكون على زرار الـ home. آخر شات فتحته مش بيتحسب.",
+            "authors": ["n3k4a-Edu", "Samwich", "viciouscal"],
+            "group": "Notifications and typing",
+            "settings": 1,
+            "commands": [],
+            "arabic": true
+        },
+        {
+            "name": "IgnoreActivities",
+            "description": "Hides chosen activities from your status",
+            "ar": "بتخفي من حالتك الأنشطة اللي إنت تختارها.",
+            "authors": ["n3k4a-Edu", "Nuckyz", "Cookie"],
+            "group": "Your status",
+            "settings": 7,
+            "commands": []
+        },
+        {
+            "name": "ImageFilename",
+            "description": "Shows the file name of images, and the link of GIFs, in small text below other people's messages. In Vencord it appears when you hover over them",
+            "ar": "بتوريك اسم ملف الصور، ولينك الـ GIF، بخط صغير تحت رسايل الناس التانية. في Vencord بيظهر لما تقف عليها بالماوس.",
+            "authors": ["n3k4a-Edu", "V"],
+            "group": "Pictures and files",
+            "settings": 1,
+            "commands": []
+        },
+        {
+            "name": "ImageLink",
+            "description": "Never hides the link in a message that is only a link to an image or GIF. It adds an invisible character that is taken out again when you edit the message",
+            "ar": "لو الرسالة كلها مجرد لينك لصورة أو GIF، اللينك بيفضل ظاهر ومش بيستخبى أبدا. الإضافة بتحط حرف مخفي في الرسالة، وبيتشال لما تيجي تعدلها.",
+            "authors": ["n3k4a-Edu", "Kyuuhachi", "Sqaaakoi"],
+            "group": "Pictures and files",
+            "settings": 0,
+            "commands": []
+        },
+        {
+            "name": "ImageZoom",
+            "description": "A lens at the mouse to zoom in to images and gifs. F8 switches it on and off, Page Up and Page Down change the zoom, Home and End the size. It enlarges anything in Discord as it is on the screen, not the original image, and the scroll wheel does not change it",
+            "ar": "عدسة عند الماوس بتكبر الصور والـ GIF. زرار F8 بيشغلها ويقفلها، وPage Up وPage Down بيغيروا التكبير، وHome وEnd بيغيروا حجم العدسة. بتكبر أي حاجة في Discord زي ما هي على الشاشة مش الصورة الأصلية، وبكرة الماوس مش بتغير التكبير.",
+            "authors": ["n3k4a-Edu", "Syncxv"],
+            "group": "Pictures and files",
+            "settings": 5,
+            "commands": []
+        },
+        {
+            "name": "ImplicitRelationships",
+            "description": "Send .implicit to see your implicit relationships: people you often have to do with, but who are not your friends. A list by command instead of a tab in Friends",
+            "ar": "ابعت .implicit عشان تشوف علاقاتك الضمنية، يعني الناس اللي بتتعامل معاهم كتير بس مش عندك في الأصحاب. دي قايمة بتطلع بأمر بدل تبويب في صفحة Friends.",
+            "authors": ["n3k4a-Edu", "Dolfies"],
+            "group": "People",
+            "settings": 1,
+            "commands": [
+                {
+                    "name": "implicit",
+                    "options": "[page]",
+                    "description": "Lists people Discord thinks you should be friends with",
+                    "ar": "بيعرض الناس اللي Discord شايف إنكم المفروض تبقوا أصحاب"
+                }
+            ]
+        },
+        {
+            "name": "IrcColors",
+            "description": "Makes username colors in servers unique, like in IRC clients. The colors are roles that only your client knows, so you see a role named N3kCord in profiles and role lists. Direct messages stay as they are. Restart Discord after switching it on or off, or changing its settings",
+            "ar": "بتدي كل اسم في السيرفرات لون خاص بيه، زي برامج IRC. الألوان دي رولات محدش يعرفها غير البرنامج عندك، فهتلاقي رول اسمها N3kCord في البروفايلات وقوايم الرولات. الرسايل الخاصة بتفضل زي ما هي، واقفل Discord وافتحه تاني بعد ما تشغلها أو تقفلها أو تغير إعداداتها.",
+            "authors": ["n3k4a-Edu", "Grzesiek11", "jamesbt365"],
+            "group": "People",
+            "settings": 4,
+            "commands": []
+        },
+        {
+            "name": "IRememberYou",
+            "description": "Keeps a list on this computer of the people you write to in direct messages, mention or reply to, and the owners of your servers that Discord tells Phoenix about, in case you lose contact. It is a command instead of a page in the settings",
+            "ar": "بتحتفظ بقايمة على جهازك بالناس اللي بتكتبلهم في الخاص أو بتعملهم منشن أو بترد عليهم، وكمان أصحاب السيرفرات بتاعتك اللي Discord بيبلغ Phoenix بيهم، عشان لو فقدت التواصل معاهم. دي أمر بدل صفحة في الإعدادات.",
+            "authors": ["n3k4a-Edu", "zoodogood", "Key"],
+            "group": "People",
+            "settings": 0,
+            "commands": [
+                {
+                    "name": "remembered",
+                    "options": "[name | clear]",
+                    "description": "Lists the people you wrote to and the owners of your servers. With a name it only shows those, and with `clear` it empties the list",
+                    "ar": "بيعرض الناس اللي كتبتلهم وأصحاب السيرفرات بتاعتك. لو كتبت معاه اسم بيعرض اللي بالاسم ده بس، ومع `clear` بيفضي القايمة"
+                }
+            ],
+            "arabic": true
+        },
+        {
+            "name": "JumpToTop",
+            "description": "Send .top to get a link to the first message in a channel. A link to click instead of a button at the top of the channel",
+            "ar": "ابعت .top وهيجيلك لينك لأول رسالة في القناة. ده لينك تدوس عليه بدل زرار فوق القناة.",
+            "authors": ["n3k4a-Edu", "Kaerion"],
+            "group": "Messages you see",
+            "settings": 0,
+            "commands": [
+                {
+                    "name": "top",
+                    "description": "Links to the first message in this channel",
+                    "ar": "بيجيبلك لينك لأول رسالة في القناة دي"
+                }
+            ]
+        },
+        {
+            "name": "LoadingQuotes",
+            "description": "Shows a random quote at the bottom of the window while Discord loads. Discord's own loading text cannot be replaced, so you can see both, and Discord's preset and event quotes are not among these",
+            "ar": "بتعرض جملة عشوائية تحت في الشباك وDiscord بيحمل. كلام التحميل بتاع Discord نفسه مينفعش يتبدل، فممكن تشوف الاتنين، والجمل الجاهزة وجمل المناسبات بتاعة Discord مش موجودة هنا.",
+            "authors": ["n3k4a-Edu", "Ven", "KraXen72", "UlyssesZhan"],
+            "group": "Privacy and the app",
+            "settings": 3,
+            "commands": []
+        },
+        {
+            "name": "MemberCount",
+            "description": "Shows the number of online members, total members, and users in voice channels of the server you look at, in the top right corner above the member list. There are no numbers in the server tooltip. Starts with the next channel you open",
+            "ar": "بتعرض عدد الأونلاين وعدد الأعضاء كلهم وعدد اللي في القنوات الصوتية في السيرفر اللي فاتحه، فوق على اليمين فوق قايمة الأعضاء. مفيش أرقام في المربع اللي بيظهر لما تقف بالماوس على السيرفر، والإضافة بتبدأ مع القناة الجاية اللي تفتحها.",
+            "authors": ["n3k4a-Edu", "Ven", "Commandtechno", "Apexo"],
+            "group": "Servers",
+            "settings": 1,
+            "commands": []
+        },
+        {
+            "name": "MessageClickActions",
+            "description": "Double click a message to reply to it, or to edit it if it is yours. It presses the button in the bar over the message, so it needs Discord in English. Vencord can also delete with a click, which is not here. Not seen in Phoenix's main window yet",
+            "ar": "دوس مرتين على رسالة عشان ترد عليها، أو تعدلها لو بتاعتك. هي بتدوس الزرار اللي في الشريط فوق الرسالة، فلازم Discord يكون بالإنجليزي. Vencord بيعرف كمان يمسح بضغطة، وده مش موجود هنا. لسه متشافتش شغالة في الشباك الأساسي بتاع Phoenix.",
+            "authors": ["n3k4a-Edu", "Ven"],
+            "group": "Messages you send",
+            "settings": 0,
+            "commands": []
+        },
+        {
+            "name": "MessageLatency",
+            "description": "Adds a small line to other people's messages that took ≥n seconds to send. Only for new messages, so it is gone when the channel is loaded again. A wrong clock on the sender's side looks like a delay too",
+            "ar": "بتحط سطر صغير على رسايل غيرك اللي خدت n ثانية أو أكتر عشان تتبعت. للرسايل الجديدة بس، فالسطر بيروح لما القناة تتحمل تاني. ولو ساعة جهاز اللي باعت مش مظبوطة، ده كمان هيبان كأنه تأخير.",
+            "authors": ["n3k4a-Edu", "arHSM"],
+            "group": "Messages you see",
+            "settings": 3,
+            "commands": []
+        },
+        {
+            "name": "MessageLinkEmbeds",
+            "description": "Adds a preview to messages that link another message. It happens by itself in channels you open, and for up to 10 messages in a minute. Restart Discord after switching it on",
+            "ar": "لو رسالة فيها لينك لرسالة تانية، بتضيف معاينة ليها. ده بيحصل لوحده في القنوات اللي بتفتحها، ولحد 10 رسايل في الدقيقة. اقفل Discord وافتحه تاني بعد ما تشغلها.",
+            "authors": ["sunnie", "V", "RyanCaoDev"],
+            "group": "Messages you see",
+            "settings": 2,
+            "automatic": {
+                "en": "Loads linked messages in channels you open",
+                "ar": "بتحمل الرسايل اللي ليها لينكات في القنوات اللي بتفتحها"
+            },
+            "commands": []
+        },
+        {
+            "name": "MessageLogger",
+            "description": "Temporarily logs deleted and edited messages, out of the newest 3000 it saw. Deleted messages stay with a note below them",
+            "ar": "بتسجل الرسايل الممسوحة والمتعدلة بشكل مؤقت، من آخر 3000 رسالة شافتها. الرسايل الممسوحة بتفضل موجودة وتحتها ملاحظة.",
+            "authors": ["rushii", "V", "AutumnVN", "Nickyux", "Kyuuhachi", "sadan", "f3tch"],
+            "group": "Messages you see",
+            "settings": 8,
+            "commands": []
+        },
+        {
+            "name": "MoreQuickReactions",
+            "description": "Reply to a message with .react and up to 5 emojis to add them all at once, or with their numbers in your own list, like .react 1 3. Vencord shows more emojis in the menu over a message instead",
+            "ar": "رد على رسالة بـ .react ومعاه لحد 5 إيموجي عشان تضيفهم كلهم مرة واحدة، أو بأرقامهم في القايمة بتاعتك، زي .react 1 3. في Vencord بدل كده بيظهر إيموجي أكتر في القايمة اللي فوق الرسالة.",
+            "authors": ["n3k4a-Edu", "iamme"],
+            "group": "Messages you send",
+            "settings": 1,
+            "commands": [
+                {
+                    "name": "react",
+                    "options": "[emojis or numbers]",
+                    "description": "Adds reactions to the message you reply to, by emoji or by number in your list",
+                    "ar": "بيضيف ريأكشنات على الرسالة اللي بترد عليها، بالإيموجي أو برقمه في القايمة بتاعتك"
+                }
+            ]
+        },
+        {
+            "name": "MusicRichPresence",
+            "description": "Rich Presence for Last.FM/Listenbrainz. Unlike in Vencord, Last.fm only works with an API key",
+            "ar": "بتعرض Rich Presence لـ Last.FM/Listenbrainz. على عكس Vencord، Last.fm هنا مش بيشتغل غير بـ API key.",
+            "authors": [
+                "n3k4a-Edu",
+                "rini",
+                "V",
+                "angelcube",
+                "RuiNtD",
+                "blahaj.zip",
+                "archer_uwu"
+            ],
+            "group": "Your status",
+            "settings": 16,
+            "automatic": {
+                "en": "Changes your status with each track and registers its cover with Discord",
+                "ar": "بتغير حالتك مع كل أغنية وبتسجل غلافها عند Discord"
+            },
+            "commands": []
+        },
+        {
+            "name": "MutedServersActivityBadge",
+            "description": "Shows which of your muted servers have people in voice, and how many. It is a list in a corner of the window instead of a badge on the server. Restart Discord after switching it on",
+            "ar": "بتوريك أنهي سيرفرات من اللي عاملها ميوت فيها ناس في الصوت، وعددهم كام. دي قايمة في ركن الشباك بدل علامة على السيرفر. اقفل Discord وافتحه تاني بعد ما تشغلها.",
+            "authors": ["n3k4a-Edu", "NiNoX"],
+            "group": "Servers",
+            "settings": 1,
+            "commands": []
+        },
+        {
+            "name": "MutualGroupDMs",
+            "description": "Shows mutual group DMs in profiles. They are links in a line of About Me instead of a tab, and there is no line when you have none in common",
+            "ar": "بتعرض الجروبات الخاصة المشتركة بينكم في البروفايل. بتبقى لينكات في سطر في About Me بدل تبويب، ولو مفيش جروبات مشتركة السطر مش بيظهر.",
+            "authors": ["n3k4a-Edu", "amia"],
+            "group": "People",
+            "settings": 0,
+            "commands": []
+        },
+        {
+            "name": "NewGuildSettings",
+            "description": "Automatically mute new servers and change various other settings upon joining. It does not show all channels, as Vencord's does",
+            "ar": "أول ما تدخل سيرفر جديد بتعمله ميوت لوحدها وبتغير شوية إعدادات تانية. على عكس اللي في Vencord، مش بتظهر كل القنوات.",
+            "authors": ["Glitchy", "Nuckyz", "carince", "Mopi", "GabiRP"],
+            "group": "Servers",
+            "settings": 6,
+            "automatic": {
+                "en": "Changes your notification settings for each server you join",
+                "ar": "بتغير إعدادات الإشعارات بتاعتك لكل سيرفر تدخله"
+            },
+            "commands": []
+        },
+        {
+            "name": "NoBlockedMessages",
+            "description": "Completely ignores new messages from blocked users. Older ones stay collapsed as Discord shows them. Restart Discord after switching it on",
+            "ar": "بتتجاهل تماما الرسايل الجديدة من الناس اللي عاملهم بلوك. القديمة بتفضل مطوية زي ما Discord بيعرضها. اقفل Discord وافتحه تاني بعد ما تشغلها.",
+            "authors": ["rushii", "Samu", "jamesbt365"],
+            "group": "Messages you see",
+            "settings": 1,
+            "commands": []
+        },
+        {
+            "name": "NoF1",
+            "description": "Stops F1 from opening Discord's help. The key does nothing while Discord Phoenix is in front and works as usual in other programs",
+            "ar": "بتمنع F1 من إنه يفتح مساعدة Discord. الزرار مش بيعمل حاجة طول ما Discord Phoenix قدامك، وبيشتغل عادي في البرامج التانية.",
+            "authors": ["n3k4a-Edu", "Cynosphere"],
+            "group": "Privacy and the app",
+            "settings": 0,
+            "commands": []
+        },
+        {
+            "name": "NoMaskedUrlPaste",
+            "description": "Pasting a link while text is selected replaces the text, and does not make it a link with that text. It takes Ctrl+V only while text is selected in Phoenix and a link is in the clipboard, which it checks on this computer. Not seen in Phoenix's main window yet",
+            "ar": "لما تلزق لينك وإنت محدد كلام، اللينك بييجي مكان الكلام بدل ما الكلام نفسه يتحول للينك. بتمسك Ctrl+V بس لما تكون محدد كلام في Phoenix وفيه لينك منسوخ، وبتتأكد من ده على جهازك. لسه متشافتش شغالة في الشباك الأساسي بتاع Phoenix.",
+            "authors": ["n3k4a-Edu", "CatNoir"],
+            "group": "Messages you send",
+            "settings": 0,
+            "commands": []
+        },
+        {
+            "name": "NoMosaic",
+            "description": "Shows the images of other people's messages below each other instead of as a mosaic. Spoilers, images that Discord covers and videos stay as they are. Do not use it if you turned off embeds in Discord's chat settings, as these images are embeds then",
+            "ar": "بتعرض صور رسايل غيرك تحت بعض بدل ما تكون متجمعة موزاييك. السبويلر والصور اللي Discord بيغطيها والفيديوهات بيفضلوا زي ما هم. متستخدمهاش لو قافل الـ embeds من إعدادات الشات في Discord، لأن الصور دي ساعتها بتبقى embeds.",
+            "authors": ["n3k4a-Edu", "AutumnVN"],
+            "group": "Pictures and files",
+            "settings": 0,
+            "commands": []
+        },
+        {
+            "name": "NoPendingCount",
+            "description": "Removes the ping count of incoming friend requests and Nitro offers. Unlike in Vencord, what is not counted does not stay where it was: friend requests move to the spam requests, and Nitro offers are gone. The count of message requests stays",
+            "ar": "بتشيل رقم التنبيهات بتاع طلبات الصداقة اللي جاية لك وعروض Nitro. على عكس Vencord، اللي مش بيتعد مش بيفضل مكانه: طلبات الصداقة بتروح لطلبات السبام، وعروض Nitro بتختفي. رقم طلبات الرسايل بيفضل موجود.",
+            "authors": ["n3k4a-Edu", "amia"],
+            "group": "Notifications and typing",
+            "settings": 2,
+            "commands": []
+        },
+        {
+            "name": "NoProfileThemes",
+            "description": "Completely removes Nitro profile themes from everyone but yourself",
+            "ar": "بتشيل ثيمات البروفايل بتاعة Nitro خالص من عند كل الناس ما عدا إنت.",
+            "authors": ["TheKodeToad"],
+            "group": "People",
+            "settings": 0,
+            "commands": []
+        },
+        {
+            "name": "NoReplyMention",
+            "description": "Disables reply pings, except for the users and roles you choose",
+            "ar": "بتقفل المنشن اللي بيتبعت مع الرد، ما عدا للناس والرولات اللي تختارهم.",
+            "authors": ["DustyAngel47", "rae", "pylix", "outfoxxed"],
+            "group": "Messages you send",
+            "settings": 3,
+            "commands": []
+        },
+        {
+            "name": "NoServerEmojis",
+            "description": "Do not show server emojis in the autocomplete menu, only unicode emojis. Unlike in Vencord, they are also gone from the emoji picker, and there is no choice for those of the current server only. Restart Discord after switching it on",
+            "ar": "مش بتظهر إيموجي السيرفرات في قايمة الإكمال التلقائي، بس إيموجي unicode. على عكس Vencord، بتختفي كمان من قايمة اختيار الإيموجي، ومفيش اختيار إنك تسيب بتوع السيرفر الحالي بس. اقفل Discord وافتحه تاني بعد ما تشغلها.",
+            "authors": ["n3k4a-Edu", "UlyssesZhan"],
+            "group": "Servers",
+            "settings": 0,
+            "commands": []
+        },
+        {
+            "name": "NoTrack",
+            "description": "Disable Discord's tracking (analytics/'science') and metrics",
+            "ar": "بتقفل التتبع بتاع Discord (analytics/'science') والـ metrics.",
+            "authors": ["Cynosphere", "V", "Nuckyz", "arrow", "Cramber"],
+            "group": "Privacy and the app",
+            "settings": 1,
+            "commands": []
+        },
+        {
+            "name": "NoTypingAnimation",
+            "description": "Disables the CPU-intensive typing dots animation. Without TypingTweaks nothing else says who is typing, because the dots can only be hidden together with the names",
+            "ar": "بتقفل حركة نقط الكتابة اللي بتستهلك البروسيسور. من غير TypingTweaks مفيش حاجة تانية هتقولك مين بيكتب، لأن النقط مينفعش تتخفي غير مع الأسامي.",
+            "authors": ["n3k4a-Edu", "AutumnVN"],
+            "group": "Notifications and typing",
+            "settings": 0,
+            "commands": []
+        },
+        {
+            "name": "oneko",
+            "description": "cat follow mouse (real). The cat is drawn for N3kCord and looks a little different from the original one, and it stays inside Discord's window",
+            "ar": "قطة بتجري ورا الماوس (بجد). القطة مرسومة مخصوص لـ N3kCord وشكلها مختلف شوية عن الأصلية، وبتفضل جوه شباك Discord.",
+            "authors": ["n3k4a-Edu", "Ven", "adryd"],
+            "group": "Privacy and the app",
+            "settings": 0,
+            "commands": []
+        },
+        {
+            "name": "OnePingPerDM",
+            "description": "If unread messages are sent by a user in DMs multiple times, you'll only receive one ping. Read the messages to reset the limit",
+            "ar": "لو حد بعتلك كذا رسالة في الخاص وإنت لسه مقرتهاش، هيجيلك تنبيه واحد بس. لما تقرا الرسايل، الرسالة الجديدة بعدها هتنبهك تاني.",
+            "authors": ["ProffDea"],
+            "group": "Notifications and typing",
+            "settings": 3,
+            "commands": []
+        },
+        {
+            "name": "OpenInApp",
+            "description": "Send .open with a link, or reply to a message that has one, to open it in its app instead of your browser. Works for Spotify, Steam, Epic Games, Tidal and Apple Music. Links that you click still open in the browser",
+            "ar": "ابعت .open ومعاه لينك، أو رد بيه على رسالة فيها لينك، عشان يفتح في البرنامج بتاعه بدل المتصفح. شغال مع Spotify وSteam وEpic Games وTidal وApple Music. اللينكات اللي بتدوس عليها لسه بتفتح في المتصفح.",
+            "authors": ["n3k4a-Edu", "V", "Chloe"],
+            "group": "Messages you see",
+            "settings": 5,
+            "commands": [
+                {
+                    "name": "open",
+                    "options": "[link]",
+                    "description": "Opens a link in its app",
+                    "ar": "بيفتح اللينك في البرنامج بتاعه"
+                }
+            ]
+        },
+        {
+            "name": "OverrideForumDefaults",
+            "description": "Allows you to override default forum layout/sort order. you can still change it on a per-channel basis. Restart Discord after a change",
+            "ar": "بتخليك تغير الشكل والترتيب الافتراضي للمنتديات. ولسه تقدر تغيره لكل قناة لوحدها. اقفل Discord وافتحه تاني بعد أي تغيير.",
+            "authors": ["Inbestigator"],
+            "group": "Servers",
+            "settings": 2,
+            "commands": []
+        },
+        {
+            "name": "PauseInvitesForever",
+            "description": "Brings back pausing a server's invites with no end: send .pauseinvites, and .resumeinvites to open them again. You need the permission to manage the server. Commands instead of a button in the Security Actions window",
+            "ar": "بترجع إيقاف دعوات السيرفر من غير مدة: ابعت .pauseinvites، و.resumeinvites عشان تفتحها تاني. لازم يكون معاك صلاحية إدارة السيرفر. دي أوامر بدل زرار في شباك Security Actions.",
+            "authors": ["n3k4a-Edu", "Dolfies", "amia"],
+            "group": "Servers",
+            "settings": 0,
+            "commands": [
+                {
+                    "name": "pauseinvites",
+                    "options": "[confirm]",
+                    "description": "Pauses the invites of this server until you resume them",
+                    "ar": "بيوقف دعوات السيرفر ده لحد ما تشغلها تاني"
+                },
+                {
+                    "name": "resumeinvites",
+                    "options": "[confirm]",
+                    "description": "Opens the invites of this server again",
+                    "ar": "بيفتح دعوات السيرفر ده تاني"
+                }
+            ]
+        },
+        {
+            "name": "PermissionsViewer",
+            "description": "Send .permissions to see what the roles of a server may do, .permissions @user for what someone may do and which role allows it, or .permissions #channel for what is allowed and denied there. Commands instead of a button in profiles and entries in menus",
+            "ar": "ابعت .permissions عشان تشوف رولات السيرفر مسموح لها بإيه، أو .permissions @user عشان تعرف حد معين مسموح له بإيه وأنهي رول مدياله ده، أو .permissions #channel عشان تشوف المسموح والممنوع هناك. دي أوامر بدل زرار في البروفايل واختيارات في القوايم.",
+            "authors": ["n3k4a-Edu", "Nuckyz", "Ven"],
+            "group": "Servers",
+            "settings": 1,
+            "commands": [
+                {
+                    "name": "permissions",
+                    "options": "[@user | @role | #channel] [page]",
+                    "description": "Shows the permissions of this server's roles, or of a user, role or channel",
+                    "ar": "بيعرض صلاحيات رولات السيرفر ده، أو صلاحيات شخص أو رول أو قناة"
+                }
+            ]
+        },
+        {
+            "name": "petpet",
+            "description": "Send .petpet @user to send a headpet gif of their avatar, or reply to a picture with .petpet. It is sent at once, as there is no message box to put it into. You can add delay=, resolution= and no-server-pfp. Only pictures on Discord work, and the hand is drawn for N3kCord",
+            "ar": "ابعت .petpet @user عشان تبعت GIF لإيد بتطبطب على صورته، أو رد على صورة بـ .petpet. بيتبعت على طول، لأن مفيش مربع كتابة يتحط فيه الأول. تقدر تضيف delay= وresolution= وno-server-pfp. بيشتغل مع الصور اللي على Discord بس، والإيد مرسومة مخصوص لـ N3kCord.",
+            "authors": ["n3k4a-Edu", "Ven", "u32"],
+            "group": "Messages you send",
+            "settings": 0,
+            "commands": []
+        },
+        {
+            "name": "PictureInPicture",
+            "description": "Reply to a message that has a video with .pip to open the video in a small window of Microsoft Edge, where one button makes it float above everything. It starts from the beginning, and the video in Discord is not paused. Works for videos that were uploaded to Discord",
+            "ar": "رد على رسالة فيها فيديو بـ .pip عشان يفتح في شباك صغير من Microsoft Edge، وفيه زرار واحد يخليه عايم فوق كل حاجة. الفيديو بيبدأ من الأول، واللي في Discord مش بيقف. شغال مع الفيديوهات المرفوعة على Discord.",
+            "authors": ["n3k4a-Edu", "Lumap"],
+            "group": "Pictures and files",
+            "settings": 1,
+            "commands": [
+                {
+                    "name": "pip",
+                    "description": "Opens the video of a message in a window that can float above everything",
+                    "ar": "بيفتح فيديو الرسالة في شباك ممكن يبقى عايم فوق كل حاجة"
+                }
+            ]
+        },
+        {
+            "name": "PinDMs",
+            "description": "Pin direct messages and groups: send .pin or .unpin in one, and .pins anywhere to get your pinned ones as links. This is a list by command. It does not change the list of direct messages itself, and there are no categories",
+            "ar": "ثبت الرسايل الخاصة والجروبات: ابعت .pin أو .unpin جوه المحادثة، و.pins في أي مكان عشان تجيلك المتثبتة كلينكات. دي قايمة بتطلع بأمر، ومش بتغير قايمة الرسايل الخاصة نفسها، ومفيش تصنيفات.",
+            "authors": ["n3k4a-Edu", "Ven", "Syncxv"],
+            "group": "Notifications and typing",
+            "settings": 1,
+            "commands": [
+                {
+                    "name": "pin",
+                    "options": "[position]",
+                    "description": "Pins this direct message or group. With a number it goes to that position of the custom order",
+                    "ar": "بيثبت المحادثة الخاصة أو الجروب ده. لو كتبت معاه رقم بيروح للمكان ده في الترتيب المخصص"
+                },
+                {
+                    "name": "unpin",
+                    "options": "[number]",
+                    "description": "Unpins this direct message or group, or the one with this number in .pins",
+                    "ar": "بيلغي تثبيت المحادثة الخاصة أو الجروب ده، أو اللي ليه الرقم ده في .pins"
+                },
+                {
+                    "name": "pins",
+                    "description": "Lists your pinned direct messages and groups",
+                    "ar": "بيعرض المحادثات الخاصة والجروبات اللي مثبتها"
+                }
+            ]
+        },
+        {
+            "name": "PlatformIndicators",
+            "description": "Adds platform indicators (Desktop, Mobile, Web...) to users in servers and in profiles. They are emojis behind the name and a line in About Me instead of icons in the color of the status. The member list and messages always have the same names",
+            "ar": "بتوضح كل واحد فاتح منين (Desktop أو Mobile أو Web...) في السيرفرات والبروفايلات. بتبقى إيموجي بعد الاسم وسطر في About Me، بدل أيقونات بلون الحالة. الاسم دايما بيبقى زي بعضه في قايمة الأعضاء وفي الرسايل.",
+            "authors": ["n3k4a-Edu", "kemo", "sunnie", "Nuckyz", "V"],
+            "group": "People",
+            "settings": 2,
+            "commands": []
+        },
+        {
+            "name": "PreviewMessage",
+            "description": "Put .preview before your message to see how it looks. Only you see it, and you have to send it again without .preview. Files are only listed by their names, as they cannot be shown before they are sent. Vencord has a button for this",
+            "ar": "حط .preview قبل رسالتك عشان تشوف شكلها. محدش بيشوفها غيرك، ولازم تبعتها تاني من غير .preview. الملفات بتظهر بأساميها بس، لأنها مينفعش تتعرض قبل ما تتبعت. في Vencord فيه زرار لده.",
+            "authors": ["n3k4a-Edu", "Syncxv"],
+            "group": "Messages you send",
+            "settings": 1,
+            "commands": [
+                {
+                    "name": "preview",
+                    "options": "<text>",
+                    "description": "Shows your message only to you",
+                    "ar": "بيعرض رسالتك ليك إنت بس"
+                }
+            ]
+        },
+        {
+            "name": "QuickMention",
+            "description": "Reply to a message with .mention and your text to mention its author without replying. The text is sent at once, as there is no button that puts the mention into the message box",
+            "ar": "رد على رسالة بـ .mention ومعاه كلامك عشان تعمل منشن لصاحبها من غير ما يبقى رد. الكلام بيتبعت على طول، لأن مفيش زرار يحط المنشن في مربع الكتابة.",
+            "authors": ["n3k4a-Edu", "kemo"],
+            "group": "Messages you send",
+            "settings": 0,
+            "commands": []
+        },
+        {
+            "name": "QuickReply",
+            "description": "Send .reply and your text to reply to the last message in a channel, or .edit and a text to change your own last one. .reply ^2 and .edit ^2 take the one before it. Vencord has ctrl + up/down for this",
+            "ar": "ابعت .reply وكلامك عشان ترد على آخر رسالة في القناة، أو .edit وكلام جديد عشان تعدل آخر رسالة ليك. .reply ^2 و.edit ^2 بياخدوا اللي قبلها. في Vencord ده بيتعمل بـ ctrl + up/down.",
+            "authors": ["n3k4a-Edu", "fawn", "Ven", "pylix"],
+            "group": "Messages you send",
+            "settings": 2,
+            "commands": [
+                {
+                    "name": "edit",
+                    "options": "[^number] <text>",
+                    "description": "Changes the text of your last message in this channel. ^2 is the one before it. As a reply it changes that message",
+                    "ar": "بيغير كلام آخر رسالة ليك في القناة دي. ^2 يعني اللي قبلها، ولو بعته كرد بيغير الرسالة اللي رديت عليها"
+                }
+            ]
+        },
+        {
+            "name": "ReadAllNotificationsButton",
+            "description": "Send .readall to read all server notifications at once. Direct messages stay as they are. A command instead of a button above the server list. After switching this on, restart Discord once",
+            "ar": "ابعت .readall عشان تخلي كل إشعارات السيرفرات مقروءة مرة واحدة. الرسايل الخاصة بتفضل زي ما هي. ده أمر بدل زرار فوق قايمة السيرفرات، وبعد ما تشغل الإضافة اقفل Discord وافتحه تاني مرة واحدة.",
+            "authors": ["n3k4a-Edu", "kemo"],
+            "group": "Notifications and typing",
+            "settings": 0,
+            "commands": [
+                {
+                    "name": "readall",
+                    "description": "Marks everything in your servers as read",
+                    "ar": "بيخلي كل حاجة في السيرفرات بتاعتك مقروءة"
+                }
+            ]
+        },
+        {
+            "name": "RelationshipNotifier",
+            "description": "Notifies you when a friend, group chat, or server removes you. Restart Discord after switching it on",
+            "ar": "بتبلغك لما صاحب يشيلك من عنده، أو تتشال من جروب أو سيرفر. اقفل Discord وافتحه تاني بعد ما تشغلها.",
+            "authors": ["nick"],
+            "group": "People",
+            "settings": 5,
+            "commands": []
+        },
+        {
+            "name": "ReplaceGoogleSearch",
+            "description": "Send .search with some words, or reply with .search to a message, to get links that search for the text with other engines than Google. Discord's own menu still uses Google",
+            "ar": "ابعت .search ومعاها كام كلمة، أو رد بـ .search على رسالة، وهتاخد لينكات تدور على النص بمحركات بحث غير Google. قايمة Discord نفسها لسه بتستخدم Google.",
+            "authors": ["n3k4a-Edu", "Moxxie", "Ethan"],
+            "group": "Messages you see",
+            "settings": 3,
+            "commands": [
+                {
+                    "name": "search",
+                    "options": "[words]",
+                    "description": "Gives links that search for a text, or for the message you reply to",
+                    "ar": "بيديك لينكات تدور على نص، أو على الرسالة اللي بترد عليها"
+                }
+            ]
+        },
+        {
+            "name": "ReplyTimestamp",
+            "description": "Shows a timestamp on replied-message previews",
+            "ar": "بيظهر وقت الرسالة الأصلية في المعاينة اللي فوق الرد.",
+            "authors": ["n3k4a-Edu", "Kyuuhachi"],
+            "group": "Messages you see",
+            "settings": 0,
+            "commands": []
+        },
+        {
+            "name": "RevealAllSpoilers",
+            "description": "Reply with .reveal to reveal all spoilers in a message, or send .revealall for the newest 100 messages you loaded in this channel. They are covered again when the channel is loaded again. In Vencord you Ctrl-click a spoiler",
+            "ar": "رد بـ .reveal على رسالة عشان تكشف كل السبويلر اللي فيها، أو ابعت .revealall لأحدث 100 رسالة اتحملت عندك في القناة دي. بيتغطوا تاني لما القناة تتحمل من جديد. في Vencord بتعمل Ctrl وكليك على السبويلر.",
+            "authors": ["n3k4a-Edu", "whqwert"],
+            "group": "Messages you see",
+            "settings": 0,
+            "commands": [
+                {
+                    "name": "reveal",
+                    "description": "Reveals all spoilers in a message",
+                    "ar": "بيكشف كل السبويلر اللي في رسالة"
+                },
+                {
+                    "name": "revealall",
+                    "description": "Reveals all spoilers in this channel, except in your own messages",
+                    "ar": "بيكشف كل السبويلر في القناة دي، ما عدا اللي في رسايلك إنت"
+                }
+            ]
+        },
+        {
+            "name": "ReverseImageSearch",
+            "description": "Reply to a message with .imagesearch to get links that search for its picture with Google, Yandex, SauceNAO, IQDB, Bing, TinEye and ImgOps. With several pictures, use .imagesearch 2. An engine only gets the picture when you open its link",
+            "ar": "رد على رسالة بـ .imagesearch وهتاخد لينكات تدور على صورتها في Google و Yandex و SauceNAO و IQDB و Bing و TinEye و ImgOps. لو فيها كذا صورة اكتب .imagesearch 2. محرك البحث مش بياخد الصورة غير لما تفتح اللينك بتاعه.",
+            "authors": ["n3k4a-Edu", "V", "Nuckyz"],
+            "group": "Pictures and files",
+            "settings": 0,
+            "commands": [
+                {
+                    "name": "imagesearch",
+                    "options": "[number]",
+                    "description": "Gives links that search for the picture of a message",
+                    "ar": "بيديك لينكات تدور على صورة الرسالة"
+                }
+            ]
+        },
+        {
+            "name": "ReviewDB",
+            "description": "Send .reviews @user or .reviews server to read what others wrote about a user or this server on ReviewDB, which gets the id you ask about. This only reads: writing, voting and blocking need ReviewDB's own sign-in. A command instead of a section in profiles",
+            "ar": "ابعت .reviews @user أو .reviews server عشان تقرا اللي الناس كتبته عن شخص أو عن السيرفر ده على ReviewDB، والموقع بياخد الـ ID اللي بتسأل عنه. دي للقراية بس: الكتابة والتصويت والحظر محتاجين تسجيل دخول ReviewDB نفسه. وهي أمر بدل قسم في البروفايل.",
+            "authors": ["n3k4a-Edu", "mantikafasi", "Ven"],
+            "group": "People",
+            "settings": 3,
+            "commands": [
+                {
+                    "name": "reviews",
+                    "options": "<@user | server> [page]",
+                    "description": "Shows the reviews of a user or of this server",
+                    "ar": "بيعرض التقييمات اللي على شخص أو على السيرفر ده"
+                }
+            ]
+        },
+        {
+            "name": "SendTimestamps",
+            "description": "Send timestamps easily: write a time between backticks, such as `17:59` or `3:51 PM`, and everyone sees it in their own time zone. There is no date picker",
+            "ar": "ابعت مواعيد بسهولة: اكتب الوقت بين علامتين backtick، زي `17:59` أو `3:51 PM`، وكل واحد هيشوفه بتوقيته هو. مفيش نافذة لاختيار التاريخ.",
+            "authors": ["V", "\\\\GGTyler\\\\", "Grzesiek11"],
+            "group": "Messages you send",
+            "settings": 0,
+            "commands": []
+        },
+        {
+            "name": "ServerInfo",
+            "description": "Send .serverinfo in a server to see its info, or .serverpeople for which friends, blocked and ignored users are in it. The answers are messages that only you see, instead of a window",
+            "ar": "ابعت .serverinfo في سيرفر عشان تشوف معلوماته، أو .serverpeople عشان تعرف مين فيه من أصحابك ومن اللي حاظرهم واللي متجاهلهم. الرد بييجي في رسايل إنت بس اللي شايفها، بدل نافذة.",
+            "authors": ["n3k4a-Edu", "Ven", "Nuckyz"],
+            "group": "Servers",
+            "settings": 0,
+            "commands": [
+                {
+                    "name": "serverinfo",
+                    "description": "Shows the info of this server",
+                    "ar": "بيعرض معلومات السيرفر ده"
+                },
+                {
+                    "name": "serverpeople",
+                    "description": "Shows which friends, blocked and ignored users are in this server",
+                    "ar": "بيعرض مين في السيرفر ده من أصحابك ومن اللي حاظرهم واللي متجاهلهم"
+                }
+            ]
+        },
+        {
+            "name": "ServerListIndicators",
+            "description": "Shows your online friend count or server count in the top left corner over the server list. It does not scroll with the list. Restart Discord after switching it on to see the friend count",
+            "ar": "بيظهر عدد أصحابك الأونلاين أو عدد سيرفراتك في الركن اللي فوق على الشمال، فوق قايمة السيرفرات، ومش بيتحرك مع القايمة. اقفل Discord وافتحه تاني بعد ما تشغلها عشان تشوف عدد الأصحاب.",
+            "authors": ["n3k4a-Edu", "rini"],
+            "group": "Servers",
+            "settings": 1,
+            "commands": []
+        },
+        {
+            "name": "ShikiCodeblocks",
+            "description": "Reply to a message with .code to see its code blocks in a small window of Microsoft Edge, with the colors of VS Code, line numbers and a button to copy. Phoenix's own code blocks stay as they are. The themes and languages come from jsDelivr, which does not get the code",
+            "ar": "رد على رسالة بـ .code عشان تشوف الأكواد اللي فيها في نافذة صغيرة من Microsoft Edge، بألوان VS Code وأرقام السطور وزرار للنسخ. الأكواد جوه Phoenix نفسه بتفضل زي ما هي. الثيمات واللغات بتيجي من jsDelivr، وهو مش بياخد الكود.",
+            "authors": ["n3k4a-Edu", "Vap"],
+            "group": "Messages you see",
+            "settings": 2,
+            "commands": [
+                {
+                    "name": "code",
+                    "description": "Opens the code blocks of a message in a window, colored like in VS Code",
+                    "ar": "بيفتح أكواد الرسالة في نافذة، ملونة زي VS Code"
+                }
+            ]
+        },
+        {
+            "name": "ShowConnections",
+            "description": "Show connected accounts in user popouts. They are links in About Me instead of icons, and services without public profiles only have the name. The DM sidebar has them if it shows About Me",
+            "ar": "بيظهر الحسابات المربوطة في نافذة المستخدم الصغيرة. بتبقى لينكات في About Me بدل أيقونات، والخدمات اللي مفيهاش بروفايل عام بيظهر منها الاسم بس. وبتظهر كمان في الشريط الجانبي في الخاص لو بيعرض About Me.",
+            "authors": ["n3k4a-Edu", "TheKodeToad"],
+            "group": "People",
+            "settings": 0,
+            "commands": []
+        },
+        {
+            "name": "ShowMeYourName",
+            "description": "Display usernames next to nicks, or no nicks at all. The names also change in reply previews, member lists and direct messages, because Discord has one name for all of them. Your own name stays as it is, and so do friends in direct messages whom you gave a nickname",
+            "ar": "بيظهر اليوزرنيم جنب النيك نيم، أو يلغي النيك نيم خالص. الأسماء بتتغير كمان في معاينة الردود وقوايم الأعضاء والخاص، عشان Discord عنده اسم واحد ليهم كلهم. اسمك إنت بيفضل زي ما هو، وكمان أصحابك اللي إنت حاططلهم نيك نيم بيفضلوا زي ما هم في الخاص.",
+            "authors": ["n3k4a-Edu", "rini", "TheKodeToad", "rae"],
+            "group": "People",
+            "settings": 3,
+            "commands": []
+        },
+        {
+            "name": "ShowTimeoutDuration",
+            "description": "Shows how much longer a user's timeout will last, in small text below their messages. Like Discord's timeout icon, only in servers where you can time out members",
+            "ar": "بيظهر فاضل قد إيه على التايم أوت بتاع الشخص، بخط صغير تحت رسايله. زي أيقونة التايم أوت بتاعة Discord، بتشوفه بس في السيرفرات اللي تقدر تدي فيها تايم أوت للأعضاء.",
+            "authors": ["n3k4a-Edu", "V", "Sqaaakoi"],
+            "group": "People",
+            "settings": 0,
+            "commands": []
+        },
+        {
+            "name": "SilentMessageToggle",
+            "description": "Sends all your messages silently for as long as it is on, as if they started with @silent",
+            "ar": "طول ما هي شغالة، كل رسايلك بتتبعت من غير صوت، كأنها بادئة بـ @silent.",
+            "authors": ["Nuckyz", "CatNoir"],
+            "group": "Messages you send",
+            "settings": 0,
+            "commands": []
+        },
+        {
+            "name": "SilentTyping",
+            "description": "Hide that you are typing",
+            "ar": "بيخفي إنك بتكتب.",
+            "authors": ["V", "rini", "Im_Banana"],
+            "group": "Messages you send",
+            "settings": 1,
+            "commands": []
+        },
+        {
+            "name": "SortFriendRequests",
+            "description": "Sorts friend requests by date of receipt, with the newest first. For this their names begin with a number like 01, which you also see in servers that you share until the request is answered",
+            "ar": "بيرتب طلبات الصداقة بتاريخ وصولها، والأحدث الأول. عشان كده أساميهم بتبدأ برقم زي 01، وهتشوفه كمان في السيرفرات المشتركة بينكم لحد ما يترد على الطلب.",
+            "authors": ["n3k4a-Edu", "Megumin"],
+            "group": "People",
+            "settings": 1,
+            "commands": []
+        },
+        {
+            "name": "SpotifyControls",
+            "description": "Shows what you play on Spotify in a corner of the window, with cover and progress, and controls it with .play, .pause, .next, .prev, .shuffle, .repeat, .volume and .seek. It has no buttons and is hidden while the music is paused. When you switch it on during a track, it starts with the next one. Spotify allows this only with Premium. Bots with the same commands do not get them while this is on",
+            "ar": "بيظهر اللي مشغله على Spotify في ركن من النافذة، بالغلاف ومكانك في التراك، وبتتحكم فيه بـ .play و .pause و .next و .prev و .shuffle و .repeat و .volume و .seek. مفيهوش زراير وبيختفي طول ما الموسيقى واقفة، ولو شغلته في نص تراك هيبدأ من اللي بعده. Spotify بيسمح بده مع Premium بس، والبوتات اللي عندها نفس الأوامر مش هتوصلها طول ما ده شغال.",
+            "authors": ["n3k4a-Edu", "Ven", "afn", "KraXen72", "Av32000", "nin0dev"],
+            "group": "Voice and music",
+            "settings": 2,
+            "commands": [
+                {
+                    "name": "play",
+                    "description": "Goes on playing on Spotify. Spotify allows this only with Premium",
+                    "ar": "بيكمل التشغيل على Spotify. Spotify بيسمح بده مع Premium بس"
+                },
+                {
+                    "name": "pause",
+                    "description": "Pauses Spotify. Spotify allows this only with Premium",
+                    "ar": "بيوقف Spotify مؤقتًا. Spotify بيسمح بده مع Premium بس"
+                },
+                {
+                    "name": "next",
+                    "description": "Plays the next track on Spotify. Spotify allows this only with Premium",
+                    "ar": "بيشغل التراك اللي بعده على Spotify. Spotify بيسمح بده مع Premium بس"
+                },
+                {
+                    "name": "prev",
+                    "description": "Plays the previous track on Spotify, or this one from its start. Spotify allows this only with Premium",
+                    "ar": "بيشغل التراك اللي قبله على Spotify، أو التراك ده من أوله. Spotify بيسمح بده مع Premium بس"
+                },
+                {
+                    "name": "shuffle",
+                    "options": "[on|off]",
+                    "description": "Switches shuffle on Spotify. Spotify allows this only with Premium",
+                    "ar": "بيشغل أو يقفل الترتيب العشوائي على Spotify. Spotify بيسمح بده مع Premium بس"
+                },
+                {
+                    "name": "repeat",
+                    "options": "[all|track|off]",
+                    "description": "Repeats everything, one track or nothing on Spotify. Spotify allows this only with Premium",
+                    "ar": "بيكرر الكل أو تراك واحد أو ولا حاجة على Spotify. Spotify بيسمح بده مع Premium بس"
+                },
+                {
+                    "name": "volume",
+                    "options": "<0-100>",
+                    "description": "Sets Spotify's volume from 0 to 100. Spotify allows this only with Premium",
+                    "ar": "بيظبط صوت Spotify من 0 لـ 100. Spotify بيسمح بده مع Premium بس"
+                },
+                {
+                    "name": "seek",
+                    "options": "<time>",
+                    "description": "Jumps to a time in the track on Spotify, such as 1:20. Spotify allows this only with Premium",
+                    "ar": "بينط لوقت معين في التراك على Spotify، زي 1:20. Spotify بيسمح بده مع Premium بس"
+                }
+            ]
+        },
+        {
+            "name": "SpotifyShareCommands",
+            "description": "Share your current Spotify track, album or artist: send .track, .album or .artist, with a message after it if you like. Your Spotify status has to be visible on Discord. When you switch it on during a track, it starts with the next one",
+            "ar": "شارك التراك أو الألبوم أو الفنان اللي بتسمعه دلوقتي على Spotify: ابعت .track أو .album أو .artist، وبعدها رسالة لو حبيت. لازم حالة Spotify بتاعتك تكون ظاهرة على Discord، ولو شغلتها في نص تراك هتبدأ من اللي بعده.",
+            "authors": ["n3k4a-Edu", "katlyn"],
+            "group": "Messages you send",
+            "settings": 0,
+            "commands": []
+        },
+        {
+            "name": "StartupTimings",
+            "description": "Send .startup to see how long Discord took to connect, with the times that its servers gave. These are the times of the connection, counted from the first one the engine sees, and not of the client's own code. A command instead of a page in the settings",
+            "ar": "ابعت .startup عشان تشوف Discord أخد قد إيه لحد ما اتصل، بالأوقات اللي سيرفراته بعتتها. دي أوقات الاتصال، محسوبة من أول اتصال المحرك بيشوفه، مش أوقات كود البرنامج نفسه. وهي أمر بدل صفحة في الإعدادات.",
+            "authors": ["n3k4a-Edu", "Megumin"],
+            "group": "Privacy and the app",
+            "settings": 0,
+            "commands": [
+                {
+                    "name": "startup",
+                    "description": "Shows the times of the last start",
+                    "ar": "بيعرض أوقات آخر تشغيل"
+                }
+            ]
+        },
+        {
+            "name": "StickerPaste",
+            "description": "Makes picking a sticker in the sticker picker keep it for your next message in the channel instead of instantly sending it. Pick it again to send it alone, or send .nosticker to drop it. With a reply it is sent at once",
+            "ar": "لما تختار ستيكر من قايمة الستيكرات، بيستنى رسالتك الجاية في القناة بدل ما يتبعت على طول. اختاره تاني عشان يتبعت لوحده، أو ابعت .nosticker عشان تلغيه. لو بترد على رسالة بيتبعت في ساعتها.",
+            "authors": ["n3k4a-Edu", "ImBanana"],
+            "group": "Messages you send",
+            "settings": 0,
+            "commands": [
+                {
+                    "name": "nosticker",
+                    "description": "Drops the sticker that waits for your next message in this channel",
+                    "ar": "بيلغي الستيكر اللي مستني رسالتك الجاية في القناة دي"
+                }
+            ]
+        },
+        {
+            "name": "StreamerModeOnStream",
+            "description": "Switches streamer mode on when you start streaming in Discord, and off again after it. First add a keybind for Toggle Streamer Mode in Discord's settings, and write the same one here. It does not know whether the mode was on already. Not seen in Phoenix's main window yet",
+            "ar": "بيشغل Streamer Mode لما تبدأ بث في Discord، ويقفله تاني بعد ما البث يخلص. الأول ضيف اختصار لـ Toggle Streamer Mode في إعدادات Discord، واكتب نفس الاختصار هنا. مش بيعرف لو الوضع كان شغال من قبلها، ولسه ماشفناهوش شغال في نافذة Phoenix الأساسية.",
+            "authors": ["n3k4a-Edu", "IcedMarina"],
+            "group": "Privacy and the app",
+            "settings": 1,
+            "commands": []
+        },
+        {
+            "name": "SuperReactionTweaks",
+            "description": "Limits how many Super Reactions of others play at once. Further ones appear as normal reactions until the channel is loaded again. More than Discord's own limit is not possible. Can also make your reactions super by default if you have Nitro",
+            "ar": "بيحدد كام Super Reaction من بتوع الناس التانية يشتغلوا في نفس الوقت، والزيادة بتظهر كرياكشن عادي لحد ما القناة تتحمل تاني. ماينفعش تعدي حد Discord نفسه. وممكن كمان يخلي رياكشناتك سوبر تلقائي لو عندك Nitro.",
+            "authors": ["n3k4a-Edu", "Fiery", "ant0n"],
+            "group": "Messages you send",
+            "settings": 2,
+            "commands": []
+        },
+        {
+            "name": "SupportHelper",
+            "description": "Send .debug to copy what helps others to help you: the versions of N3kCord, Discord and Windows, and your plugins. Paste it yourself where you ask for help. It has no names of accounts, servers or files. The checks for Vencord's own support server are not here",
+            "ar": "ابعت .debug عشان تنسخ اللي يساعد الناس تساعدك: إصدارات N3kCord و Discord و Windows، والإضافات بتاعتك. الصقه بنفسك في المكان اللي بتطلب فيه مساعدة. مفيهوش أسامي حسابات ولا سيرفرات ولا ملفات، والفحوصات الخاصة بسيرفر دعم Vencord مش موجودة هنا.",
+            "authors": ["n3k4a-Edu", "Ven"],
+            "group": "Privacy and the app",
+            "settings": 0,
+            "commands": [
+                {
+                    "name": "debug",
+                    "options": "[plugins | window]",
+                    "description": "Copies debug info. With \"plugins\" only the list of plugins, and with \"window\" which buttons Phoenix has, without anything you wrote",
+                    "ar": "بينسخ معلومات التشخيص. مع \"plugins\" بينسخ قايمة الإضافات بس، ومع \"window\" بينسخ إيه الزراير الموجودة في Phoenix، من غير أي حاجة إنت كتبتها"
+                }
+            ]
+        },
+        {
+            "name": "TextReplace",
+            "description": "Replace text in your messages",
+            "ar": "بيبدل نص بنص تاني في رسايلك.",
+            "authors": ["AutumnVN", "TheKodeToad"],
+            "group": "Messages you send",
+            "settings": 1,
+            "commands": []
+        },
+        {
+            "name": "Translate",
+            "description": "Reply to a message with .translate to see its translation below it until the channel is loaded again, or send .translate and your text to send the translation. Google Translate, DeepL or Kagi gets the text, whichever you choose",
+            "ar": "رد على رسالة بـ .translate عشان تشوف ترجمتها تحتها لحد ما القناة تتحمل تاني، أو ابعت .translate وبعدها كلامك عشان تتبعت الترجمة. النص بيروح لـ Google Translate أو DeepL أو Kagi، حسب اللي تختاره.",
+            "authors": ["n3k4a-Edu", "V", "AshtonMemer", "koish1"],
+            "group": "Messages you send",
+            "settings": 8,
+            "commands": []
+        },
+        {
+            "name": "TypingIndicator",
+            "description": "Adds an indicator if someone is typing on a channel. It is a pencil behind the channel's name instead of dots and avatars, and it does not say who is typing. Discord only tells this for servers that you opened",
+            "ar": "بيحط علامة لو حد بيكتب في قناة. العلامة قلم بعد اسم القناة بدل النقط والصور، ومش بتقول مين اللي بيكتب. Discord بيبلغ بده بس في السيرفرات اللي فتحتها.",
+            "authors": ["n3k4a-Edu", "Nuckyz", "fawn", "Sqaaakoi"],
+            "group": "Notifications and typing",
+            "settings": 4,
+            "commands": []
+        },
+        {
+            "name": "TypingTweaks",
+            "description": "Shows who is typing with avatars and role colours, in a line of its own above the message box. Discord's own indicator stays unless NoTypingAnimation is on, and names cannot be clicked. Starts with the next channel you open",
+            "ar": "بيظهر مين بيكتب بصورهم وألوان رتبهم، في سطر لوحده فوق خانة الكتابة. علامة Discord نفسها بتفضل موجودة إلا لو NoTypingAnimation شغالة، والأسامي ماينفعش تدوس عليها. بيبدأ من القناة الجاية اللي تفتحها.",
+            "authors": ["n3k4a-Edu", "zt", "sadan"],
+            "group": "Notifications and typing",
+            "settings": 3,
+            "commands": []
+        },
+        {
+            "name": "Unindent",
+            "description": "Trims leading indentation from codeblocks",
+            "ar": "بيشيل المسافات الزيادة اللي في أول السطور في بلوكات الكود.",
+            "authors": ["V"],
+            "group": "Messages you see",
+            "settings": 0,
+            "commands": []
+        },
+        {
+            "name": "UnsuppressEmbeds",
+            "description": "Reply to a message with .embeds to show its embeds again after they were removed, or to remove them. This changes it for everybody. You need the Manage Messages permission for messages of others",
+            "ar": "رد على رسالة بـ .embeds عشان ترجع الـ embeds بتاعتها بعد ما اتشالت، أو عشان تشيلها. ده بيتغير عند الكل. محتاج صلاحية Manage Messages لرسايل غيرك.",
+            "authors": ["n3k4a-Edu", "rad", "HypedDomi"],
+            "group": "Messages you see",
+            "settings": 0,
+            "commands": [
+                {
+                    "name": "embeds",
+                    "description": "Shows the embeds of a message again, or removes them, for everybody",
+                    "ar": "بيرجع الـ embeds بتاعة رسالة أو يشيلها، عند الكل"
+                }
+            ]
+        },
+        {
+            "name": "UserMessagesPronouns",
+            "description": "Adds pronouns to chat user messages. They are part of the name, so member lists show them too, and only people whose profile you opened since Discord started have them",
+            "ar": "بيضيف الضمائر (pronouns) لرسايل الناس في الشات. بتبقى جزء من الاسم، فبتظهر في قوايم الأعضاء كمان، ومش بتظهر غير للناس اللي فتحت بروفايلهم من ساعة ما Discord اشتغل.",
+            "authors": ["n3k4a-Edu", "Tyman", "TheKodeToad", "V", "Elvyra"],
+            "group": "People",
+            "settings": 2,
+            "commands": []
+        },
+        {
+            "name": "UserVoiceShow",
+            "description": "Shows an indicator when a user is in a Voice Channel of a server. It is an emoji behind the name and a link in About Me instead of an icon that you can click. The friends and DM lists do not have it, and neither has your own name",
+            "ar": "بيظهر علامة لما حد يكون في قناة صوتية في سيرفر. العلامة إيموجي بعد الاسم ولينك في About Me، بدل أيقونة تدوس عليها. مش بتظهر في قايمة الأصحاب ولا قايمة الخاص، ولا على اسمك إنت.",
+            "authors": ["n3k4a-Edu", "Nuckyz", "LordElias"],
+            "group": "People",
+            "settings": 2,
+            "commands": []
+        },
+        {
+            "name": "ValidReply",
+            "description": "Loads the message of a reply that says \"Message could not be loaded\". It happens by itself instead of when you hover over it, and for up to 10 in a minute",
+            "ar": "بيحمل الرسالة الأصلية للرد اللي مكتوب عليه \"Message could not be loaded\". بيحصل لوحده بدل ما تقف عليه بالماوس، ولحد 10 في الدقيقة.",
+            "authors": ["n3k4a-Edu", "newwares"],
+            "group": "Messages you see",
+            "settings": 0,
+            "automatic": {
+                "en": "Loads missing originals of replies in channels you open",
+                "ar": "بيحمل الرسايل الأصلية الناقصة للردود في القنوات اللي بتفتحها"
+            },
+            "commands": []
+        },
+        {
+            "name": "ValidUser",
+            "description": "Fixes mentions of unknown users showing up as '@unknown-user'. It happens by itself for the messages that are there when you open a channel, instead of when you hover over a mention, and for up to 5 users in a minute",
+            "ar": "بيصلح منشن الناس المجهولة اللي بيظهر '@unknown-user'. بيحصل لوحده للرسايل الموجودة وقت ما تفتح القناة، بدل ما تقف على المنشن بالماوس، ولحد 5 أشخاص في الدقيقة.",
+            "authors": ["n3k4a-Edu", "V", "Dolfies"],
+            "group": "Messages you see",
+            "settings": 0,
+            "automatic": {
+                "en": "Looks up unknown people mentioned in channels you open",
+                "ar": "بيدور على بيانات الناس المجهولة اللي معمول لها منشن في القنوات اللي بتفتحها"
+            },
+            "commands": []
+        },
+        {
+            "name": "VcNarrator",
+            "description": "Shows a notification when users join, leave, or move voice channels. Restart Discord after switching it on",
+            "ar": "بيظهر إشعار لما حد يدخل قناة صوتية أو يخرج منها أو يتنقل لغيرها. اقفل Discord وافتحه تاني بعد ما تشغلها.",
+            "authors": ["n3k4a-Edu", "Ven"],
+            "group": "Voice and music",
+            "settings": 9,
+            "commands": []
+        },
+        {
+            "name": "VencordToolbox",
+            "description": "Send .toolbox to see your running Phoenix plugins and their commands, .toolbox <name> for one of them, and .toolbox on <name> or .toolbox off <name> to switch it. A command instead of a button in the title bar",
+            "ar": "ابعت .toolbox عشان تشوف إضافات Phoenix اللي شغالة عندك وأوامرها، أو .toolbox <name> لواحدة منهم، و .toolbox on <name> أو .toolbox off <name> عشان تشغلها أو تقفلها. وهي أمر بدل زرار في شريط العنوان.",
+            "authors": ["n3k4a-Edu", "Ven", "AutumnVN"],
+            "group": "Privacy and the app",
+            "settings": 0,
+            "commands": [
+                {
+                    "name": "toolbox",
+                    "options": "[on|off] [plugin]",
+                    "description": "Lists your plugins and their commands, or switches one",
+                    "ar": "بيعرض إضافاتك وأوامرها، أو يشغل أو يقفل واحدة منهم"
+                }
+            ]
+        },
+        {
+            "name": "ViewIcons",
+            "description": "See pictures in full size with .avatar, .banner and .decoration, for yourself or with a @user, and with .servericon, .serverbanner and .groupicon. Commands instead of a click on the picture and entries in menus",
+            "ar": "شوف الصور بالحجم الكامل بـ .avatar و .banner و .decoration، ليك إنت أو مع @user، وكمان .servericon و .serverbanner و .groupicon. دي أوامر بدل ما تدوس على الصورة أو تختار من القوايم.",
+            "authors": ["n3k4a-Edu", "Ven", "TheKodeToad", "Nuckyz", "verticalsync."],
+            "group": "Pictures and files",
+            "settings": 2,
+            "commands": [
+                {
+                    "name": "avatar",
+                    "options": "[@user]",
+                    "description": "Shows the avatar of a user, or your own",
+                    "ar": "بيعرض صورة بروفايل شخص، أو صورتك إنت"
+                },
+                {
+                    "name": "banner",
+                    "options": "[@user]",
+                    "description": "Shows the banner of a user, or your own",
+                    "ar": "بيعرض بانر شخص، أو البانر بتاعك"
+                },
+                {
+                    "name": "decoration",
+                    "options": "[@user]",
+                    "description": "Shows the avatar decoration of a user, or your own",
+                    "ar": "بيعرض زينة صورة البروفايل بتاعة شخص، أو بتاعتك"
+                },
+                {
+                    "name": "servericon",
+                    "description": "Shows the icon of this server",
+                    "ar": "بيعرض أيقونة السيرفر ده"
+                },
+                {
+                    "name": "serverbanner",
+                    "description": "Shows the banner of this server",
+                    "ar": "بيعرض بانر السيرفر ده"
+                },
+                {
+                    "name": "groupicon",
+                    "description": "Shows the icon of this group",
+                    "ar": "بيعرض أيقونة الجروب ده"
+                }
+            ]
+        },
+        {
+            "name": "ViewRaw",
+            "description": "Reply to a message with .raw to see and copy its raw data, or with .raw text for only its text. .raw channel and .raw server do it for where you are. Vencord has buttons and menus for this, also for users and roles",
+            "ar": "رد على رسالة بـ .raw عشان تشوف بياناتها الخام وتنسخها، أو بـ .raw text للنص بتاعها بس. .raw channel و .raw server بيعملوا كده للمكان اللي إنت فيه. Vencord عنده زراير وقوايم لده، وكمان للمستخدمين والرتب.",
+            "authors": ["n3k4a-Edu", "King Fish", "V", "rad", "lillith <3"],
+            "group": "Messages you see",
+            "settings": 2,
+            "commands": [
+                {
+                    "name": "raw",
+                    "options": "[text | channel | server]",
+                    "description": "Shows and copies the raw data of the message you reply to, its text, this channel or this server",
+                    "ar": "بيعرض وينسخ البيانات الخام للرسالة اللي بترد عليها، أو نصها، أو القناة دي، أو السيرفر ده"
+                }
+            ]
+        },
+        {
+            "name": "VoiceChatDoubleClick",
+            "description": "Join voice chats via double click instead of single click. While Phoenix is in front and the mouse rests on a voice channel, the first click does not reach Phoenix, so to drag a channel, click it first. It knows voice channels by the name that Phoenix gives to screen readers, so it needs Discord in English. Invites are as before. Not seen in Phoenix's main window yet",
+            "ar": "ادخل القنوات الصوتية بدوستين بدل دوسة واحدة. طول ما Phoenix قدامك والماوس واقف على قناة صوتية، أول دوسة مش بتوصل لـ Phoenix، فلو عايز تسحب قناة دوس عليها الأول. بيعرف القنوات الصوتية من الاسم اللي Phoenix بيديه لقارئ الشاشة، فلازم Discord يكون بالإنجليزي. الدعوات زي ما هي، ولسه ماشفناهوش شغال في نافذة Phoenix الأساسية.",
+            "authors": ["n3k4a-Edu", "V", "D3SOX"],
+            "group": "Voice and music",
+            "settings": 0,
+            "commands": []
+        },
+        {
+            "name": "VoiceDownload",
+            "description": "Reply to a voice message with .download to save it into your Downloads folder. Vencord adds a button to the player instead. DirectFileDownload can do this too, along with all other files",
+            "ar": "رد على رسالة صوتية بـ .download عشان تتحفظ في فولدر Downloads. Vencord بيضيف زرار في المشغل بدل كده. DirectFileDownload تقدر تعمل ده برضه، ومعاه كل الملفات التانية.",
+            "authors": ["n3k4a-Edu", "puv"],
+            "group": "Pictures and files",
+            "settings": 0,
+            "commands": [
+                {
+                    "name": "download",
+                    "description": "Saves a voice message into your Downloads folder",
+                    "ar": "بيحفظ رسالة صوتية في فولدر Downloads"
+                }
+            ]
+        },
+        {
+            "name": "VoiceMessages",
+            "description": "Allows you to send voice messages like on mobile. Send .voice, also as a reply, to open a small window of Microsoft Edge where you record, listen and send. Edge asks for your microphone the first time",
+            "ar": "بيخليك تبعت رسايل صوتية زي الموبايل. ابعت .voice، وينفع كمان كرد، وهتفتح نافذة صغيرة من Microsoft Edge تسجل فيها وتسمع وتبعت. Edge بيطلب إذن المايك أول مرة.",
+            "authors": ["n3k4a-Edu", "Ven", "Vap0r1ze", "Nickyux"],
+            "group": "Messages you send",
+            "settings": 2,
+            "commands": [
+                {
+                    "name": "voice",
+                    "description": "Opens a window to record a voice message for this channel. Nothing is sent before you choose Send there",
+                    "ar": "بيفتح نافذة تسجل فيها رسالة صوتية للقناة دي. مفيش حاجة بتتبعت قبل ما تختار Send هناك"
+                }
+            ]
+        },
+        {
+            "name": "VolumeBooster",
+            "description": "Send .uservolume @user 300 to hear someone louder than Discord's 200%, .uservolume stream @user 300 for their stream, and off instead of the number to go back. Numbers are the volume itself, so 300 is three times as loud a signal. Your account never gets more than 200, but once you move any volume slider, it may keep that 200 for them. A command instead of a longer slider. Not tried with a real call yet: Phoenix may still limit the volume itself",
+            "ar": "ابعت .uservolume @user 300 عشان تسمع حد أعلى من الـ 200% بتاعة Discord، أو .uservolume stream @user 300 للبث بتاعه، واكتب off بدل الرقم عشان ترجع زي الأول. الرقم هو مستوى الصوت نفسه، يعني 300 إشارة أقوى 3 مرات. حسابك عمره ما بياخد أكتر من 200، بس لو حركت أي شريط صوت ممكن يفضل محتفظ بالـ 200 دي للشخص. وهي أمر بدل شريط أطول، ولسه ماتجربتش في مكالمة حقيقية: ممكن Phoenix نفسه يحد الصوت برضه.",
+            "authors": ["n3k4a-Edu", "Nuckyz", "sadan"],
+            "group": "Voice and music",
+            "settings": 1,
+            "commands": [
+                {
+                    "name": "uservolume",
+                    "options": "[stream] <@user> <201 or more, or off>",
+                    "description": "Makes a user or their stream louder than Discord allows",
+                    "ar": "بيعلي صوت شخص أو البث بتاعه أكتر من اللي Discord بيسمح بيه"
+                }
+            ]
+        },
+        {
+            "name": "WhoReacted",
+            "description": "Reply to a message with .whoreacted to see who reacted to it with each emoji. Vencord shows avatars beside every reaction instead, but that would ask Discord about every message here",
+            "ar": "رد على رسالة بـ .whoreacted عشان تشوف مين عمل رياكشن عليها بكل إيموجي. Vencord بيظهر الصور جنب كل رياكشن بدل كده، بس لو عملنا ده هنا كان هيسأل Discord عن كل رسالة.",
+            "authors": ["n3k4a-Edu", "V", "Kanna", "newwares", "paige", "BioTomateDE"],
+            "group": "Messages you see",
+            "settings": 2,
+            "commands": [
+                {
+                    "name": "whoreacted",
+                    "description": "Lists who reacted to a message",
+                    "ar": "بيعرض مين عمل رياكشن على رسالة"
+                }
+            ]
+        },
+        {
+            "name": "XSOverlay",
+            "description": "Forwards discord notifications to XSOverlay, for easy viewing in VR. It follows your notification settings, but also shows messages of the channel that you have open",
+            "ar": "بيبعت إشعارات Discord لـ XSOverlay عشان تشوفها بسهولة في الـ VR. بيمشي على إعدادات الإشعارات بتاعتك، بس بيظهر كمان رسايل القناة اللي فاتحها.",
+            "authors": ["n3k4a-Edu", "nyako"],
+            "group": "Notifications and typing",
+            "settings": 14,
+            "commands": []
+        }
+    ],
+    "reasons": [
+        {
+            "why": "They change Discord's window, its sounds, or what clicks and keys in it do. The engine has no way into that",
+            "ar": "بتغيّر نافذة Discord أو أصواته أو اللي الزراير بتعمله. المحرّك ملوش طريق لده",
+            "names": [
+                "AlwaysAnimate",
+                "ArabicUI",
+                "BetterFolders",
+                "BetterSettings",
+                "BetterYouTubeEmbeds",
+                "ClientTheme",
+                "ColorSighted",
+                "CopyUserMention",
+                "CustomUserColors",
+                "FavoriteEmojiFirst",
+                "FixSpotifyEmbeds",
+                "FullSearchContext",
+                "MentionAvatars",
+                "NotificationVolume",
+                "PasscodeLock",
+                "PlainFolderIcon",
+                "RoleColorEverywhere",
+                "SecretRingToneEnabler",
+                "ShowAllMessageButtons",
+                "ShowBadgesInChat",
+                "SmoothType",
+                "UnlockedAvatarZoom",
+                "WhosWatching"
+            ]
+        },
+        {
+            "why": "They repair or extend Vencord, or Discord's JavaScript and styles. Phoenix has neither",
+            "ar": "بتصلّح Vencord نفسه أو بتضيفله، أو بتشتغل على JavaScript وشكل Discord. Phoenix مفيهوش الاتنين",
+            "names": [
+                "BlockPhoenix",
+                "ConcatenatedComponentExtractor",
+                "ConsoleJanitor",
+                "ConsoleShortcuts",
+                "CrashHandler",
+                "F8Break",
+                "FixDiscordCss",
+                "NoDevtoolsWarning",
+                "NoMiddleClickPaste",
+                "ReactErrorDecoder",
+                "Settings",
+                "ThemeAttributes"
+            ]
+        },
+        {
+            "why": "Phoenix has a setting for it: Enable Unread Message Badge",
+            "ar": "Phoenix فيه إعداد جاهز لده: Enable Unread Message Badge",
+            "names": ["NoSystemBadge"]
+        },
+        {
+            "why": "Phoenix does it by itself, as its program says: it opens the channel you were in",
+            "ar": "Phoenix بيعمل ده لوحده: بيفتح القناة اللي كنت فيها",
+            "names": ["KeepCurrentChannel"]
+        },
+        {
+            "why": "Left out on purpose. They give something that Discord charges for, or get around its limits, permissions or safety checks",
+            "ar": "متسابة عن قصد. بتدي حاجة Discord بياخد عليها فلوس، أو بتعدّي حدوده أو صلاحياته أو فحوصات الأمان بتاعته",
+            "names": [
+                "Decor",
+                "Experiments",
+                "FakeNitro",
+                "FakeProfileThemes",
+                "iLoveSpam",
+                "NoOnboardingDelay",
+                "NoUnblockToJump",
+                "PermissionFreeWill",
+                "ShowHiddenChannels",
+                "ShowHiddenThings",
+                "SpotifyCrack",
+                "USRBG"
+            ]
+        }
+    ]
+}

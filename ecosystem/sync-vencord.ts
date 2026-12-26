@@ -62,6 +62,8 @@ if (!process.argv.includes("--skip-checks")) {
     pnpm("lint");
     execFileSync(process.execPath, ["ecosystem/catalog.ts"], { cwd: ROOT, stdio: "inherit" });
     execFileSync(process.execPath, ["ecosystem/report.ts"], { cwd: ROOT, stdio: "inherit" });
+    execFileSync(process.execPath, ["ecosystem/site.ts"], { cwd: ROOT, stdio: "inherit" });
+    pnpm("fmt");
     // The app's files need the Phoenix launcher, which only Windows builds. Elsewhere the checks of the pull request do that
     if (process.platform === "win32") execFileSync(process.execPath, ["ecosystem/stage.ts"], { cwd: ROOT, stdio: "inherit" });
     else pnpm("build", "--standalone");

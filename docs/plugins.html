@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title
+            data-en="All plugins of N3kCord, for Discord and Discord Phoenix"
+            data-ar="كل إضافات N3kCord، على Discord وDiscord Phoenix"
+        >
+            All plugins of N3kCord, for Discord and Discord Phoenix
+        </title>
+        <meta
+            name="description"
+            content="Every plugin that works in Discord and in Discord Phoenix with N3kCord, with a search, in English and Arabic."
+        />
+        <meta
+            property="og:title"
+            content="All plugins of N3kCord, for Discord and Discord Phoenix"
+        />
+        <meta
+            property="og:description"
+            content="Every plugin that works in Discord and in Discord Phoenix with N3kCord, with a search, in English and Arabic."
+        />
+        <meta property="og:image" content="https://n3k4a-edu.github.io/N3kCord/brand/social.png" />
+        <meta property="og:url" content="https://n3k4a-edu.github.io/N3kCord/plugins.html" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <link rel="icon" href="brand/n3kcord.svg" />
+        <link rel="stylesheet" href="site.css" />
+    </head>
+    <body>
+        <header class="top">
+            <div class="wrap">
+                <a class="brand" href="index.html"
+                    ><img src="brand/n3kcord.svg" alt="" width="34" height="34" />N3kCord</a
+                >
+                <nav>
+                    <a href="plugins.html#discord"
+                        ><span class="en">Plugins</span><span class="ar">الإضافات</span></a
+                    ><a href="plugins.html#phoenix" aria-current="page"
+                        ><span class="en">Phoenix plugins</span
+                        ><span class="ar">إضافات Phoenix</span></a
+                    ><a href="index.html#downloads"
+                        ><span class="en">Downloads</span><span class="ar">التحميل</span></a
+                    ><a href="https://github.com/n3k4a-Edu/N3kCord"
+                        ><span class="en">GitHub</span><span class="ar">GitHub</span></a
+                    >
+                </nav>
+                <button id="language" type="button" lang="ar">العربية</button>
+            </div>
+        </header>
+        <main class="wrap">
+            <div class="catalog-head">
+                <h1><span class="en">All plugins</span><span class="ar">كل الإضافات</span></h1>
+                <nav class="tabs" aria-label="Discord">
+                    <a href="#phoenix">Discord Phoenix</a
+                    ><a href="#discord"
+                        ><span class="en">Normal Discord</span
+                        ><span class="ar">Discord العادي</span></a
+                    >
+                </nav>
+                <p class="lead" id="about-phoenix">
+                    <span class="en"
+                        >These work in Phoenix, Discord&#39;s new app, through N3kCord&#39;s own
+                        engine. Many work differently than in Vencord: instead of a button you type
+                        a command. It is experimental, so do not use your real account.
+                        <a href="https://github.com/n3k4a-Edu/N3kCord/blob/main/docs/PHOENIX.md"
+                            >How to use it</a
+                        ></span
+                    ><span class="ar"
+                        >دي بتشتغل على Phoenix، برنامج Discord الجديد، من خلال محرّك N3kCord. كتير
+                        منها بيشتغل بطريقة مختلفة عن Vencord: بدل ما تدوس زرار، بتكتب أمر. الجزء ده
+                        تحت التجربة، فمتستخدموش بحسابك الحقيقي.
+                        <a href="https://github.com/n3k4a-Edu/N3kCord/blob/main/docs/PHOENIX.md"
+                            >طريقة الاستخدام (بالإنجليزي)</a
+                        ></span
+                    >
+                </p>
+                <p class="lead" id="about-discord" hidden>
+                    <span class="en"
+                        >These come with Vencord in the normal Discord app, PTB and Canary. The nine
+                        from Vencord Arabic are only there if you choose Vencord Arabic. Almost all
+                        are off until you turn them on.</span
+                    ><span class="ar"
+                        >دي بتيجي مع Vencord على Discord العادي وPTB وCanary. التسعة بتوع فينكورد
+                        العرب بيبقوا موجودين بس لو اخترت فينكورد العرب. وأغلب الإضافات مقفولة لحد ما
+                        تشغّلها.</span
+                    >
+                </p>
+            </div>
+            <div class="filters">
+                <div>
+                    <label for="search"
+                        ><span class="en">Search by name, use or command</span
+                        ><span class="ar">دوّر بالاسم أو الاستخدام أو الأمر</span></label
+                    ><input id="search" type="search" autocomplete="off" />
+                </div>
+                <div class="chips" id="groups" role="group" aria-label="Groups"></div>
+            </div>
+            <p id="found" role="status"></p>
+            <ul id="list">
+                <li class="waiting"></li>
+                <li class="waiting"></li>
+                <li class="waiting"></li>
+                <li class="waiting"></li>
+                <li class="waiting"></li>
+                <li class="waiting"></li>
+            </ul>
+            <div class="empty" id="nothing" hidden>
+                <p>
+                    <span class="en">No plugin matches. Try another word.</span
+                    ><span class="ar">مفيش إضافة بالكلام ده. جرّب كلمة تانية.</span>
+                </p>
+                <div class="actions">
+                    <button class="button" id="clear" type="button">
+                        <span class="en">Show all</span><span class="ar">اعرض الكل</span>
+                    </button>
+                </div>
+            </div>
+            <div class="empty" id="failed" hidden>
+                <p>
+                    <span class="en"
+                        >The list could not be loaded. Reload the page, or
+                        <a
+                            href="https://github.com/n3k4a-Edu/N3kCord/blob/main/docs/PHOENIX.md#plugins"
+                            >read it on GitHub</a
+                        >.</span
+                    ><span class="ar"
+                        >القايمة متحملتش. اعمل تحديث للصفحة، أو
+                        <a
+                            href="https://github.com/n3k4a-Edu/N3kCord/blob/main/docs/PHOENIX.md#plugins"
+                            >اقراها على GitHub</a
+                        >.</span
+                    >
+                </p>
+            </div>
+            <noscript
+                ><p>
+                    <a href="https://github.com/n3k4a-Edu/N3kCord/blob/main/docs/PHOENIX.md#plugins"
+                        >The list on GitHub</a
+                    >
+                    works without JavaScript.
+                </p></noscript
+            >
+            <section id="missing">
+                <h2>
+                    <span class="en">Not on Phoenix, and why</span
+                    ><span class="ar">مش موجودة على Phoenix، وليه</span>
+                </h2>
+                <div id="reasons"></div>
+            </section>
+        </main>
+        <footer>
+            <div class="wrap">
+                <span class="en"
+                    >N3kCord is an independent project, built on
+                    <a href="https://github.com/Vencord/Vencord">Vencord</a>. It is not affiliated
+                    with Vencord, Vencord Arabic or Discord. Client mods are against Discord&#39;s
+                    Terms of Service, so
+                    <a href="https://github.com/n3k4a-Edu/N3kCord#before-you-install"
+                        >read about the risk</a
+                    >
+                    first.</span
+                ><span class="ar"
+                    >مشروع مستقل، مبني على <a href="https://github.com/Vencord/Vencord">Vencord</a>،
+                    ومش تابع لـ Vencord ولا لفينكورد العرب ولا لـ Discord. وأي تعديل على Discord ضد
+                    شروط استخدامه، فاقرا
+                    <a href="https://github.com/n3k4a-Edu/N3kCord/blob/main/docs/README.ar.md"
+                        >"قبل ما تثبّت"</a
+                    >
+                    الأول.</span
+                >
+            </div>
+        </footer>
+        <script src="site.js"></script>
+        <script src="plugins.js"></script>
+    </body>
+</html>
