@@ -44,12 +44,14 @@ import gifPaste from "./gifPaste.ts";
 import gifProviderSwitcher from "./gifProviderSwitcher.ts";
 import greetStickerPicker from "./greetStickerPicker.ts";
 import hideMedia from "./hideMedia.ts";
+import homeTyping from "./homeTyping.ts";
 import ignoreActivities from "./ignoreActivities.ts";
 import imageFilename from "./imageFilename.ts";
 import imageLink from "./imageLink.ts";
 import imageZoom from "./imageZoom.ts";
 import implicitRelationships from "./implicitRelationships.ts";
 import ircColors from "./ircColors.ts";
+import iRememberYou from "./iRememberYou.ts";
 import jumpToTop from "./jumpToTop.ts";
 import loadingQuotes from "./loadingQuotes.ts";
 import memberCount from "./memberCount.ts";
@@ -187,6 +189,7 @@ export const plugins: PhoenixPlugin<any>[] = [
     vcNarrator,
     typingIndicator,
     typingTweaks,
+    homeTyping,
     // It drops the event that the two above need
     noTypingAnimation,
 
@@ -240,6 +243,7 @@ export const plugins: PhoenixPlugin<any>[] = [
     mutualGroupDMs,
     noProfileThemes,
     showConnections,
+    iRememberYou,
 
     // These show older messages again the way the others made them. MessageLogger is the last one, because it does so
     // with deleted ones, and turns their event into another

@@ -20,7 +20,7 @@ export const groups: Record<string, string[]> = {
         "PictureInPicture", "ReverseImageSearch", "ViewIcons", "VoiceDownload"
     ],
     "People": [
-        "CopyUserURLs", "EditUsers", "ForceOwnerCrown", "FriendInvites", "ImplicitRelationships", "IrcColors", "MutualGroupDMs", "NoProfileThemes", "PlatformIndicators", "RelationshipNotifier",
+        "CopyUserURLs", "EditUsers", "ForceOwnerCrown", "FriendInvites", "ImplicitRelationships", "IRememberYou", "IrcColors", "MutualGroupDMs", "NoProfileThemes", "PlatformIndicators", "RelationshipNotifier",
         "ReviewDB", "ShowConnections", "ShowMeYourName", "ShowTimeoutDuration", "SortFriendRequests", "UserMessagesPronouns", "UserVoiceShow"
     ],
     "Servers": [
@@ -28,6 +28,6 @@ export const groups: Record<string, string[]> = {
         "PauseInvitesForever", "PermissionsViewer", "ServerInfo", "ServerListIndicators"
     ],
     "Voice and music": ["BiggerStreamPreview", "CallTimer", "DisableCallIdle", "SpotifyControls", "VcNarrator", "VoiceChatDoubleClick", "VolumeBooster"],
-    "Notifications and typing": ["NoPendingCount", "NoTypingAnimation", "OnePingPerDM", "PinDMs", "ReadAllNotificationsButton", "TypingIndicator", "TypingTweaks", "XSOverlay"],
+    "Notifications and typing": ["HomeTyping", "NoPendingCount", "NoTypingAnimation", "OnePingPerDM", "PinDMs", "ReadAllNotificationsButton", "TypingIndicator", "TypingTweaks", "XSOverlay"],
     "Privacy and the app": ["BetterSessions", "LoadingQuotes", "NoF1", "NoTrack", "oneko", "StartupTimings", "StreamerModeOnStream", "SupportHelper", "VencordToolbox"]
 };
