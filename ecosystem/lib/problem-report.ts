@@ -40,7 +40,9 @@ export function scrub(text: string, ownNames: string[], home = homedir(), user =
 
 /** Lines of the log without those that are about own plugins, also ones that were removed since. What such a plugin writes can be anything. */
 function shareable(log: string, { knownPlugins, ownCount }: ReportFacts) {
-    const isKnown = new RegExp(`^(?:Plugins|Could not remember|${knownPlugins.map(escape).join("|")})(?![\\w-])`);
+    // What the engine writes after a name, as an own plugin's name can begin like a known one
+    const after = "(?:: | failed: | failed \\d+ times and is stopped$| took too long$| may not send | asks Discord nothing by itself )";
+    const isKnown = new RegExp(`^(?:(?:${knownPlugins.map(escape).join("|")})${after}|Plugins ask Discord nothing for \\d+ seconds: |Plugins asked for members often enough for now$|Could not remember [A-Z_]+: )`);
     const hadOwn = ownCount > 0 || /^\S+ custom\//m.test(log);
     return log.split("\n").flatMap(line => {
         const [, time, text] = /^(\d{4}-\S+Z) (.+)$/.exec(line.trimEnd()) ?? [];

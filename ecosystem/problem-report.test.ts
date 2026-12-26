@@ -41,8 +41,13 @@ test("a report has the versions, the plugins and the end of the log", () => {
     assert.match(report([]), /Last lines of the log:\nThe log is empty\.$/);
 });
 
+test("what the engine writes about known plugins stays", () => {
+    for (const line of ["Translate: no answer", "Translate took too long", "Translate failed 3 times and is stopped", "Plugins ask Discord nothing for 60 seconds: Discord asked to wait", "Could not remember GUILD_CREATE: TypeError"])
+        assert.ok(report([line]).endsWith(`Z ${line}`), line);
+});
+
 test("nothing about an own plugin gets out, also when it was removed or never loaded", () => {
-    for (const line of ["Hidden failed: Error", "Hidden: said something", "Hidden took too long", "Phoenix plugin hidden.ts did not load: Hidden", "The Hidden thing: x"])
+    for (const line of ["Hidden failed: Error", "Hidden: said something", "Hidden took too long", "Phoenix plugin hidden.ts did not load: Hidden", "The Hidden thing: x", "Translate Hidden failed: Error", "Translate.hidden took too long", "Plugins Hidden: x"])
         assert.ok(report([line]).endsWith("Z (about an own plugin)"), line);
     const failed = "build failed: src/userplugins/Hidden/index.ts: error";
     assert.ok(report(["custom/add ok", failed]).endsWith("build failed, but the reason may name own plugins and is left out"));
