@@ -58,6 +58,7 @@ public class Program : PhoenixKeys {
                 var keys = parts.Skip(1).Select(byte.Parse).ToList();
                 foreach (var key in keys) keybd_event(key, 0, 0, IntPtr.Zero);
                 foreach (var key in Enumerable.Reverse(keys)) keybd_event(key, 0, 2, IntPtr.Zero);
+                Say("keys");
                 break;
             }
             case "report": { var names = new HashSet<string>(parts.Skip(1), StringComparer.OrdinalIgnoreCase); if (!Later((window, isWanted) => Report(window, names))) Say("report\\tPhoenix is not in front"); break; }
@@ -89,9 +90,10 @@ public class Program : PhoenixKeys {
         focused = id;
         bool isMenu = type == ControlType.Menu || type == ControlType.MenuItem, isOpened = isMenu && !wasMenu;
         wasMenu = isMenu;
-        if (on.Contains("gifs") && type == ControlType.Edit && Regex.IsMatch(name, "tenor|klipy|giphy|gif", RegexOptions.IgnoreCase))
-            // The categories are under the search field
-            Later((w, isWanted) => { var above = field.Current.BoundingRectangle; Press(w, Named(new[] { favorites }, ""), at => at.Top >= above.Top && at.Top < above.Bottom + 400 && at.Left > above.Left - 80 && at.Right < above.Right + 120, 1000, isWanted); });
+        if (on.Contains("gifs") && type == ControlType.Edit && Regex.IsMatch(name, "^[^#@]*\\b(tenor|klipy|giphy)\\b[^#@]*$", RegexOptions.IgnoreCase))
+            // The picker names its search field after the provider. The message box has the name of a channel or person, with # or @.
+            // The categories are under the field, and links and texts are none
+            Later((w, isWanted) => { var above = field.Current.BoundingRectangle; Press(w, new AndCondition(Named(new[] { favorites }, ""), new NotCondition(new OrCondition(new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Hyperlink), new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text)))), at => at.Top >= above.Top && at.Top < above.Bottom + 400 && at.Left > above.Left - 80 && at.Right < above.Right + 120, 1000, isWanted); });
         // Once for each menu, so that the arrow keys work in one that was opened with Shift
         if (on.Contains("upload") && isOpened && GetAsyncKeyState(SHIFT) >= 0)
             Later((w, isWanted) => Press(w, Of(ControlType.MenuItem, new[] { upload }, "upload-file"), _ => true, 300, isWanted));

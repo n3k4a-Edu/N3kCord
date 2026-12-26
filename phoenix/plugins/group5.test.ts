@@ -321,7 +321,11 @@ test("the plugins for Phoenix's window share one program, which only does what t
 
 test("AlwaysExpandRoles looks for the button when a profile was loaded", () => {
     const program = useWindow(), t = start([alwaysExpandRoles]);
+    const profile = (count: number) => ({ user: { id: ANN }, guild_member: { roles: Array.from({ length: count }, (_, i) => id(200 + i)) } });
+    t.response("GET", `/users/${ANN}/profile`, profile(2));
     t.response("GET", `/users/${ANN}/profile`, { user: { id: ANN } });
+    assert.ok(!program.told.some(line => line.startsWith("roles")), "with few roles there is no button");
+    t.response("GET", `/users/${ANN}/profile`, profile(9));
     assert.equal(program.told.at(-1), "roles\tView All Roles\tRoles");
     const { length } = program.told;
     t.response("GET", `/users/${ANN}/profile`, null, 404);
@@ -354,6 +358,23 @@ test("StreamerModeOnStream uses the shortcut once for each stream of the user, a
         t.dispatch("STREAM_DELETE", stream(ME));
     }
     assert.deepEqual([keys(), t.notifications.length], [6, 8]);
+    t.set("enabled", false);
+});
+
+test("StreamerModeOnStream says when the shortcut was not pressed, and does not think that the mode is on", async () => {
+    const program = useWindow(), t = start([streamerModeOnStream]), stream = { stream_key: `guild:${GUILD}:${VOICE}:${ME}` };
+    t.dispatch("STREAM_CREATE", stream);
+    program.say("keys");
+    await t.pass(6000);
+    assert.equal(t.notifications.length, 0);
+    t.dispatch("STREAM_DELETE", stream);
+    program.say("keys");
+    t.dispatch("STREAM_CREATE", stream);
+    await t.pass(6000);
+    assert.match(t.notifications[0].body, /was not switched on/);
+    const { length } = program.told;
+    t.dispatch("STREAM_DELETE", stream);
+    assert.equal(program.told.length, length, "there is nothing to switch off");
     t.set("enabled", false);
 });
 
