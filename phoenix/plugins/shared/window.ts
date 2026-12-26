@@ -55,10 +55,12 @@ public class Program : PhoenixKeys {
             case "upload": upload = parts[1]; break;
             case "roles": { var names = parts[1].Split('|'); var heading = parts[2]; Later((window, isWanted) => ExpandRoles(window, names, heading, isWanted)); break; }
             case "keys": {
-                var keys = parts.Skip(1).Select(byte.Parse).ToList();
+                // Its number, until when it may be pressed, and the keys. One that comes too late is dropped without an answer
+                if ((DateTime.UtcNow - new DateTime(1970, 1, 1)).TotalMilliseconds > double.Parse(parts[2], System.Globalization.CultureInfo.InvariantCulture)) break;
+                var keys = parts.Skip(3).Select(byte.Parse).ToList();
                 foreach (var key in keys) keybd_event(key, 0, 0, IntPtr.Zero);
                 foreach (var key in Enumerable.Reverse(keys)) keybd_event(key, 0, 2, IntPtr.Zero);
-                Say("keys");
+                Say("keys\\t" + parts[1]);
                 break;
             }
             case "report": { var names = new HashSet<string>(parts.Skip(1), StringComparer.OrdinalIgnoreCase); if (!Later((window, isWanted) => Report(window, names))) Say("report\\tPhoenix is not in front"); break; }

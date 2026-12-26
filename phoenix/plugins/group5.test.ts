@@ -341,7 +341,7 @@ test("StreamerModeOnStream uses the shortcut once for each stream of the user, a
     assert.equal(keys(), 0);
     const after = ["STREAM_CREATE", "STREAM_CREATE", "STREAM_DELETE", "STREAM_DELETE", "STREAM_CREATE"].map(event => { t.dispatch(event, stream(ME)); return keys(); });
     assert.deepEqual(after, [1, 1, 2, 2, 3]);
-    assert.ok(program.told.includes("keys\t17\t18\t123"));
+    assert.match(program.told.find(line => line.startsWith("keys"))!, /^keys\t\d+\t\d{13}\t17\t18\t123$/);
     // The client signs in anew during the stream
     t.signIn(ME, READY);
     assert.equal(keys(), 3);
@@ -362,14 +362,16 @@ test("StreamerModeOnStream uses the shortcut once for each stream of the user, a
 });
 
 test("StreamerModeOnStream says when the shortcut was not pressed, and does not think that the mode is on", async () => {
-    const program = useWindow(), t = start([streamerModeOnStream]), stream = { stream_key: `guild:${GUILD}:${VOICE}:${ME}` };
+    const program = useWindow(), answer = (at = -1) => program.say(program.told.filter(line => line.startsWith("keys")).at(at)!.split("\t").slice(0, 2).join("\t")), t = start([streamerModeOnStream]), stream = { stream_key: `guild:${GUILD}:${VOICE}:${ME}` };
     t.dispatch("STREAM_CREATE", stream);
-    program.say("keys");
+    answer();
     await t.pass(6000);
     assert.equal(t.notifications.length, 0);
     t.dispatch("STREAM_DELETE", stream);
-    program.say("keys");
+    answer();
     t.dispatch("STREAM_CREATE", stream);
+    // A late answer to an older one does not count
+    answer(0);
     await t.pass(6000);
     assert.match(t.notifications[0].body, /was not switched on/);
     const { length } = program.told;
