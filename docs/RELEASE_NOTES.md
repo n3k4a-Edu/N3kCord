@@ -17,6 +17,10 @@ N3kCord brings Vencord with it, so you only need the first one. The others are s
 
 **New in this version**
 
+[<img src="https://raw.githubusercontent.com/n3k4a-Edu/N3kCord/main/docs/videos/1.15.23-n3k.7-en.jpg" alt="Discord's words turn into Arabic. Click to watch the video" width="640">](https://n3k4a-edu.github.io/N3kCord/videos/1.15.23-n3k.7-en.mp4)
+
+[▶ Watch the video (27 seconds)](https://n3k4a-edu.github.io/N3kCord/videos/1.15.23-n3k.7-en.mp4) · [▶ اتفرّج بالعربي](https://n3k4a-edu.github.io/N3kCord/videos/1.15.23-n3k.7-ar.mp4)
+
 - **Discord in Arabic:** switch on **ArabicUI** on the Plugins page, and Discord and Vencord are in Arabic. Text without a translation stays in English
 - **Eight more plugins from [Vencord Arabic](https://github.com/viciouscal/Vencord)** by viciouscal: CopyUserMention, CustomUserColors, HomeTyping, IRememberYou, PasscodeLock, ShowBadgesInChat, SmoothType and WhosWatching. All of them are off until you turn them on. [What each one does, and what is left out](https://github.com/n3k4a-Edu/N3kCord/blob/main/docs/VENCORD_ARABIC.md)
 - **Discord Phoenix:** HomeTyping and IRememberYou are there too
