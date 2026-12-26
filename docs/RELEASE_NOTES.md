@@ -4,6 +4,16 @@ N3kCord is an independent project, built on [Vencord](https://github.com/Vencord
 
 **Download `N3kCordManager-Setup` below and open it.** Windows 10 or 11. The file is not code-signed, so Windows may warn about it.
 
+**Official downloads**
+
+| | Download | Source |
+| --- | --- | --- |
+| **N3kCord** | [Latest release](https://github.com/n3k4a-Edu/N3kCord/releases/latest) | [n3k4a-Edu/N3kCord](https://github.com/n3k4a-Edu/N3kCord) |
+| **Vencord** | [vencord.dev/download](https://vencord.dev/download/) | [Vendicated/Vencord](https://github.com/Vendicated/Vencord) |
+| **VoiceTimeMachine** | [Latest release](https://github.com/n3k4a-Edu/VoiceTimeMachine/releases/latest) | [n3k4a-Edu/VoiceTimeMachine](https://github.com/n3k4a-Edu/VoiceTimeMachine) |
+
+N3kCord brings Vencord with it, so you do not need to download Vencord too.
+
 **New in this version**
 
 - **Report a problem:** open Logs and choose **Prepare a report**. You get a text with the versions and the end of the log, without names of folders, accounts or your own plugins. Nothing is sent. You read it, then paste it on GitHub
