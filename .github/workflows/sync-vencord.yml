@@ -71,8 +71,7 @@ jobs:
                   if git ls-remote --exit-code origin "refs/heads/$BRANCH"; then echo "Already proposed"; exit 0; fi
                   git fetch "$RUNNER_TEMP/update.bundle" "refs/heads/$BRANCH:refs/heads/$BRANCH"
                   git push origin "refs/heads/$BRANCH:refs/heads/$BRANCH"
-                  count=$(git rev-list --count "$GITHUB_SHA..$BRANCH")
-                  gh issue create --title "Vencord has new changes" --body "$count new commits of Vencord are merged on the branch \`$BRANCH\`, and it type-checks and builds. [Open the pull request](https://github.com/$GITHUB_REPOSITORY/compare/$BASE...$BRANCH?expand=1), wait for its checks, and merge it with a merge commit."
+                  gh issue create --title "Vencord has new changes" --body "The new commits of Vencord are merged on the branch \`$BRANCH\`, and it type-checks and builds. [Open the pull request](https://github.com/$GITHUB_REPOSITORY/compare/$BASE...$BRANCH?expand=1), wait for its checks, and merge it with a merge commit."
 
     # Otherwise nobody notices that Vencord's changes stopped coming
     failed:
