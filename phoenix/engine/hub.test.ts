@@ -125,6 +125,19 @@ test("a plugin that throws leaves the message as it was and is stopped the third
     assert.equal(logs.length, 5, "switching it on again gives it another chance");
 });
 
+test("only errors that come close together stop a plugin, and the person is told", () => {
+    const { connect, logs, notifications } = setup([plugin({ name: "Bad", sends: [3], onSend() { throw new Error("x"); } })]);
+    const { session } = connect(), fail = () => session.onSend({ op: 3, d: {} });
+    for (let i = 0; i < 6; i++) {
+        fail();
+        mock.timers.tick(6 * 60_000);
+    }
+    assert.deepEqual([logs.length, notifications], [6, []]);
+    for (let i = 0; i < 4; i++) fail();
+    assert.equal(notifications.length, 1);
+    assert.match(notifications[0][1], /^Bad was stopped after errors/);
+});
+
 test("errors in timers and in later work are caught too", async () => {
     const { connect, logs } = setup([plugin({
         async start() { throw new TypeError("x"); },

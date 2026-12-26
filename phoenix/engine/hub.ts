@@ -51,6 +51,8 @@ interface Account {
     /** Discord closes a connection that sends anything before READY or RESUMED. */
     isSignedIn: boolean;
     waiting: Frame[];
+    /** Answers of commands that were ready while the client was not connected. */
+    unsaid: { t: string; d: unknown; }[];
     runners: Map<Plugin, Runner>;
     /** Also those of plugins that stopped, for messages that wait while the client signs in anew. */
     contexts: Map<Plugin, Context<any>>;
@@ -83,7 +85,9 @@ const RESUME = 6;
 const REQUEST_GUILD_MEMBERS = 8;
 /** What a person does, for which plugins may ask Discord something: sending a message and joining a server. */
 const BY_PERSON = /^(?:POST \/(?:channels\/\d+\/messages|invites\/[^/]+)|PUT \/guilds\/\d+\/members\/@me)$/;
+/** A plugin is stopped when it fails this often in this time. */
 const MAX_FAILURES = 3;
+const FAILURE_MS = 10 * 60_000;
 const RESUMABLE_MS = 5 * 60_000;
 /** How long a REST message waits for the promises of plugins. */
 const MAX_WAIT_MS = 10_000;
@@ -162,7 +166,8 @@ export function createHub({ plugins, read, notify, log, overlay, files, client =
     const accounts = new Set<Account>();
     const enabled = new Set<Plugin>();
     const values = new Map<Plugin, Record<string, unknown>>();
-    const failures = new Map<Plugin, number>();
+    /** When each plugin failed lately, and those that were stopped for it. */
+    const failures = new Map<Plugin, number[]>(), stopped = new Set<Plugin>();
     const stores = new Map<Plugin, Record<string, unknown>>();
     const hasCache = plugins.some(plugin => plugin.needsCache);
     let isReloading = false;
@@ -172,7 +177,7 @@ export function createHub({ plugins, read, notify, log, overlay, files, client =
         return stores.get(plugin)!;
     }
 
-    const isOn = (plugin: Plugin) => enabled.has(plugin) && (failures.get(plugin) ?? 0) < MAX_FAILURES;
+    const isOn = (plugin: Plugin) => enabled.has(plugin) && !stopped.has(plugin);
     const commandsIn = (plugin: Plugin) => plugin.commands ?? [];
     const listPlugins = () => plugins.map(plugin => ({
         name: plugin.name,
@@ -183,15 +188,18 @@ export function createHub({ plugins, read, notify, log, overlay, files, client =
     }));
 
     function fail(plugin: Plugin, error: unknown) {
-        const count = (failures.get(plugin) ?? 0) + 1;
-        failures.set(plugin, count);
         log(`${plugin.name} failed: ${describe(error)}`);
-        if (count === MAX_FAILURES) {
-            log(`${plugin.name} failed ${count} times and is stopped`);
-            for (const account of accounts) stop(account, plugin);
-            // Not now, as this may be in the middle of a message
-            queueMicrotask(() => accounts.forEach(refreshPresence));
-        }
+        if (stopped.has(plugin)) return;
+        const now = clock(), times = [...(failures.get(plugin) ?? []).filter(at => at > now - FAILURE_MS), now];
+        failures.set(plugin, times);
+        if (times.length < MAX_FAILURES) return;
+        // First, as it can fail again while it stops
+        stopped.add(plugin);
+        log(`${plugin.name} failed ${times.length} times and is stopped`);
+        for (const account of accounts) stop(account, plugin);
+        // Not now, as this may be in the middle of a message
+        queueMicrotask(() => accounts.forEach(refreshPresence));
+        notify("N3kCord", `${plugin.name} was stopped after errors. Turn it off and on to start it again.`);
     }
 
     function guard(plugin: Plugin, run: () => unknown) {
@@ -215,7 +223,7 @@ export function createHub({ plugins, read, notify, log, overlay, files, client =
     }
 
     function start(account: Account, plugin: Plugin) {
-        if ((failures.get(plugin) ?? 0) >= MAX_FAILURES) return;
+        if (stopped.has(plugin)) return;
         const timers: Runner["timers"] = new Set(), items: Runner["items"] = new Map();
         const isRunning = () => account.runners.get(plugin)?.context === context;
         const context: Context<any> = {
@@ -321,9 +329,15 @@ export function createHub({ plugins, read, notify, log, overlay, files, client =
     const show = (account: Account, t: string, d: unknown) =>
         account.link?.dispatch({ op: 0, t, s: null, d: account.usesBigints ? withBigintIds(d) : d });
 
+    /** Like `show`, but what comes while the client reconnects is shown afterwards. */
+    function tell(account: Account, t: string, d: unknown) {
+        if (account.link && (account.isSignedIn || account.sessionId === null)) show(account, t, d);
+        else account.unsaid.push({ t, d });
+    }
+
     function addAccount(link: Link | null) {
         const account: Account = {
-            owners: new Set(), selfId: null, sessionId: null, link, isSignedIn: false, waiting: [],
+            owners: new Set(), selfId: null, sessionId: null, link, isSignedIn: false, waiting: [], unsaid: [],
             runners: new Map(), contexts: new Map(), caller: null, callerOwner: null, refusedOwner: null, callerArrived: Promise.withResolvers(),
             presence: null, shown: null, presenceAt: 0, memberTimes: [],
             learned: createCache(), usesBigints: false, queues: new Map()
@@ -448,7 +462,13 @@ export function createHub({ plugins, read, notify, log, overlay, files, client =
     function runCommand(account: Account, { method, route, body }: RestRequest): RestReply | Promise<RestReply> | null {
         const parsed = SENT_MESSAGES.test(`${method} ${route}`) ? parseCommand(body?.content) : null;
         const plugin = parsed && wanting(account, other => commandsIn(other).some(({ name }) => name === parsed.name))[0];
-        if (!plugin) return null;
+        if (!plugin) {
+            // Discord would show it to everyone in the channel
+            const broken = parsed && [...stopped].find(other => commandsIn(other).some(({ name }) => name === parsed.name));
+            if (!broken) return null;
+            const [first] = privateMessages(route.split("/")[2], `\`.${parsed.name}\` was not run, as ${broken.name} was stopped after errors. Turn it off and on in N3kCord to start it again.`);
+            return { status: 200, body: { ...first, nonce: body.nonce } };
+        }
         const command: Command<any> = commandsIn(plugin).find(({ name }) => name === parsed.name)!;
         const channelId = route.split("/")[2], guildId = account.learned.cache.channels.get(channelId)?.guild_id;
         const message: CommandMessage = {
@@ -478,7 +498,7 @@ export function createHub({ plugins, read, notify, log, overlay, files, client =
         function messagesOf(answer: Answer) {
             const text = withRefusal(answer === false ? problemWith(command, "--help", null)! : answer);
             const [first, ...others] = privateMessages(channelId, text);
-            others.forEach(other => show(account, "MESSAGE_CREATE", toGateway(other)));
+            others.forEach(other => tell(account, "MESSAGE_CREATE", toGateway(other)));
             return first;
         }
         const reply = (first: object): RestReply => ({ status: 200, body: { ...first, nonce: body.nonce } });
@@ -497,7 +517,7 @@ export function createHub({ plugins, read, notify, log, overlay, files, client =
             return inTime(work, COMMAND_WAIT_MS).then(first => {
                 if (first !== LATE) return reply(first);
                 const placeholder = messagesOf(`\`.${command.name}\` is still working. The answer comes here.`);
-                work.then(late => show(account, "MESSAGE_UPDATE", toGateway({ ...late, id: placeholder.id })));
+                work.then(late => tell(account, "MESSAGE_UPDATE", toGateway({ ...late, id: placeholder.id })));
                 return reply(placeholder);
             });
         } catch (error) {
@@ -592,6 +612,7 @@ export function createHub({ plugins, read, notify, log, overlay, files, client =
                 for (const account of accounts) stop(account, plugin);
                 if (wasOn && plugin.forget) guard(plugin, () => plugin.forget!());
                 failures.delete(plugin);
+                stopped.delete(plugin);
             } else if (!enabled.has(plugin)) {
                 enabled.add(plugin);
                 for (const account of accounts) start(account, plugin);
@@ -609,7 +630,7 @@ export function createHub({ plugins, read, notify, log, overlay, files, client =
     reload();
 
     const wantsCommand = (method: string, route: string, owner?: string | null) =>
-        SENT_MESSAGES.test(`${method} ${route}`) && [...enabled].some(plugin => plugin.commands?.length) && wanting(accountOf(owner), plugin => !!plugin.commands?.length).length > 0;
+        SENT_MESSAGES.test(`${method} ${route}`) && [...enabled].some(plugin => plugin.commands?.length) && ([...stopped].some(plugin => plugin.commands?.length) || wanting(accountOf(owner), plugin => !!plugin.commands?.length).length > 0);
 
     return {
         /**
@@ -727,6 +748,7 @@ export function createHub({ plugins, read, notify, log, overlay, files, client =
                         account.isSignedIn = true;
                         if (frame.t === "RESUMED") tellConnection(account, true);
                         account.waiting.splice(0).forEach(waiting => sendTo(account, waiting));
+                        account.unsaid.splice(0).forEach(({ t, d }) => show(account, t, d));
                         refreshPresence(account);
                     }
                     return outcome as "pass" | "changed" | "drop";

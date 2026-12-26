@@ -80,6 +80,35 @@ test("a slow command says so, and its answer takes that message's place", async 
     assert.deepEqual(t.dispatched.map(({ t, d }) => [t, d.id, d.content, d.guild_id]), [["MESSAGE_UPDATE", placeholder.id, "late", "3"]]);
 });
 
+test("Discord does not get a command of a plugin that was stopped after errors", async () => {
+    const t = runPlugin(plugin([command()], { responses: /x$/, onResponse() { throw new Error("x"); } }));
+    for (let i = 0; i < 3; i++) assert.throws(() => t.response("GET", "/x", {}));
+    t.logs.length = 0;
+    assert.match((await t.command(".test me"))!.content, /`\.test` was not run, as Test was stopped after errors/);
+    assert.equal(await t.command(".other"), null);
+    t.set("enabled", false);
+    assert.equal(await t.command(".test"), null);
+    t.set("enabled", true);
+    assert.equal((await t.command(".test"))!.content, "done");
+});
+
+test("an answer that is ready while the client reconnects comes afterwards", async () => {
+    const hold = Promise.withResolvers<string>();
+    const t = runPlugin(plugin([command({ run: () => hold.promise })]));
+    t.signIn("1");
+    const running = t.command(".test");
+    await t.pass(5000);
+    await running;
+    t.close();
+    hold.resolve("late");
+    await t.pass();
+    const next = t.connect();
+    next.send(6, { session_id: "session of 1" });
+    assert.deepEqual([t.dispatched, next.dispatched], [[], []]);
+    next.dispatch("RESUMED", {});
+    assert.deepEqual(next.dispatched.map(({ t, d }) => [t, d.content]), [["MESSAGE_UPDATE", "late"]]);
+});
+
 test("a command that fails is answered and does not stop the plugin", async () => {
     for (const run of [() => { throw new Error("secret"); }, async () => { throw new Error("secret"); }]) {
         const t = runPlugin(plugin([command({ run })]));
