@@ -6,11 +6,13 @@
 
 // Collects everything the desktop app ships in release/stage. Usage: node ecosystem/stage.ts [--installer]
 import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { tmpdir } from "node:os";
 import { basename, dirname, join, relative, sep } from "node:path";
 
 import { buildOverlay } from "../phoenix/overlay/build.ts";
+import { EDITIONS, versionFor } from "./lib/editions.ts";
 import { productInfo } from "./lib/product.ts";
 
 const REPO = join(import.meta.dirname, ".."), STAGE = join(REPO, "release/stage");
@@ -25,9 +27,6 @@ function build(target: string, ...flags: string[]) {
 }
 
 rmSync(STAGE, { recursive: true, force: true });
-// The app updates Vencord from the official source. Vencord's own updater would replace this build with one that lacks the person's plugins.
-build("build", "--standalone", "--disable-updater");
-// Last, because it leaves dist/ in the state the campaign expects.
 build("testbuild", "--dev");
 
 await esbuild.build({ entryPoints: { campaign: "ecosystem/campaign.ts" }, absWorkingDir: REPO, bundle: true, platform: "node", format: "esm", target: "node22", outdir: STAGE, outExtension: { ".js": ".mjs" } });
@@ -95,12 +94,25 @@ writeFileSync(join(STAGE, "THIRD_PARTY_LICENSES.txt"), [...licenses].sort().map(
 mkdirSync(join(source, "node_modules/@vencord/monaco-editor"), { recursive: true });
 cpSync(join(REPO, "node_modules/@vencord/monaco-editor/package.json"), join(source, "node_modules/@vencord/monaco-editor/package.json"));
 
+cpSync(join(REPO, "phoenix/engine/types.ts"), join(source, "phoenix/engine/types.ts"));
+
+// Built like on someone's computer, from the source above
+const temporary = process.env.VENCORD_FORK_HOME = mkdtempSync(join(tmpdir(), "n3kcord-stage-"));
+const { buildVencord } = await import("./lib/vencord-source.ts");
+for (const edition of EDITIONS) {
+    const { files } = await buildVencord({ version, vencordVersion: product.vencordVersion, revision: vencordRevision, date: product.vencordDate }, edition);
+    const target = join(STAGE, versionFor("build", edition));
+    mkdirSync(target);
+    for (const [name, content] of Object.entries(files)) writeFileSync(join(target, name), Buffer.from(content, "base64"));
+}
+rmSync(temporary, { recursive: true, force: true });
+
 for (const f of ["index.html", "app.js", "style.css", "assets"]) cpSync(join(REPO, "ecosystem/manager", f), join(STAGE, "manager", f), { recursive: true });
 cpSync(join(REPO, "docs/brand/n3kcord.svg"), join(STAGE, "manager/logo.svg"));
 for (const f of ["n3kcord-phoenix.exe", "n3kcord_hook.dll"]) cpSync(join(REPO, "phoenix/target/release", f), join(STAGE, "phoenix", f));
-cpSync(join(REPO, "phoenix/engine/types.ts"), join(source, "phoenix/engine/types.ts"));
 cpSync(join(REPO, "ecosystem/sandbox/injector.js"), join(STAGE, "sandbox/injector.js"));
 cpSync(join(REPO, "ecosystem/lib/window.ps1"), join(STAGE, "window.ps1"));
+cpSync(join(REPO, "ecosystem/arabic.json"), join(STAGE, "arabic.json"));
 cpSync(join(REPO, "testing/catalog.json"), join(STAGE, "catalog.json"));
 cpSync(join(REPO, "testing/reports/plugins"), join(STAGE, "reports"), { recursive: true, filter: f => !f.includes("screenshots") });
 cpSync(join(REPO, "LICENSE"), join(STAGE, "LICENSE"));

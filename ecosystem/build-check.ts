@@ -8,12 +8,13 @@
 // repository, whose packages would hide a missing one. Usage: node ecosystem/build-check.ts [N3kCordManager.exe]
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-import { STAGE_ENV } from "./lib/paths.ts";
+import type { CatalogEntry } from "./catalog.ts";
+import { CATALOG_FILE, STAGE_ENV } from "./lib/paths.ts";
 
 if (!process.versions.electron) {
     const electron = process.argv[2] ?? createRequire(join(import.meta.dirname, "desktop/package.json"))("electron");
@@ -29,6 +30,7 @@ if (!process.versions.electron) {
 } else {
     const { buildVencord, checkOfficial, downloadOfficial } = await import("./lib/vencord-source.ts");
     const { CUSTOM_PLUGINS } = await import("./lib/custom-plugins.ts");
+    const arabic = (JSON.parse(readFileSync(CATALOG_FILE, "utf8")) as CatalogEntry[]).filter(({ origin }) => origin === "arabic");
     const included = { version: "1.15.22-n3k.1", vencordVersion: "1.15.22", revision: "0".repeat(40), date: "2020-01-01T00:00:00.000Z" };
     const plugin = (code: string) => {
         mkdirSync(join(CUSTOM_PLUGINS, "One"), { recursive: true });
@@ -38,20 +40,30 @@ if (!process.versions.electron) {
     const renderer = (b: Awaited<ReturnType<typeof buildVencord>>) => Buffer.from(b.files["renderer.js"], "base64").toString();
 
     plugin(definition);
-    const own = await buildVencord(included);
-    assert.ok(renderer(own).includes("OneTest") && renderer(own).includes("ForkInfo"));
-    console.log("ok  Builds with a custom plugin");
+    const has = (b: typeof own, isArabic: boolean) => {
+        assert.ok(renderer(b).includes("OneTest") && renderer(b).includes("ForkInfo"));
+        for (const { id } of arabic) assert.equal(renderer(b).includes(`name:"${id}"`), isArabic, id);
+        assert.equal(b.manifest.version.includes(".arabic"), isArabic);
+    };
+    const own = await buildVencord(included, "vencord");
+    has(own, false);
+    has(await buildVencord(included, "arabic"), true);
+    console.log("ok  Builds both editions with a custom plugin");
 
     plugin(`import "./missing";\n${definition}`);
-    await assert.rejects(buildVencord(included), /One\/index\.ts:1:7: ERROR/);
+    await assert.rejects(buildVencord(included, "vencord"), /One\/index\.ts:1:7: ERROR/);
     console.log("ok  Names the file and line of a broken plugin");
 
     plugin(definition);
     const { latest } = await checkOfficial("69557744dcd57933f60172bb725d8967eb2b1b9f~1");
-    let updated!: typeof own;
-    await downloadOfficial(latest!, async () => { updated = await buildVencord(included); });
+    let updated!: typeof own, updatedArabic!: typeof own;
+    await downloadOfficial(latest!, async () => {
+        updated = await buildVencord(included, "vencord");
+        updatedArabic = await buildVencord(included, "arabic");
+    });
     assert.equal(updated.manifest.vencordRevision, latest!.revision);
-    assert.ok(renderer(updated).includes("OneTest") && renderer(updated).includes("ForkInfo"));
+    has(updated, false);
+    has(updatedArabic, true);
     console.log(`ok  Builds official Vencord ${latest!.revision.slice(0, 9)}`);
     console.log("ALL OK");
 }

@@ -37,9 +37,41 @@
                     <button id="refresh"><i class="icon refresh"></i>Refresh</button>
                 </div>
                 <div id="installs" role="radiogroup" aria-label="Discord install"></div>
+                <fieldset id="editions" data-client="classic">
+                    <legend>What to install</legend>
+                    <label class="install-row">
+                        <input type="radio" name="edition" value="vencord" />
+                        <span class="spacer"
+                            ><strong>Vencord</strong
+                            ><small>The official one, without anything from other projects</small>
+                            <a href="https://vencord.dev/download/" target="_blank" rel="noreferrer"
+                                >Official site: vencord.dev</a
+                            ></span
+                        >
+                    </label>
+                    <label class="install-row">
+                        <input type="radio" name="edition" value="arabic" />
+                        <span class="spacer"
+                            ><strong
+                                >Vencord Arabic
+                                <span lang="ar" dir="rtl">فينكورد العرب</span></strong
+                            ><small
+                                >Vencord with Discord in Arabic and eight more plugins from Vencord
+                                Arabic. N3kCord left out what is risky for your account or
+                                computer</small
+                            >
+                            <a
+                                href="https://vencordar.com/download"
+                                target="_blank"
+                                rel="noreferrer"
+                                >Official site: vencordar.com</a
+                            ></span
+                        >
+                    </label>
+                </fieldset>
                 <div class="toolbar" data-client="classic">
                     <button id="install" class="install">
-                        <i class="icon file_download"></i>Install N3kCord
+                        <i class="icon file_download"></i><span>Install N3kCord</span>
                     </button>
                     <button id="open-classic">Open Discord</button>
                     <button id="uninstall"><i class="icon delete"></i>Uninstall N3kCord</button>
@@ -177,6 +209,20 @@
                 <h2>Vencord</h2>
                 <p>Comes straight from the official Vencord repository.</p>
                 <div id="vencord-updates"></div>
+                <div id="arabic-track" hidden>
+                    <h2>Vencord Arabic</h2>
+                    <p>
+                        Made by other people, with changes of its own. New Arabic text comes
+                        straight from
+                        <a
+                            href="https://github.com/viciouscal/Vencord"
+                            target="_blank"
+                            rel="noreferrer"
+                            >its repository</a
+                        >. New plugin code is read before it comes with a new N3kCord.
+                    </p>
+                    <div id="arabic-updates"></div>
+                </div>
                 <h2>N3kCord</h2>
                 <p>This app and its additions. Updated separately, from its own GitHub releases.</p>
                 <div id="app-updates"></div>

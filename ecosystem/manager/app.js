@@ -71,7 +71,7 @@ async function perform(button, work) {
 const action = (selector, work) => $(selector).addEventListener("click", e => perform(e.currentTarget, work));
 const result = p => p.classicResult;
 // The others are for browsers, Vesktop or development builds
-const isInBuild = p => ["all", "desktop", "discordDesktop"].includes(p.target);
+const isInBuild = p => ["all", "desktop", "discordDesktop"].includes(p.target) && (p.origin !== "arabic" || state.edition === "arabic");
 const statusText = status => el("span", { className: status.split(" ")[0], textContent: status, title: MEANING[status] });
 
 function facts(list, entries) {
@@ -106,6 +106,8 @@ function renderControls() {
     $("#open-classic").disabled = !classic.discordVersion;
     $("#open-phoenix").disabled = !phoenix.version || phoenix.running;
     $("#add-custom").disabled = state.building;
+    $("#install span").textContent = state.edition === "arabic" ? "Install Vencord Arabic" : "Install N3kCord";
+    for (const input of document.querySelectorAll("#editions input")) Object.assign(input, { checked: input.value === state.edition, disabled: state.building });
 }
 
 const icon = name => el("i", { className: `icon ${name}` });
@@ -124,13 +126,13 @@ function installRow(value, name, detail, running, status, tone) {
 function renderHome() {
     const { classics, phoenix, vencord, product } = state;
     $("#meta").replaceChildren(`N3kCord ${product.version} · Built on `, el("a", { href: "https://github.com/Vencord/Vencord", target: "_blank", textContent: "Vencord" }), ` ${vencord.version} at ${vencord.revision?.slice(0, 9)}`);
-    const mods = { none: ["Not installed", "NOT"], ours: ["N3kCord installed", "PASS"], other: ["Another mod installed", "BLOCKED"] };
+    const mods = { none: ["Not installed", "NOT"], ours: [state.edition === "arabic" ? "Vencord Arabic installed" : "N3kCord installed", "PASS"], other: ["Another mod installed", "BLOCKED"] };
     const native = !phoenix.version ? ["Not on this computer", "NOT"] : ["Preview", "BLOCKED"];
     $("#installs").replaceChildren(
         ...classics.map(({ id, name, discordVersion, path, running, injection }) => installRow(id, name, discordVersion ? `${discordVersion} · ${path}` : "Not found on this computer", running, ...mods[injection.kind])),
         installRow("phoenix", "Discord Phoenix", phoenix.version ?? "Discord's new native app", phoenix.running, ...native));
     const optional = state.plugins.filter(p => !p.required && isInBuild(p));
-    $("#home-plugins").replaceChildren(`${optional.filter(p => p.enabled).length} of the ${optional.length} plugins that come with Vencord are on. `, el("a", { href: "#plugins", textContent: "Choose plugins" }));
+    $("#home-plugins").replaceChildren(`${optional.filter(p => p.enabled).length} of the ${optional.length} plugins that come with ${state.edition === "arabic" ? "Vencord Arabic" : "Vencord"} are on. `, el("a", { href: "#plugins", textContent: "Choose plugins" }));
 }
 
 function onOff(id, enabled) {
@@ -273,6 +275,7 @@ function renderLists() {
         const { safety } = await api("POST", "restore", { name });
         return safety ? `Restored. Your previous settings are in ${safety}.` : "Restored.";
     })));
+    $("#arabic-track").hidden = state.edition !== "arabic";
     $("#version").textContent = state.product.version;
     $("#revision").textContent = `${state.vencord.version} @ ${state.vencord.revision?.slice(0, 9)}`;
 }
@@ -315,6 +318,12 @@ action("#install", async () => {
     await api("POST", "classic/install", { id });
     return "Installed. Open Discord to use it.";
 });
+for (const input of document.querySelectorAll("#editions input")) input.addEventListener("change", () => perform(input, async () => {
+    say("Preparing it. With your own plugins this can take up to a minute…");
+    await api("POST", "edition", { edition: input.value });
+    const name = input.value === "arabic" ? "Vencord Arabic" : "Vencord";
+    return state.classics.some(({ injection }) => injection.kind === "ours") ? `Changed to ${name}. Open Discord to use it.` : `${name} is selected. Now choose Install.`;
+}));
 action("#uninstall", async () => { await api("POST", "classic/uninstall", { id: chosenClassic().id }); return "Uninstalled. Your settings were kept."; });
 action("#open-classic", async () => { await api("POST", "classic/open", { id: chosenClassic().id }); return "Discord is starting."; });
 action("#open-phoenix", async () => {
@@ -337,7 +346,7 @@ action("#add-custom", async () => {
 });
 action("#refresh", async () => { });
 action("#check", async () => {
-    const { vencord, app } = await api("GET", "updates");
+    const { vencord, arabic, app } = await api("GET", "updates");
     const updateButton = (label, work) => {
         const button = el("button", { className: "primary", textContent: label });
         button.addEventListener("click", () => perform(button, work));
@@ -352,6 +361,17 @@ action("#check", async () => {
             return `Vencord is up to date (${version}). Restart Discord to use it.`;
         })
     ] : [el("p", { textContent: "You have the latest official Vencord." })]);
+    if (arabic) {
+        const news = [arabic.changed.length && `Changed there: ${arabic.changed.join(", ")}.`, arabic.added.length && `New there: ${arabic.added.join(", ")}.`].filter(Boolean).join(" ");
+        $("#arabic-updates").replaceChildren(
+            ...arabic.hasText ? [el("p", { textContent: "There is new Arabic text." }), updateButton("Update the Arabic text", async () => {
+                say("Downloading the Arabic text and building Vencord with it…");
+                const { version } = await api("POST", "update/arabic");
+                $("#arabic-updates").replaceChildren();
+                return `The Arabic text is up to date (${version}). Restart Discord to use it.`;
+            })] : [el("p", { textContent: "You have the latest Arabic text." })],
+            ...news ? [el("p", { textContent: `${news} Code like this comes with a new N3kCord, after it was read.` })] : []);
+    }
     $("#app-updates").replaceChildren(...!app.release ? [el("p", { textContent: "No release has been published yet." })]
         : !app.release.isNew ? [el("p", { textContent: `You have the latest version, ${app.current}.` })]
             : [el("pre", { textContent: app.release.notes || "No release notes." }), updateButton(`Update N3kCord to ${app.release.tag}`, async () => {

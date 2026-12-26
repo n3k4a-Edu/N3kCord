@@ -1,0 +1,61 @@
+{
+    "repo": "viciouscal/Vencord",
+    "revision": "6ac77e829626b0581ec2f7019abad3d2772ec5ca",
+    "text": "f4bf8f2e47c39a6043e6250c8ff0e4cd0074c1fc",
+    "plugins": {
+        "arabicUi": {
+            "id": "ArabicUI",
+            "tree": "0e7bee164f8cf7887c31ff5578ff2ec91e9ef234"
+        },
+        "copyUserMention": {
+            "id": "CopyUserMention",
+            "tree": "1e9bfa729da386a9f74920db663638ac7cabd9cc"
+        },
+        "customUserColors": {
+            "id": "CustomUserColors",
+            "tree": "7e6f7bc1d711dd90d4ee4c90dd03c879bf6e85ae"
+        },
+        "homeTyping": {
+            "id": "HomeTyping",
+            "tree": "c28d255bbef707f65e7996ae3b718c97e1820152"
+        },
+        "iRememberYou": {
+            "id": "IRememberYou",
+            "tree": "d4f6dae3dff317b415923949afc64e93514ac627"
+        },
+        "PasscodeLock": {
+            "id": "PasscodeLock",
+            "tree": "cb0dbac7bd61e863747562dbf57d60294ec8b07c"
+        },
+        "showBadgesInChat": {
+            "id": "ShowBadgesInChat",
+            "tree": "5a865eefae7a9826f9a8d088cf5eaf309b30301f"
+        },
+        "SmoothType": {
+            "id": "SmoothType",
+            "tree": "1371813c48839a9cb5ed0867318cafd4897936f0"
+        },
+        "whosWatching": {
+            "id": "WhosWatching",
+            "tree": "f6a86da4986f2105c10faf35a26c557e7bb61e39"
+        }
+    },
+    "others": [
+        "DontControlMe",
+        "FollowUser",
+        "arabsAnnouncement",
+        "autoDndWhilePlaying.discordDesktop",
+        "betterMicrophone.desktop",
+        "betterNotes",
+        "betterScreenshare.desktop",
+        "fakeDeafen",
+        "philsPluginLibrary",
+        "platformSpoofer",
+        "pulluser",
+        "questify",
+        "unlimitedAccounts",
+        "vcvoiceChatUtilities",
+        "voiceReplayBuffer",
+        "voicechannelblacklist"
+    ]
+}

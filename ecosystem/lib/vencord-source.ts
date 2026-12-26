@@ -7,12 +7,14 @@
 // Vencord is updated from its official repository, not from this fork's releases. The app downloads the official source,
 // adds this fork's page and the person's own plugins as userplugins, and builds it on their computer.
 import { execFile, spawn } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, symlinkSync, unlinkSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, symlinkSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { promisify } from "node:util";
 
+import { downloadedText } from "./arabic-source.ts";
 import { CUSTOM_PLUGINS } from "./custom-plugins.ts";
 import { type Bundle, createBundle } from "./distribution.ts";
+import { ARABIC_PLUGINS, type Edition, versionFor } from "./editions.ts";
 import { copyTree, discard, removeTree } from "./files.ts";
 import { HOME, SOURCE } from "./paths.ts";
 import { getJson } from "./releases.ts";
@@ -121,7 +123,7 @@ function runBuild(work: string, revision: string) {
 }
 
 /** Builds Vencord with the custom plugins inside. Its own updater is off, because it would replace this build with one that lacks them. */
-export async function buildVencord(included: Included, custom = CUSTOM_PLUGINS): Promise<Bundle> {
+export async function buildVencord(included: Included, edition: Edition, custom = CUSTOM_PLUGINS): Promise<Bundle> {
     const source = currentSource(included), hasCustom = existsSync(custom);
     if (!existsSync(join(source.dir, "scripts/build/build.mjs"))) throw new Error("This copy of the app has no Vencord source to build from");
     mkdirSync(HOME, { recursive: true });
@@ -134,7 +136,11 @@ export async function buildVencord(included: Included, custom = CUSTOM_PLUGINS):
         linkPackages(work);
         const userplugins = join(work, "src/userplugins");
         removeTree(userplugins);
-        if (source.downloaded) copyTree(join(SOURCE, "src/forkplugins"), userplugins);
+        const added = source.downloaded ? userplugins : join(work, "src/forkplugins");
+        if (source.downloaded) copyTree(join(SOURCE, "src/forkplugins"), added);
+        if (edition !== "arabic") for (const name of ARABIC_PLUGINS) removeTree(join(added, name));
+        const text = edition === "arabic" ? downloadedText() : null;
+        if (text) copyFileSync(text.file, join(added, "arabicUi/locales/discord/en-text/_all.json"));
         if (hasCustom) copyTree(custom, userplugins);
         const { code, errors } = await runBuild(work, source.revision);
         if (code !== 0) {
@@ -142,7 +148,7 @@ export async function buildVencord(included: Included, custom = CUSTOM_PLUGINS):
             const lines = [...new Set(errors.split(/\r?\n/).filter(l => /: ERROR: |Invalid plugin/.test(l)))].slice(0, 5);
             throw new Error(`Vencord could not be built, so nothing was changed.\n${lines.join("\n").replaceAll("src/userplugins/", "") || errors.slice(0, 500) || "The build did not finish"}`);
         }
-        const version = `${source.vencordVersion}-${included.version.split("-")[1]}${source.downloaded ? `.${source.revision.slice(0, 9)}` : ""}${hasCustom ? ".custom" : ""}`;
+        const version = `${source.vencordVersion}-${versionFor(included.version.split("-")[1], edition)}${text ? `.text${text.sha.slice(0, 7)}` : ""}${source.downloaded ? `.${source.revision.slice(0, 9)}` : ""}${hasCustom ? ".custom" : ""}`;
         return createBundle(join(work, "dist"), { version, vencordRevision: source.revision, builtAt: new Date().toISOString() });
     } finally {
         void discard(work);

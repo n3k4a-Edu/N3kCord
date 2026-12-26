@@ -7,6 +7,8 @@
 import { existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 
+import { type Edition, EDITIONS, versionFor } from "./editions.ts";
+
 // A packaged app sets VENCORD_FORK_RES to its bundled files. From a checkout everything comes from the repository.
 const RES = process.env.VENCORD_FORK_RES;
 const LOCAL = process.env.LOCALAPPDATA ?? "", ROAMING = process.env.APPDATA ?? "";
@@ -26,14 +28,16 @@ export const VENCORD_SETTINGS_DIR = process.env.VENCORD_FORK_VENCORD_SETTINGS ??
 export const TESTENV = RES ? join(HOME, "testenv") : join(REPO, ".testenv");
 export const REPORTS = RES ? join(HOME, "reports") : join(REPO, "testing/reports/plugins");
 export const CATALOG_FILE = join(REPO, RES ? "catalog.json" : "testing/catalog.json");
-/** Release build that gets installed, and the development build the tests need. */
-export const RELEASE_BUILD = join(REPO, RES ? "build" : "release/stage/build");
+/** Release build of each edition that gets installed, and the development build the tests need. */
+export const RELEASE_BUILDS = Object.fromEntries(EDITIONS.map(edition => [edition, join(REPO, RES ? "" : "release/stage", versionFor("build", edition))])) as Record<Edition, string>;
 /** Vencord's source and what it needs to build, for people who add their own plugins. */
 export const SOURCE = join(REPO, RES ? "source" : "release/stage/source");
 /** The launcher and the hook that start Discord Phoenix, see phoenix/. */
 export const PHOENIX_PROGRAMS = join(REPO, RES ? "phoenix" : "phoenix/target/release");
 export const TEST_BUILD = join(REPO, RES ? "testbuild" : "dist");
 export const PRODUCT_FILE = join(REPO, RES ? "product.json" : "ecosystem/product.json");
+/** What was read of Vencord Arabic, see arabic-source.ts. */
+export const ARABIC_FILE = join(REPO, RES ? "arabic.json" : "ecosystem/arabic.json");
 export const MANAGER_ASSETS = join(REPO, RES ? "manager" : "ecosystem/manager");
 export const LOGO = join(REPO, RES ? "manager/logo.svg" : "docs/brand/n3kcord.svg");
 export const INJECTOR = join(REPO, RES ? "sandbox/injector.js" : "ecosystem/sandbox/injector.js");

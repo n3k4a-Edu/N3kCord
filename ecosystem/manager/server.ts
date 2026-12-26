@@ -12,10 +12,12 @@ import type { AddressInfo } from "node:net";
 import { join } from "node:path";
 
 import type { CatalogEntry } from "../catalog.ts";
+import { checkArabic, downloadedText, downloadText } from "../lib/arabic-source.ts";
 import { addCustomPlugins, CUSTOM_PLUGINS, hasCustomPlugins, listCustomPlugins, removeCustomPlugin } from "../lib/custom-plugins.ts";
 import { createBundle, createDistribution } from "../lib/distribution.ts";
+import { type Edition, editionOf, EDITIONS, versionFor } from "../lib/editions.ts";
 import { copyTree, removeTree } from "../lib/files.ts";
-import { CATALOG_FILE, CLASSICS, HOME, LOGO, MANAGER_ASSETS, PRODUCT_FILE, RELEASE_BUILD, REPO, REPORTS, SEED_REPORTS } from "../lib/paths.ts";
+import { CATALOG_FILE, CLASSICS, HOME, LOGO, MANAGER_ASSETS, PRODUCT_FILE, RELEASE_BUILDS, REPO, REPORTS, SEED_REPORTS } from "../lib/paths.ts";
 import { closeEngine, copyFromVencord, findPhoenixPlugins, loadCustomPhoenix, openPhoenix, phoenixState, preparePhoenixPlugins, removePhoenixPlugin, setPhoenix } from "../lib/phoenix.ts";
 import { createReport } from "../lib/problem-report.ts";
 import { download, hasRelease, isNewer, latestRelease } from "../lib/releases.ts";
@@ -46,21 +48,27 @@ function log(text: string) {
     appendFileSync(LOG, `${new Date().toISOString()} ${text}\n`);
 }
 
-/** Adds the build that ships with this app once. An updated app therefore brings its build, and a later rollback is kept. */
-function addBundledBuild() {
-    if (!existsSync(join(RELEASE_BUILD, "patcher.js"))) return;
-    if (distribution.versions().some(v => v.version === product.version && v.vencordRevision === product.vencordRevision)) return;
-    distribution.addBuild(createBundle(RELEASE_BUILD, { version: product.version, vencordRevision: product.vencordRevision, builtAt: new Date().toISOString() }));
-    distribution.activate(product.version);
+const currentEdition = () => editionOf(distribution.status(CLASSICS[0].id).active);
+
+/** Adds the builds that ship with this app once. An updated app therefore brings its builds, and a later rollback is kept. */
+function addBundledBuilds() {
+    const edition = currentEdition(), has = (version: string) => distribution.versions().some(v => v.version === version && v.vencordRevision === product.vencordRevision);
+    const missing = EDITIONS.filter(e => existsSync(join(RELEASE_BUILDS[e], "patcher.js")) && !has(versionFor(product.version, e)));
+    for (const e of missing) {
+        distribution.addBuild(createBundle(RELEASE_BUILDS[e], { version: versionFor(product.version, e), vencordRevision: product.vencordRevision, builtAt: new Date().toISOString() }));
+    }
+    if (missing.includes(edition)) distribution.activate(versionFor(product.version, edition));
+    return missing.includes(edition);
 }
 
 /** Makes the build that fits the person: the one this app brought, or a new one when they have their own plugins or a newer Vencord. */
-async function rebuild() {
-    if (!listCustomPlugins().length && !currentSource(included).downloaded) {
-        if (distribution.versions().some(v => v.version === product.version)) distribution.activate(product.version);
+async function rebuild(edition: Edition = currentEdition()) {
+    if (!listCustomPlugins().length && !currentSource(included).downloaded && !(edition === "arabic" && downloadedText())) {
+        const version = versionFor(product.version, edition);
+        if (distribution.versions().some(v => v.version === version)) distribution.activate(version);
         return;
     }
-    const bundle = await buildVencord(included);
+    const bundle = await buildVencord(included, edition);
     distribution.addBuild(bundle);
     distribution.activate(bundle.manifest.version);
 }
@@ -93,6 +101,15 @@ const changeCustom = <T>(change: () => T) => exclusively(async () => {
     }
 });
 
+/** Installs official Vencord alone, or together with the plugins from Vencord Arabic. Every Discord loads the same build. */
+const changeEdition = (edition: Edition) => exclusively(async () => {
+    if (!EDITIONS.includes(edition)) throw new Error("Unknown edition");
+    requireClosed();
+    await rebuild(edition);
+    // Only the first time, as the person may have turned it off since
+    if (edition === "arabic" && !("ArabicUI" in enabledPlugins())) setPlugins({ ArabicUI: true });
+});
+
 async function choose(title: string, given: unknown) {
     if (typeof given === "string" && given) return given;
     if (!pickFolder) throw new Error("Choosing a folder needs the desktop app");
@@ -104,7 +121,7 @@ function state() {
     const { vencordVersion, revision } = currentSource(included), running = runningDiscords();
     const none = { status: "NOT TESTED", reason: "No test has been run" };
     return {
-        product,
+        product, edition: currentEdition(),
         vencord: { version: vencordVersion, revision },
         versions: distribution.versions(),
         // The ones for testers only when they are there
@@ -126,7 +143,7 @@ function problemReport() {
     const classics = CLASSICS.map(({ id, name }) => ({ name, ...distribution.status(id) })).filter(({ discordVersion }) => discordVersion);
     return createReport({
         versions: {
-            N3kCord: product.version, Vencord: `${vencordVersion} at ${revision?.slice(0, 9)}`,
+            N3kCord: product.version, Vencord: `${vencordVersion} at ${revision?.slice(0, 9)}${currentEdition() === "arabic" ? ", with Vencord Arabic" : ""}`,
             ...Object.fromEntries(classics.map(({ name, discordVersion, injection }) => [name, `${discordVersion}, ${mods[injection.kind]}`])),
             "Discord Phoenix": version ?? "not on this computer"
         },
@@ -162,18 +179,27 @@ function requireClosed() {
 const appRelease = () => latestRelease(product.releaseRepo, /^N3kCordManager-Setup-.+\.exe$/);
 
 async function checkUpdates() {
-    // Two separate tracks: Vencord from its official repository, this app from its own releases.
-    const [vencord, release] = await Promise.all([
+    // Separate tracks: Vencord from its official repository, Vencord Arabic from its own, this app from its own releases.
+    const [vencord, arabic, release] = await Promise.all([
         checkOfficial(currentSource(included).revision),
+        currentEdition() === "arabic" ? checkArabic() : null,
         hasRelease(product.releaseRepo).then(exists => exists ? appRelease() : null)
     ]);
-    return { vencord, app: { current: product.version, release: release && { tag: release.tag, notes: release.notes, isNew: isNewer(release.tag, product.version) } } };
+    return { vencord, arabic: arabic && { changed: arabic.changed, added: arabic.added, hasText: !!arabic.text }, app: { current: product.version, release: release && { tag: release.tag, notes: release.notes, isNew: isNewer(release.tag, product.version) } } };
 }
 
 const updateVencord = () => exclusively(async () => {
     const { latest } = await checkOfficial(currentSource(included).revision);
     if (!latest) throw new Error("You already have the latest Vencord");
-    await downloadOfficial(latest, rebuild);
+    await downloadOfficial(latest, () => rebuild());
+    return { version: distribution.status(CLASSICS[0].id).active };
+});
+
+const updateArabic = () => exclusively(async () => {
+    if (currentEdition() !== "arabic") throw new Error("Vencord Arabic is not selected");
+    const { text } = await checkArabic();
+    if (!text) throw new Error("You already have the latest Arabic text");
+    await downloadText(text, () => rebuild());
     return { version: distribution.status(CLASSICS[0].id).active };
 });
 
@@ -224,8 +250,10 @@ const actions: Record<string, (input: any) => unknown> = {
         setPlugins({ [plugin.id]: enabled });
         return {};
     },
+    "POST /api/edition": async ({ edition }) => { await changeEdition(edition); return {}; },
     "POST /api/activate": ({ version }) => { distribution.activate(String(version)); return {}; },
     "POST /api/update/vencord": updateVencord,
+    "POST /api/update/arabic": updateArabic,
     "POST /api/update/app": updateApp,
     "POST /api/test": ({ plugins }) => { startCampaign(plugins); return {}; },
     "POST /api/backup": () => ({ name: createBackup() }),
@@ -248,9 +276,7 @@ export async function startManager(port = 0, desktop: Desktop | null = null) {
     mkdirSync(HOME, { recursive: true });
     if (SEED_REPORTS && !existsSync(REPORTS)) copyTree(SEED_REPORTS, REPORTS);
     await discardLeftovers();
-    const isNewBuild = !distribution.versions().some(v => v.version === product.version && v.vencordRevision === product.vencordRevision);
-    addBundledBuild();
-    if (isNewBuild) exclusively(rebuild).then(() => log("build ok"), e => log(`build failed: ${e.message}`));
+    if (addBundledBuilds()) exclusively(() => rebuild()).then(() => log("build ok"), e => log(`build failed: ${e.message}`));
     await loadCustomPhoenix(log);
     // A test run that was cut off can leave a Discord shortcut pointing at the test copy.
     restoreShortcuts();

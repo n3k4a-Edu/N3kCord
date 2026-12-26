@@ -1,0 +1,32 @@
+name: Vencord Arabic - look for changes
+on:
+    schedule:
+        - cron: "37 5 * * *"
+    workflow_dispatch:
+permissions:
+    contents: read
+    issues: write
+
+# Only compares names and checksums on GitHub, and runs nothing from Vencord Arabic. A person reads the changes.
+jobs:
+    look:
+        if: github.repository != 'Vencord/Vencord'
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+              with:
+                  node-version: 24
+            - name: Open an issue when there is something new
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  GH_REPO: ${{ github.repository }}
+                  TITLE: Vencord Arabic has new changes
+              run: |
+                  node ecosystem/check-arabic.ts | tee "$RUNNER_TEMP/arabic.txt"
+                  grep -q '^changes=' "$RUNNER_TEMP/arabic.txt" || exit 0
+                  if gh issue list --state open --json title -q '.[].title' | grep -Fxq "$TITLE"; then echo "Already reported"; exit 0; fi
+                  { sed '/^changes=/d' "$RUNNER_TEMP/arabic.txt"; echo; echo "Read the changes, bring over what is safe, then run \`node ecosystem/check-arabic.ts --seen\`."; } > "$RUNNER_TEMP/body.md"
+                  gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
