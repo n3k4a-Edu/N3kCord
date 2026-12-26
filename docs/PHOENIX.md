@@ -1,6 +1,6 @@
 # Discord Phoenix (preview)
 
-Phoenix is Discord's new native desktop app. It is written in Rust and has no JavaScript, so Vencord cannot run in it: there is nothing for Vencord to patch. N3kCord has its own engine for Phoenix instead, with 108 of Vencord's plugins written again for it.
+Phoenix is Discord's new native desktop app. It is written in Rust and has no JavaScript, so Vencord cannot run in it: there is nothing for Vencord to patch. N3kCord has its own engine for Phoenix instead, with 113 of Vencord's plugins written again for it.
 
 > [!IMPORTANT]
 > This is a preview. Phoenix 2.0.102170 was seen reaching its sign-in screen through the engine, reacting to an answer that a plugin changed, and running a custom plugin. Everything after sign-in was only tested against a simulated Discord. If you try it, please [report what you see](https://github.com/n3k4a-Edu/N3kCord/issues).
@@ -21,17 +21,17 @@ Phoenix has to be installed already. N3kCord does not unlock it for accounts tha
 
 ## Plugins
 
-| About                    | Plugins                                                                                                                                                                                                                                                                                                     |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Your status              | AutoDNDWhilePlaying, CustomIdle, CustomRPC, GameActivityToggle, IgnoreActivities, MusicRichPresence                                                                                                                                                                                                         |
-| Messages you send        | AddAttachments, AnonymiseFileNames, ClearURLs, CustomCommands, GifProviderSwitcher, GreetStickerPicker, NoReplyMention, petpet, PreviewMessage, SendTimestamps, SilentMessageToggle, SilentTyping, SpotifyShareCommands, SuperReactionTweaks, TextReplace, Translate, VoiceMessages                         |
-| Messages you see         | BetterSearch, CopyEmojiMarkdown, Dearrow, DontRoundMyTimestamps, FixCodeblockGap, JumpToTop, MessageLatency, MessageLinkEmbeds, MessageLogger, NoBlockedMessages, OpenInApp, ReplaceGoogleSearch, ReplyTimestamp, RevealAllSpoilers, Unindent, UnsuppressEmbeds, ValidReply, ValidUser, ViewRaw, WhoReacted |
-| Pictures and files       | BetterGifAltText, BlurNSFW, CopyFileContents, DirectFileDownload, FixImagesQuality, HideMedia, ImageFilename, ImageLink, ImageZoom, NoMosaic, PictureInPicture, ReverseImageSearch, ViewIcons, VoiceDownload                                                                                                |
-| People                   | CopyUserURLs, EditUsers, ForceOwnerCrown, FriendInvites, ImplicitRelationships, IrcColors, MutualGroupDMs, NoProfileThemes, PlatformIndicators, RelationshipNotifier, ReviewDB, ShowConnections, ShowMeYourName, ShowTimeoutDuration, SortFriendRequests, UserMessagesPronouns, UserVoiceShow               |
-| Servers                  | AccountPanelServerProfile, BetterRoleContext, BetterRoleDot, ExpressionManager, MemberCount, NewGuildSettings, NoServerEmojis, OverrideForumDefaults, PauseInvitesForever, PermissionsViewer, ServerInfo, ServerListIndicators                                                                              |
-| Voice and music          | BiggerStreamPreview, CallTimer, DisableCallIdle, SpotifyControls, VcNarrator, VolumeBooster                                                                                                                                                                                                                 |
-| Notifications and typing | NoPendingCount, NoTypingAnimation, OnePingPerDM, PinDMs, ReadAllNotificationsButton, TypingIndicator, TypingTweaks, XSOverlay                                                                                                                                                                               |
-| Privacy and the app      | BetterSessions, LoadingQuotes, NoF1, NoTrack, oneko, StartupTimings, SupportHelper, VencordToolbox                                                                                                                                                                                                          |
+| About                    | Plugins                                                                                                                                                                                                                                                                                                                               |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Your status              | AutoDNDWhilePlaying, CustomIdle, CustomRPC, GameActivityToggle, IgnoreActivities, MusicRichPresence                                                                                                                                                                                                                                   |
+| Messages you send        | AddAttachments, AnonymiseFileNames, ClearURLs, CustomCommands, GifPaste, GifProviderSwitcher, GreetStickerPicker, NoReplyMention, petpet, PreviewMessage, QuickMention, QuickReply, SendTimestamps, SilentMessageToggle, SilentTyping, SpotifyShareCommands, StickerPaste, SuperReactionTweaks, TextReplace, Translate, VoiceMessages |
+| Messages you see         | BetterSearch, CopyEmojiMarkdown, Dearrow, DontRoundMyTimestamps, FixCodeblockGap, JumpToTop, MessageLatency, MessageLinkEmbeds, MessageLogger, NoBlockedMessages, OpenInApp, ReplaceGoogleSearch, ReplyTimestamp, RevealAllSpoilers, Unindent, UnsuppressEmbeds, ValidReply, ValidUser, ViewRaw, WhoReacted                           |
+| Pictures and files       | BetterGifAltText, BlurNSFW, CopyFileContents, DirectFileDownload, FixImagesQuality, HideMedia, ImageFilename, ImageLink, ImageZoom, NoMosaic, PictureInPicture, ReverseImageSearch, ViewIcons, VoiceDownload                                                                                                                          |
+| People                   | CopyUserURLs, EditUsers, ForceOwnerCrown, FriendInvites, ImplicitRelationships, IrcColors, MutualGroupDMs, NoProfileThemes, PlatformIndicators, RelationshipNotifier, ReviewDB, ShowConnections, ShowMeYourName, ShowTimeoutDuration, SortFriendRequests, UserMessagesPronouns, UserVoiceShow                                         |
+| Servers                  | AccountPanelServerProfile, BetterRoleContext, BetterRoleDot, ExpressionManager, MemberCount, MutedServersActivityBadge, NewGuildSettings, NoServerEmojis, OverrideForumDefaults, PauseInvitesForever, PermissionsViewer, ServerInfo, ServerListIndicators                                                                             |
+| Voice and music          | BiggerStreamPreview, CallTimer, DisableCallIdle, SpotifyControls, VcNarrator, VolumeBooster                                                                                                                                                                                                                                           |
+| Notifications and typing | NoPendingCount, NoTypingAnimation, OnePingPerDM, PinDMs, ReadAllNotificationsButton, TypingIndicator, TypingTweaks, XSOverlay                                                                                                                                                                                                         |
+| Privacy and the app      | BetterSessions, LoadingQuotes, NoF1, NoTrack, oneko, StartupTimings, SupportHelper, VencordToolbox                                                                                                                                                                                                                                    |
 
 All of them are off until you turn them on. Many differ from the original, because the engine cannot change Phoenix's window. It works with what Phoenix and Discord say to each other, with commands, and with an overlay. Most descriptions say what is different.
 
@@ -41,87 +41,91 @@ The [test matrix](PLUGIN_TEST_MATRIX.md) shows for every Vencord plugin whether 
 
 Where Vencord adds a button or a menu entry, you type a command as a message here. It starts with a dot or a slash. Discord does not get the command, and only you see the answer. This works only while the plugin is on and Phoenix was opened from N3kCord. If you misspell a command or its plugin is off, it is sent as a normal message that everyone sees.
 
-Some commands change something for everybody, such as `.greet`, `.embeds` or `.emojidelete`. petpet, SpotifyShareCommands, CustomCommands and Translate turn your command into another message and send that.
+Some commands change something for everybody, such as `.greet`, `.edit`, `.embeds` or `.emojidelete`. petpet, QuickReply, QuickMention, SpotifyShareCommands, CustomCommands and Translate turn your command into another message and send that.
 
 Send a command with `--help` after it to see how it is used, such as `.download --help`. `.toolbox` lists your plugins that are on, with most of their commands.
 
 <details>
 <summary>All commands</summary>
 
-| Command                | What it does                                                                                            | Plugin                     |
-| ---------------------- | ------------------------------------------------------------------------------------------------------- | -------------------------- |
-| `.exitidle`            | Goes online again after you were idle                                                                   | CustomIdle                 |
-| `.gameactivity`        | Switches game activity on or off                                                                        | GameActivityToggle         |
-| `.spotifyactivity`     | Switches Spotify activity on or off                                                                     | GameActivityToggle         |
-| `.attach`              | Adds the files you send with it to your own message. As a reply                                         | AddAttachments             |
-| `.commands`            | Lists the commands you made                                                                             | CustomCommands             |
-| `.greet`               | Greets a new member with a sticker: wumpus, nelly, clyde, choco, doggo, peach. As a reply               | GreetStickerPicker         |
-| `.petpet`              | Sends a GIF of a hand that pets a picture: of @user, of the message you reply to, or behind a link      | petpet                     |
-| `.preview`             | Shows your message only to you                                                                          | PreviewMessage             |
-| `.track`               | Sends a link to the track you hear, with your text before it                                            | SpotifyShareCommands       |
-| `.album`               | The same for its album                                                                                  | SpotifyShareCommands       |
-| `.artist`              | The same for its artist                                                                                 | SpotifyShareCommands       |
-| `.translate`           | As a reply, shows the translation of a message. With a text, sends its translation                      | Translate                  |
-| `.voice`               | Opens a window to record a voice message for this channel. Nothing is sent before you choose Send there | VoiceMessages              |
-| `.emoji`               | Copies emojis as text, from your text or from the message you reply to                                  | CopyEmojiMarkdown          |
-| `.top`                 | Links to the first message in this channel                                                              | JumpToTop                  |
-| `.open`                | Opens a link in its app                                                                                 | OpenInApp                  |
-| `.search`              | Gives links that search for a text, or for the message you reply to                                     | ReplaceGoogleSearch        |
-| `.reveal`              | Reveals all spoilers in a message. As a reply                                                           | RevealAllSpoilers          |
-| `.revealall`           | Reveals all spoilers in this channel, except in your own messages                                       | RevealAllSpoilers          |
-| `.embeds`              | Shows the embeds of a message again, or removes them, for everybody. As a reply                         | UnsuppressEmbeds           |
-| `.raw`                 | Shows and copies the raw data of the message you reply to, its text, this channel or this server        | ViewRaw                    |
-| `.whoreacted`          | Lists who reacted to a message. As a reply                                                              | WhoReacted                 |
-| `.copyfile`            | Copies the contents of a text file. As a reply                                                          | CopyFileContents           |
-| `.download`            | Saves the file of a message into your Downloads folder. As a reply                                      | DirectFileDownload         |
-| `.hidemedia`           | Hides the attachments, embeds and stickers of a message, or shows them again. As a reply                | HideMedia                  |
-| `.pip`                 | Opens the video of a message in a window that can float above everything. As a reply                    | PictureInPicture           |
-| `.imagesearch`         | Gives links that search for the picture of a message. As a reply                                        | ReverseImageSearch         |
-| `.avatar`              | Shows the avatar of a user, or your own                                                                 | ViewIcons                  |
-| `.banner`              | Shows the banner of a user, or your own                                                                 | ViewIcons                  |
-| `.decoration`          | Shows the avatar decoration of a user, or your own                                                      | ViewIcons                  |
-| `.servericon`          | Shows the icon of this server                                                                           | ViewIcons                  |
-| `.serverbanner`        | Shows the banner of this server                                                                         | ViewIcons                  |
-| `.groupicon`           | Shows the icon of this group                                                                            | ViewIcons                  |
-| `.download`            | Saves a voice message into your Downloads folder. As a reply                                            | VoiceDownload              |
-| `.userurl`             | Copies the link to someone's profile. Without a user it takes the author of the message you reply to    | CopyUserURLs               |
-| `.edituser`            | Changes how someone looks to you                                                                        | EditUsers                  |
-| `.createfriendinvite`  | Generates a friend invite link                                                                          | FriendInvites              |
-| `.friendinvites`       | View a list of all generated friend invites                                                             | FriendInvites              |
-| `.revokefriendinvites` | Revokes all generated friend invites                                                                    | FriendInvites              |
-| `.implicit`            | Lists people Discord thinks you should be friends with                                                  | ImplicitRelationships      |
-| `.reviews`             | Shows the reviews of a user or of this server                                                           | ReviewDB                   |
-| `.serverprofile`       | Shows your profile in this server                                                                       | AccountPanelServerProfile  |
-| `.role`                | Shows the colour, id, position and icon of a role in this server                                        | BetterRoleContext          |
-| `.rolecolor`           | Copies the role colour of someone in this server                                                        | BetterRoleDot              |
-| `.clone`               | Copies the first emoji of the message to a server of yours. As a reply                                  | ExpressionManager          |
-| `.emojirename`         | Gives an emoji of this server another name                                                              | ExpressionManager          |
-| `.emojidelete`         | Deletes an emoji of this server, after you confirmed it                                                 | ExpressionManager          |
-| `.stickerlink`         | Copies the link to the sticker of the message. As a reply                                               | ExpressionManager          |
-| `.pauseinvites`        | Pauses the invites of this server until you resume them                                                 | PauseInvitesForever        |
-| `.resumeinvites`       | Opens the invites of this server again                                                                  | PauseInvitesForever        |
-| `.permissions`         | Shows the permissions of this server's roles, or of a user, role or channel                             | PermissionsViewer          |
-| `.serverinfo`          | Shows the info of this server                                                                           | ServerInfo                 |
-| `.serverpeople`        | Shows which friends, blocked and ignored users are in this server                                       | ServerInfo                 |
-| `.streampreview`       | Shows the preview of someone's stream                                                                   | BiggerStreamPreview        |
-| `.play`                | Goes on playing on Spotify                                                                              | SpotifyControls            |
-| `.pause`               | Pauses Spotify                                                                                          | SpotifyControls            |
-| `.next`                | Plays the next track on Spotify                                                                         | SpotifyControls            |
-| `.prev`                | Plays the previous track on Spotify, or this one from its start                                         | SpotifyControls            |
-| `.shuffle`             | Switches shuffle on Spotify                                                                             | SpotifyControls            |
-| `.repeat`              | Repeats everything, one track or nothing on Spotify                                                     | SpotifyControls            |
-| `.volume`              | Sets Spotify's volume from 0 to 100                                                                     | SpotifyControls            |
-| `.seek`                | Jumps to a time in the track on Spotify, such as 1:20                                                   | SpotifyControls            |
-| `.uservolume`          | Makes a user or their stream louder than Discord allows                                                 | VolumeBooster              |
-| `.pin`                 | Pins this direct message or group. With a number it goes to that position of the custom order           | PinDMs                     |
-| `.unpin`               | Unpins this direct message or group, or the one with this number in .pins                               | PinDMs                     |
-| `.pins`                | Lists your pinned direct messages and groups                                                            | PinDMs                     |
-| `.readall`             | Marks everything in your servers as read                                                                | ReadAllNotificationsButton |
-| `.sessions`            | Shows the devices on which you are signed in                                                            | BetterSessions             |
-| `.sessionname`         | Names a device by its number in .sessions. Without a name it gets its own one back                      | BetterSessions             |
-| `.startup`             | Shows the times of the last start                                                                       | StartupTimings             |
-| `.debug`               | Copies debug info. With "plugins" only the list of plugins                                              | SupportHelper              |
-| `.toolbox`             | Lists your plugins and their commands, or switches one                                                  | VencordToolbox             |
+| Command                | What it does                                                                                                       | Plugin                     |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------ | -------------------------- |
+| `.exitidle`            | Goes online again after you were idle                                                                              | CustomIdle                 |
+| `.gameactivity`        | Switches game activity on or off                                                                                   | GameActivityToggle         |
+| `.spotifyactivity`     | Switches Spotify activity on or off                                                                                | GameActivityToggle         |
+| `.attach`              | Adds the files you send with it to your own message. As a reply                                                    | AddAttachments             |
+| `.commands`            | Lists the commands you made                                                                                        | CustomCommands             |
+| `.greet`               | Greets a new member with a sticker: wumpus, nelly, clyde, choco, doggo, peach. As a reply                          | GreetStickerPicker         |
+| `.petpet`              | Sends a GIF of a hand that pets a picture: of @user, of the message you reply to, or behind a link                 | petpet                     |
+| `.preview`             | Shows your message only to you                                                                                     | PreviewMessage             |
+| `.reply`               | Sends your text as a reply to the last message. With `^2` before the text it is the one before it                  | QuickReply                 |
+| `.edit`                | Changes the text of your last message in this channel. ^2 is the one before it. As a reply it changes that message | QuickReply                 |
+| `.mention`             | Sends your text with a mention of the author instead of a reply. As a reply                                        | QuickMention               |
+| `.nosticker`           | Drops the sticker that waits for your next message in this channel                                                 | StickerPaste               |
+| `.track`               | Sends a link to the track you hear, with your text before it                                                       | SpotifyShareCommands       |
+| `.album`               | The same for its album                                                                                             | SpotifyShareCommands       |
+| `.artist`              | The same for its artist                                                                                            | SpotifyShareCommands       |
+| `.translate`           | As a reply, shows the translation of a message. With a text, sends its translation                                 | Translate                  |
+| `.voice`               | Opens a window to record a voice message for this channel. Nothing is sent before you choose Send there            | VoiceMessages              |
+| `.emoji`               | Copies emojis as text, from your text or from the message you reply to                                             | CopyEmojiMarkdown          |
+| `.top`                 | Links to the first message in this channel                                                                         | JumpToTop                  |
+| `.open`                | Opens a link in its app                                                                                            | OpenInApp                  |
+| `.search`              | Gives links that search for a text, or for the message you reply to                                                | ReplaceGoogleSearch        |
+| `.reveal`              | Reveals all spoilers in a message. As a reply                                                                      | RevealAllSpoilers          |
+| `.revealall`           | Reveals all spoilers in this channel, except in your own messages                                                  | RevealAllSpoilers          |
+| `.embeds`              | Shows the embeds of a message again, or removes them, for everybody. As a reply                                    | UnsuppressEmbeds           |
+| `.raw`                 | Shows and copies the raw data of the message you reply to, its text, this channel or this server                   | ViewRaw                    |
+| `.whoreacted`          | Lists who reacted to a message. As a reply                                                                         | WhoReacted                 |
+| `.copyfile`            | Copies the contents of a text file. As a reply                                                                     | CopyFileContents           |
+| `.download`            | Saves the file of a message into your Downloads folder. As a reply                                                 | DirectFileDownload         |
+| `.hidemedia`           | Hides the attachments, embeds and stickers of a message, or shows them again. As a reply                           | HideMedia                  |
+| `.pip`                 | Opens the video of a message in a window that can float above everything. As a reply                               | PictureInPicture           |
+| `.imagesearch`         | Gives links that search for the picture of a message. As a reply                                                   | ReverseImageSearch         |
+| `.avatar`              | Shows the avatar of a user, or your own                                                                            | ViewIcons                  |
+| `.banner`              | Shows the banner of a user, or your own                                                                            | ViewIcons                  |
+| `.decoration`          | Shows the avatar decoration of a user, or your own                                                                 | ViewIcons                  |
+| `.servericon`          | Shows the icon of this server                                                                                      | ViewIcons                  |
+| `.serverbanner`        | Shows the banner of this server                                                                                    | ViewIcons                  |
+| `.groupicon`           | Shows the icon of this group                                                                                       | ViewIcons                  |
+| `.download`            | Saves a voice message into your Downloads folder. As a reply                                                       | VoiceDownload              |
+| `.userurl`             | Copies the link to someone's profile. Without a user it takes the author of the message you reply to               | CopyUserURLs               |
+| `.edituser`            | Changes how someone looks to you                                                                                   | EditUsers                  |
+| `.createfriendinvite`  | Generates a friend invite link                                                                                     | FriendInvites              |
+| `.friendinvites`       | View a list of all generated friend invites                                                                        | FriendInvites              |
+| `.revokefriendinvites` | Revokes all generated friend invites                                                                               | FriendInvites              |
+| `.implicit`            | Lists people Discord thinks you should be friends with                                                             | ImplicitRelationships      |
+| `.reviews`             | Shows the reviews of a user or of this server                                                                      | ReviewDB                   |
+| `.serverprofile`       | Shows your profile in this server                                                                                  | AccountPanelServerProfile  |
+| `.role`                | Shows the colour, id, position and icon of a role in this server                                                   | BetterRoleContext          |
+| `.rolecolor`           | Copies the role colour of someone in this server                                                                   | BetterRoleDot              |
+| `.clone`               | Copies the first emoji of the message to a server of yours. As a reply                                             | ExpressionManager          |
+| `.emojirename`         | Gives an emoji of this server another name                                                                         | ExpressionManager          |
+| `.emojidelete`         | Deletes an emoji of this server, after you confirmed it                                                            | ExpressionManager          |
+| `.stickerlink`         | Copies the link to the sticker of the message. As a reply                                                          | ExpressionManager          |
+| `.pauseinvites`        | Pauses the invites of this server until you resume them                                                            | PauseInvitesForever        |
+| `.resumeinvites`       | Opens the invites of this server again                                                                             | PauseInvitesForever        |
+| `.permissions`         | Shows the permissions of this server's roles, or of a user, role or channel                                        | PermissionsViewer          |
+| `.serverinfo`          | Shows the info of this server                                                                                      | ServerInfo                 |
+| `.serverpeople`        | Shows which friends, blocked and ignored users are in this server                                                  | ServerInfo                 |
+| `.streampreview`       | Shows the preview of someone's stream                                                                              | BiggerStreamPreview        |
+| `.play`                | Goes on playing on Spotify                                                                                         | SpotifyControls            |
+| `.pause`               | Pauses Spotify                                                                                                     | SpotifyControls            |
+| `.next`                | Plays the next track on Spotify                                                                                    | SpotifyControls            |
+| `.prev`                | Plays the previous track on Spotify, or this one from its start                                                    | SpotifyControls            |
+| `.shuffle`             | Switches shuffle on Spotify                                                                                        | SpotifyControls            |
+| `.repeat`              | Repeats everything, one track or nothing on Spotify                                                                | SpotifyControls            |
+| `.volume`              | Sets Spotify's volume from 0 to 100                                                                                | SpotifyControls            |
+| `.seek`                | Jumps to a time in the track on Spotify, such as 1:20                                                              | SpotifyControls            |
+| `.uservolume`          | Makes a user or their stream louder than Discord allows                                                            | VolumeBooster              |
+| `.pin`                 | Pins this direct message or group. With a number it goes to that position of the custom order                      | PinDMs                     |
+| `.unpin`               | Unpins this direct message or group, or the one with this number in .pins                                          | PinDMs                     |
+| `.pins`                | Lists your pinned direct messages and groups                                                                       | PinDMs                     |
+| `.readall`             | Marks everything in your servers as read                                                                           | ReadAllNotificationsButton |
+| `.sessions`            | Shows the devices on which you are signed in                                                                       | BetterSessions             |
+| `.sessionname`         | Names a device by its number in .sessions. Without a name it gets its own one back                                 | BetterSessions             |
+| `.startup`             | Shows the times of the last start                                                                                  | StartupTimings             |
+| `.debug`               | Copies debug info. With "plugins" only the list of plugins                                                         | SupportHelper              |
+| `.toolbox`             | Lists your plugins and their commands, or switches one                                                             | VencordToolbox             |
 
 </details>
 
@@ -129,7 +133,7 @@ DirectFileDownload and VoiceDownload both have `.download`. If both are on, Dire
 
 ### Overlay
 
-CallTimer, LoadingQuotes, MemberCount, oneko, ServerListIndicators, SpotifyControls and TypingTweaks draw in a second window that lies exactly over Phoenix's. It follows Phoenix, and hides behind other windows with it. You cannot click it, which is why SpotifyControls has commands instead of buttons.
+CallTimer, LoadingQuotes, MemberCount, MutedServersActivityBadge, oneko, ServerListIndicators, SpotifyControls and TypingTweaks draw in a second window that lies exactly over Phoenix's. It follows Phoenix, and hides behind other windows with it. You cannot click it, which is why SpotifyControls has commands instead of buttons.
 
 ImageZoom and NoF1 use a small Windows PowerShell helper that takes keys while Phoenix is in front. It runs only while one of them is on. An antivirus program may ask about it. PictureInPicture and VoiceMessages open a small window of Microsoft Edge.
 
@@ -162,15 +166,17 @@ Nobody was signed in, so check these first if you try Phoenix, and tell us what 
 - **NoPendingCount**: it relies on how Phoenix treats requests that are marked as spam.
 - **DontRoundMyTimestamps**: that Phoenix rounds up like Discord Classic is likely, but not seen.
 - **BetterSearch**: the form of Phoenix's search requests is partly assumed.
+- **GifPaste and StickerPaste**: that Phoenix sends what you pick as a message with nothing else in it is assumed.
 - **ImageZoom and NoF1**: the key was taken from another program in a test, not from Phoenix.
 
 ### What cannot be done
 
-| Why                                                                                                                       | Plugins                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| ------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| They change Discord's window, its sounds, or what clicks and keys in it do. The engine has no way into that               | AlwaysAnimate, AlwaysExpandRoles, AlwaysTrust, BetterFolders, BetterGifPicker, BetterSettings, BetterUploadButton, BetterYouTubeEmbeds, CharacterCounter, ClientTheme, ColorSighted, FavoriteEmojiFirst, FixSpotifyEmbeds, FullSearchContext, GifPaste, KeepCurrentChannel, MentionAvatars, MessageClickActions, MoreQuickReactions, MutedServersActivityBadge, NoMaskedUrlPaste, NoSystemBadge, NotificationVolume, PlainFolderIcon, QuickMention, QuickReply, RoleColorEverywhere, SecretRingToneEnabler, ShikiCodeblocks, ShowAllMessageButtons, StickerPaste, StreamerModeOnStream, UnlockedAvatarZoom, VoiceChatDoubleClick |
-| They repair or extend Vencord, or Discord's JavaScript and styles. Phoenix has neither                                    | BlockPhoenix, ConcatenatedComponentExtractor, ConsoleJanitor, ConsoleShortcuts, CrashHandler, F8Break, FixDiscordCss, NoDevtoolsWarning, NoMiddleClickPaste, ReactErrorDecoder, Settings, ThemeAttributes                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| Left out on purpose. They give something that Discord charges for, or get around its limits, permissions or safety checks | Decor, Experiments, FakeNitro, FakeProfileThemes, iLoveSpam, NoOnboardingDelay, NoUnblockToJump, PermissionFreeWill, ShowHiddenChannels, ShowHiddenThings, SpotifyCrack, USRBG                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| Why                                                                                                                       | Plugins                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| They change Discord's window, its sounds, or what clicks and keys in it do. The engine has no way into that               | AlwaysAnimate, AlwaysExpandRoles, AlwaysTrust, BetterFolders, BetterGifPicker, BetterSettings, BetterUploadButton, BetterYouTubeEmbeds, CharacterCounter, ClientTheme, ColorSighted, FavoriteEmojiFirst, FixSpotifyEmbeds, FullSearchContext, KeepCurrentChannel, MentionAvatars, MessageClickActions, MoreQuickReactions, NoMaskedUrlPaste, NotificationVolume, PlainFolderIcon, RoleColorEverywhere, SecretRingToneEnabler, ShikiCodeblocks, ShowAllMessageButtons, StreamerModeOnStream, UnlockedAvatarZoom, VoiceChatDoubleClick |
+| They repair or extend Vencord, or Discord's JavaScript and styles. Phoenix has neither                                    | BlockPhoenix, ConcatenatedComponentExtractor, ConsoleJanitor, ConsoleShortcuts, CrashHandler, F8Break, FixDiscordCss, NoDevtoolsWarning, NoMiddleClickPaste, ReactErrorDecoder, Settings, ThemeAttributes                                                                                                                                                                                                                                                                                                                            |
+| Phoenix has a setting for it: **Enable Unread Message Badge**                                                             | NoSystemBadge                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Left out on purpose. They give something that Discord charges for, or get around its limits, permissions or safety checks | Decor, Experiments, FakeNitro, FakeProfileThemes, iLoveSpam, NoOnboardingDelay, NoUnblockToJump, PermissionFreeWill, ShowHiddenChannels, ShowHiddenThings, SpotifyCrack, USRBG                                                                                                                                                                                                                                                                                                                                                       |
 
 The rest are for browsers, Vesktop or people who develop Vencord.
 

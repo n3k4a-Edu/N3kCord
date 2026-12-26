@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { privateMessages } from "../engine/commands.ts";
+import { parseCommand, privateMessages, splitText } from "../engine/commands.ts";
 import { refusalText } from "../engine/requests.ts";
 import type { Context, RestReply, RestRequest } from "../engine/types.ts";
 
@@ -28,6 +28,29 @@ export const idToTime = (id: string) => Number(BigInt(id) >> 22n) + DISCORD_EPOC
 /** Answers a sent message with one that only the user sees. Discord never gets theirs. */
 export const answerPrivately = ({ route, body }: RestRequest, content: string): RestReply =>
     ({ status: 200, body: { ...privateMessages(route.split("/")[2], content)[0], nonce: body.nonce } });
+
+/** Says why a message was not sent and shows its text again, in more than one message if it is long. */
+export function answerUnsent(request: RestRequest, context: Context<any>, problem: string, text: string): RestReply {
+    const [first, ...others] = splitText(`${problem} Your message was not sent:\n${text}`);
+    for (const other of others) {
+        const { nonce, ...message } = answerPrivately(request, other).body;
+        context.dispatch("MESSAGE_CREATE", message);
+    }
+    return answerPrivately(request, first);
+}
+
+/** The engine sends a message as it is after 10 seconds. A look at Discord and a translation can both be needed before that. */
+export const LOOKUP_MS = 3000, TRANSLATION_MS = 6000;
+
+/** The result of some work, or `late` if it takes too long. */
+export const inTime = <T>(context: Context<any>, ms: number, work: Promise<T>, late: T) =>
+    Promise.race([work, new Promise<T>(resolve => context.after(ms, () => resolve(late)))]);
+
+/** Whether a text would be sent as it is although it looks like a command, as only Translate still looks at it. */
+export function hidesCommand(text: string) {
+    const command = parseCommand(text);
+    return command !== null && command.name !== "translate";
+}
 
 /** The body of an answer to a GET, or null when Discord refused or cannot be reached. */
 export async function get(context: Context<any>, route: string): Promise<any> {

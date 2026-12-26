@@ -35,6 +35,7 @@ import fixImagesQuality from "./fixImagesQuality.ts";
 import forceOwnerCrown from "./forceOwnerCrown.ts";
 import friendInvites from "./friendInvites.ts";
 import gameActivityToggle from "./gameActivityToggle.ts";
+import gifPaste from "./gifPaste.ts";
 import gifProviderSwitcher from "./gifProviderSwitcher.ts";
 import greetStickerPicker from "./greetStickerPicker.ts";
 import hideMedia from "./hideMedia.ts";
@@ -51,6 +52,7 @@ import messageLatency from "./messageLatency.ts";
 import messageLinkEmbeds from "./messageLinkEmbeds.ts";
 import messageLogger from "./messageLogger.ts";
 import musicRichPresence from "./musicRichPresence.ts";
+import mutedServersActivityBadge from "./mutedServersActivityBadge.ts";
 import mutualGroupDMs from "./mutualGroupDMs.ts";
 import newGuildSettings from "./newGuildSettings.ts";
 import noBlockedMessages from "./noBlockedMessages.ts";
@@ -73,6 +75,8 @@ import pictureInPicture from "./pictureInPicture.ts";
 import pinDms from "./pinDms.ts";
 import platformIndicators from "./platformIndicators.ts";
 import previewMessage from "./previewMessage.ts";
+import quickMention from "./quickMention.ts";
+import quickReply from "./quickReply.ts";
 import readAllNotificationsButton from "./readAllNotificationsButton.ts";
 import relationshipNotifier from "./relationshipNotifier.ts";
 import replaceGoogleSearch from "./replaceGoogleSearch.ts";
@@ -92,6 +96,7 @@ import sortFriendRequests from "./sortFriendRequests.ts";
 import spotifyControls from "./spotifyControls.ts";
 import spotifyShareCommands from "./spotifyShareCommands.ts";
 import startupTimings from "./startupTimings.ts";
+import stickerPaste from "./stickerPaste.ts";
 import superReactionTweaks from "./superReactionTweaks.ts";
 import supportHelper from "./supportHelper.ts";
 import textReplace from "./textReplace.ts";
@@ -116,6 +121,9 @@ import xsOverlay from "./xsOverlay.ts";
 
 /** Every plugin for Phoenix. A message passes them in this order. */
 export const plugins: PhoenixPlugin<any>[] = [
+    // Has to see what the GIF picker sends, before another plugin makes a message of its own from it
+    gifPaste,
+
     // Commands of the user's own become the text that the others work on
     customCommands,
 
@@ -139,7 +147,11 @@ export const plugins: PhoenixPlugin<any>[] = [
     // Sent messages. Those that begin with a command come first, so that nothing changes its name. Translate comes
     // before what would not survive a translation, such as timestamps
     petpet,
+    quickReply,
+    quickMention,
     translate,
+    // After all that can stop a message, so that the sticker goes on waiting then
+    stickerPaste,
     textReplace,
     sendTimestamps,
     clearURLs,
@@ -258,6 +270,7 @@ export const plugins: PhoenixPlugin<any>[] = [
     whoReacted,
 
     // Things of their own
+    mutedServersActivityBadge,
     imageZoom,
     noF1,
     oneko

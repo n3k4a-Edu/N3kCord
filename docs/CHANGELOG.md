@@ -1,5 +1,9 @@
 # Changelog
 
+## Not released yet
+
+- Discord Phoenix: QuickReply, QuickMention, GifPaste, StickerPaste and MutedServersActivityBadge, so 113 of Vencord's plugins now have a version for it
+
 ## 1.15.23-n3k.2
 
 - Discord Phoenix: 81 more plugins, so 108 of Vencord's now have a version for it. The guide says [why the others do not](PHOENIX.md#what-cannot-be-done)

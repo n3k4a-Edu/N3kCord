@@ -6,12 +6,10 @@
 
 import { parseCommand } from "../engine/commands.ts";
 import { type Context, definePhoenixPlugin, type Settings, type Values } from "../engine/types.ts";
-import { answerPrivately, SENT_MESSAGES, splitText } from "./_shared.ts";
+import { answerPrivately, answerUnsent, inTime, SENT_MESSAGES, TRANSLATION_MS } from "./_shared.ts";
 import { addNote, isOwn, loadMessage, NOT_LOADED, showLoaded } from "./shared/messages.ts";
 
 const NAMES = { google: "Google Translate", deepl: "DeepL", "deepl-pro": "DeepL", kagi: "Kagi Translate" } as const;
-/** The engine sends a message as it is after 10 seconds, so everything has to be done before. */
-const TIMEOUT_MS = 8000;
 const USAGE = "Reply to a message with `.translate` to translate it, or send `.translate <text>` to send the translation of your text.";
 
 const settings = {
@@ -56,7 +54,7 @@ async function google(text: string, from: string, to: string): Promise<Result> {
         "query.sourceLanguage": isAuto(from) ? "auto" : from,
         "query.targetLanguage": to,
         "query.text": text
-    }), { signal: AbortSignal.timeout(TIMEOUT_MS) });
+    }), { signal: AbortSignal.timeout(TRANSLATION_MS) });
     if (!response.ok) return `Google Translate refused this (${response.status}). Check the languages in the settings.`;
     const { translation, sourceLanguage } = await response.json() as any;
     return { text: translation, language: nameOf(sourceLanguage) };
@@ -72,7 +70,7 @@ async function deepl(text: string, from: string, to: string, { service, deeplApi
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: `DeepL-Auth-Key ${deeplApiKey}` },
         body: JSON.stringify({ text: [text], target_lang: DEEPL_TARGETS[to.toLowerCase()] ?? to, ...!isAuto(from) && { source_lang: source === "no" ? "nb" : source } }),
-        signal: AbortSignal.timeout(TIMEOUT_MS)
+        signal: AbortSignal.timeout(TRANSLATION_MS)
     });
     if (response.status === 403) return "Invalid DeepL API key or version.";
     if (response.status === 456) return "Your DeepL quota is used up. You can choose Google Translate in the settings.";
@@ -87,7 +85,7 @@ async function kagi(text: string, from: string, to: string, { kagiSession }: Opt
         method: "POST",
         headers: { "Content-Type": "application/json", Cookie: `kagi_session=${kagiSession}` },
         body: JSON.stringify({ text, from: isAuto(from) ? "auto" : from, to, model: "standard" }),
-        signal: AbortSignal.timeout(TIMEOUT_MS)
+        signal: AbortSignal.timeout(TRANSLATION_MS)
     });
     if (response.status === 401) return "Invalid or expired Kagi session token.";
     if (!response.ok) return `Kagi Translate refused this (${response.status}). Check the languages in the settings.`;
@@ -126,10 +124,6 @@ async function translateShown(context: Context<typeof settings>, channelId: stri
     return "The translation is below the message.";
 }
 
-/** Settles in time, whatever Discord and the service do. */
-const inTime = <T>(context: Context<any>, work: Promise<T>, late: T) =>
-    Promise.race([work, new Promise<T>(resolve => context.after(TIMEOUT_MS, () => resolve(late)))]);
-
 export default definePhoenixPlugin({
     name: "Translate",
     description: "Reply to a message with .translate to see its translation below it until the channel is loaded again, or send .translate and your text to send the translation. Google Translate, DeepL or Kagi gets the text, whichever you choose",
@@ -150,19 +144,14 @@ export default definePhoenixPlugin({
         if (isCommand && !command.text) {
             const replyTo = body.message_reference?.message_id;
             if (replyTo == null) return answerPrivately(request, USAGE);
-            return inTime(context, translateShown(context, route.split("/")[2], String(replyTo)), "The translation took too long. Try again in a few seconds.")
+            return inTime(context, TRANSLATION_MS, translateShown(context, route.split("/")[2], String(replyTo)), "The translation took too long. Try again in a few seconds.")
                 .then(answer => answerPrivately(request, answer));
         }
 
         const text = isCommand ? command.text : content;
-        return inTime<Result>(context, translate("sent", text, context.settings), "The translation took too long.").then(result => {
+        return inTime<Result>(context, TRANSLATION_MS, translate("sent", text, context.settings), "The translation took too long.").then(result => {
             if (typeof result !== "string") return void (body.content = result.text);
-            const [first, ...others] = splitText(`${result} Your message was not sent:\n${text}`);
-            for (const other of others) {
-                const { nonce, ...message } = answerPrivately(request, other).body;
-                context.dispatch("MESSAGE_CREATE", message);
-            }
-            return answerPrivately(request, first);
+            return answerUnsent(request, context, result, text);
         });
     }
 });

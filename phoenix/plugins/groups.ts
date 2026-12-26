@@ -8,8 +8,8 @@
 export const groups: Record<string, string[]> = {
     "Your status": ["AutoDNDWhilePlaying", "CustomIdle", "CustomRPC", "GameActivityToggle", "IgnoreActivities", "MusicRichPresence"],
     "Messages you send": [
-        "AddAttachments", "AnonymiseFileNames", "ClearURLs", "CustomCommands", "GifProviderSwitcher", "GreetStickerPicker", "NoReplyMention", "petpet", "PreviewMessage",
-        "SendTimestamps", "SilentMessageToggle", "SilentTyping", "SpotifyShareCommands", "SuperReactionTweaks", "TextReplace", "Translate", "VoiceMessages"
+        "AddAttachments", "AnonymiseFileNames", "ClearURLs", "CustomCommands", "GifPaste", "GifProviderSwitcher", "GreetStickerPicker", "NoReplyMention", "petpet", "PreviewMessage",
+        "QuickMention", "QuickReply", "SendTimestamps", "SilentMessageToggle", "SilentTyping", "SpotifyShareCommands", "StickerPaste", "SuperReactionTweaks", "TextReplace", "Translate", "VoiceMessages"
     ],
     "Messages you see": [
         "BetterSearch", "CopyEmojiMarkdown", "Dearrow", "DontRoundMyTimestamps", "FixCodeblockGap", "JumpToTop", "MessageLatency", "MessageLinkEmbeds", "MessageLogger", "NoBlockedMessages",
@@ -24,8 +24,8 @@ export const groups: Record<string, string[]> = {
         "ReviewDB", "ShowConnections", "ShowMeYourName", "ShowTimeoutDuration", "SortFriendRequests", "UserMessagesPronouns", "UserVoiceShow"
     ],
     "Servers": [
-        "AccountPanelServerProfile", "BetterRoleContext", "BetterRoleDot", "ExpressionManager", "MemberCount", "NewGuildSettings", "NoServerEmojis", "OverrideForumDefaults", "PauseInvitesForever",
-        "PermissionsViewer", "ServerInfo", "ServerListIndicators"
+        "AccountPanelServerProfile", "BetterRoleContext", "BetterRoleDot", "ExpressionManager", "MemberCount", "MutedServersActivityBadge", "NewGuildSettings", "NoServerEmojis", "OverrideForumDefaults",
+        "PauseInvitesForever", "PermissionsViewer", "ServerInfo", "ServerListIndicators"
     ],
     "Voice and music": ["BiggerStreamPreview", "CallTimer", "DisableCallIdle", "SpotifyControls", "VcNarrator", "VolumeBooster"],
     "Notifications and typing": ["NoPendingCount", "NoTypingAnimation", "OnePingPerDM", "PinDMs", "ReadAllNotificationsButton", "TypingIndicator", "TypingTweaks", "XSOverlay"],

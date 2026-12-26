@@ -80,7 +80,7 @@ All 166 official plugins for Discord on Windows load without errors in a signed-
 
 ## Discord Phoenix
 
-Phoenix is Discord's new native app. It has no JavaScript, so Vencord cannot run there. N3kCord has its own engine for it, with **108 Vencord plugins rewritten** so far. Many work differently than in Vencord.
+Phoenix is Discord's new native app. It has no JavaScript, so Vencord cannot run there. N3kCord has its own engine for it, with **113 Vencord plugins rewritten** so far. Many work differently than in Vencord.
 
 It works as a proxy on your computer, so your account token passes through it. [What protects it](docs/SECURITY.md#discord-phoenix) · [How it works](docs/PHOENIX.md#how-it-works) · [Write a plugin](docs/PHOENIX.md#write-a-plugin)
 

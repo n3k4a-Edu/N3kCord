@@ -445,9 +445,13 @@ export function createHub({ plugins, read, notify, log, overlay, files, about = 
         if (!plugin) return null;
         const command: Command<any> = commandsIn(plugin).find(({ name }) => name === parsed.name)!;
         const channelId = route.split("/")[2], guildId = account.learned.cache.channels.get(channelId)?.guild_id;
-        const message: CommandMessage = { channelId, text: parsed.text, replyTo: body.message_reference?.message_id == null ? null : String(body.message_reference.message_id), body, send };
+        const message: CommandMessage = {
+            channelId, text: parsed.text, replyTo: body.message_reference?.message_id == null ? null : String(body.message_reference.message_id), body,
+            send: own => pass(method, route, own),
+            edit: (id, own) => pass("PATCH", `${route}/${id}`, own)
+        };
 
-        async function send(own: Record<string, unknown>): Promise<RestReply> {
+        async function pass(method: string, route: string, own: Record<string, unknown>): Promise<RestReply> {
             const context = account.runners.get(plugin!)?.context;
             if (!context) throw new Error("The plugin was stopped");
             const sent: RestRequest = { method, route, query: new URLSearchParams(), body: structuredClone(own) };

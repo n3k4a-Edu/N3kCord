@@ -48,6 +48,8 @@ export interface CommandMessage {
     body: any;
     /** Sends a message of the user to this channel. The other plugins handle it like one that the client sends. */
     send(body: Record<string, unknown>): Promise<RestReply>;
+    /** Changes a message of the user in this channel, in the same way. */
+    edit(id: string, body: Record<string, unknown>): Promise<RestReply>;
 }
 /**
  * A message like ".name some text" or "/name some text", which Discord never gets. The user sees the answer in the same
