@@ -1,8 +1,9 @@
 # Changelog
 
-## Not released yet
+## 1.15.23-n3k.4
 
-- Discord Phoenix: AlwaysTrust and CharacterCounter, so 115 of Vencord's plugins now have a version for it
+- Discord Phoenix: AlwaysTrust, CharacterCounter, AlwaysExpandRoles, BetterGifPicker, BetterUploadButton, MessageClickActions and StreamerModeOnStream, so 120 of Vencord's plugins now have a version for it. Most of these press buttons through what Phoenix offers to screen readers, and still have to be tried in its main window
+- Discord Phoenix: `.debug window` copies which buttons Phoenix has, for people who want to help
 
 ## 1.15.23-n3k.3
 

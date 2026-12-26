@@ -7,14 +7,17 @@
 import type { PhoenixPlugin } from "../engine/types.ts";
 import accountPanelServerProfile from "./accountPanelServerProfile.ts";
 import addAttachments from "./addAttachments.ts";
+import alwaysExpandRoles from "./alwaysExpandRoles.ts";
 import alwaysTrust from "./alwaysTrust.ts";
 import anonymiseFileNames from "./anonymiseFileNames.ts";
 import autoDndWhilePlaying from "./autoDndWhilePlaying.ts";
 import betterGifAltText from "./betterGifAltText.ts";
+import betterGifPicker from "./betterGifPicker.ts";
 import betterRoleContext from "./betterRoleContext.ts";
 import betterRoleDot from "./betterRoleDot.ts";
 import betterSearch from "./betterSearch.ts";
 import betterSessions from "./betterSessions.ts";
+import betterUploadButton from "./betterUploadButton.ts";
 import biggerStreamPreview from "./biggerStreamPreview.ts";
 import blurNsfw from "./blurNsfw.ts";
 import callTimer from "./callTimer.ts";
@@ -50,6 +53,7 @@ import ircColors from "./ircColors.ts";
 import jumpToTop from "./jumpToTop.ts";
 import loadingQuotes from "./loadingQuotes.ts";
 import memberCount from "./memberCount.ts";
+import messageClickActions from "./messageClickActions.ts";
 import messageLatency from "./messageLatency.ts";
 import messageLinkEmbeds from "./messageLinkEmbeds.ts";
 import messageLogger from "./messageLogger.ts";
@@ -99,6 +103,7 @@ import spotifyControls from "./spotifyControls.ts";
 import spotifyShareCommands from "./spotifyShareCommands.ts";
 import startupTimings from "./startupTimings.ts";
 import stickerPaste from "./stickerPaste.ts";
+import streamerModeOnStream from "./streamerModeOnStream.ts";
 import superReactionTweaks from "./superReactionTweaks.ts";
 import supportHelper from "./supportHelper.ts";
 import textReplace from "./textReplace.ts";
@@ -274,6 +279,11 @@ export const plugins: PhoenixPlugin<any>[] = [
 
     // Things of their own
     characterCounter,
+    alwaysExpandRoles,
+    betterGifPicker,
+    betterUploadButton,
+    messageClickActions,
+    streamerModeOnStream,
     mutedServersActivityBadge,
     imageZoom,
     noF1,

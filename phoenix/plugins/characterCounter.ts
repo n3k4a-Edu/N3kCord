@@ -5,37 +5,9 @@
  */
 
 import { type Context, definePhoenixPlugin, type Settings } from "../engine/types.ts";
-import { KEYS_CODE, sharedHelper } from "./shared/keys.ts";
+import { window } from "./shared/window.ts";
 
 const NITRO = 2;
-
-/**
- * Asks Windows for the text field that is typed in, as a screen reader does. Only the number of letters leaves this program.
- * The message box is the wide one in the lower half of the window. Passwords are never read.
- */
-export const COUNTER = `${KEYS_CODE.replace("public class", "using System.Windows.Automation;\npublic class")}
-public class Program : PhoenixKeys {
-    [StructLayout(LayoutKind.Sequential)] struct Rect { public int L, T, R, B; }
-    [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr window, out Rect r);
-    readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer { Interval = 200 };
-    int count = -1;
-    Program() { timer.Tick += delegate { Tell(Count()); }; }
-    protected override void OnFront() { timer.Enabled = IsFront; if (!IsFront) Tell(-1); }
-    void Tell(int now) { if (now != count) Say("count " + (count = now)); }
-    static int Count() {
-        try {
-            var field = AutomationElement.FocusedElement;
-            if (field == null || field.Current.ControlType != ControlType.Edit || field.Current.IsPassword) return -1;
-            Rect window; var at = field.Current.BoundingRectangle;
-            if (at.IsEmpty || !GetWindowRect(GetForegroundWindow(), out window)) return -1;
-            if (at.Bottom < (window.T + window.B) / 2.0 || at.Width < (window.R - window.L) / 4.0) return -1;
-            object pattern;
-            if (field.TryGetCurrentPattern(TextPattern.Pattern, out pattern)) return ((TextPattern)pattern).DocumentRange.GetText(20000).Length;
-            return -1;
-        } catch { return -1; }
-    }
-    public static void Main() { new Program().Run(); }
-}`;
 
 const settings = {
     colorEffects: { type: "boolean", description: "Show a yellow, orange or red dot as you get closer to the character limit", default: true }
@@ -51,14 +23,10 @@ function draw(context: Context<typeof settings>) {
     context.overlay.show({ id: "counter", place: "bottom-right", text: `${dot}${count}/${max}` });
 }
 
-function tell(now: number) {
-    count = now;
+window.listen("count", ([now]) => {
+    count = Number(now);
     users.forEach(draw);
-}
-const helper = sharedHelper(COUNTER, line => {
-    const [, now] = /^count (-?\d+)$/.exec(line) ?? [];
-    if (now !== undefined) tell(Number(now));
-}, () => tell(-1));
+});
 
 export default definePhoenixPlugin({
     name: "CharacterCounter",
@@ -70,11 +38,11 @@ export default definePhoenixPlugin({
 
     start(context) {
         users.add(context);
-        helper.start(context);
+        window.start(context, "counter");
     },
     stop(context) {
         users.delete(context);
-        helper.stop(context);
+        window.stop(context);
         if (!users.size) count = -1;
     },
     onSettingsChange: draw

@@ -26,8 +26,8 @@ BLOCKED means the feature could not be exercised, usually because no test accoun
 
 | | Plugins |
 |---|---:|
-| Included in N3kCord's Phoenix engine | 115 |
-| Not included, [and why](PHOENIX.md#what-cannot-be-done) | 51 |
+| Included in N3kCord's Phoenix engine | 120 |
+| Not included, [and why](PHOENIX.md#what-cannot-be-done) | 46 |
 | Not needed, because they concern browsers, Vesktop or development | 9 |
 
 Included plugins pass automated tests against a simulated Discord. None has been checked in a signed-in Phoenix.

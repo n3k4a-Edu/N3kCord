@@ -810,7 +810,7 @@ describe("N3kCord itself", () => {
         assert.match(copied[0], /^>>> \*\*N3kCord\*\*: 1\.15\.23-n3k\.1\n\*\*Vencord\*\*: 1\.15\.23\n\*\*Client\*\*: Discord Phoenix 2\.0\.102170\n\*\*Platform\*\*: .+\n\*\*Enabled Plugins \(2\):\*\*\n```\nSupportHelper, JumpToTop\n```$/);
         for (const secret of [ME, GUILD, "My Guild", process.env.USERNAME || "no name"]) assert.ok(!copied[0].includes(secret));
         assert.match((await t.command(".debug plugins"))!.content, /^\*\*Enabled Plugins[^]+in your clipboard now\.$/);
-        assert.match((await t.command(".debug all"))!.content, /\.debug \[plugins\]/);
+        assert.match((await t.command(".debug all"))!.content, /\.debug \[plugins \| window\]/);
         assert.equal(copied.length, 2);
         assert.deepEqual(t.calls, []);
     });

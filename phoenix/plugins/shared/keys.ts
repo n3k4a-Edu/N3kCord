@@ -39,7 +39,7 @@ public class PhoenixKeys : NativeWindow {
         listener = delegate { Check(); };
         SetWinEventHook(3, 3, IntPtr.Zero, listener, 0, 0, 0);
     }
-    static bool IsPhoenix(IntPtr window) {
+    protected static bool IsPhoenix(IntPtr window) {
         uint id; GetWindowThreadProcessId(window, out id);
         var process = OpenProcess(0x1000, false, id);
         if (process == IntPtr.Zero) return false;
@@ -60,7 +60,10 @@ public class PhoenixKeys : NativeWindow {
         else Say("taken " + id);
     }
     protected void Release(int id) { if (taken.Remove(id)) UnregisterHotKey(Handle, id); }
-    protected void Say(string line) { Console.Out.WriteLine(line); Console.Out.Flush(); }
+    // Node writes and reads UTF-8, and the console's own reader and writer use an old code page
+    static readonly System.IO.StreamReader input = new System.IO.StreamReader(Console.OpenStandardInput(), new UTF8Encoding(false));
+    static readonly System.IO.StreamWriter output = new System.IO.StreamWriter(Console.OpenStandardOutput(), new UTF8Encoding(false)) { AutoFlush = true };
+    protected void Say(string line) { lock (output) output.WriteLine(line); }
     protected virtual void OnFront() {}
     protected virtual void OnKey(int id) {}
     protected virtual void OnLine(string line) {}
@@ -72,7 +75,10 @@ public class PhoenixKeys : NativeWindow {
         var windows = new WindowsFormsSynchronizationContext();
         new Thread(() => {
             string line;
-            while ((line = Console.In.ReadLine()) != null) { var text = line; windows.Post(_ => { OnLine(text); Say("done"); }, null); }
+            while ((line = input.ReadLine()) != null) { var text = line; windows.Post(_ => { OnLine(text); Say("done"); }, null); }
+            // After what it was told last, unless that does not end
+            windows.Post(_ => Environment.Exit(0), null);
+            Thread.Sleep(2000);
             Environment.Exit(0);
         }) { IsBackground = true }.Start();
         Check();
@@ -89,7 +95,7 @@ export interface Helper { say(line: string): void; stop(): void; }
 /** Compiles and runs C# in Windows' own PowerShell. A program's class has to be `Program`. */
 function run(code: string, { onLine, onEnd, window = PHOENIX }: { onLine?(line: string): void; onEnd?(): void; window?: string; } = {}): Helper {
     const program = join(process.env.SystemRoot ?? "C:\\Windows", String.raw`System32\WindowsPowerShell\v1.0\powershell.exe`);
-    const child = spawn(program, ["-NoProfile", "-NonInteractive", "-Command", `Add-Type -ReferencedAssemblies System.Drawing, System.Windows.Forms${/using System\.Windows\.Automation;/.test(code) ? ", UIAutomationClient, UIAutomationTypes, WindowsBase" : ""} -TypeDefinition $env:N3KCORD_CODE; [Program]::Main()`], {
+    const child = spawn(program, ["-NoProfile", "-NonInteractive", "-Command", `Add-Type -ReferencedAssemblies System.Drawing, System.Windows.Forms${/using System\.Windows\.Automation;/.test(code) ? ", System.Core, UIAutomationClient, UIAutomationTypes, WindowsBase" : ""} -TypeDefinition $env:N3KCORD_CODE; [Program]::Main()`], {
         windowsHide: true, stdio: ["pipe", "pipe", "ignore"], env: { ...process.env, N3KCORD_CODE: code, N3KCORD_WINDOW: window }
     });
     let isWanted = true, rest = "";

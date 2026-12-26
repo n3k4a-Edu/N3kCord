@@ -9,12 +9,16 @@ import { afterEach, mock, test } from "node:test";
 
 import { NO_LIMITS, runPlugins } from "../engine/testing.ts";
 import type { PhoenixPlugin } from "../engine/types.ts";
+import alwaysExpandRoles from "./alwaysExpandRoles.ts";
 import alwaysTrust, { unmaskLinks } from "./alwaysTrust.ts";
+import betterGifPicker from "./betterGifPicker.ts";
+import betterUploadButton from "./betterUploadButton.ts";
 import characterCounter from "./characterCounter.ts";
 import clearURLs from "./clearURLs.ts";
 import customCommands from "./customCommands.ts";
 import gifPaste from "./gifPaste.ts";
 import { plugins } from "./index.ts";
+import messageClickActions from "./messageClickActions.ts";
 import messageLinkEmbeds from "./messageLinkEmbeds.ts";
 import messageLogger from "./messageLogger.ts";
 import mutedServersActivityBadge from "./mutedServersActivityBadge.ts";
@@ -25,6 +29,8 @@ import { windows } from "./shared/keys.ts";
 import { withBigintIds } from "./shared/messages.ts";
 import { system } from "./shared/system.ts";
 import stickerPaste from "./stickerPaste.ts";
+import streamerModeOnStream from "./streamerModeOnStream.ts";
+import supportHelper from "./supportHelper.ts";
 import translate from "./translate.ts";
 
 const id = (n: number) => String(300_000_000_000_000_000n + BigInt(n));
@@ -51,6 +57,15 @@ function start(some: PhoenixPlugin<any>[], settings = {}, form: <T>(d: T) => T =
     const t = runPlugins(plugins.filter(plugin => some.includes(plugin)), settings, limits);
     t.dispatch("READY", form({ v: 9, user: { id: ME, username: "me" }, session_id: "s", ...READY }));
     return t;
+}
+/** Stands in for the program that reads and presses what is in Phoenix's window. Returns what it was told, and says something. */
+function useWindow() {
+    const told: string[] = [], program = { told, say: (_line: string) => { }, end: () => { }, stops: 0 };
+    mock.method(windows, "run", (_code: string, { onLine, onEnd }: any) => {
+        Object.assign(program, { say: onLine, end: onEnd });
+        return { say: (line: string) => void told.push(line), stop: () => void program.stops++ };
+    });
+    return program;
 }
 const send = (t: ReturnType<typeof start>, body: object, channel = CHANNEL) => t.requestLater("POST", `/channels/${channel}/messages`, { content: "", nonce: "7", ...body });
 /** What the user is told instead of sending the message. */
@@ -275,13 +290,13 @@ test("CharacterCounter shows the number that Windows tells, and hides it", () =>
     let say = (_line: string) => { }, end = () => { }, isStopped = false;
     mock.method(windows, "run", (_code: string, { onLine, onEnd }: any) => { say = onLine; end = onEnd; return { say() { }, stop() { isStopped = true; } }; });
     const t = start([characterCounter]), shown = () => t.overlay["CharacterCounter/counter"]?.text;
-    const counts = [0, 12, 1200, 1700, 1999, 2100].map(n => { say(`count ${n}`); return shown(); });
+    const counts = [0, 12, 1200, 1700, 1999, 2100].map(n => { say(`count\t${n}`); return shown(); });
     assert.deepEqual(counts, [undefined, "12/2000", "🟡 1200/2000", "🟠 1700/2000", "🔴 1999/2000", "🔴 2100/2000"]);
     t.set("colorEffects", false);
     assert.equal(shown(), "2100/2000");
-    say("count -1");
+    say("count\t-1");
     assert.equal(shown(), undefined);
-    say("count 5");
+    say("count\t5");
     end();
     assert.equal(shown(), undefined, "nothing old stays when the helper ends");
     t.set("enabled", false);
@@ -289,4 +304,90 @@ test("CharacterCounter shows the number that Windows tells, and hides it", () =>
     t.set("enabled", true);
     t.set("enabled", false);
     assert.ok(isStopped);
+});
+
+test("the plugins for Phoenix's window share one program, which only does what they need", () => {
+    const program = useWindow(), t = start([betterGifPicker, betterUploadButton, messageClickActions], { BetterGifPicker: { favorites: "المفضلة\t\n x" } });
+    const needs = () => program.told.findLast(line => line.startsWith("on"))!.split("\t").slice(1).sort();
+    assert.deepEqual(needs(), ["clicks", "gifs", "upload"]);
+    assert.ok(program.told.includes("gifs\tالمفضلة   x") && program.told.includes("upload\tUpload a File"), program.told.join());
+    t.set("enabled", false, "BetterGifPicker");
+    assert.deepEqual(needs(), ["clicks", "upload"]);
+    t.set("enabled", false, "BetterUploadButton");
+    assert.equal(program.stops, 0);
+    t.set("enabled", false, "MessageClickActions");
+    assert.equal(program.stops, 1);
+});
+
+test("AlwaysExpandRoles looks for the button when a profile was loaded", () => {
+    const program = useWindow(), t = start([alwaysExpandRoles]);
+    t.response("GET", `/users/${ANN}/profile`, { user: { id: ANN } });
+    assert.equal(program.told.at(-1), "roles\tView All Roles\tRoles");
+    const { length } = program.told;
+    t.response("GET", `/users/${ANN}/profile`, null, 404);
+    assert.equal(program.told.length, length);
+    t.set("enabled", false);
+});
+
+test("StreamerModeOnStream uses the shortcut once for each stream of the user, and undoes only what it did", () => {
+    const program = useWindow(), t = start([streamerModeOnStream]), keys = () => program.told.filter(line => line.startsWith("keys")).length;
+    const stream = (user: string) => ({ stream_key: `guild:${GUILD}:${VOICE}:${user}` });
+    t.dispatch("STREAM_CREATE", stream(ANN));
+    t.dispatch("STREAM_DELETE", stream(ME));
+    assert.equal(keys(), 0);
+    const after = ["STREAM_CREATE", "STREAM_CREATE", "STREAM_DELETE", "STREAM_DELETE", "STREAM_CREATE"].map(event => { t.dispatch(event, stream(ME)); return keys(); });
+    assert.deepEqual(after, [1, 1, 2, 2, 3]);
+    assert.ok(program.told.includes("keys\t17\t18\t123"));
+    // The client signs in anew during the stream
+    t.signIn(ME, READY);
+    assert.equal(keys(), 3);
+    t.dispatch("STREAM_DELETE", stream(ME));
+    assert.equal(keys(), 4);
+    t.dispatch("STREAM_CREATE", stream(ME));
+    t.set("enabled", false);
+    assert.equal(keys(), 6, "undone when it is switched off");
+
+    t.set("enabled", true);
+    for (const shortcut of ["a", "Shift+A", "Ctrl+Enter", "", "Ctrl", "Ctrl+constructor", "Alt+F4", "Ctrl+Alt+F4"]) {
+        t.set("shortcut", shortcut);
+        t.dispatch("STREAM_CREATE", stream(ME));
+        t.dispatch("STREAM_DELETE", stream(ME));
+    }
+    assert.deepEqual([keys(), t.notifications.length], [6, 8]);
+    t.set("enabled", false);
+});
+
+test("the program is told everything again when it had ended", () => {
+    const program = useWindow(), t = start([betterGifPicker, characterCounter]);
+    program.end();
+    program.told.length = 0;
+    t.set("enabled", false, "CharacterCounter");
+    t.set("enabled", true, "CharacterCounter");
+    assert.ok(program.told.includes("gifs\tFavorites"));
+    assert.deepEqual(program.told.findLast(line => line.startsWith("on"))!.split("\t").slice(1).sort(), ["counter", "gifs"]);
+    t.set("enabled", false, "CharacterCounter");
+    t.set("enabled", false, "BetterGifPicker");
+});
+
+test(".debug window copies a report of the window, or says that there was none", async () => {
+    const program = useWindow(), copied: string[] = [];
+    mock.method(system, "copy", async (text: string) => void copied.push(text));
+    const t = start([supportHelper]), asking = t.command(".debug window", { channel: CHANNEL });
+    await t.pass(1500);
+    assert.match(program.told.at(-1)!, /^report\tFavorites\t/);
+    program.say("report\t3 parts in 2 ms\tButton Reply [reply-self]");
+    assert.match((await asking)!.content, /Button Reply \[reply-self\]/);
+    assert.match(copied[0], /3 parts in 2 ms\nButton Reply/);
+    assert.equal(program.stops, 1);
+    const both = [t.command(".debug window", { channel: CHANNEL }), t.command(".debug window", { channel: CHANNEL })];
+    assert.match((await both[1])!.content, /Another report/);
+    t.set("enabled", false);
+    assert.match((await both[0])!.content, /did not answer/);
+    assert.equal(program.stops, 2);
+    t.set("enabled", true);
+    const none = t.command(".debug window", { channel: CHANNEL });
+    await t.pass(1500);
+    await t.pass(6000);
+    // The answer to the command itself does not wait that long
+    assert.match(`${(await none)!.content} ${t.dispatched.at(-1)?.d.content}`, /did not answer/);
 });
