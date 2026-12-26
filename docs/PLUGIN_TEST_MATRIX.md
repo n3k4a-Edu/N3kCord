@@ -82,7 +82,7 @@
 | [MessageLatency](../src/plugins/messageLatency) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [MessageLinkEmbeds](../src/plugins/messageLinkEmbeds) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [MessageLogger](../src/plugins/messageLogger) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
-| [MoreQuickReactions](../src/plugins/moreQuickReactions) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [MoreQuickReactions](../src/plugins/moreQuickReactions) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [MusicRichPresence](../src/plugins/musicRichPresence) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [MutedServersActivityBadge](../src/plugins/mutedServersActivityBadge) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [MutualGroupDMs](../src/plugins/mutualGroupDMs) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
@@ -90,7 +90,7 @@
 | [NoBlockedMessages](../src/plugins/noBlockedMessages) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [NoDevtoolsWarning](../src/plugins/noDevtoolsWarning) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
 | [NoF1](../src/plugins/noF1) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
-| [NoMaskedUrlPaste](../src/plugins/noMaskedUrlPaste) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [NoMaskedUrlPaste](../src/plugins/noMaskedUrlPaste) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [NoMiddleClickPaste](../src/plugins/noMiddleClickPaste) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
 | [NoMosaic](../src/plugins/noMosaic) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [NoOnboardingDelay](../src/plugins/noOnboardingDelay) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
@@ -132,7 +132,7 @@
 | [ServerInfo](../src/plugins/serverInfo) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [ServerListIndicators](../src/plugins/serverListIndicators) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [Settings](../src/plugins/_core/settings.tsx) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
-| [ShikiCodeblocks](../src/plugins/shikiCodeblocks.desktop) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [ShikiCodeblocks](../src/plugins/shikiCodeblocks.desktop) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [ShowAllMessageButtons](../src/plugins/showAllMessageButtons) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
 | [ShowConnections](../src/plugins/showConnections) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [ShowHiddenChannels](../src/plugins/showHiddenChannels) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
@@ -168,7 +168,7 @@
 | [VesktopPatches](../src/plugins/_core/vesktopPatches.vesktop.tsx) | NOT APPLICABLE | – | Only built for target "vesktop", so it is not part of the desktop client | Not needed |
 | [ViewIcons](../src/plugins/viewIcons) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [ViewRaw](../src/plugins/viewRaw) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
-| [VoiceChatDoubleClick](../src/plugins/vcDoubleClick) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Not included |
+| [VoiceChatDoubleClick](../src/plugins/vcDoubleClick) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [VoiceDownload](../src/plugins/voiceDownload) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [VoiceMessages](../src/plugins/voiceMessages) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |
 | [VolumeBooster](../src/plugins/volumeBooster) | BLOCKED | clean | Loads and patches cleanly, but its feature needs a signed-in test account | Included |

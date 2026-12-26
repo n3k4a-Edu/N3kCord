@@ -57,12 +57,14 @@ import messageClickActions from "./messageClickActions.ts";
 import messageLatency from "./messageLatency.ts";
 import messageLinkEmbeds from "./messageLinkEmbeds.ts";
 import messageLogger from "./messageLogger.ts";
+import moreQuickReactions from "./moreQuickReactions.ts";
 import musicRichPresence from "./musicRichPresence.ts";
 import mutedServersActivityBadge from "./mutedServersActivityBadge.ts";
 import mutualGroupDMs from "./mutualGroupDMs.ts";
 import newGuildSettings from "./newGuildSettings.ts";
 import noBlockedMessages from "./noBlockedMessages.ts";
 import noF1 from "./noF1.ts";
+import noMaskedUrlPaste from "./noMaskedUrlPaste.ts";
 import noMosaic from "./noMosaic.ts";
 import noPendingCount from "./noPendingCount.ts";
 import noProfileThemes from "./noProfileThemes.ts";
@@ -93,6 +95,7 @@ import reviewDB from "./reviewDB.ts";
 import sendTimestamps from "./sendTimestamps.ts";
 import serverInfo from "./serverInfo.ts";
 import serverListIndicators from "./serverListIndicators.ts";
+import shikiCodeblocks from "./shikiCodeblocks.ts";
 import showConnections from "./showConnections.ts";
 import showMeYourName from "./showMeYourName.ts";
 import showTimeoutDuration from "./showTimeoutDuration.ts";
@@ -120,6 +123,7 @@ import vcNarrator from "./vcNarrator.ts";
 import vencordToolbox from "./vencordToolbox.ts";
 import viewIcons from "./viewIcons.ts";
 import viewRaw from "./viewRaw.ts";
+import voiceChatDoubleClick from "./voiceChatDoubleClick.ts";
 import voiceDownload from "./voiceDownload.ts";
 import voiceMessages from "./voiceMessages.ts";
 import volumeBooster from "./volumeBooster.ts";
@@ -283,6 +287,10 @@ export const plugins: PhoenixPlugin<any>[] = [
     betterGifPicker,
     betterUploadButton,
     messageClickActions,
+    noMaskedUrlPaste,
+    voiceChatDoubleClick,
+    moreQuickReactions,
+    shikiCodeblocks,
     streamerModeOnStream,
     mutedServersActivityBadge,
     imageZoom,

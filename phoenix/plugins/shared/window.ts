@@ -20,17 +20,33 @@ public class Program : PhoenixKeys {
     [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr window, out Rect r);
     [DllImport("user32.dll")] static extern short GetAsyncKeyState(int key);
     [DllImport("user32.dll")] static extern uint GetDoubleClickTime();
+    [DllImport("user32.dll")] static extern uint GetClipboardSequenceNumber();
+    [DllImport("user32.dll")] static extern bool GetCursorPos(out Point at);
     [DllImport("user32.dll")] static extern void keybd_event(byte key, byte scan, uint flags, IntPtr extra);
     [DllImport("user32.dll")] static extern IntPtr SetWindowsHookEx(int kind, OnMouse run, IntPtr module, uint thread);
     [DllImport("user32.dll")] static extern bool UnhookWindowsHookEx(IntPtr hook);
     [DllImport("user32.dll")] static extern IntPtr CallNextHookEx(IntPtr hook, int code, IntPtr message, IntPtr data);
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] static extern IntPtr GetModuleHandle(string name);
-    const int SHIFT = 0x10;
+    /** What SendInput takes, with a key. The end fills it up to the size of one with a mouse. */
+    [StructLayout(LayoutKind.Sequential)] struct Input { public uint Type; public IntPtr Start; public uint Time; public IntPtr Extra; public long End; public ushort Code { set { Start = (IntPtr)((long)Start & ~0xFFFFL | value); } } public uint Flags { set { Start = (IntPtr)((long)Start & 0xFFFFFFFFL | (long)value << 32); } } }
+    [DllImport("user32.dll")] static extern uint SendInput(uint count, Input[] inputs, int size);
+    const int SHIFT = 0x10, PASTE = 1, NO_REPEAT = 0x4000;
+    const byte BACKSPACE = 0x08, CTRL = 0x11, V = 0x56;
     readonly System.Windows.Forms.Timer timer = new System.Windows.Forms.Timer { Interval = 200 };
     readonly OnMouse mouse;
     readonly object turn = new object();
     HashSet<string> on = new HashSet<string>();
-    volatile string favorites = "", upload = "";
+    volatile string favorites = "", upload = "", joined = "";
+    /** What the mouse was over when it was last looked at, if a click there joins a voice channel. */
+    readonly object hovering = new object();
+    System.Windows.Rect voice = System.Windows.Rect.Empty;
+    string hovered = ""; AutomationElement row;
+    bool isHeld;
+    volatile bool isSelected;
+    bool isTaken; volatile bool isLink; uint clipboard;
+    readonly System.Windows.Forms.Timer pasting = new System.Windows.Forms.Timer { Interval = 15 };
+    IntPtr pasteInto;
+    int hoverings;
     /** Goes up with each new thing to press, so that an older one is given up. */
     int ticket;
     int looking;
@@ -38,13 +54,17 @@ public class Program : PhoenixKeys {
     int count = -1;
     IntPtr hook; uint lastClick; int lastX, lastY;
 
-    Program() { mouse = Clicked; timer.Tick += delegate { if (Interlocked.Exchange(ref looking, 1) == 0) ThreadPool.QueueUserWorkItem(_ => { try { Look(); } catch { } finally { looking = 0; } }); }; }
+    Program() { mouse = Clicked; pasting.Tick += delegate { Paste(); }; timer.Tick += delegate { TakePaste(); if (on.Contains("joins") && Interlocked.Exchange(ref hoverings, 1) == 0) ThreadPool.QueueUserWorkItem(_ => { try { Hover(); } finally { hoverings = 0; } }); if (Interlocked.Exchange(ref looking, 1) == 0) ThreadPool.QueueUserWorkItem(_ => { try { Look(); } catch { } finally { looking = 0; } }); }; }
     protected override void OnFront() { Apply(); if (!IsFront) Tell(-1); }
     void Apply() {
-        timer.Enabled = IsFront && (on.Contains("counter") || on.Contains("gifs") || on.Contains("upload"));
-        bool wanted = IsFront && on.Contains("clicks");
+        timer.Enabled = IsFront && on.Overlaps(new[] { "counter", "gifs", "upload", "joins", "paste" });
+        timer.Interval = on.Contains("joins") ? 80 : 200;
+        bool wanted = IsFront && (on.Contains("clicks") || on.Contains("joins"));
         if (wanted && hook == IntPtr.Zero) hook = SetWindowsHookEx(14, mouse, GetModuleHandle(null), 0);
-        else if (!wanted && hook != IntPtr.Zero) { UnhookWindowsHookEx(hook); hook = IntPtr.Zero; }
+        else if (!wanted && hook != IntPtr.Zero) { UnhookWindowsHookEx(hook); hook = IntPtr.Zero; isHeld = false; }
+        if (!timer.Enabled || !on.Contains("joins")) lock (hovering) voice = System.Windows.Rect.Empty;
+        if (!timer.Enabled || !on.Contains("paste")) isSelected = false;
+        TakePaste();
         if (!on.Contains("counter")) Tell(-1);
     }
     protected override void OnLine(string line) {
@@ -53,6 +73,7 @@ public class Program : PhoenixKeys {
             case "on": on = new HashSet<string>(parts.Skip(1)); Apply(); break;
             case "gifs": favorites = parts[1]; break;
             case "upload": upload = parts[1]; break;
+            case "joined": joined = parts[1]; break;
             case "roles": { var names = parts[1].Split('|'); var heading = parts[2]; Later((window, isWanted) => ExpandRoles(window, names, heading, isWanted)); break; }
             case "keys": {
                 // Its number, until when it may be pressed, and the keys. One that comes too late is dropped without an answer
@@ -83,16 +104,18 @@ public class Program : PhoenixKeys {
     void Look() {
         var window = GetForegroundWindow();
         if (!IsPhoenix(window)) return;
+        SetThreadDpiAwarenessContext((IntPtr)(-4));
         AutomationElement field; string name, id; ControlType type;
         try { field = AutomationElement.FocusedElement; name = field.Current.Name ?? ""; type = field.Current.ControlType; id = string.Join(".", field.GetRuntimeId()); }
-        catch { Tell(-1); return; }
+        catch { Tell(-1); isSelected = false; return; }
         if (GetForegroundWindow() != window) return;
+        isSelected = on.Contains("paste") && type == ControlType.Edit && HasSelection(field);
         if (on.Contains("counter")) Tell(type == ControlType.Edit ? Count(field, window) : -1);
         if (id == focused) return;
         focused = id;
         bool isMenu = type == ControlType.Menu || type == ControlType.MenuItem, isOpened = isMenu && !wasMenu;
         wasMenu = isMenu;
-        if (on.Contains("gifs") && type == ControlType.Edit && Regex.IsMatch(name, "^[^#@]*\\b(tenor|klipy|giphy)\\b[^#@]*$", RegexOptions.IgnoreCase))
+        if (on.Contains("gifs") && type == ControlType.Edit && Regex.IsMatch(name, @"^[^#@]*\\b(tenor|klipy|giphy)\\b[^#@]*$", RegexOptions.IgnoreCase))
             // The picker names its search field after the provider. The message box has the name of a channel or person, with # or @.
             // The categories are under the field, and links and texts are none
             Later((w, isWanted) => { var above = field.Current.BoundingRectangle; Press(w, new AndCondition(Named(new[] { favorites }, ""), new NotCondition(new OrCondition(new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Hyperlink), new PropertyCondition(AutomationElement.ControlTypeProperty, ControlType.Text)))), at => at.Top >= above.Top && at.Top < above.Bottom + 400 && at.Left > above.Left - 80 && at.Right < above.Right + 120, 1000, isWanted); });
@@ -155,10 +178,100 @@ public class Program : PhoenixKeys {
             var click = (Mouse)Marshal.PtrToStructure(data, typeof(Mouse));
             bool isDouble = click.Time - lastClick <= GetDoubleClickTime() && Math.Abs(click.X - lastX) < 5 && Math.Abs(click.Y - lastY) < 5;
             lastClick = isDouble ? 0 : click.Time; lastX = click.X; lastY = click.Y;
-            if (isDouble) Later((window, isWanted) => EditOrReply(window, click.X, click.Y, isWanted));
+            // Phoenix gets neither half of the first click
+            if (on.Contains("joins") && !isDouble) lock (hovering) isHeld = voice.Contains(click.X, click.Y);
+            else isHeld = false;
+            if (isHeld) return (IntPtr)1;
+            if (isDouble && on.Contains("clicks")) Later((window, isWanted) => EditOrReply(window, click.X, click.Y, isWanted));
         }
+        if (code >= 0 && message == (IntPtr)0x202 && isHeld) { isHeld = false; return (IntPtr)1; }
         return CallNextHookEx(hook, code, message, data);
     }
+    /** Remembers whether the mouse is over a voice channel, as a hook has no time to ask. */
+    void Hover() {
+        var found = System.Windows.Rect.Empty;
+        try {
+            var window = GetForegroundWindow();
+            SetThreadDpiAwarenessContext((IntPtr)(-4));
+            Point mouse; GetCursorPos(out mouse);
+            var at = new System.Windows.Point(mouse.X, mouse.Y);
+            var under = AutomationElement.FromPoint(at);
+            if (IsPhoenix(window) && under.Current.ProcessId == AutomationElement.FromHandle(window).Current.ProcessId) {
+                string id = string.Join(".", under.GetRuntimeId());
+                if (id != hovered) { row = RowOf(window, under, at); hovered = id; }
+                // The part under the mouse, as the row has other buttons too
+                if (row != null && Joins(row)) found = under.Current.BoundingRectangle;
+            }
+        } catch { hovered = ""; }
+        lock (hovering) voice = found;
+    }
+    static readonly Regex VOICE = new Regex(@"\\((voice|stage) channel\\)", RegexOptions.IgnoreCase);
+    static bool IsRow(AutomationElement.AutomationElementInformation e) { return VOICE.IsMatch(e.Name ?? "") && e.ControlType != ControlType.Text && e.ControlType != ControlType.Edit && e.ControlType != ControlType.Document; }
+    /**
+     * The channel's name or icon can be a part of its own, and Phoenix does not say to which row it belongs. A menu can
+     * lie over the row, so a name has to be the channel's, and for the rest the row has to be on top.
+     */
+    static AutomationElement RowOf(IntPtr window, AutomationElement under, System.Windows.Point at) {
+        if (IsRow(under.Current)) return under;
+        var type = under.Current.ControlType; string name = under.Current.Name ?? "";
+        if (type != ControlType.Image && type != ControlType.Group && type != ControlType.Custom && (type != ControlType.Text || name == "")) return null;
+        var asked = new CacheRequest();
+        foreach (var property in new[] { AutomationElement.NameProperty, AutomationElement.ControlTypeProperty, AutomationElement.BoundingRectangleProperty }) asked.Add(property);
+        AutomationElementCollection all;
+        using (asked.Activate()) all = AutomationElement.FromHandle(window).FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.IsOffscreenProperty, false));
+        var row = all.Cast<AutomationElement>().FirstOrDefault(e => IsRow(e.Cached) && e.Cached.BoundingRectangle.Contains(at));
+        return row != null && (type == ControlType.Text ? IsNamed(row.Cached.Name, name) : IsOnTop(row)) ? row : null;
+    }
+    static bool IsNamed(string row, string channel) { return Regex.IsMatch(row, "(^|, )" + Regex.Escape(channel) + @" \\("); }
+    bool Joins(AutomationElement row) { return joined == "" || !IsNamed(row.Current.Name, joined); }
+
+    static bool HasSelection(AutomationElement field) {
+        object pattern;
+        try { return !field.Current.IsPassword && field.TryGetCurrentPattern(TextPattern.Pattern, out pattern) && ((TextPattern)pattern).GetSelection().Any(range => range.GetText(1).Length > 0); }
+        catch { return false; }
+    }
+    /** Takes Ctrl+V only while it would make a link of the selected text. */
+    void TakePaste() {
+        bool wanted = isSelected && IsFront && on.Contains("paste") && IsLinkCopied();
+        if (wanted == isTaken || pasting.Enabled) return;
+        isTaken = wanted;
+        if (wanted) Take(PASTE, 2 | NO_REPEAT, V); else Release(PASTE);
+    }
+    /** Another program can make reading take long, and the thread of the mouse hook must not wait. */
+    bool IsLinkCopied() {
+        uint now = GetClipboardSequenceNumber();
+        if (now == clipboard) return isLink;
+        clipboard = now; isLink = false;
+        var reader = new Thread(() => {
+            bool found = false;
+            try { found = Clipboard.ContainsText() && Regex.IsMatch(Clipboard.GetText().Trim(), @"^https?://\\S+$", RegexOptions.IgnoreCase); } catch { }
+            if (GetClipboardSequenceNumber() == now) isLink = found;
+        }) { IsBackground = true };
+        reader.SetApartmentState(ApartmentState.STA);
+        reader.Start();
+        return false;
+    }
+    /** Pastes when the keys are up again. While they are down, sending others could leave Ctrl stuck, or type a V. */
+    protected override void OnKey(int id) {
+        if (id != PASTE || pasting.Enabled) return;
+        pasteInto = GetForegroundWindow();
+        pasting.Start();
+    }
+    void Paste() {
+        if (GetAsyncKeyState(CTRL) < 0 || GetAsyncKeyState(V) < 0) return;
+        pasting.Stop();
+        Release(PASTE); isTaken = isSelected = false;
+        if (GetForegroundWindow() != pasteInto) return;
+        // It may have changed since it was last looked at, and then a letter would be deleted
+        bool isStill = false;
+        try { var field = AutomationElement.FocusedElement; isStill = IsPhoenix(pasteInto) && field.Current.ControlType == ControlType.Edit && HasSelection(field); } catch { }
+        var keys = new List<Input>();
+        if (isStill) { keys.Add(Key(BACKSPACE, true)); keys.Add(Key(BACKSPACE, false)); }
+        keys.AddRange(new[] { Key(CTRL, true), Key(V, true), Key(V, false), Key(CTRL, false) });
+        // At once, so that nothing that is typed comes between
+        SendInput((uint)keys.Count, keys.ToArray(), Marshal.SizeOf(typeof(Input)));
+    }
+    static Input Key(byte key, bool isDown) { return new Input { Type = 1, Code = key, Flags = isDown ? 0u : 2u }; }
     /**
      * The bar that Phoenix shows over a message has Edit for the user's own ones, and Reply for the others. Bots can have
      * buttons with these names in a message, so only what is in that bar is pressed.
@@ -196,7 +309,7 @@ public class Program : PhoenixKeys {
     public static void Main() { new Program().Run(); }
 }`;
 
-type Feature = "counter" | "gifs" | "upload" | "clicks" | "roles" | "keys" | "report";
+type Feature = "counter" | "gifs" | "upload" | "clicks" | "joins" | "paste" | "roles" | "keys" | "report";
 const active = new Map<Context<any>, Feature>();
 const listeners = new Map<string, (rest: string[]) => void>();
 /** What the program has to know again when it is started again. */
@@ -226,7 +339,7 @@ export const window = {
     },
     say,
     /** Tells the program what something is called, also when it starts again. */
-    set(name: "gifs" | "upload", value: string) {
+    set(name: "gifs" | "upload" | "joined", value: string) {
         options.set(name, value);
         say(name, value);
     },

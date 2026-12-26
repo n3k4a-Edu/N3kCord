@@ -18,7 +18,7 @@ using System; using System.Collections.Generic; using System.Drawing; using Syst
 using System.Text; using System.Text.RegularExpressions; using System.Threading; using System.Windows.Forms;
 public class PhoenixKeys : NativeWindow {
     delegate void OnEvent(IntPtr hook, uint name, IntPtr window, int o, int child, uint thread, uint time);
-    [DllImport("user32.dll")] static extern IntPtr SetThreadDpiAwarenessContext(IntPtr context);
+    [DllImport("user32.dll")] protected static extern IntPtr SetThreadDpiAwarenessContext(IntPtr context);
     [DllImport("user32.dll")] static extern bool RegisterHotKey(IntPtr window, int id, uint modifiers, uint key);
     [DllImport("user32.dll")] static extern bool UnregisterHotKey(IntPtr window, int id);
     [DllImport("user32.dll")] static extern IntPtr SetWinEventHook(uint first, uint last, IntPtr module, OnEvent run, uint process, uint thread, uint flags);

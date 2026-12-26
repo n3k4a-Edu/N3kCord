@@ -34,7 +34,7 @@ Your Vencord settings are backed up before every Vencord plugin you switch in N3
 
 ## Discord Phoenix (preview)
 
-An engine for Discord's new native app, with 120 of Vencord's plugins, their commands and an overlay. [More](PHOENIX.md)
+An engine for Discord's new native app, with 124 of Vencord's plugins, their commands and an overlay. [More](PHOENIX.md)
 
 ## A public test record
 

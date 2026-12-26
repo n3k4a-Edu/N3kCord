@@ -1,5 +1,10 @@
 # Changelog
 
+## Not released yet
+
+- Discord Phoenix: MoreQuickReactions, NoMaskedUrlPaste, ShikiCodeblocks and VoiceChatDoubleClick, so 124 of Vencord's plugins now have a version for it
+- Discord Phoenix: BetterGifPicker never opened the favorites, because it did not recognize the search field of the GIF picker
+
 ## 1.15.23-n3k.4
 
 - Discord Phoenix: AlwaysTrust, CharacterCounter, AlwaysExpandRoles, BetterGifPicker, BetterUploadButton, MessageClickActions and StreamerModeOnStream, so 120 of Vencord's plugins now have a version for it. Most of these press buttons through what Phoenix offers to screen readers, and still have to be tried in its main window

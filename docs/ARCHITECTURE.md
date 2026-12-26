@@ -19,7 +19,7 @@ flowchart LR
     V[Official Vencord source] --> B
     P[Your plugins folder] --> B
     B[N3kCord builds them on your computer] --> D[Discord]
-    E[N3kCord's own engine and 120 plugins] --> X[Discord Phoenix, experimental]
+    E[N3kCord's own engine and 124 plugins] --> X[Discord Phoenix, experimental]
 ```
 
 ## Versions
