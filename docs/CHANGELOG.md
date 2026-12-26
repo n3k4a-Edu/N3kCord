@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.15.23-n3k.7
+
+- Nine plugins from [Vencord Arabic](VENCORD_ARABIC.md) by viciouscal, all off until you turn them on: ArabicUI, CopyUserMention, CustomUserColors, HomeTyping, IRememberYou, PasscodeLock, ShowBadgesInChat, SmoothType and WhosWatching
+- **ArabicUI** shows Discord and Vencord in Arabic. Text without a translation stays in English
+- Discord Phoenix: HomeTyping and IRememberYou, with the command `.remembered`
+- The README lists the official download of N3kCord, Vencord, Vencord Arabic and VoiceTimeMachine
+
 ## 1.15.23-n3k.6
 
 - **Report a problem**: the Logs page prepares a text with the versions, your Phoenix plugins and the end of the log. It leaves out names of folders, accounts and your own plugins, and nothing is sent. You read it and paste it on GitHub yourself

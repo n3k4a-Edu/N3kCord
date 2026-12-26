@@ -20,6 +20,7 @@ The log lists actions and errors. It does not contain messages, tokens or passwo
 | You use Vencord's optional cloud sync           | Vencord's server                                                                                         |
 | Discord runs with Vencord                       | `badges.vencord.dev`, for the list of donor badges                                                       |
 | Some plugins for Discord Phoenix are on         | Eight of them use an outside service. [Which, and what it gets](PHOENIX.md#what-they-send-to-others)     |
+| You choose a font in ArabicUI | Google Fonts |
 | Another plugin needs an outside service         | Depends on the plugin. Read its description                                                              |
 
 GitHub sees your IP address, as with any download.

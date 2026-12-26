@@ -41,9 +41,21 @@
 ## ليه N3kCord؟
 
 - **إضافاتك من غير ما تكتب ولا أمر.** مع Vencord نفسه، أي إضافة مش رسمية محتاجة تنزّل Git وNode وpnpm وتكتب أوامر. هنا بتختار الفولدر، والبرنامج بيجهّز Vencord ومعاه إضافاتك على جهازك.
+- **Discord بالعربي.** شغّل إضافة ArabicUI من صفحة **Plugins**، وهيبقى Discord وVencord بالعربي. اللي لسه مالوش ترجمة بيفضل بالإنجليزي. دي واحدة من 9 إضافات جايين من [Vencord Arabic (فينكورد العرب)](https://github.com/viciouscal/Vencord)، وكلهم مقفولين لحد ما تشغّلهم. [التسعة بالإنجليزي](VENCORD_ARABIC.md)
 - **التحديثات من Vencord الرسمي على طول.** بتنزل لما تطلبها إنت من صفحة **Updates**، مش لوحدها. وN3kCord نفسه ليه تحديثات لوحده.
 - **غيّرت حاجة ومعجبتكش؟ رجّعها.** البرنامج بيحفظ نسخة من إعدادات Vencord قبل ما تشغّل أو تقفل أي إضافة من إضافاته، وتقدر ترجع لنسخة أقدم بضغطة.
 - **محرّك خاص لـ Discord Phoenix.** Vencord مش بيشتغل هناك، فعملنا محرّك من الصفر، وعليه 124 من إضافات Vencord مكتوبة من جديد. كتير منها بيشتغل بطريقة مختلفة، ولسه محدش جرّبها بحساب مسجّل دخول. [التفاصيل بالإنجليزي](PHOENIX.md)
+
+## روابط التحميل الرسمية
+
+| | التحميل | الكود |
+| --- | --- | --- |
+| **N3kCord** | [آخر نسخة](https://github.com/n3k4a-Edu/N3kCord/releases/latest) | [n3k4a-Edu/N3kCord](https://github.com/n3k4a-Edu/N3kCord) |
+| **Vencord** | [vencord.dev/download](https://vencord.dev/download/) | [Vendicated/Vencord](https://github.com/Vendicated/Vencord) |
+| **Vencord Arabic (فينكورد العرب)** | [vencordar.com/download](https://vencordar.com/download) | [viciouscal/Vencord](https://github.com/viciouscal/Vencord) |
+| **VoiceTimeMachine** | [آخر نسخة](https://github.com/n3k4a-Edu/VoiceTimeMachine/releases/latest) | [n3k4a-Edu/VoiceTimeMachine](https://github.com/n3k4a-Edu/VoiceTimeMachine) |
+
+N3kCord بينزل ومعاه Vencord، فمش محتاج غير أول واحد. الباقي مشاريع منفصلة، وإحنا مش بنراجع ملفات التحميل بتاعتها.
 
 ## قبل ما تثبّت
 
@@ -63,7 +75,7 @@
 
 ## شكر
 
-مشروع [Vencord](https://github.com/Vencord/Vencord) عمله [Vendicated](https://github.com/Vendicated) و[ناس كتير ساعدوه](https://github.com/Vencord/Vencord/graphs/contributors)، وكل الإضافات الرسمية شغلهم. لو عجبتك، [ادعم Vendicated](https://github.com/sponsors/Vendicated).
+مشروع [Vencord](https://github.com/Vencord/Vencord) عمله [Vendicated](https://github.com/Vendicated) و[ناس كتير ساعدوه](https://github.com/Vencord/Vencord/graphs/contributors)، وكل الإضافات الرسمية شغلهم. وفيه 9 إضافات من [Vencord Arabic](https://github.com/viciouscal/Vencord) بتاع viciouscal. لو عجبتك، [ادعم Vendicated](https://github.com/sponsors/Vendicated).
 
 البرنامج مجاني ومفتوح المصدر، برخصة [GPL-3.0-or-later](../LICENSE)، وملوش علاقة رسمية بـ Vencord ولا بـ Discord.
 

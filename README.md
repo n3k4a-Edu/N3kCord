@@ -22,7 +22,7 @@ English · [العربية](docs/README.ar.md)
 
 </div>
 
-N3kCord is an independent project, built on [Vencord](https://github.com/Vencord/Vencord). The Windows app and the engine for Discord Phoenix are N3kCord's own. Everything that runs in the normal Discord app is Vencord's work. The Vencord team does not make, endorse or support N3kCord.
+N3kCord is an independent project, built on [Vencord](https://github.com/Vencord/Vencord). The Windows app and the engine for Discord Phoenix are N3kCord's own. What runs in the normal Discord app is Vencord's work, with nine plugins from Vencord Arabic. The Vencord team does not make, endorse or support N3kCord.
 
 | What | Status |
 | --- | --- |
@@ -45,6 +45,8 @@ You need Windows 10 or 11 and the Discord desktop app. Client mods are against D
 **Your own plugins, without a terminal.** With Vencord itself, plugins that are not official need a source install with Git, Node and pnpm. Here you pick a folder, and N3kCord builds Vencord with your plugins on your computer. [How it works](docs/CUSTOM_PLUGINS.md)
 
 **Updates straight from Vencord.** When you choose to update, the app downloads the official source itself, so you normally do not wait for this project. Nothing updates by itself, and N3kCord's own updates are separate. [Updates](docs/UPDATE_GUIDE.md)
+
+**Discord in Arabic.** ArabicUI translates Discord and Vencord. It is one of nine plugins from [Vencord Arabic](https://github.com/viciouscal/Vencord) that you can switch on. [All nine](docs/VENCORD_ARABIC.md)
 
 **Undo.** Your Vencord settings are backed up before every Vencord plugin you switch in the app, and older versions are one click away. [Backups](docs/BACKUP_RESTORE.md)
 
@@ -88,6 +90,17 @@ It works as a proxy on your computer, so your account token passes through it. [
 > [!IMPORTANT]
 > This is a preview. The real client was seen working through the engine up to its sign-in screen. What comes after that was tested against a simulated Discord. [What works, and how](docs/PHOENIX.md)
 
+## Official downloads
+
+| | Download | Source |
+| --- | --- | --- |
+| **N3kCord** | [Latest release](https://github.com/n3k4a-Edu/N3kCord/releases/latest) | This repository |
+| **Vencord** | [vencord.dev/download](https://vencord.dev/download/) | [Vendicated/Vencord](https://github.com/Vendicated/Vencord) |
+| **Vencord Arabic** | [vencordar.com/download](https://vencordar.com/download) | [viciouscal/Vencord](https://github.com/viciouscal/Vencord) |
+| **VoiceTimeMachine** | [Latest release](https://github.com/n3k4a-Edu/VoiceTimeMachine/releases/latest) | [n3k4a-Edu/VoiceTimeMachine](https://github.com/n3k4a-Edu/VoiceTimeMachine) |
+
+N3kCord brings Vencord with it, so you only need the first one. The others are separate projects, and N3kCord does not check their downloads.
+
 ## Before you install
 
 Client mods, N3kCord included, are against Discord's Terms of Service. Discord may limit or close an account that uses one, and nobody can promise that it will not. Phoenix may be riskier, because its connection goes through N3kCord, so do not use your real account there. [More about the risk](docs/FAQ.md)
@@ -104,6 +117,6 @@ Plugins are code. Each one can do anything your Discord account can, and some ca
 
 ## Credits
 
-Vencord is made by [Vendicated](https://github.com/Vendicated) and its [contributors](https://github.com/Vencord/Vencord/graphs/contributors). The client mod and every official plugin here are their work. The Phoenix plugins are rewritten from theirs, and this repository is a fork of theirs. If you like them, [sponsor Vendicated](https://github.com/sponsors/Vendicated). [All credits](docs/UPSTREAM_CREDITS.md)
+Vencord is made by [Vendicated](https://github.com/Vendicated) and its [contributors](https://github.com/Vencord/Vencord/graphs/contributors). The client mod and every official plugin here are their work. Nine more plugins are from [Vencord Arabic](docs/VENCORD_ARABIC.md) by viciouscal. The Phoenix plugins are rewritten from Vencord's, and this repository is a fork of theirs. If you like them, [sponsor Vendicated](https://github.com/sponsors/Vendicated). [All credits](docs/UPSTREAM_CREDITS.md)
 
 [GPL-3.0-or-later](LICENSE). N3kCord is not affiliated with or endorsed by Vencord or Discord.

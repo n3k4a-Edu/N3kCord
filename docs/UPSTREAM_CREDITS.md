@@ -8,6 +8,12 @@ The Home page of the app follows the look of [Vencord Installer](https://github.
 
 The plugins in `phoenix/plugins` are rewritten from Vencord's. Each names the plugin it is made from, and `testing/catalog.json` lists that one's authors.
 
+## Vencord Arabic
+
+Nine plugins in `src/forkplugins` are from [Vencord Arabic](https://github.com/viciouscal/Vencord) by viciouscal, GPL-3.0-or-later, and were changed for N3kCord. Each names its authors, and [this page](VENCORD_ARABIC.md) lists them. HomeTyping and IRememberYou in `phoenix/plugins` are written after theirs.
+
+Most of the Arabic text for Discord is from [wickstudio/discord-arabic-translations](https://github.com/wickstudio/discord-arabic-translations), [MIT](../src/forkplugins/arabicUi/locales/discord/THIRD_PARTY_WICK_STUDIO_LICENSE.txt).
+
 ## Also included
 
 - [Inter](https://rsms.me/inter/) by The Inter Project Authors, [SIL Open Font License 1.1](../ecosystem/manager/assets/Inter-LICENSE.txt)
@@ -19,6 +25,6 @@ The app comes with `THIRD_PARTY_LICENSES.txt`, which has the licence of every pa
 
 ## N3kCord
 
-`src/forkplugins/`, `ecosystem/`, `phoenix/`, `testing/`, `docs/` and the two changed lines in `scripts/build/` are by n3k4a-Edu, GPL-3.0-or-later.
+`src/forkplugins/forkInfo/`, `ecosystem/`, `phoenix/`, `testing/`, `docs/` and the two changed lines in `scripts/build/` are by n3k4a-Edu, GPL-3.0-or-later.
 
 N3kCord is not affiliated with or endorsed by Vencord or Discord. Discord is a trademark of Discord Inc.

@@ -4,6 +4,10 @@
 
 Everything Vencord has for Discord on Windows is here: its official plugins, themes and QuickCSS, settings sync, and blocked Discord analytics. Only its own updater is off, because N3kCord does the updates.
 
+## Discord in Arabic
+
+ArabicUI shows Discord and Vencord in Arabic. It is one of nine plugins from Vencord Arabic, and like the others it is off until you turn it on. [All nine](VENCORD_ARABIC.md)
+
 ## N3kCord Manager
 
 A Windows app around Vencord. After installing, it does not have to be open for Discord Classic.
@@ -34,7 +38,7 @@ Your Vencord settings are backed up before every Vencord plugin you switch in N3
 
 ## Discord Phoenix (preview)
 
-An engine for Discord's new native app, with 124 of Vencord's plugins, their commands and an overlay. [More](PHOENIX.md)
+An engine for Discord's new native app, with 124 of Vencord's plugins and 2 from Vencord Arabic, their commands and an overlay. [More](PHOENIX.md)
 
 ## A public test record
 

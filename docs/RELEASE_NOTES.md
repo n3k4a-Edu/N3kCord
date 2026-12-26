@@ -10,14 +10,24 @@ N3kCord is an independent project, built on [Vencord](https://github.com/Vencord
 | --- | --- | --- |
 | **N3kCord** | [Latest release](https://github.com/n3k4a-Edu/N3kCord/releases/latest) | [n3k4a-Edu/N3kCord](https://github.com/n3k4a-Edu/N3kCord) |
 | **Vencord** | [vencord.dev/download](https://vencord.dev/download/) | [Vendicated/Vencord](https://github.com/Vendicated/Vencord) |
+| **Vencord Arabic** | [vencordar.com/download](https://vencordar.com/download) | [viciouscal/Vencord](https://github.com/viciouscal/Vencord) |
 | **VoiceTimeMachine** | [Latest release](https://github.com/n3k4a-Edu/VoiceTimeMachine/releases/latest) | [n3k4a-Edu/VoiceTimeMachine](https://github.com/n3k4a-Edu/VoiceTimeMachine) |
 
-N3kCord brings Vencord with it, so you do not need to download Vencord too.
+N3kCord brings Vencord with it, so you only need the first one. The others are separate projects, and N3kCord does not check their downloads.
 
 **New in this version**
 
-- **Report a problem:** open Logs and choose **Prepare a report**. You get a text with the versions and the end of the log, without names of folders, accounts or your own plugins. Nothing is sent. You read it, then paste it on GitHub
-- **Discord Phoenix:** 14 fixes. For example, three errors in a whole day could stop a plugin without telling you, and after that its commands went to the channel where everyone could read them. [All of them](https://github.com/n3k4a-Edu/N3kCord/blob/main/docs/CHANGELOG.md)
+- **Discord in Arabic:** switch on **ArabicUI** on the Plugins page, and Discord and Vencord are in Arabic. Text without a translation stays in English
+- **Eight more plugins from [Vencord Arabic](https://github.com/viciouscal/Vencord)** by viciouscal: CopyUserMention, CustomUserColors, HomeTyping, IRememberYou, PasscodeLock, ShowBadgesInChat, SmoothType and WhosWatching. All of them are off until you turn them on. [What each one does, and what is left out](https://github.com/n3k4a-Edu/N3kCord/blob/main/docs/VENCORD_ARABIC.md)
+- **Discord Phoenix:** HomeTyping and IRememberYou are there too
+
+They were tested in a signed-out Discord with invented people, not yet with a signed-in account. Please [report what goes wrong](https://github.com/n3k4a-Edu/N3kCord/issues).
+
+<div dir="rtl">
+
+**بالعربي:** شغّل **ArabicUI** من صفحة Plugins، وDiscord هيبقى بالعربي. ومعاه 8 إضافات تانية من [Vencord Arabic (فينكورد العرب)](https://github.com/viciouscal/Vencord)، وكلهم مقفولين لحد ما تشغّلهم. اتجربوا من غير تسجيل دخول، فلو حاجة مشتغلتش [قولنا](https://github.com/n3k4a-Edu/N3kCord/issues).
+
+</div>
 
 Many of the Phoenix versions work differently than in Vencord, and some of Vencord's plugins cannot exist there at all. [The full list, with reasons](https://github.com/n3k4a-Edu/N3kCord/blob/main/docs/PHOENIX.md)
 
