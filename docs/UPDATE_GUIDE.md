@@ -19,7 +19,7 @@ If a Vencord download or build fails, nothing changes. If your own plugins do no
 
 ## For maintainers
 
-`node ecosystem/sync-vencord.ts` merges official Vencord into a branch of this repository. A daily workflow runs it and opens a pull request, so that new releases start from recent Vencord source. If the merge conflicts, nothing is kept and the conflicting files are listed.
+`node ecosystem/sync-vencord.ts` merges official Vencord into a branch of this repository. A daily workflow runs it, so that new releases start from recent Vencord source. When there is something new, it pushes a branch and opens an issue with a link that opens the pull request. If the merge conflicts or a check fails, nothing is pushed, and an issue says so.
 
 The scripts need the official repository as a remote named `upstream`.
 
