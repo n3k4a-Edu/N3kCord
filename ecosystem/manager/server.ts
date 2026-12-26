@@ -17,6 +17,7 @@ import { createBundle, createDistribution } from "../lib/distribution.ts";
 import { copyTree, removeTree } from "../lib/files.ts";
 import { CATALOG_FILE, CLASSICS, HOME, LOGO, MANAGER_ASSETS, PRODUCT_FILE, RELEASE_BUILD, REPO, REPORTS, SEED_REPORTS } from "../lib/paths.ts";
 import { closeEngine, copyFromVencord, findPhoenixPlugins, loadCustomPhoenix, openPhoenix, phoenixState, preparePhoenixPlugins, removePhoenixPlugin, setPhoenix } from "../lib/phoenix.ts";
+import { createReport } from "../lib/problem-report.ts";
 import { download, hasRelease, isNewer, latestRelease } from "../lib/releases.ts";
 import { restoreShortcuts } from "../lib/system-state.ts";
 import { createBackup, enabledPlugins, isUserDiscordRunning, listBackups, migrationReport, restoreBackup, runningDiscords, setPlugins } from "../lib/user-settings.ts";
@@ -119,6 +120,24 @@ function state() {
     };
 }
 
+function problemReport() {
+    const { version, plugins } = phoenixState(), { vencordVersion, revision } = currentSource(included), custom = listCustomPlugins();
+    const mods = { none: "without a mod", ours: "with N3kCord", other: "with another mod" };
+    const classics = CLASSICS.map(({ id, name }) => ({ name, ...distribution.status(id) })).filter(({ discordVersion }) => discordVersion);
+    return createReport({
+        versions: {
+            N3kCord: product.version, Vencord: `${vencordVersion} at ${revision?.slice(0, 9)}`,
+            ...Object.fromEntries(classics.map(({ name, discordVersion, injection }) => [name, `${discordVersion}, ${mods[injection.kind]}`])),
+            "Discord Phoenix": version ?? "not on this computer"
+        },
+        phoenixPlugins: plugins.filter(({ enabled }) => enabled).map(({ name }) => name),
+        ownPlugins: [...custom.flatMap(({ name, folder }) => [name, folder]), ...plugins.filter(({ file }) => file).map(({ name }) => name)],
+        log: readLog()
+    });
+}
+
+const readLog = () => existsSync(LOG) ? readFileSync(LOG, "utf8").slice(-50_000) : "";
+
 function startCampaign(ids: unknown) {
     if (run && run.exitCode === null) throw new Error("A test run is already in progress");
     if (ids !== "all" && ids !== "failed" && !(Array.isArray(ids) && ids.length && ids.every(id => known.has(id)))) throw new Error("Choose at least one known plugin");
@@ -169,7 +188,8 @@ const actions: Record<string, (input: any) => unknown> = {
     "GET /api/state": state,
     "GET /api/migration": () => migrationReport(catalog),
     "GET /api/updates": checkUpdates,
-    "GET /api/logs": () => ({ text: existsSync(LOG) ? readFileSync(LOG, "utf8").slice(-50_000) : "" }),
+    "GET /api/logs": () => ({ text: readLog() }),
+    "GET /api/report": () => ({ text: problemReport() }),
     "POST /api/classic/install": ({ id }) => { distribution.install(String(id)); return {}; },
     "POST /api/classic/uninstall": ({ id }) => { distribution.uninstall(String(id)); return {}; },
     "POST /api/classic/open": ({ id }) => {

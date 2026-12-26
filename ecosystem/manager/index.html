@@ -192,6 +192,29 @@
                 <ul id="backups" class="rows"></ul>
             </section>
             <section data-page="logs" hidden>
+                <h1>Report a problem</h1>
+                <p>
+                    Makes a text with the versions, the Phoenix plugins that are on and the end of
+                    the log. Names of folders, accounts and your own plugins are left out. Nothing
+                    is sent: read it, then paste it into a report on GitHub yourself.
+                </p>
+                <button id="report" class="primary">Prepare a report</button>
+                <div id="report-result" hidden>
+                    <label for="report-text"
+                        >Your report. You can change it before you copy it</label
+                    >
+                    <textarea id="report-text" rows="14" spellcheck="false"></textarea>
+                    <div class="toolbar">
+                        <button id="copy-report">Copy</button>
+                        <a
+                            class="button"
+                            target="_blank"
+                            rel="noreferrer"
+                            href="https://github.com/n3k4a-Edu/N3kCord/issues/new?template=bug_report.yml"
+                            >Open GitHub</a
+                        >
+                    </div>
+                </div>
                 <h1>Logs</h1>
                 <pre id="log" class="tall" tabindex="0"></pre>
             </section>

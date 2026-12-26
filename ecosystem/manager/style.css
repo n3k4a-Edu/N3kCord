@@ -257,6 +257,22 @@ pre {
     margin: 8px 0 0;
     white-space: pre-wrap;
 }
+#report-result {
+    margin-top: 16px;
+}
+#report-text {
+    display: block;
+    width: 100%;
+    margin: 4px 0 8px;
+    padding: 8px;
+    color: inherit;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    font:
+        13px/1.5 Consolas,
+        monospace;
+    resize: vertical;
+}
 .rows {
     list-style: none;
     padding: 0;

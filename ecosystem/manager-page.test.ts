@@ -39,7 +39,7 @@ test("the page marks plugins, asks before adding one, and keeps what is typed wh
             const changed = plugin.settings.find(({ key }) => key === body.key);
             if (changed) changed.value = body.value;
         }
-        setTimeout(() => response.end(JSON.stringify(state)), 50);
+        setTimeout(() => response.end(JSON.stringify(pathname === "/api/report" ? { text: "N3kCord: 1\n<b>log</b>" } : state)), 50);
     });
     await new Promise<void>(resolve => server.listen(0, "127.0.0.1", resolve));
     const browser = await puppeteer.launch({ executablePath: EDGE, headless: true });
@@ -87,4 +87,17 @@ test("the page marks plugins, asks before adding one, and keeps what is typed wh
     await page.$eval("#uninstall", button => (button as HTMLButtonElement).click());
     await page.waitForNetworkIdle({ idleTime: 200 });
     assert.deepEqual(saved, [{ id: "ptb" }]);
+
+    // Nothing is sent, and what is copied is what the person sees
+    saved.length = 0;
+    await page.evaluate("location.hash = 'logs'; window.copied = []; document.execCommand = () => { copied.push(getSelection().toString() || document.activeElement.value); return true; }");
+    await page.$eval("#report", button => (button as HTMLButtonElement).click());
+    await page.waitForSelector("#report-text", { visible: true });
+    await page.waitForNetworkIdle({ idleTime: 200 });
+    await page.keyboard.type("Mine. ");
+    await page.$eval("#copy-report", button => (button as HTMLButtonElement).click());
+    await page.waitForFunction("document.querySelector('#message').textContent.startsWith('Copied')");
+    assert.match(String(await page.evaluate("copied.join()")), /Mine\. /);
+    assert.match(String(await page.evaluate("copied.join()")), /<b>log<\/b>/);
+    assert.deepEqual(saved, []);
 });

@@ -359,6 +359,17 @@ action("#check", async () => {
                 return `The download matched its checksum. Finish the setup of ${tag} in its window.`;
             })]);
 });
+action("#report", async () => {
+    $("#report-text").value = (await api("GET", "report")).text;
+    $("#report-result").hidden = false;
+    $("#report-text").focus();
+});
+action("#copy-report", async () => {
+    // The newer way asks for a permission, and this window gives none
+    $("#report-text").select();
+    if (!document.execCommand("copy")) throw new Error("It could not be copied. Select the text and press Ctrl+C.");
+    return "Copied. Paste it into the Report field on GitHub.";
+});
 action("#backup", async () => `Backed up to ${(await api("POST", "backup")).name}.`);
 action("#test-selected", async () => { await api("POST", "test", { plugins: [...selected] }); });
 action("#test-failed", async () => { await api("POST", "test", { plugins: "failed" }); });

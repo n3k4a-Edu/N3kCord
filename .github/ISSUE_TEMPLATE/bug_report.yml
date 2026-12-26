@@ -39,6 +39,6 @@ body:
     - type: textarea
       id: log
       attributes:
-          label: Log
-          description: From %LOCALAPPDATA%\N3kCordManager\manager.log
+          label: Report
+          description: In N3kCord, open Logs, choose Prepare a report, then Copy. In older versions, paste the end of %LOCALAPPDATA%\N3kCordManager\manager.log
           render: text

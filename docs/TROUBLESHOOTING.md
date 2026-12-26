@@ -19,6 +19,6 @@ Open an issue [in this repository](https://github.com/n3k4a-Edu/N3kCord/issues),
 
 - The version lines at the bottom of Discord's settings
 - What you did, what you expected and what happened
-- `%LOCALAPPDATA%\N3kCordManager\manager.log`
+- The text from **Logs > Prepare a report** in N3kCord. It leaves out names of folders, accounts and your own plugins. Read it before you post it
 
 Never post your Discord token, and check screenshots for private messages.
