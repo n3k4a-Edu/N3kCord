@@ -121,7 +121,7 @@ function state() {
 }
 
 function problemReport() {
-    const { version, plugins } = phoenixState(), { vencordVersion, revision } = currentSource(included), custom = listCustomPlugins();
+    const { version, plugins } = phoenixState(), { vencordVersion, revision } = currentSource(included), custom = listCustomPlugins(), own = plugins.filter(({ file }) => file);
     const mods = { none: "without a mod", ours: "with N3kCord", other: "with another mod" };
     const classics = CLASSICS.map(({ id, name }) => ({ name, ...distribution.status(id) })).filter(({ discordVersion }) => discordVersion);
     return createReport({
@@ -131,7 +131,9 @@ function problemReport() {
             "Discord Phoenix": version ?? "not on this computer"
         },
         phoenixPlugins: plugins.filter(({ enabled }) => enabled).map(({ name }) => name),
-        ownPlugins: [...custom.flatMap(({ name, folder }) => [name, folder]), ...plugins.filter(({ file }) => file).map(({ name }) => name)],
+        knownPlugins: plugins.filter(({ file }) => !file).map(({ name }) => name),
+        ownNames: [...custom.flatMap(({ name, folder }) => [name, folder]), ...own.flatMap(({ name, file }) => [name, file!.replace(/\.\w+$/, "")])],
+        ownCount: new Set([...custom, ...own].map(({ name }) => name)).size,
         log: readLog()
     });
 }
