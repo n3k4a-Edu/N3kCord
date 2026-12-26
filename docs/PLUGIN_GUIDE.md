@@ -4,7 +4,7 @@ A plugin adds something to Discord or changes it. Vencord has 175 of them, 166 o
 
 Some ask Discord for things by themselves or get around a limit of Discord, which may raise the [risk for your account](FAQ.md). The **Plugins** page notes this for seven of them, but that list is not complete.
 
-N3kCord adds nine plugins [from Vencord Arabic](VENCORD_ARABIC.md), such as ArabicUI, which shows Discord in Arabic. They are off too.
+If you install [Vencord Arabic](VENCORD_ARABIC.md), there are nine more, such as ArabicUI, which shows Discord in Arabic.
 
 ## Turn plugins on and off
 

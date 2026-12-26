@@ -6,7 +6,7 @@ Everything Vencord has for Discord on Windows is here: its official plugins, the
 
 ## Discord in Arabic
 
-ArabicUI shows Discord and Vencord in Arabic. It is one of nine plugins from Vencord Arabic, and like the others it is off until you turn it on. [All nine](VENCORD_ARABIC.md)
+On the Home page you choose what to install: official Vencord alone, or Vencord Arabic, which is Vencord with Discord in Arabic and eight more plugins from that project. Each has updates of its own. [More](VENCORD_ARABIC.md)
 
 ## N3kCord Manager
 

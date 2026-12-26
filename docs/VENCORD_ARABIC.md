@@ -1,6 +1,24 @@
-# Plugins from Vencord Arabic
+# Vencord Arabic
 
-[Vencord Arabic](https://github.com/viciouscal/Vencord) by viciouscal is another project built on Vencord, with Arabic text and plugins of its own. N3kCord includes nine of its plugins. They run in the normal Discord app on top of official Vencord, and they are off until you turn them on.
+[Vencord Arabic](https://github.com/viciouscal/Vencord) by viciouscal is another project built on Vencord, with Arabic text and plugins of its own.
+
+## Install it
+
+1. Quit Discord, and open **Home** in N3kCord.
+2. Under **What to install**, choose **Vencord Arabic**. **Vencord** is the official one, without anything from here.
+3. Choose **Install Vencord Arabic**, then **Open Discord**.
+
+You get the newest Vencord with nine plugins from Vencord Arabic. ArabicUI is on, and the others are off until you turn them on. It is not a copy of the whole project, see [below](#what-is-not-included). The choice counts for Discord, PTB and Canary together. Choose **Vencord** to go back. Your settings are kept.
+
+## Updates
+
+Vencord Arabic is made by other people and changes on its own, so it has its own part on the **Updates** page:
+
+- **New Arabic text** comes straight from their repository when you choose it.
+- **New plugin code** is only announced there. It comes with a new N3kCord after it was read, because a plugin can do anything your account can. A daily check tells the maintainer.
+- **Vencord itself** still comes from its official repository, so you do not wait for either project.
+
+## The plugins
 
 | Plugin | What it does | Made by |
 | --- | --- | --- |
@@ -22,8 +40,6 @@ HomeTyping and IRememberYou also have a version for [Discord Phoenix](PHOENIX.md
 
 The code is from [commit 6ac77e829](https://github.com/viciouscal/Vencord/tree/6ac77e829626b0581ec2f7019abad3d2772ec5ca) and is under the same license, GPL-3.0-or-later. It was read before it was included, and works with the newest Vencord now. Some errors are fixed: HomeTyping no longer checks ten times a second, WhosWatching can hide its panel, IRememberYou saves sooner and can clear its list, PasscodeLock works with an Arabic keyboard and keeps its passcode out of backups and cloud sync, and ArabicUI leaves the names of channels, servers and people alone.
 
-These copies do not update when Vencord Arabic does. New versions come with N3kCord.
-
 ## What is not included
 
 - Plugins that download and run another program file
@@ -31,7 +47,7 @@ These copies do not update when Vencord Arabic does. New versions come with N3kC
 - Plugins that tell Discord something that is not true, or finish Quests for you, because of the risk for your account
 - Its announcement window, its badges and its other changes to Vencord itself
 
-Want all of it? That is a different app. Get it from its own site.
+Want all of it? Get it from its own site.
 
 ## Official downloads
 

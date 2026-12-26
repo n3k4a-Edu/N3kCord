@@ -21,15 +21,16 @@ N3kCord brings Vencord with it, so you only need the first one. The others are s
 
 [▶ Watch the video (27 seconds)](https://n3k4a-edu.github.io/N3kCord/videos/1.15.23-n3k.7-en.mp4) · [▶ اتفرّج بالعربي](https://n3k4a-edu.github.io/N3kCord/videos/1.15.23-n3k.7-ar.mp4)
 
-- **Discord in Arabic:** switch on **ArabicUI** on the Plugins page, and Discord and Vencord are in Arabic. Text without a translation stays in English
-- **Eight more plugins from [Vencord Arabic](https://github.com/viciouscal/Vencord)** by viciouscal: CopyUserMention, CustomUserColors, HomeTyping, IRememberYou, PasscodeLock, ShowBadgesInChat, SmoothType and WhosWatching. All of them are off until you turn them on. [What each one does, and what is left out](https://github.com/n3k4a-Edu/N3kCord/blob/main/docs/VENCORD_ARABIC.md)
+- **Choose what to install:** on the Home page there are now two, official **Vencord** alone, or **Vencord Arabic**. You can change it at any time, and your settings are kept
+- **Vencord Arabic** is Vencord with Discord in Arabic and eight more plugins from [the project of that name](https://github.com/viciouscal/Vencord) by viciouscal, such as a passcode lock and name colors. It is not a copy of the whole project. [What is in it, and what is left out](https://github.com/n3k4a-Edu/N3kCord/blob/main/docs/VENCORD_ARABIC.md)
+- **Updates of its own:** new Arabic text comes straight from their repository. New plugin code is announced, and comes with N3kCord after it was read
 - **Discord Phoenix:** HomeTyping and IRememberYou are there too
 
-They were tested in a signed-out Discord with invented people, not yet with a signed-in account. Please [report what goes wrong](https://github.com/n3k4a-Edu/N3kCord/issues).
+The new plugins were tested in a signed-out Discord with invented people, not yet with a signed-in account. Please [report what goes wrong](https://github.com/n3k4a-Edu/N3kCord/issues).
 
 <div dir="rtl">
 
-**بالعربي:** شغّل **ArabicUI** من صفحة Plugins، وDiscord هيبقى بالعربي. ومعاه 8 إضافات تانية من [Vencord Arabic (فينكورد العرب)](https://github.com/viciouscal/Vencord)، وكلهم مقفولين لحد ما تشغّلهم. اتجربوا من غير تسجيل دخول، فلو حاجة مشتغلتش [قولنا](https://github.com/n3k4a-Edu/N3kCord/issues).
+**بالعربي:** بقى فيه اختيارين في الصفحة الرئيسية: **Vencord** الرسمي لوحده، أو **Vencord Arabic (فينكورد العرب)**، وده Vencord ومعاه Discord بالعربي و8 إضافات تانية من [مشروعهم](https://github.com/viciouscal/Vencord). تقدر تبدّل بينهم في أي وقت، وفينكورد العرب ليه تحديثات لوحده في صفحة Updates. الإضافات اتجربت من غير تسجيل دخول، فلو حاجة مشتغلتش [قولنا](https://github.com/n3k4a-Edu/N3kCord/issues).
 
 </div>
 

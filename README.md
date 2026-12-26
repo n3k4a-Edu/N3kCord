@@ -22,7 +22,7 @@ English · [العربية](docs/README.ar.md)
 
 </div>
 
-N3kCord is an independent project, built on [Vencord](https://github.com/Vencord/Vencord). The Windows app and the engine for Discord Phoenix are N3kCord's own. What runs in the normal Discord app is Vencord's work, with nine plugins from Vencord Arabic. The Vencord team does not make, endorse or support N3kCord.
+N3kCord is an independent project, built on [Vencord](https://github.com/Vencord/Vencord). The Windows app and the engine for Discord Phoenix are N3kCord's own. What runs in the normal Discord app is Vencord's work, and that of Vencord Arabic if you choose it. The Vencord team does not make, endorse or support N3kCord.
 
 | What | Status |
 | --- | --- |
@@ -36,7 +36,7 @@ You need Windows 10 or 11 and the Discord desktop app. Client mods are against D
 1. [Download the setup](https://github.com/n3k4a-Edu/N3kCord/releases/latest) and open it. Windows may warn you, because it is not code-signed. [Check your download](docs/INSTALLATION.md#check-your-download)
 2. Quit Discord, including its icon next to the clock.
 3. Have your own plugins? Choose **Install custom plugins**, pick the folder, and switch on the ones you want. If not, skip this step.
-4. Select **Discord Classic**, choose **Install N3kCord**, then **Open Discord**.
+4. Select **Discord Classic**. Under **What to install**, choose **Vencord** or **Vencord Arabic**. Then choose **Install** and **Open Discord**.
 
 <img src="docs/images/custom-plugins.gif" alt="Adding three custom plugins, switching one on and installing, all in N3kCord's window" width="760">
 
@@ -46,7 +46,7 @@ You need Windows 10 or 11 and the Discord desktop app. Client mods are against D
 
 **Updates straight from Vencord.** When you choose to update, the app downloads the official source itself, so you normally do not wait for this project. Nothing updates by itself, and N3kCord's own updates are separate. [Updates](docs/UPDATE_GUIDE.md)
 
-**Discord in Arabic.** ArabicUI translates Discord and Vencord. It is one of nine plugins from [Vencord Arabic](https://github.com/viciouscal/Vencord) that you can switch on. [All nine](docs/VENCORD_ARABIC.md)
+**Two to choose from.** Install official Vencord alone, or **Vencord Arabic**: Vencord with Discord in Arabic and eight more plugins from [the project of that name](https://github.com/viciouscal/Vencord). You can change it at any time, and each has updates of its own. [What is in it, and what is left out](docs/VENCORD_ARABIC.md)
 
 **Undo.** Your Vencord settings are backed up before every Vencord plugin you switch in the app, and older versions are one click away. [Backups](docs/BACKUP_RESTORE.md)
 

@@ -5,7 +5,7 @@ One repository and one app. N3kCord's app and its engine for Phoenix are written
 | Where                                       | What                                                                            |
 | ------------------------------------------- | ------------------------------------------------------------------------------- |
 | `src/`, `browser/`, `scripts/`, `packages/` | Vencord's own code and history. Official files are left alone, so updates merge |
-| `src/forkplugins/`                          | Vencord plugins that N3kCord adds                                               |
+| `src/forkplugins/`                          | Vencord plugins that N3kCord adds, most of them only to Vencord Arabic          |
 | `ecosystem/`                                | N3kCord Manager, the tests and the update scripts                               |
 | `phoenix/hook`, `phoenix/launcher`          | Rust. Start Discord Phoenix so that it connects through the engine              |
 | `phoenix/engine`                            | TypeScript. The proxy, the gateway and the plugin interface                     |

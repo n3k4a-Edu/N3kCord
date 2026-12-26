@@ -2,8 +2,8 @@
 
 ## 1.15.23-n3k.7
 
-- Nine plugins from [Vencord Arabic](VENCORD_ARABIC.md) by viciouscal, all off until you turn them on: ArabicUI, CopyUserMention, CustomUserColors, HomeTyping, IRememberYou, PasscodeLock, ShowBadgesInChat, SmoothType and WhosWatching
-- **ArabicUI** shows Discord and Vencord in Arabic. Text without a translation stays in English
+- **Choose what to install** on the Home page: official **Vencord** alone, or **Vencord Arabic**. That is Vencord with Discord in Arabic and eight more plugins from [Vencord Arabic](VENCORD_ARABIC.md) by viciouscal: CopyUserMention, CustomUserColors, HomeTyping, IRememberYou, PasscodeLock, ShowBadgesInChat, SmoothType and WhosWatching
+- **Vencord Arabic has its own updates.** New Arabic text comes straight from its repository. New plugin code is announced, and comes with N3kCord after it was read
 - Discord Phoenix: HomeTyping and IRememberYou, with the command `.remembered`
 - The README lists the official download of N3kCord, Vencord, Vencord Arabic and VoiceTimeMachine
 
