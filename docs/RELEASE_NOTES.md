@@ -19,7 +19,7 @@ N3kCord brings Vencord with it, so you only need the first one. The others are s
 
 [<img src="https://raw.githubusercontent.com/n3k4a-Edu/N3kCord/main/docs/videos/1.15.23-n3k.7-en.jpg" alt="Vencord or Vencord Arabic, you choose. Click to watch the video" width="640">](https://n3k4a-edu.github.io/N3kCord/videos/1.15.23-n3k.7-en.mp4)
 
-[▶ Watch the video (29 seconds)](https://n3k4a-edu.github.io/N3kCord/videos/1.15.23-n3k.7-en.mp4) · [▶ اتفرّج بالعربي](https://n3k4a-edu.github.io/N3kCord/videos/1.15.23-n3k.7-ar.mp4)
+[▶ Watch the video (50 seconds)](https://n3k4a-edu.github.io/N3kCord/videos/1.15.23-n3k.7-en.mp4) · [▶ اتفرّج بالعربي](https://n3k4a-edu.github.io/N3kCord/videos/1.15.23-n3k.7-ar.mp4)
 
 - **Choose what to install:** on the Home page there are now two, official **Vencord** alone, or **Vencord Arabic**. You can change it at any time, and your settings are kept
 - **Vencord Arabic** is Vencord with Discord in Arabic and eight more plugins from [the project of that name](https://github.com/viciouscal/Vencord) by viciouscal, such as a passcode lock and name colors. It is not a copy of the whole project. [What is in it, and what is left out](https://github.com/n3k4a-Edu/N3kCord/blob/main/docs/VENCORD_ARABIC.md)
