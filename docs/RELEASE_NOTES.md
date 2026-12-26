@@ -4,16 +4,10 @@ N3kCord is an independent project, built on [Vencord](https://github.com/Vencord
 
 **Download `N3kCordManager-Setup` below and open it.** Windows 10 or 11. The file is not code-signed, so Windows may warn about it.
 
-**New in this version, all for Discord Phoenix**
+**New in this version**
 
-- **Fixed:** BetterGifPicker never opened your favorites in 1.15.23-n3k.4
-- Four more of Vencord's plugins, 124 now:
-  - VoiceChatDoubleClick joins a voice channel with two clicks instead of one
-  - NoMaskedUrlPaste lets a link that you paste replace the selected text
-  - MoreQuickReactions adds up to 5 reactions at once, with `.react 👍 🔥` as a reply
-  - ShikiCodeblocks opens the code of a message in the colors of VS Code, with `.code` as a reply
-
-If you only use the normal Discord, PTB or Canary, nothing changes for you.
+- **Report a problem:** open Logs and choose **Prepare a report**. You get a text with the versions and the end of the log, without names of folders, accounts or your own plugins. Nothing is sent. You read it, then paste it on GitHub
+- **Discord Phoenix:** 14 fixes. For example, three errors in a whole day could stop a plugin without telling you, and after that its commands went to the channel where everyone could read them. [All of them](https://github.com/n3k4a-Edu/N3kCord/blob/main/docs/CHANGELOG.md)
 
 Many of the Phoenix versions work differently than in Vencord, and some of Vencord's plugins cannot exist there at all. [The full list, with reasons](https://github.com/n3k4a-Edu/N3kCord/blob/main/docs/PHOENIX.md)
 

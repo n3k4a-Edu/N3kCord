@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.15.23-n3k.6
+
+- **Report a problem**: the Logs page prepares a text with the versions, your Phoenix plugins and the end of the log. It leaves out names of folders, accounts and your own plugins, and nothing is sent. You read it and paste it on GitHub yourself
+- Discord Phoenix: a plugin is only stopped when it fails three times within ten minutes, and then you get a notification. Before, three errors in a whole day were enough, nobody told you, and its commands went to the channel as normal messages
+- Discord Phoenix: reactions to one message count as one limit, so quick ones no longer make Discord ask every plugin to wait
+- Discord Phoenix: the answer of a slow command also arrives when the connection was lost meanwhile
+- Discord Phoenix: fixes in BlurNSFW, CustomCommands, CustomRPC, EditUsers, IrcColors, MessageLogger, MusicRichPresence, NoReplyMention, RelationshipNotifier and SuperReactionTweaks. BlurNSFW now looks up a channel that Discord left out when it started, so it is marked as acting on its own
+
 ## 1.15.23-n3k.5
 
 - Discord Phoenix: MoreQuickReactions, NoMaskedUrlPaste, ShikiCodeblocks and VoiceChatDoubleClick, so 124 of Vencord's plugins now have a version for it
