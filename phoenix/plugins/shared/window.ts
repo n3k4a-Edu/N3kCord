@@ -40,7 +40,7 @@ public class Program : PhoenixKeys {
     /** What the mouse was over when it was last looked at, if a click there joins a voice channel. */
     readonly object hovering = new object();
     System.Windows.Rect voice = System.Windows.Rect.Empty;
-    string hovered = ""; AutomationElement row;
+    string hovered = "", row;
     bool isHeld;
     volatile bool isSelected;
     bool isTaken; volatile bool isLink; uint clipboard;
@@ -187,6 +187,12 @@ public class Program : PhoenixKeys {
         if (code >= 0 && message == (IntPtr)0x202 && isHeld) { isHeld = false; return (IntPtr)1; }
         return CallNextHookEx(hook, code, message, data);
     }
+    /** Asks for all that is needed of an element at once, as each question to another program takes time. */
+    static CacheRequest Asked() {
+        var asked = new CacheRequest();
+        foreach (var property in new[] { AutomationElement.NameProperty, AutomationElement.ControlTypeProperty, AutomationElement.BoundingRectangleProperty, AutomationElement.ProcessIdProperty, AutomationElement.RuntimeIdProperty }) asked.Add(property);
+        return asked;
+    }
     /** Remembers whether the mouse is over a voice channel, as a hook has no time to ask. */
     void Hover() {
         var found = System.Windows.Rect.Empty;
@@ -195,12 +201,14 @@ public class Program : PhoenixKeys {
             SetThreadDpiAwarenessContext((IntPtr)(-4));
             Point mouse; GetCursorPos(out mouse);
             var at = new System.Windows.Point(mouse.X, mouse.Y);
-            var under = AutomationElement.FromPoint(at);
-            if (IsPhoenix(window) && under.Current.ProcessId == AutomationElement.FromHandle(window).Current.ProcessId) {
-                string id = string.Join(".", under.GetRuntimeId());
+            AutomationElement under;
+            using (Asked().Activate()) under = AutomationElement.FromPoint(at);
+            uint process; GetWindowThreadProcessId(window, out process);
+            if (IsPhoenix(window) && under.Cached.ProcessId == process) {
+                string id = string.Join(".", (int[])under.GetCachedPropertyValue(AutomationElement.RuntimeIdProperty)) + under.Cached.Name;
                 if (id != hovered) { row = RowOf(window, under, at); hovered = id; }
                 // The part under the mouse, as the row has other buttons too
-                if (row != null && Joins(row)) found = under.Current.BoundingRectangle;
+                if (row != null && (joined == "" || !IsNamed(row, joined))) found = under.Cached.BoundingRectangle;
             }
         } catch { hovered = ""; }
         lock (hovering) voice = found;
@@ -208,22 +216,19 @@ public class Program : PhoenixKeys {
     static readonly Regex VOICE = new Regex(@"\\((voice|stage) channel\\)", RegexOptions.IgnoreCase);
     static bool IsRow(AutomationElement.AutomationElementInformation e) { return VOICE.IsMatch(e.Name ?? "") && e.ControlType != ControlType.Text && e.ControlType != ControlType.Edit && e.ControlType != ControlType.Document; }
     /**
-     * The channel's name or icon can be a part of its own, and Phoenix does not say to which row it belongs. A menu can
+     * The name of the voice channel there. Its name or icon can be a part of its own, and Phoenix does not say to which row that belongs. A menu can
      * lie over the row, so a name has to be the channel's, and for the rest the row has to be on top.
      */
-    static AutomationElement RowOf(IntPtr window, AutomationElement under, System.Windows.Point at) {
-        if (IsRow(under.Current)) return under;
-        var type = under.Current.ControlType; string name = under.Current.Name ?? "";
+    static string RowOf(IntPtr window, AutomationElement under, System.Windows.Point at) {
+        if (IsRow(under.Cached)) return under.Cached.Name;
+        var type = under.Cached.ControlType; string name = under.Cached.Name ?? "";
         if (type != ControlType.Image && type != ControlType.Group && type != ControlType.Custom && (type != ControlType.Text || name == "")) return null;
-        var asked = new CacheRequest();
-        foreach (var property in new[] { AutomationElement.NameProperty, AutomationElement.ControlTypeProperty, AutomationElement.BoundingRectangleProperty }) asked.Add(property);
         AutomationElementCollection all;
-        using (asked.Activate()) all = AutomationElement.FromHandle(window).FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.IsOffscreenProperty, false));
+        using (Asked().Activate()) all = AutomationElement.FromHandle(window).FindAll(TreeScope.Descendants, new PropertyCondition(AutomationElement.IsOffscreenProperty, false));
         var row = all.Cast<AutomationElement>().FirstOrDefault(e => IsRow(e.Cached) && e.Cached.BoundingRectangle.Contains(at));
-        return row != null && (type == ControlType.Text ? IsNamed(row.Cached.Name, name) : IsOnTop(row)) ? row : null;
+        return row != null && (type == ControlType.Text ? IsNamed(row.Cached.Name, name) : IsOnTop(row)) ? row.Cached.Name : null;
     }
     static bool IsNamed(string row, string channel) { return Regex.IsMatch(row, "(^|, )" + Regex.Escape(channel) + @" \\("); }
-    bool Joins(AutomationElement row) { return joined == "" || !IsNamed(row.Current.Name, joined); }
 
     static bool HasSelection(AutomationElement field) {
         object pattern;
