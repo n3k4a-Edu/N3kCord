@@ -6,7 +6,8 @@ on:
 permissions:
     contents: read
 
-# Opens a pull request with Vencord's official changes. A person reviews and merges it.
+# Prepares a branch with Vencord's official changes, and opens an issue with a link. A person opens the pull request, as
+# GitHub runs no checks on one that a workflow opened, and reviews and merges it.
 jobs:
     # Runs newly merged code that nobody has reviewed yet, so it gets no write access and no stored credentials.
     merge:
@@ -51,7 +52,7 @@ jobs:
         runs-on: ubuntu-latest
         permissions:
             contents: write
-            pull-requests: write
+            issues: write
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
@@ -60,7 +61,7 @@ jobs:
               with:
                   name: update
                   path: ${{ runner.temp }}
-            - name: Open pull request
+            - name: Push the branch and open an issue
               env:
                   GH_TOKEN: ${{ github.token }}
                   BRANCH: ${{ needs.merge.outputs.branch }}
@@ -70,4 +71,22 @@ jobs:
                   if git ls-remote --exit-code origin "refs/heads/$BRANCH"; then echo "Already proposed"; exit 0; fi
                   git fetch "$RUNNER_TEMP/update.bundle" "refs/heads/$BRANCH:refs/heads/$BRANCH"
                   git push origin "refs/heads/$BRANCH:refs/heads/$BRANCH"
-                  gh pr create --base "$BASE" --head "$BRANCH" --title "Merge official Vencord changes" --body "Official Vencord changes, merged and checked automatically. The commit messages list them. Review before merging, and run the Discord tests on Windows."
+                  count=$(git rev-list --count "$GITHUB_SHA..$BRANCH")
+                  gh issue create --title "Vencord has new changes" --body "$count new commits of Vencord are merged on the branch \`$BRANCH\`, and it type-checks and builds. [Open the pull request](https://github.com/$GITHUB_REPOSITORY/compare/$BASE...$BRANCH?expand=1), wait for its checks, and merge it with a merge commit."
+
+    # Otherwise nobody notices that Vencord's changes stopped coming
+    failed:
+        needs: [merge, propose]
+        if: failure()
+        runs-on: ubuntu-latest
+        permissions:
+            issues: write
+        steps:
+            - name: Open an issue
+              env:
+                  GH_TOKEN: ${{ github.token }}
+                  GH_REPO: ${{ github.repository }}
+                  TITLE: Vencord's changes could not be merged
+              run: |
+                  if gh issue list --state open --json title -q '.[].title' | grep -Fxq "$TITLE"; then echo "Already reported"; exit 0; fi
+                  gh issue create --title "$TITLE" --body "The daily merge failed, so it has to be done by hand. [What happened](https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID). \`node ecosystem/sync-vencord.ts\` does the same on your computer, and docs/UPDATE_GUIDE.md explains it."
