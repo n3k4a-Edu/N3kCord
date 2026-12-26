@@ -1,0 +1,57 @@
+{
+  "plugin": "SmoothType",
+  "source": "src/forkplugins/smoothType",
+  "pluginRevision": "this fork",
+  "classic": {
+    "status": "PARTIAL",
+    "reason": "In a stand-in for the message box: {\"before\":17.1562,\"after\":56.2031,\"hidden\":true}",
+    "testedAt": "2026-12-26T21:14:24.053Z",
+    "client": "Discord Classic (stable, Windows)",
+    "clientVersion": "1.0.9275",
+    "vencordRevision": "39263b01c71bc93d0c31dab5df4d28dfc99f29aa",
+    "expected": "Discovered, enables, every patch lands in the live client, starts, stops, restarts, state persists; then the plugin's own feature is observed",
+    "attempts": 2,
+    "seconds": 6.3,
+    "discordBuild": "99135869e21828fca888b077da0bf5f3cf790bb2",
+    "loggedIn": false,
+    "screenshot": "screenshots/SmoothType.png",
+    "feature": {
+      "result": "partial",
+      "expected": "The cursor is drawn next to the text and moves while typing",
+      "actual": "In a stand-in for the message box: {\"before\":17.1562,\"after\":56.2031,\"hidden\":true}"
+    },
+    "load": {
+      "discovered": true,
+      "enabled": true,
+      "startedBy": "harness",
+      "persisted": true,
+      "lifecycle": {
+        "stopped": true,
+        "restarted": true
+      },
+      "patches": 0,
+      "unmatchedPatches": [],
+      "patchWarnings": [],
+      "allChunksSearched": false,
+      "modulesLoaded": 19590,
+      "visibleSettings": [
+        "showChatBarButton",
+        "animationType",
+        "caretColor",
+        "transitionDelay",
+        "caretWidth",
+        "caretOpacity",
+        "caretGlow",
+        "presets"
+      ],
+      "otherActivePlugins": [
+        "BlockPhoenix",
+        "FixDiscordCss",
+        "NoTrack",
+        "ConsoleShortcuts",
+        "ForkInfo"
+      ],
+      "unexpectedErrors": []
+    }
+  }
+}

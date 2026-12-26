@@ -23,7 +23,7 @@ const rows = catalog.filter(p => p.origin === "vencord").map(p => {
     return { plugin: p, file, classic: (report.classic ?? untested) as ClientResult };
 });
 
-const forkPlugins = catalog.filter(p => p.origin === "fork").length;
+const added = catalog.filter(p => p.origin !== "vencord");
 const cell = (s: string) => s.replace(/\|/g, "\\|").replace(/\s+/g, " ");
 const count = (status: Status) => rows.filter(r => r.classic.status === status).length;
 const eligible = rows.length - count("NOT APPLICABLE");
@@ -38,7 +38,7 @@ const verified = count("PASS") + count("PARTIAL");
 
 const summary = `${header}# Plugin test summary
 
-Official Vencord plugins: **${rows.length}**. This fork adds ${forkPlugins}, which is not counted here. Classic client version: ${versions}. Vencord revision: ${revisions}.
+Official Vencord plugins: **${rows.length}**. N3kCord adds ${added.length} more, which are not counted here: ${added.map(p => p.id).join(", ")}. Classic client version: ${versions}. Vencord revision: ${revisions}.
 
 | Status in Discord Classic | Plugins |
 |---|---:|

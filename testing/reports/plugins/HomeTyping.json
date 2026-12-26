@@ -1,0 +1,53 @@
+{
+  "plugin": "HomeTyping",
+  "source": "src/forkplugins/homeTyping",
+  "pluginRevision": "this fork",
+  "classic": {
+    "status": "PARTIAL",
+    "reason": "With an invented person: {\"shown\":\"invented\\nis typing\",\"after\":0}",
+    "testedAt": "2026-12-26T21:14:06.761Z",
+    "client": "Discord Classic (stable, Windows)",
+    "clientVersion": "1.0.9275",
+    "vencordRevision": "39263b01c71bc93d0c31dab5df4d28dfc99f29aa",
+    "expected": "Discovered, enables, every patch lands in the live client, starts, stops, restarts, state persists; then the plugin's own feature is observed",
+    "attempts": 1,
+    "seconds": 7,
+    "discordBuild": "99135869e21828fca888b077da0bf5f3cf790bb2",
+    "loggedIn": false,
+    "screenshot": "screenshots/HomeTyping.png",
+    "feature": {
+      "result": "partial",
+      "expected": "Someone who types in a DM is shown, and disappears when they stop",
+      "actual": "With an invented person: {\"shown\":\"invented\\nis typing\",\"after\":0}"
+    },
+    "load": {
+      "discovered": true,
+      "enabled": true,
+      "startedBy": "harness",
+      "persisted": true,
+      "lifecycle": {
+        "stopped": true,
+        "restarted": true
+      },
+      "patches": 1,
+      "unmatchedPatches": [],
+      "patchWarnings": [],
+      "allChunksSearched": false,
+      "modulesLoaded": 20087,
+      "visibleSettings": [
+        "showNotifications",
+        "notificationColor",
+        "maxNotifications",
+        "resetSettings"
+      ],
+      "otherActivePlugins": [
+        "BlockPhoenix",
+        "FixDiscordCss",
+        "NoTrack",
+        "ConsoleShortcuts",
+        "ForkInfo"
+      ],
+      "unexpectedErrors": []
+    }
+  }
+}

@@ -19,6 +19,7 @@ const NOTES = {
     ...Object.fromEntries(["WhoReacted", "MessageLinkEmbeds", "ImplicitRelationships"].map(id => [id, "Asks Discord by itself"])),
     ...Object.fromEntries(["FakeNitro", "PermissionFreeWill", "ShowHiddenChannels", "SpotifyCrack"].map(id => [id, "Gets around a limit of Discord"]))
 };
+const COMES_FROM = { vencord: "Official Vencord", arabic: "Vencord Arabic, github.com/viciouscal/Vencord", fork: "N3kCord" };
 const PAGES = ["home", "plugins", "tests", "phoenix", "updates", "backups", "logs", "about"];
 
 // The launch link carries the token in its fragment, which browsers never send to a server.
@@ -245,9 +246,9 @@ function renderDetail() {
     facts(list, testing ? {
         Status: statusText(r.status), Reason: r.reason, Tested: r.testedAt && new Date(r.testedAt).toLocaleString(), "Discord version": r.clientVersion,
         Patches: r.load && `${r.load.patches}, ${r.load.unmatchedPatches.length} unmatched`, Errors: r.load?.unexpectedErrors.join("\n"),
-        "Comes from": p.origin === "vencord" ? "Official Vencord" : "This fork", Source: `${p.source} @ ${p.revision}`, "On Phoenix": p.phoenix.classification
+        "Comes from": COMES_FROM[p.origin], Source: `${p.source} @ ${p.revision}`, "On Phoenix": p.phoenix.classification
     } : {
-        "Made by": p.authors.join(", "), "Comes from": p.origin === "vencord" ? "Official Vencord" : "This fork", Needs: p.dependencies.join(", "),
+        "Made by": p.authors.join(", "), "Comes from": COMES_FROM[p.origin], Needs: p.dependencies.join(", "),
         "On Phoenix": p.phoenix.classification,
         Tested: MEANING[r.status]
     });

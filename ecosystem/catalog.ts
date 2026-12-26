@@ -15,8 +15,8 @@ export interface CatalogEntry {
     id: string;
     description: string;
     authors: string[];
-    /** "vencord" for official plugins, "fork" for the ones this fork adds in src/forkplugins. */
-    origin: "vencord" | "fork";
+    /** "vencord" for official plugins, the others are in src/forkplugins: "arabic" from Vencord Arabic, "fork" by this fork. */
+    origin: "vencord" | "arabic" | "fork";
     source: string;
     revision: string;
     dependencies: string[];
@@ -69,21 +69,24 @@ export function generateCatalog(): CatalogEntry[] {
 }
 
 function forkPlugins(): CatalogEntry[] {
-    const root = join(REPO, "src/forkplugins");
+    const root = join(REPO, "src/forkplugins"), devs = readFileSync(join(REPO, "src/utils/constants.ts"), "utf8");
     return readdirSync(root, { withFileTypes: true }).filter(d => d.isDirectory()).map(({ name }) => {
-        const code = readFileSync(join(root, name, "index.tsx"), "utf8"), source = `src/forkplugins/${name}`;
+        const index = ["index.tsx", "index.ts"].map(f => join(root, name, f)).find(existsSync)!;
+        const code = readFileSync(index, "utf8"), source = `src/forkplugins/${name}`, arabic = code.includes("// From Vencord Arabic, ");
         const text = (key: string) => {
             const value = new RegExp(`^ {4}${key}: "(.*)",$`, "m").exec(code)?.[1];
             if (!value) throw new Error(`${source} needs a literal ${key}`);
             return value;
         };
+        const authors = [.../^ {4}authors: \[(.+)\]/m.exec(code)![1].matchAll(/Devs\.(\w+)|name: "(.+?)"/g)]
+            .map(([, dev, author]) => author ?? new RegExp(`^ {4}${dev}: \\{\\s+name: "(.+?)"`, "m").exec(devs)![1]);
         return {
-            id: text("name"), description: text("description"), authors: ["n3k4a-Edu"], origin: "fork", source,
+            id: text("name"), description: text("description"), authors: arabic ? authors : ["n3k4a-Edu"], origin: arabic ? "arabic" : "fork", source,
             // A commit cannot contain its own hash, so fork plugins have no revision here.
-            revision: "this fork", dependencies: [], target: "all",
+            revision: "this fork", dependencies: [...(/^ {4}dependencies: \[(.+)\]/m.exec(code)?.[1] ?? "").matchAll(/"(.+?)"/g)].map(m => m[1]), target: "all",
             required: /^ {4}required: true/m.test(code), enabledByDefault: /^ {4}enabledByDefault: true/m.test(code),
             hasPatches: /^ {4}patches: \[/m.test(code), hasCommands: /^ {4}commands: \[/m.test(code), hasNativeCode: existsSync(join(root, name, "native.ts")),
-            phoenix: { classification: "Not needed" }
+            phoenix: { classification: arabic ? phoenixClass(text("name"), "all") : "Not needed" }
         };
     });
 }

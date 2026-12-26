@@ -1,0 +1,51 @@
+{
+  "plugin": "CustomUserColors",
+  "source": "src/forkplugins/customUserColors",
+  "pluginRevision": "this fork",
+  "classic": {
+    "status": "PARTIAL",
+    "reason": "With an invented person: {\"label\":\"Set Color\",\"color\":\"#ff8800\",\"props\":{\"colorString\":\"#ff8800\"}}",
+    "testedAt": "2026-12-26T21:13:59.769Z",
+    "client": "Discord Classic (stable, Windows)",
+    "clientVersion": "1.0.9275",
+    "vencordRevision": "39263b01c71bc93d0c31dab5df4d28dfc99f29aa",
+    "expected": "Discovered, enables, every patch lands in the live client, starts, stops, restarts, state persists; then the plugin's own feature is observed",
+    "attempts": 1,
+    "seconds": 7.4,
+    "discordBuild": "99135869e21828fca888b077da0bf5f3cf790bb2",
+    "loggedIn": false,
+    "screenshot": "screenshots/CustomUserColors.png",
+    "feature": {
+      "result": "partial",
+      "expected": "The menu entry opens a color window, and a saved color is used",
+      "actual": "With an invented person: {\"label\":\"Set Color\",\"color\":\"#ff8800\",\"props\":{\"colorString\":\"#ff8800\"}}"
+    },
+    "load": {
+      "discovered": true,
+      "enabled": true,
+      "startedBy": "harness",
+      "persisted": true,
+      "lifecycle": {
+        "stopped": true,
+        "restarted": true
+      },
+      "patches": 4,
+      "unmatchedPatches": [],
+      "patchWarnings": [],
+      "allChunksSearched": false,
+      "modulesLoaded": 19830,
+      "visibleSettings": [
+        "dmList",
+        "colorInServers"
+      ],
+      "otherActivePlugins": [
+        "BlockPhoenix",
+        "FixDiscordCss",
+        "NoTrack",
+        "ConsoleShortcuts",
+        "ForkInfo"
+      ],
+      "unexpectedErrors": []
+    }
+  }
+}

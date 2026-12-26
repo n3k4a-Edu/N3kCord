@@ -1,0 +1,48 @@
+{
+  "plugin": "IRememberYou",
+  "source": "src/forkplugins/iRememberYou",
+  "pluginRevision": "this fork",
+  "classic": {
+    "status": "PARTIAL",
+    "reason": "With invented people: {\"page\":\"The people you wrote to in direct messages, mentioned or replied to, the owners of your servers, and members of servers you own. The list stays on this computer\\n\\nClear the list\\nDirect messages\\n\\ninvented1\\n\\n100000000000000001\\n\\ninvented2\\n\\n100000000000000002\",\"cleared\":0}",
+    "testedAt": "2026-12-26T21:14:09.423Z",
+    "client": "Discord Classic (stable, Windows)",
+    "clientVersion": "1.0.9275",
+    "vencordRevision": "39263b01c71bc93d0c31dab5df4d28dfc99f29aa",
+    "expected": "Discovered, enables, every patch lands in the live client, starts, stops, restarts, state persists; then the plugin's own feature is observed",
+    "attempts": 1,
+    "seconds": 9.2,
+    "discordBuild": "99135869e21828fca888b077da0bf5f3cf790bb2",
+    "loggedIn": false,
+    "screenshot": "screenshots/IRememberYou.png",
+    "feature": {
+      "result": "partial",
+      "expected": "People who are mentioned or answered are listed on the settings page, and the list can be cleared",
+      "actual": "With invented people: {\"page\":\"The people you wrote to in direct messages, mentioned or replied to, the owners of your servers, and members of servers you own. The list stays on this computer\\n\\nClear the list\\nDirect messages\\n\\ninvented1\\n\\n100000000000000001\\n\\ninvented2\\n\\n100000000000000002\",\"cleared\":0}"
+    },
+    "load": {
+      "discovered": true,
+      "enabled": true,
+      "startedBy": "harness",
+      "persisted": true,
+      "lifecycle": {
+        "stopped": true,
+        "restarted": true
+      },
+      "patches": 0,
+      "unmatchedPatches": [],
+      "patchWarnings": [],
+      "allChunksSearched": false,
+      "modulesLoaded": 19185,
+      "visibleSettings": [],
+      "otherActivePlugins": [
+        "BlockPhoenix",
+        "FixDiscordCss",
+        "NoTrack",
+        "ConsoleShortcuts",
+        "ForkInfo"
+      ],
+      "unexpectedErrors": []
+    }
+  }
+}

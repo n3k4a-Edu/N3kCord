@@ -122,6 +122,27 @@
     }
   },
   {
+    "id": "ArabicUI",
+    "description": "Shows Discord and Vencord in Arabic. Text without a translation stays in English",
+    "authors": [
+      "mar",
+      "nyiq"
+    ],
+    "origin": "arabic",
+    "source": "src/forkplugins/arabicUi",
+    "revision": "this fork",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Not included"
+    }
+  },
+  {
     "id": "AutoDNDWhilePlaying",
     "origin": "vencord",
     "description": "Automatically updates your online status when launching games",
@@ -618,6 +639,27 @@
     }
   },
   {
+    "id": "CopyUserMention",
+    "description": "Adds an item to the menu of a user that copies their mention",
+    "authors": [
+      "Cortex",
+      "castdrian"
+    ],
+    "origin": "arabic",
+    "source": "src/forkplugins/copyUserMention",
+    "revision": "this fork",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Not included"
+    }
+  },
+  {
     "id": "CopyUserURLs",
     "origin": "vencord",
     "description": "Adds a 'Copy User URL' option to the user context menu.",
@@ -721,6 +763,26 @@
     "hasNativeCode": false,
     "phoenix": {
       "classification": "Included"
+    }
+  },
+  {
+    "id": "CustomUserColors",
+    "description": "Lets you choose the name color of any person. Only you see it. While IrcColors is on, names in chat keep its colors",
+    "authors": [
+      "mochie"
+    ],
+    "origin": "arabic",
+    "source": "src/forkplugins/customUserColors",
+    "revision": "this fork",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Not included"
     }
   },
   {
@@ -1293,6 +1355,27 @@
     }
   },
   {
+    "id": "HomeTyping",
+    "description": "Turns the home button into a typing indicator while someone types in your DMs, and shows who it is",
+    "authors": [
+      "Samwich",
+      "viciouscal"
+    ],
+    "origin": "arabic",
+    "source": "src/forkplugins/homeTyping",
+    "revision": "this fork",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Included"
+    }
+  },
+  {
     "id": "IgnoreActivities",
     "origin": "vencord",
     "description": "Ignore activities from showing up on your status ONLY. You can configure which ones are specifically ignored from the Registered Games and Activities tabs, or use the general settings below",
@@ -1432,6 +1515,29 @@
     "required": false,
     "enabledByDefault": false,
     "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Included"
+    }
+  },
+  {
+    "id": "IRememberYou",
+    "description": "Keeps a list on this computer of the people you write to in direct messages, mention or reply to, the owners of your servers and members of servers you own, in case you lose contact",
+    "authors": [
+      "zoodogood",
+      "Key"
+    ],
+    "origin": "arabic",
+    "source": "src/forkplugins/iRememberYou",
+    "revision": "this fork",
+    "dependencies": [
+      "MessageEventsAPI"
+    ],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
     "hasCommands": false,
     "hasNativeCode": false,
     "phoenix": {
@@ -2158,6 +2264,26 @@
     }
   },
   {
+    "id": "PasscodeLock",
+    "description": "Locks Discord with a passcode that stays on this computer. It keeps people out who pass by, not a determined one",
+    "authors": [
+      "Yazan"
+    ],
+    "origin": "arabic",
+    "source": "src/forkplugins/passcodeLock",
+    "revision": "this fork",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Not included"
+    }
+  },
+  {
     "id": "PauseInvitesForever",
     "origin": "vencord",
     "description": "Brings back the option to pause invites indefinitely that stupit Discord removed.",
@@ -2730,6 +2856,29 @@
     }
   },
   {
+    "id": "ShowBadgesInChat",
+    "description": "Shows the message author's badges beside their name in chat.",
+    "authors": [
+      "Inbestigator",
+      "krystalskullofficial"
+    ],
+    "origin": "arabic",
+    "source": "src/forkplugins/showBadgesInChat",
+    "revision": "this fork",
+    "dependencies": [
+      "MessageDecorationsAPI"
+    ],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Not included"
+    }
+  },
+  {
     "id": "ShowConnections",
     "origin": "vencord",
     "description": "Show connected accounts in user popouts and the DM sidebar",
@@ -2879,6 +3028,28 @@
     "hasNativeCode": false,
     "phoenix": {
       "classification": "Included"
+    }
+  },
+  {
+    "id": "SmoothType",
+    "description": "Moves the text cursor smoothly while you type, with a color, width and speed you choose",
+    "authors": [
+      "pluckerpilple",
+      "viciouscal",
+      "stealingweed"
+    ],
+    "origin": "arabic",
+    "source": "src/forkplugins/smoothType",
+    "revision": "this fork",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": false,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Not included"
     }
   },
   {
@@ -3685,6 +3856,27 @@
     "hasNativeCode": false,
     "phoenix": {
       "classification": "Included"
+    }
+  },
+  {
+    "id": "WhosWatching",
+    "description": "Shows who is watching your stream, under the screen share panel and when you point at its icon",
+    "authors": [
+      "fres",
+      "thororen"
+    ],
+    "origin": "arabic",
+    "source": "src/forkplugins/whosWatching",
+    "revision": "this fork",
+    "dependencies": [],
+    "target": "all",
+    "required": false,
+    "enabledByDefault": false,
+    "hasPatches": true,
+    "hasCommands": false,
+    "hasNativeCode": false,
+    "phoenix": {
+      "classification": "Not included"
     }
   },
   {
