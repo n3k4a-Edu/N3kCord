@@ -8,7 +8,7 @@ Client mods are against Discord's Terms of Service in the browser too. [Read abo
 
 1. Download `N3kCordManager-Setup` from the [latest release](https://github.com/n3k4a-Edu/N3kCord/releases/latest) and open it. Windows may warn you, because it is not code-signed. You do not need the Discord app.
 2. In N3kCord, select **Discord in the browser** on the Home page.
-3. Under **What to install**, choose **Vencord** or **Vencord Arabic**. The choice also counts for the Discord app, which must be closed for this.
+3. Under **What do you want there?**, choose **Vencord** or **Vencord Arabic**. The choice also counts for the Discord app, which must be closed for this.
 4. Choose **Prepare the extension**. The app builds it on your computer, with your own plugins inside.
 5. Open `chrome://extensions` (`edge://extensions` in Edge, `opera://extensions` in Opera) and turn on **Developer mode**.
 6. Choose **Copy the folder** in N3kCord, then **Load unpacked** in the browser. Paste into the **Folder** field and choose **Select Folder**.

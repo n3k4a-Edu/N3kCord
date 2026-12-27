@@ -34,7 +34,7 @@
 2. اقفل Discord خالص: كليك يمين على أيقونته اللي جنب الساعة، وبعدها **Quit Discord**.
 3. عندك إضافات بتاعتك؟ دوس **Install custom plugins** واختار الفولدر، وبعدها شغّل اللي عايزه منها. لو معندكش، عدّي الخطوة دي.
 4. اختار **Discord Classic** (ده Discord العادي)، أو PTB أو Canary لو بتستعملهم.
-5. تحت **What to install** اختار **Vencord** (الرسمي) أو **Vencord Arabic** (فينكورد العرب)، ودوس **Install**، وبعدها **Open Discord**.
+5. تحت **What do you want there?** (عايز إيه هناك؟) اختار **Vencord** (الرسمي) أو **Vencord Arabic** (فينكورد العرب)، ودوس **Install**، وبعدها **Open Discord**.
 
 <img src="images/custom-plugins.gif" alt="تركيب 3 إضافات خاصة من البرنامج" width="740">
 

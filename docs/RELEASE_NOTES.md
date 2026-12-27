@@ -19,6 +19,7 @@ N3kCord brings Vencord with it, so you only need the first one. The others are s
 
 - **Discord in the browser:** N3kCord now also runs on discord.com in Chrome, Edge, Brave and Opera. Select **Discord in the browser** on the Home page, and the app builds the extension with your own plugins inside. Updates still come straight from the official Vencord repository
 - **On macOS and Linux** the browser works too, with the ZIP file below. The Discord app there is not supported, use [official Vencord](https://vencord.dev/download/)
+- **A clearer Home page,** in three steps: where you use Discord, what you want there, and install
 - **Not in Firefox yet,** because it only keeps extensions that Mozilla signed. Discord Phoenix is a Windows program and cannot run in a browser
 
 It was tested signed out in Chrome and Edge, not yet with a signed-in account, and not on macOS or Linux. Please [report what goes wrong](https://github.com/n3k4a-Edu/N3kCord/issues).

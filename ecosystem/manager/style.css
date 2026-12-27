@@ -375,7 +375,7 @@ article {
     align-items: center;
 }
 .title {
-    font-size: 36px;
+    font-size: 28px;
     line-height: 1.2;
     font-weight: 600;
     color: var(--accent);
@@ -424,8 +424,8 @@ a {
     display: flex;
     gap: 14px;
     align-items: center;
-    min-height: 66px;
-    padding: 10px 20px 10px 14px;
+    min-height: 58px;
+    padding: 7px 20px 7px 14px;
     border-left: 4px solid transparent;
     border-radius: 7px;
     cursor: pointer;
@@ -445,15 +445,25 @@ a {
     opacity: 0;
 }
 #editions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 12px;
     border: 0;
-    margin: 18px 0 0;
+    margin: 0;
     padding: 0;
 }
 #editions legend {
     margin-bottom: 8px;
     padding: 0;
-    font-size: 22px;
+    font-size: 21px;
     font-weight: 600;
+}
+#editions .install-row {
+    align-items: start;
+    border: 1px solid var(--line);
+}
+#editions .install-row:has(:checked) {
+    border-color: var(--accent);
 }
 #editions strong [lang] {
     margin-left: 8px;

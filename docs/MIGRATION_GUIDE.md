@@ -6,7 +6,7 @@ Install N3kCord. It uses the same settings folder, so your plugins, themes and Q
 
 If you built Vencord yourself for your own plugins, choose **Install custom plugins** and pick your `src/userplugins` folder. [More](CUSTOM_PLUGINS.md)
 
-To go back, choose **Uninstall N3kCord**. If Vencord was installed before, it comes back.
+To go back, choose **Uninstall**. If Vencord was installed before, it comes back.
 
 ## From another client mod
 

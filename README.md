@@ -37,7 +37,7 @@ You need Windows 10 or 11 and the Discord desktop app. Use Discord in a browser,
 1. [Download the setup](https://github.com/n3k4a-Edu/N3kCord/releases/latest) and open it. Windows may warn you, because it is not code-signed. [Check your download](docs/INSTALLATION.md#check-your-download)
 2. Quit Discord, including its icon next to the clock.
 3. Have your own plugins? Choose **Install custom plugins**, pick the folder, and switch on the ones you want. If not, skip this step.
-4. Select **Discord Classic**. Under **What to install**, choose **Vencord** or **Vencord Arabic**. Then choose **Install** and **Open Discord**.
+4. Select **Discord Classic**. Under **What do you want there?**, choose **Vencord** or **Vencord Arabic**. Then choose **Install** and **Open Discord**.
 
 <img src="docs/images/custom-plugins.gif" alt="Adding three custom plugins, switching one on and installing, all in N3kCord's window" width="760">
 

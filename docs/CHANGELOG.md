@@ -3,6 +3,7 @@
 ## 1.15.23-n3k.8
 
 - **Discord in the browser**: an extension for Chrome, Edge, Brave and Opera, with official Vencord or Vencord Arabic. The app builds it with your own plugins and keeps it up to date from the official Vencord repository. For macOS and Linux there is a ZIP file on the release page. [How to use it](BROWSER.md)
+- The Home page is now three steps: where you use Discord, what you want there, and install
 
 ## 1.15.23-n3k.7
 

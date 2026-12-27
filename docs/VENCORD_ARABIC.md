@@ -5,7 +5,7 @@
 ## Install it
 
 1. Quit Discord, and open **Home** in N3kCord.
-2. Under **What to install**, choose **Vencord Arabic**. **Vencord** is the official one, without anything from here.
+2. Under **What do you want there?**, choose **Vencord Arabic**. **Vencord** is the official one, without anything from here.
 3. Choose **Install Vencord Arabic**, then **Open Discord**.
 
 You get the newest Vencord with nine plugins from Vencord Arabic. ArabicUI is on, and the others are off until you turn them on. It is not a copy of the whole project, see [below](#what-is-not-included). The choice counts for Discord, PTB, Canary and [the browser](BROWSER.md) together. In a browser, ArabicUI is only on by itself when the browser is in Arabic. Choose **Vencord** to go back. Your settings are kept.

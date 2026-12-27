@@ -4,7 +4,7 @@ This is for the Discord app on Windows 10 or 11. For discord.com, see [Discord i
 
 1. Download `N3kCordManager-Setup-<version>.exe` from the [latest release](https://github.com/n3k4a-Edu/N3kCord/releases/latest) and open it. The file is not code-signed, so Windows may show a warning.
 2. Quit Discord, including its icon next to the clock.
-3. Select **Discord Classic**, or Discord PTB or Canary if you use one of those, then choose **Install N3kCord**.
+3. Select **Discord Classic**, or Discord PTB or Canary if you use one of those, then choose **Install Vencord** (or **Install Vencord Arabic**).
 
 ![The Home page of N3kCord](images/manager-home.png)
 
@@ -12,7 +12,7 @@ If another client mod is installed, N3kCord asks before replacing it and keeps i
 
 ## Uninstall
 
-Quit Discord and choose **Uninstall N3kCord**. Discord goes back to what it was before. Then remove the app in Windows Settings > Apps.
+Quit Discord and choose **Uninstall**. Discord goes back to what it was before. Then remove the app in Windows Settings > Apps.
 
 Two folders are kept: your Vencord settings in `%APPDATA%\Vencord`, and N3kCord's builds, backups and your own plugins in `%LOCALAPPDATA%\N3kCordManager`. Only delete the second one after uninstalling N3kCord from Discord, because Discord loads it from there.
 

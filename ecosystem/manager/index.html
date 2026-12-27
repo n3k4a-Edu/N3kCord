@@ -33,17 +33,16 @@
                     use them.
                 </p>
                 <div class="toolbar">
-                    <h2 class="spacer">Select a Discord install</h2>
+                    <h2 class="spacer">1. Where do you use Discord?</h2>
                     <button id="refresh"><i class="icon refresh"></i>Refresh</button>
                 </div>
-                <div id="installs" role="radiogroup" aria-label="Discord install"></div>
+                <div id="installs" role="radiogroup" aria-label="Where you use Discord"></div>
                 <fieldset id="editions" data-client="classic browser">
-                    <legend>What to install</legend>
+                    <legend>2. What do you want there?</legend>
                     <label class="install-row">
                         <input type="radio" name="edition" value="vencord" />
                         <span class="spacer"
-                            ><strong>Vencord</strong
-                            ><small>The official one, without anything from other projects</small>
+                            ><strong>Vencord</strong><small>The official one, as it is</small>
                             <a href="https://vencord.dev/download/" target="_blank" rel="noreferrer"
                                 >Official site: vencord.dev</a
                             ></span
@@ -56,9 +55,8 @@
                                 >Vencord Arabic
                                 <span lang="ar" dir="rtl">فينكورد العرب</span></strong
                             ><small
-                                >Vencord with Discord in Arabic and eight more plugins from Vencord
-                                Arabic. N3kCord left out what is risky for your account or
-                                computer</small
+                                >Discord in Arabic and eight more plugins, without its risky
+                                ones</small
                             >
                             <a
                                 href="https://vencordar.com/download"
@@ -69,12 +67,20 @@
                         >
                     </label>
                 </fieldset>
+                <p id="phoenix-choice" data-client="phoenix" hidden>
+                    Nothing to choose here. The plugins from Vencord and Vencord Arabic are both
+                    inside, and you turn on the ones you want.
+                </p>
+                <div>
+                    <h2 id="finish"></h2>
+                    <p class="meta" id="choice"></p>
+                </div>
                 <div class="toolbar" data-client="classic">
                     <button id="install" class="install">
-                        <i class="icon file_download"></i><span>Install N3kCord</span>
+                        <i class="icon file_download"></i><span>Install</span>
                     </button>
                     <button id="open-classic">Open Discord</button>
-                    <button id="uninstall"><i class="icon delete"></i>Uninstall N3kCord</button>
+                    <button id="uninstall"><i class="icon delete"></i>Uninstall</button>
                 </div>
                 <div class="toolbar" data-client="browser" hidden>
                     <button id="prepare-browser" class="install">
@@ -116,7 +122,7 @@
                 </div>
                 <p class="meta" id="client-note"></p>
                 <div class="toolbar">
-                    <h2 class="spacer">Your own plugins</h2>
+                    <h2 class="spacer">Your own plugins, if you have any</h2>
                     <button id="add-custom">
                         <i class="icon extension"></i>Install custom plugins
                     </button>

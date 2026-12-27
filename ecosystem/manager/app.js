@@ -106,6 +106,9 @@ function renderControls() {
     $("#test-selected").textContent = selected.size ? `Test selected (${selected.size})` : "Test selected";
     $("#test-all").disabled = running;
     $("#test-failed").disabled = running || !state.plugins.some(p => p.classicResult.status === "FAIL");
+    const edition = state.edition === "arabic" ? "Vencord Arabic" : "Vencord", where = chosen();
+    $("#finish").textContent = where === "phoenix" ? "2. Open it" : where === "browser" ? "3. Add it to your browser" : ours ? "3. Open Discord" : "3. Install it";
+    $("#choice").textContent = where === "phoenix" ? "" : where === "browser" ? `${edition}, in the browser` : `${edition}, in ${classic.name}`;
     $("#install").hidden = ours;
     $("#install").disabled = !classic.discordVersion || !classic.active;
     $("#uninstall").hidden = !ours;
@@ -119,7 +122,7 @@ function renderControls() {
     $("#remove-browser").disabled = state.building;
     $("#browser-steps").hidden ||= !version;
     $("#browser-path").textContent = path;
-    $("#install span").textContent = state.edition === "arabic" ? "Install Vencord Arabic" : "Install N3kCord";
+    $("#install span").textContent = state.edition === "arabic" ? "Install Vencord Arabic" : "Install Vencord";
     for (const input of document.querySelectorAll("#editions input")) Object.assign(input, { checked: input.value === state.edition, disabled: state.building });
 }
 
@@ -139,12 +142,12 @@ function installRow(value, name, detail, running, status, tone) {
 function renderHome() {
     const { classics, phoenix, vencord, product } = state;
     $("#meta").replaceChildren(`N3kCord ${product.version} · Built on `, el("a", { href: "https://github.com/Vencord/Vencord", target: "_blank", textContent: "Vencord" }), ` ${vencord.version} at ${vencord.revision?.slice(0, 9)}`);
-    const mods = { none: ["Not installed", "NOT"], ours: [state.edition === "arabic" ? "Vencord Arabic installed" : "N3kCord installed", "PASS"], other: ["Another mod installed", "BLOCKED"] };
+    const mods = { none: ["Not installed", "NOT"], ours: [`${state.edition === "arabic" ? "Vencord Arabic" : "Vencord"} installed`, "PASS"], other: ["Another mod installed", "BLOCKED"] };
     const native = !phoenix.version ? ["Not on this computer", "NOT"] : ["Preview", "BLOCKED"];
     $("#installs").replaceChildren(
-        ...classics.map(({ id, name, discordVersion, path, running, injection }) => installRow(id, name, discordVersion ? `${discordVersion} · ${path}` : "Not found on this computer", running, ...mods[injection.kind])),
-        installRow("browser", "Discord in the browser", state.browser.version ?? "discord.com in Chrome, Edge, Brave or Opera", false, ...state.browser.version ? state.browser.problem ? ["Not updated", "BLOCKED"] : state.browser.edition !== state.edition ? ["Prepare it again", "BLOCKED"] : ["Extension ready", "PASS"] : ["Not prepared", "NOT"]),
-        installRow("phoenix", "Discord Phoenix", phoenix.version ?? "Discord's new native app", phoenix.running, ...native));
+        ...classics.map(({ id, name, discordVersion, running, injection }) => installRow(id, name, discordVersion ? `${id === "classic" ? "The normal Discord app" : "Discord's app for testers"} · ${discordVersion}` : "Not found on this computer", running, ...mods[injection.kind])),
+        installRow("browser", "Discord in the browser", `discord.com in Chrome, Edge, Brave or Opera${state.browser.version ? ` · ${state.browser.version}` : ""}`, false, ...state.browser.version ? state.browser.problem ? ["Not updated", "BLOCKED"] : state.browser.edition !== state.edition ? ["Prepare it again", "BLOCKED"] : ["Extension ready", "PASS"] : ["Not prepared", "NOT"]),
+        installRow("phoenix", "Discord Phoenix", `Discord's new app, experimental${phoenix.version ? ` · ${phoenix.version}` : ""}`, phoenix.running, ...native));
     const optional = state.plugins.filter(p => !p.required && isInBuild(p));
     $("#home-plugins").replaceChildren(`${optional.filter(p => p.enabled).length} of the ${optional.length} plugins that come with ${state.edition === "arabic" ? "Vencord Arabic" : "Vencord"} are on. `, el("a", { href: "#plugins", textContent: "Choose plugins" }));
 }
