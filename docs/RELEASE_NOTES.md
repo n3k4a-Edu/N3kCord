@@ -19,7 +19,7 @@ N3kCord brings Vencord with it, so you only need the first one. The others are s
 
 [<img src="https://raw.githubusercontent.com/n3k4a-Edu/N3kCord/main/docs/videos/1.15.23-n3k.8-en.jpg" alt="The Home page in three steps, with Discord in the browser chosen. Click to watch the video" width="640">](https://n3k4a-edu.github.io/N3kCord/videos/1.15.23-n3k.8-en.mp4)
 
-[▶ Watch the video (49 seconds)](https://n3k4a-edu.github.io/N3kCord/videos/1.15.23-n3k.8-en.mp4) · [▶ اتفرّج بالعربي](https://n3k4a-edu.github.io/N3kCord/videos/1.15.23-n3k.8-ar.mp4)
+[▶ Watch the video (48 seconds)](https://n3k4a-edu.github.io/N3kCord/videos/1.15.23-n3k.8-en.mp4) · [▶ اتفرّج بالعربي](https://n3k4a-edu.github.io/N3kCord/videos/1.15.23-n3k.8-ar.mp4)
 
 - **Discord in the browser:** N3kCord now also runs on discord.com in Chrome, Edge, Brave and Opera. Select **Discord in the browser** on the Home page, and the app builds the extension with your own plugins inside. Updates still come straight from the official Vencord repository
 - **On macOS and Linux** the browser works too, with the ZIP file below. The Discord app there is not supported, use [official Vencord](https://vencord.dev/download/)
