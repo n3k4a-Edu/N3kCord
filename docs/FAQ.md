@@ -29,8 +29,8 @@ No. They are built into Vencord on your computer.
 **What does BLOCKED mean in the test results?**
 The plugin loads and its patches fit, but checking its feature needs a signed-in Discord account. It says nothing about whether the feature works.
 
-**Does it work on macOS or Linux?**
-The app does not. The Vencord source in this repository does.
+**Does it work on macOS, Linux or in a browser?**
+Not for now, the app is for Windows only. Use [official Vencord](https://vencord.dev/download/) there.
 
 **Does it collect anything?**
 No. See [Privacy](PRIVACY.md).

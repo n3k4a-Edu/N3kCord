@@ -31,7 +31,7 @@ N3kCord is an independent project, built on [Vencord](https://github.com/Vencord
 
 ## Start in a minute
 
-You need Windows 10 or 11 and the Discord desktop app. Client mods are against Discord's Terms of Service, so [read about the risk](#before-you-install) first.
+You need Windows 10 or 11 and the Discord desktop app. macOS, Linux and browsers are not supported for now, use [official Vencord](https://vencord.dev/download/) there. Client mods are against Discord's Terms of Service, so [read about the risk](#before-you-install) first.
 
 1. [Download the setup](https://github.com/n3k4a-Edu/N3kCord/releases/latest) and open it. Windows may warn you, because it is not code-signed. [Check your download](docs/INSTALLATION.md#check-your-download)
 2. Quit Discord, including its icon next to the clock.

@@ -2,7 +2,7 @@ Your own plugins on Vencord, in the normal Discord app, work today. **Discord Ph
 
 N3kCord is an independent project, built on [Vencord](https://github.com/Vencord/Vencord): a Windows app, and an engine of its own for Discord Phoenix. This version is on Vencord 1.15.23.
 
-**Download `N3kCordManager-Setup` below and open it.** Windows 10 or 11. The file is not code-signed, so Windows may warn about it.
+**Download `N3kCordManager-Setup` below and open it.** Windows 10 or 11 only: macOS, Linux and browsers are not supported for now, use [official Vencord](https://vencord.dev/download/) there. The file is not code-signed, so Windows may warn about it.
 
 **Official downloads**
 
