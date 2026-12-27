@@ -59,7 +59,7 @@ async function perform(button, work) {
     try {
         const message = await work();
         await refresh();
-        if (message) say(message);
+        if (message) say(typeof message === "function" ? message() : message);
     } catch (e) {
         await refresh().catch(() => { });
         say(e.message, true);
@@ -67,6 +67,11 @@ async function perform(button, work) {
     button.disabled = false;
     renderControls();
 }
+
+/** Adds what became of the extension, which the same work also updates. */
+const andExtension = message => () => !state.browser.version ? message
+    : state.browser.problem ? `${message} The browser extension could not be updated and stays as it was. Choose Prepare it again on the Home page to see why.`
+        : `${message} The browser extension is updated too: press its reload arrow, or restart the browser.`;
 
 const action = (selector, work) => $(selector).addEventListener("click", e => perform(e.currentTarget, work));
 const result = p => p.classicResult;
@@ -92,8 +97,9 @@ function counts(of) {
 function renderControls() {
     if (!state) return;
     const { phoenix } = state, classic = chosenClassic();
-    for (const bar of document.querySelectorAll("[data-client]")) bar.hidden = bar.dataset.client !== (chosen() === "phoenix" ? "phoenix" : "classic");
+    for (const bar of document.querySelectorAll("[data-client]")) bar.hidden = !bar.dataset.client.split(" ").includes(["phoenix", "browser"].includes(chosen()) ? chosen() : "classic");
     $("#client-note").textContent = chosen() === "phoenix" ? "Preview. N3kCord's own engine runs plugins there while this app is open."
+        : chosen() === "browser" ? "For Chrome, Edge, Brave and Opera. Firefox only keeps extensions that Mozilla signed, so it is not supported yet. The choice above is also the one for the Discord app."
         : classic.injection.kind === "ours" && classic.restoresOther ? "Uninstalling brings your previous mod back." : "";
     const running = state.run?.exitCode === null, ours = classic.injection.kind === "ours";
     $("#test-selected").disabled = running || !selected.size;
@@ -106,6 +112,13 @@ function renderControls() {
     $("#open-classic").disabled = !classic.discordVersion;
     $("#open-phoenix").disabled = !phoenix.version || phoenix.running;
     $("#add-custom").disabled = state.building;
+    const { version, path } = state.browser;
+    $("#prepare-browser span").textContent = version ? "Prepare it again" : "Prepare the extension";
+    $("#prepare-browser").disabled = state.building;
+    $("#open-browser").hidden = $("#remove-browser").hidden = !version;
+    $("#remove-browser").disabled = state.building;
+    $("#browser-steps").hidden ||= !version;
+    $("#browser-path").textContent = path;
     $("#install span").textContent = state.edition === "arabic" ? "Install Vencord Arabic" : "Install N3kCord";
     for (const input of document.querySelectorAll("#editions input")) Object.assign(input, { checked: input.value === state.edition, disabled: state.building });
 }
@@ -130,6 +143,7 @@ function renderHome() {
     const native = !phoenix.version ? ["Not on this computer", "NOT"] : ["Preview", "BLOCKED"];
     $("#installs").replaceChildren(
         ...classics.map(({ id, name, discordVersion, path, running, injection }) => installRow(id, name, discordVersion ? `${discordVersion} · ${path}` : "Not found on this computer", running, ...mods[injection.kind])),
+        installRow("browser", "Discord in the browser", state.browser.version ?? "discord.com in Chrome, Edge, Brave or Opera", false, ...state.browser.version ? state.browser.problem ? ["Not updated", "BLOCKED"] : state.browser.edition !== state.edition ? ["Prepare it again", "BLOCKED"] : ["Extension ready", "PASS"] : ["Not prepared", "NOT"]),
         installRow("phoenix", "Discord Phoenix", phoenix.version ?? "Discord's new native app", phoenix.running, ...native));
     const optional = state.plugins.filter(p => !p.required && isInBuild(p));
     $("#home-plugins").replaceChildren(`${optional.filter(p => p.enabled).length} of the ${optional.length} plugins that come with ${state.edition === "arabic" ? "Vencord Arabic" : "Vencord"} are on. `, el("a", { href: "#plugins", textContent: "Choose plugins" }));
@@ -151,7 +165,7 @@ function renderCustom() {
             if (!confirm(`Remove ${p.name} from this app? The folder you added it from is not touched.`)) return;
             say("Building without it…");
             await api("POST", "custom/remove", { folder: p.folder });
-            return `Removed ${p.name}. Restart Discord to finish.`;
+            return andExtension(`Removed ${p.name}. Restart Discord to finish.`);
         }));
         return el("li", {}, el("span", { textContent: p.name }), el("span", { className: "toolbar" }, onOff(p.name, p.enabled), remove));
     }));
@@ -268,7 +282,7 @@ function renderLists() {
     const { active } = state.classics[0];
     $("#versions").replaceChildren(...state.versions.map(v => row(
         `${v.version} · Vencord ${v.vencordRevision.slice(0, 9)}`, v.version === active ? "Active" : "Use this version", v.version === active,
-        async () => { await api("POST", "activate", { version: v.version }); return `Version ${v.version} loads the next time Discord starts.`; })));
+        async () => { await api("POST", "activate", { version: v.version }); return `Version ${v.version} loads the next time Discord starts.${state.browser.version ? " The browser extension is not changed." : ""}`; })));
     if (!state.versions.length) $("#versions").append(el("li", { textContent: "No build is available yet." }));
     $("#backups").replaceChildren(...state.backups.map(name => row(name, "Restore", false, async () => {
         if (!confirm("Replace your current Vencord settings with this backup? Your current settings are backed up first.")) return;
@@ -322,10 +336,30 @@ for (const input of document.querySelectorAll("#editions input")) input.addEvent
     say("Preparing it. With your own plugins this can take up to a minute…");
     await api("POST", "edition", { edition: input.value });
     const name = input.value === "arabic" ? "Vencord Arabic" : "Vencord";
-    return state.classics.some(({ injection }) => injection.kind === "ours") ? `Changed to ${name}. Open Discord to use it.` : `${name} is selected. Now choose Install.`;
+    const installed = state.classics.some(({ injection }) => injection.kind === "ours");
+    return andExtension(installed || state.browser.version ? `Changed to ${name}.${installed ? " Open Discord to use it." : ""}` : `${name} is selected. Now ${chosen() === "browser" ? "prepare the extension" : "choose Install"}.`);
 }));
 action("#uninstall", async () => { await api("POST", "classic/uninstall", { id: chosenClassic().id }); return "Uninstalled. Your settings were kept."; });
 action("#open-classic", async () => { await api("POST", "classic/open", { id: chosenClassic().id }); return "Discord is starting."; });
+action("#prepare-browser", async () => {
+    say("Building the extension. This can take up to a minute…");
+    const { version } = state.browser;
+    await api("POST", "browser/prepare");
+    $("#browser-steps").hidden = false;
+    if (!version) $("#browser-steps").scrollIntoView({ block: "end" });
+    return version ? "It is ready. Press the reload arrow on the extension, or restart the browser." : "It is ready. Follow the steps below to add it to your browser.";
+});
+action("#open-browser", async () => { await api("POST", "browser/open"); });
+action("#copy-browser", async () => {
+    getSelection().selectAllChildren($("#browser-path"));
+    if (!document.execCommand("copy")) throw new Error("It could not be copied. Select it and press Ctrl+C.");
+    return "Copied. Paste it into the Folder field of the window that Load unpacked opens.";
+});
+action("#remove-browser", async () => {
+    if (!confirm("Remove the extension from your browser first. Then continue here to delete its folder.")) return;
+    await api("POST", "browser/remove");
+    return "Its folder was deleted.";
+});
 action("#open-phoenix", async () => {
     if (!confirm("Open Discord Phoenix with N3kCord? This is a preview. Phoenix's traffic passes through this app on your computer, which Discord could notice, and client mods are against its Terms of Service. Do not use an account you cannot afford to lose.")) return;
     await api("POST", "phoenix/open");
@@ -342,7 +376,7 @@ action("#add-custom", async () => {
     const { added, phoenix } = await api("POST", "custom/add");
     if (phoenix.length) say(`Added ${phoenix.join(", ")} for Phoenix. Turn them on in the Phoenix page.`);
     if (!added.length) return phoenix.length ? $("#message").textContent : "";
-    return `Added ${added.length === 1 ? added[0] : `${added.length} plugins`}. Quit Discord, turn on the ones you want, then ${state.classics.some(({ injection }) => injection.kind === "ours") ? "open it again" : "choose Install"}.`;
+    return andExtension(`Added ${added.length === 1 ? added[0] : `${added.length} plugins`}. Quit Discord, turn on the ones you want, then ${state.classics.some(({ injection }) => injection.kind === "ours") ? "open it again" : "choose Install"}.`);
 });
 action("#refresh", async () => { });
 action("#check", async () => {
@@ -358,7 +392,7 @@ action("#check", async () => {
             say("Downloading the official source and building it with your plugins…");
             const { version } = await api("POST", "update/vencord");
             $("#vencord-updates").replaceChildren();
-            return `Vencord is up to date (${version}). Restart Discord to use it.`;
+            return andExtension(`Vencord is up to date (${version}). Restart Discord to use it.`);
         })
     ] : [el("p", { textContent: "You have the latest official Vencord." })]);
     if (arabic?.error) $("#arabic-updates").replaceChildren(el("p", { textContent: `Its repository could not be checked: ${arabic.error}` }));
@@ -369,7 +403,7 @@ action("#check", async () => {
                 say("Downloading the Arabic text and building Vencord with it…");
                 const { version } = await api("POST", "update/arabic");
                 $("#arabic-updates").replaceChildren();
-                return `The Arabic text is up to date (${version}). Restart Discord to use it.`;
+                return andExtension(`The Arabic text is up to date (${version}). Restart Discord to use it.`);
             })] : [el("p", { textContent: "You have the latest Arabic text." })],
             ...news ? [el("p", { textContent: `${news} Code like this comes with a new N3kCord, after it was read.` })] : []);
     }

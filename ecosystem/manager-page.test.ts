@@ -24,7 +24,7 @@ const plugin = { name: "<b>Music</b>", description: "<img src=x>", automatic: "D
 const classic = { id: "WhoReacted", description: "Shows who reacted", target: "all", authors: [], dependencies: [], origin: "vencord", classicResult: { status: "NOT TESTED" }, phoenix: { classification: "" } };
 const state = {
     plugins: [classic], custom: [], versions: [], backups: [], run: null, building: false, product: { version: "1" }, vencord: { version: "1", revision: "123456789" },
-    classics: [{ id: "classic", name: "Discord Classic", injection: { kind: "none" }, discordVersion: null, active: null, path: "", running: false }, { id: "ptb", name: "Discord PTB", injection: { kind: "ours" }, discordVersion: "1.0.1", active: "1", path: "", running: false }], phoenix: { version: "1", running: false, groups: ["Your status"], plugins: [plugin] }
+    classics: [{ id: "classic", name: "Discord Classic", injection: { kind: "none" }, discordVersion: null, active: null, path: "", running: false }, { id: "ptb", name: "Discord PTB", injection: { kind: "ours" }, discordVersion: "1.0.1", active: "1", path: "", running: false }], browser: { version: null, problem: null, edition: "vencord", path: "C:\\made\\here" }, phoenix: { version: "1", running: false, groups: ["Your status"], plugins: [plugin] }
 };
 
 test("the page marks plugins, asks before adding one, and keeps what is typed while another setting is saved", { skip: !existsSync(EDGE) && "needs Microsoft Edge" }, async t => {

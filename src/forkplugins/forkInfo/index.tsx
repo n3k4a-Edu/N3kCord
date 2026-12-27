@@ -32,7 +32,11 @@ function AboutTab() {
             <Paragraph className={Margins.bottom16}>
                 Vencord is made by Vendicated and contributors. Please do not ask them for support with this fork.
             </Paragraph>
-            <Paragraph>Open N3kCord Manager to update. It gets Vencord straight from the official repository.</Paragraph>
+            <Paragraph>
+                {IS_WEB
+                    ? <>If the N3kCord app made this extension, the app also updates it. If you downloaded it, look for a new version on <Link href={`${FORK_URL}/releases/latest`}>its GitHub page</Link>.</>
+                    : "Open N3kCord Manager to update. It gets Vencord straight from the official repository."}
+            </Paragraph>
         </SettingsTab>
     );
 }

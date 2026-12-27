@@ -30,7 +30,7 @@ No. They are built into Vencord on your computer.
 The plugin loads and its patches fit, but checking its feature needs a signed-in Discord account. It says nothing about whether the feature works.
 
 **Does it work on macOS, Linux or in a browser?**
-Not for now, the app is for Windows only. Use [official Vencord](https://vencord.dev/download/) there.
+In Chrome, Edge, Brave and Opera, yes, on every system: [Discord in the browser](BROWSER.md). Not in Firefox yet. The Discord app on macOS and Linux is not supported, use [official Vencord](https://vencord.dev/download/) there.
 
 **Does it collect anything?**
 No. See [Privacy](PRIVACY.md).

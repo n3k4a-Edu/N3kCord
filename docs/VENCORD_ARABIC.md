@@ -8,7 +8,7 @@
 2. Under **What to install**, choose **Vencord Arabic**. **Vencord** is the official one, without anything from here.
 3. Choose **Install Vencord Arabic**, then **Open Discord**.
 
-You get the newest Vencord with nine plugins from Vencord Arabic. ArabicUI is on, and the others are off until you turn them on. It is not a copy of the whole project, see [below](#what-is-not-included). The choice counts for Discord, PTB and Canary together. Choose **Vencord** to go back. Your settings are kept.
+You get the newest Vencord with nine plugins from Vencord Arabic. ArabicUI is on, and the others are off until you turn them on. It is not a copy of the whole project, see [below](#what-is-not-included). The choice counts for Discord, PTB, Canary and [the browser](BROWSER.md) together. In a browser, ArabicUI is only on by itself when the browser is in Arabic. Choose **Vencord** to go back. Your settings are kept.
 
 ## Updates
 
@@ -34,7 +34,7 @@ Vencord Arabic is made by other people and changes on its own, so it has its own
 
 HomeTyping and IRememberYou also have a version for [Discord Phoenix](PHOENIX.md). The others change Discord's window, which is not possible there.
 
-**Forgot the passcode of PasscodeLock?** Quit Discord and switch the plugin off on N3kCord's **Plugins** page. In Discord, open the plugin's settings and save a new passcode before you turn it on again. It keeps people out who pass by, not someone who knows computers.
+**Forgot the passcode of PasscodeLock?** Quit Discord and switch the plugin off on N3kCord's **Plugins** page. In Discord, open the plugin's settings and save a new passcode before you turn it on again. [In a browser](BROWSER.md#forgot-the-passcode-of-passcodelock) it works differently. It keeps people out who pass by, not someone who knows computers.
 
 ## What was changed
 

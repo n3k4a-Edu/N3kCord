@@ -463,6 +463,17 @@ a {
 #editions a {
     font-size: 14px;
 }
+#browser-steps li {
+    margin-bottom: 8px;
+}
+#browser-steps ol {
+    margin: 0 0 12px;
+    padding-left: 24px;
+}
+#browser-path {
+    display: block;
+    overflow-wrap: anywhere;
+}
 .install-row img {
     border-radius: 50%;
 }

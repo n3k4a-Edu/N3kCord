@@ -28,7 +28,7 @@ if (!process.versions.electron) {
     });
     child.on("exit", code => process.exit(code || 1));
 } else {
-    const { buildVencord, checkOfficial, downloadOfficial } = await import("./lib/vencord-source.ts");
+    const { buildExtension, buildVencord, checkOfficial, downloadOfficial } = await import("./lib/vencord-source.ts");
     const { CUSTOM_PLUGINS } = await import("./lib/custom-plugins.ts");
     const arabic = (JSON.parse(readFileSync(CATALOG_FILE, "utf8")) as CatalogEntry[]).filter(({ origin }) => origin === "arabic");
     const included = { version: "1.15.22-n3k.1", vencordVersion: "1.15.22", revision: "0".repeat(40), date: "2020-01-01T00:00:00.000Z" };
@@ -56,14 +56,19 @@ if (!process.versions.electron) {
 
     plugin(definition);
     const { latest } = await checkOfficial("69557744dcd57933f60172bb725d8967eb2b1b9f~1");
-    let updated!: typeof own, updatedArabic!: typeof own;
+    let updated!: typeof own, updatedArabic!: typeof own, extension!: Awaited<ReturnType<typeof buildExtension>>;
     await downloadOfficial(latest!, async () => {
         updated = await buildVencord(included, "vencord");
         updatedArabic = await buildVencord(included, "arabic");
+        extension = await buildExtension(included, "arabic");
     });
     assert.equal(updated.manifest.vencordRevision, latest!.revision);
     has(updated, false);
     has(updatedArabic, true);
-    console.log(`ok  Builds official Vencord ${latest!.revision.slice(0, 9)}`);
+    const code = Buffer.from(extension["dist/Vencord.js"]).toString();
+    for (const id of ["OneTest", ...arabic.map(({ id }) => id)]) assert.ok(code.includes(`name:"${id}"`), id);
+    for (const name of ["fflate", "gifenc", "@intrnl/xxhash64", "Apache License", "Monaco"]) assert.ok(Buffer.from(extension["THIRD_PARTY_LICENSES.txt"]).toString().includes(name), name);
+    assert.ok(extension["vendor/monaco/index.js"] && JSON.parse(Buffer.from(extension["manifest.json"]).toString()).version_name.includes(latest!.revision.slice(0, 9)));
+    console.log(`ok  Builds official Vencord and its extension from ${latest!.revision.slice(0, 9)}`);
     console.log("ALL OK");
 }

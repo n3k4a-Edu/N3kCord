@@ -8,6 +8,10 @@ Everything Vencord has for Discord on Windows is here: its official plugins, the
 
 On the Home page you choose what to install: official Vencord alone, or Vencord Arabic, which is Vencord with Discord in Arabic and eight more plugins from that project. Each has updates of its own. [More](VENCORD_ARABIC.md)
 
+## In the browser
+
+An extension for discord.com in Chrome, Edge, Brave and Opera, with your own plugins inside. The app builds and updates it, and a ZIP file on the release page is for macOS and Linux. [More](BROWSER.md)
+
 ## N3kCord Manager
 
 A Windows app around Vencord. After installing, it does not have to be open for Discord Classic.
@@ -16,7 +20,7 @@ A Windows app around Vencord. After installing, it does not have to be open for 
 
 | Page    | What you can do                                                      |
 | ------- | -------------------------------------------------------------------- |
-| Home    | Install or uninstall, open Discord, add your own plugins             |
+| Home    | Install or uninstall, open Discord, add your own plugins, prepare the browser extension |
 | Plugins | Read what each plugin does and switch it on or off                   |
 | Phoenix | Choose plugins for Discord Phoenix                                   |
 | Updates | Update Vencord and N3kCord separately, and go back to an older build |

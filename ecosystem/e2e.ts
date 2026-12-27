@@ -50,7 +50,10 @@ async function until(page: Cdp, expression: string, seconds = 15) {
     throw new Error(`Timed out: ${expression}. Message: ${await page.evaluate("document.querySelector('#message')?.textContent")}`);
 }
 
-const shot = async (page: Cdp, name: string) => writeFileSync(join(ROOT, `${name}.png`), Buffer.from((await page.send("Page.captureScreenshot", { format: "png" })).data, "base64"));
+/** Only for people to look at. Windows does not draw a window that is minimized, and then there is no picture. */
+const shot = (page: Cdp, name: string) => page.send("Page.captureScreenshot", { format: "png" }, 8000).then(
+    ({ data }) => writeFileSync(join(ROOT, `${name}.png`), Buffer.from(data, "base64")),
+    e => console.log(`--  No picture of ${name}: ${e.message}`));
 const message = (text: string) => `document.querySelector('#message').textContent.includes(${JSON.stringify(text)})`;
 const click = (page: Cdp, selector: string) => page.evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);
 
@@ -90,6 +93,35 @@ try {
     await click(ui, "#refresh");
     await until(ui, "document.querySelector('[aria-label=\"Turn on CustomTest\"]:checked')");
     await shot(ui, "custom");
+
+    await click(ui, "#installs input[value=browser]");
+    await click(ui, "#prepare-browser");
+    await until(ui, message("Follow the steps below"), 90);
+    const extension = (file: string) => readFileSync(join(HOME, "browser-extension", file), "utf8");
+    const manifest = () => JSON.parse(extension("manifest.json"));
+    assert.ok(manifest().name === "N3kCord" && /\.custom$/.test(manifest().version_name) && extension("dist/Vencord.js").includes("CustomTest") && !extension("dist/Vencord.js").includes('name:"PasscodeLock"'));
+    await shot(ui, "browser");
+    await click(ui, "#editions input[value=arabic]");
+    await until(ui, message("Changed to Vencord Arabic"), 90);
+    assert.ok(/arabic/.test(manifest().version_name) && extension("dist/Vencord.js").includes('name:"PasscodeLock"'));
+    // Something in the folder is in use, which must not stop the change for Discord
+    const inUse = spawn("powershell", ["-NoProfile", "-Command", `$f=[IO.File]::Open('${join(HOME, "browser-extension/content.js")}','Open','Read','None'); 'open'; Start-Sleep 60`], { stdio: ["ignore", "pipe", "ignore"] });
+    await new Promise(resolve => inUse.stdout.once("data", resolve));
+    await click(ui, "#editions input[value=vencord]");
+    await until(ui, message("could not be updated and stays as it was"), 90);
+    assert.ok(/arabic/.test(manifest().version_name) && !/arabic/.test(JSON.parse(readFileSync(join(HOME, "state.json"), "utf8")).active));
+    inUse.kill();
+    await click(ui, "#prepare-browser");
+    await until(ui, message("It is ready. Press"), 90);
+    assert.ok(!/arabic/.test(manifest().version_name));
+    await click(ui, "#editions input[value=arabic]");
+    await until(ui, message("The browser extension is updated too"), 90);
+    await click(ui, "#editions input[value=vencord]");
+    await until(ui, message("Changed to Vencord."), 90);
+    assert.deepEqual(await api("browser/remove", {}), {});
+    assert.ok(!existsSync(join(HOME, "browser-extension")));
+    await click(ui, "#installs input[value=classic]");
+    console.log("ok  The extension for browsers is built, follows the edition and is removed");
 
     await click(ui, "#install");
     await until(ui, message("Installed."));

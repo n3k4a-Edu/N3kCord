@@ -13,6 +13,7 @@ import { join } from "node:path";
 
 import type { CatalogEntry } from "../catalog.ts";
 import { checkArabic, downloadedText, downloadText } from "../lib/arabic-source.ts";
+import { extensionState, recoverExtension, removeExtension, saveExtension } from "../lib/browser-extension.ts";
 import { addCustomPlugins, CUSTOM_PLUGINS, hasCustomPlugins, listCustomPlugins, removeCustomPlugin } from "../lib/custom-plugins.ts";
 import { createBundle, createDistribution } from "../lib/distribution.ts";
 import { type Edition, editionOf, EDITIONS, versionFor } from "../lib/editions.ts";
@@ -23,7 +24,7 @@ import { createReport } from "../lib/problem-report.ts";
 import { download, hasRelease, isNewer, latestRelease } from "../lib/releases.ts";
 import { restoreShortcuts } from "../lib/system-state.ts";
 import { createBackup, enabledPlugins, isUserDiscordRunning, listBackups, migrationReport, restoreBackup, runningDiscords, setPlugins } from "../lib/user-settings.ts";
-import { buildVencord, checkOfficial, currentSource, discardLeftovers, downloadOfficial, type Included } from "../lib/vencord-source.ts";
+import { buildExtension, buildVencord, checkOfficial, currentSource, discardLeftovers, downloadOfficial, type Included } from "../lib/vencord-source.ts";
 
 interface Product { version: string; releaseRepo: string; vencordVersion: string; vencordRevision: string; vencordDate: string; }
 
@@ -39,8 +40,10 @@ const distribution = createDistribution({ home: HOME, roots: Object.fromEntries(
 
 type PickFolder = (title: string) => Promise<string | null>;
 let pickFolder: PickFolder | null = null;
+let openFolder: Desktop["openFolder"] | null = null;
 let notify: Desktop["notify"] = () => { };
 let building = false;
+let extensionProblem: string | null = null;
 
 let run: { proc: ChildProcess; label: string; output: string; exitCode: number | null; } | null = null;
 
@@ -66,6 +69,23 @@ function addBundledBuilds() {
 
 /** Makes the build that fits the person: the one this app brought, or a new one when they have their own plugins or a newer Vencord. */
 async function rebuild(edition: Edition = currentEdition()) {
+    await rebuildDesktop(edition);
+    if (extensionState().version) await prepareExtension(edition).catch(() => { });
+}
+
+/** Builds the extension for browsers. When that fails, the one from before stays, Discord is not affected, and the page says so. */
+async function prepareExtension(edition: Edition) {
+    try {
+        await saveExtension(await buildExtension(included, edition));
+        extensionProblem = null;
+    } catch (e) {
+        extensionProblem = (e as Error).message;
+        log(`browser/update failed: ${extensionProblem}`);
+        throw e;
+    }
+}
+
+async function rebuildDesktop(edition: Edition) {
     if (!listCustomPlugins().length && !currentSource(included).downloaded && !(edition === "arabic" && downloadedText())) {
         const version = versionFor(product.version, edition);
         if (distribution.versions().some(v => v.version === version)) distribution.activate(version);
@@ -137,7 +157,7 @@ function state() {
         versions: distribution.versions(),
         // The ones for testers only when they are there
         classics: CLASSICS.map(({ id, name, root }) => ({ id, name, ...distribution.status(id), path: root, running: running.includes(id) })).filter(({ id, discordVersion }) => id === "classic" || discordVersion),
-        phoenix: phoenixState(), backups: listBackups(),
+        phoenix: phoenixState(), browser: { ...extensionState(), problem: extensionProblem }, backups: listBackups(),
         custom: listCustomPlugins().map(p => ({ ...p, enabled: !!enabled[p.name] })), building,
         plugins: catalog.map(p => {
             const file = join(REPORTS, `${fileName(p.id)}.json`);
@@ -242,6 +262,14 @@ const actions: Record<string, (input: any) => unknown> = {
         spawn(starter, ["--processStart", `${exe}.exe`], { detached: true, stdio: "ignore" }).unref();
         return {};
     },
+    "POST /api/browser/prepare": () => exclusively(async () => { await prepareExtension(currentEdition()); return {}; }),
+    "POST /api/browser/open": async () => {
+        const { version, path } = extensionState();
+        if (!version || !openFolder) throw new Error("Prepare the extension first");
+        await openFolder(path);
+        return {};
+    },
+    "POST /api/browser/remove": () => exclusively(async () => { removeExtension(); extensionProblem = null; return {}; }),
     "POST /api/phoenix/open": async () => { await openPhoenix(notify, log); return {}; },
     "POST /api/phoenix/set": ({ name, key, value }) => { setPhoenix(String(name), String(key), value); return {}; },
     "POST /api/phoenix/copy": () => copyFromVencord(enabledPlugins()),
@@ -285,15 +313,17 @@ async function readBody(req: IncomingMessage) {
 }
 
 /** What only the desktop window can do. */
-export interface Desktop { pickFolder: PickFolder; notify(title: string, body: string): void; }
+export interface Desktop { pickFolder: PickFolder; openFolder(path: string): Promise<void>; notify(title: string, body: string): void; }
 
 /** Starts the manager on a free local port and returns the address to open. */
 export async function startManager(port = 0, desktop: Desktop | null = null) {
     pickFolder = desktop?.pickFolder ?? null;
+    openFolder = desktop?.openFolder ?? null;
     notify = desktop?.notify ?? (() => { });
     mkdirSync(HOME, { recursive: true });
     if (SEED_REPORTS && !existsSync(REPORTS)) copyTree(SEED_REPORTS, REPORTS);
     await discardLeftovers();
+    await recoverExtension().catch(e => log(`browser/update failed: ${e.message}`));
     if (addBundledBuilds()) exclusively(() => rebuild()).then(() => log("build ok"), e => log(`build failed: ${e.message}`));
     await loadCustomPhoenix(log);
     // A test run that was cut off can leave a Discord shortcut pointing at the test copy.

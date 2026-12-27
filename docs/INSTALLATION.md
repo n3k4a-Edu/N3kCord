@@ -1,6 +1,6 @@
 # Installation
 
-You need Windows 10 or 11 and the Discord desktop app. If you used official Vencord before, your plugins, settings and themes stay as they are.
+This is for the Discord app on Windows 10 or 11. For discord.com, see [Discord in the browser](BROWSER.md). If you used official Vencord before, your plugins, settings and themes stay as they are.
 
 1. Download `N3kCordManager-Setup-<version>.exe` from the [latest release](https://github.com/n3k4a-Edu/N3kCord/releases/latest) and open it. The file is not code-signed, so Windows may show a warning.
 2. Quit Discord, including its icon next to the clock.
@@ -43,4 +43,4 @@ The setup is written to `release/out`.
 
 ## macOS and Linux
 
-N3kCord's app is only made for Windows. The Vencord source in this repository builds on every system, but there [official Vencord](https://vencord.dev) is the better choice.
+N3kCord's app is only made for Windows. [The extension for browsers](BROWSER.md) works on every system. The Vencord source in this repository builds on every system, but there [official Vencord](https://vencord.dev) is the better choice.

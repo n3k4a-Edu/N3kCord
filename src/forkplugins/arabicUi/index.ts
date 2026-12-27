@@ -156,6 +156,8 @@ export default definePlugin({
     description: "Shows Discord and Vencord in Arabic. Text without a translation stays in English",
     authors: [{ name: "mar", id: 672868164161372171n }, { name: "nyiq", id: 372557867300945921n }],
     tags: ["Appearance"],
+    // On the desktop, choosing Vencord Arabic in the app turns it on
+    enabledByDefault: IS_WEB && navigator.language.startsWith("ar"),
     restartNeeded: true,
     settings,
 

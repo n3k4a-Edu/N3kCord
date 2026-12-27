@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { cpSync, lstatSync, readdirSync, rmdirSync, unlinkSync } from "node:fs";
+import { cpSync, lstatSync, readdirSync, renameSync, rmdirSync, unlinkSync } from "node:fs";
 import { join } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 
@@ -26,6 +26,18 @@ export async function discard(path: string) {
         try {
             return removeTree(path);
         } catch {
+            await sleep(200);
+        }
+    }
+}
+
+/** Moves a folder. An antivirus program can hold files that were just written. */
+export async function moveTree(from: string, to: string) {
+    for (let i = 0; ; i++) {
+        try {
+            return renameSync(from, to);
+        } catch (e) {
+            if (i === 15) throw e;
             await sleep(200);
         }
     }

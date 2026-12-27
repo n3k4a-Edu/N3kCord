@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.15.23-n3k.8
+
+- **Discord in the browser**: an extension for Chrome, Edge, Brave and Opera, with official Vencord or Vencord Arabic. The app builds it with your own plugins and keeps it up to date from the official Vencord repository. For macOS and Linux there is a ZIP file on the release page. [How to use it](BROWSER.md)
+
 ## 1.15.23-n3k.7
 
 - **Choose what to install** on the Home page: official **Vencord** alone, or **Vencord Arabic**. That is Vencord with Discord in Arabic and eight more plugins from [Vencord Arabic](VENCORD_ARABIC.md) by viciouscal: CopyUserMention, CustomUserColors, HomeTyping, IRememberYou, PasscodeLock, ShowBadgesInChat, SmoothType and WhosWatching

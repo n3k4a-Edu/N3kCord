@@ -12,11 +12,12 @@ import { join } from "node:path";
 import { promisify } from "node:util";
 
 import { downloadedText } from "./arabic-source.ts";
+import { readExtension } from "./browser-extension.ts";
 import { CUSTOM_PLUGINS } from "./custom-plugins.ts";
 import { type Bundle, createBundle } from "./distribution.ts";
 import { ARABIC_PLUGINS, type Edition, versionFor } from "./editions.ts";
 import { copyTree, discard, removeTree } from "./files.ts";
-import { HOME, SOURCE } from "./paths.ts";
+import { HOME, LICENSES, SOURCE } from "./paths.ts";
 import { getJson } from "./releases.ts";
 
 export const OFFICIAL = "Vencord/Vencord";
@@ -95,9 +96,9 @@ function linkPackages(work: string) {
  * Runs Vencord's build script. The result is what ecosystem/builder/exit.cjs prints, not the end of the process: on
  * some computers Windows takes minutes to end a finished Electron process.
  */
-function runBuild(work: string, revision: string) {
+function runBuild(work: string, revision: string, script: string, flags: string[]) {
     return new Promise<{ code: number | null; errors: string; }>(resolve => {
-        const args = ["--require=./ecosystem/builder/exit.cjs", "--require=./scripts/suppressExperimentalWarnings.js", "scripts/build/build.mjs", "--standalone", "--disable-updater"];
+        const args = ["--require=./ecosystem/builder/exit.cjs", "--require=./scripts/suppressExperimentalWarnings.js", script, "--standalone", ...flags];
         const child = spawn(process.execPath, args, {
             cwd: work, windowsHide: true, stdio: ["ignore", "pipe", "pipe"],
             env: { ...process.env, ELECTRON_RUN_AS_NODE: "1", VENCORD_HASH: revision.slice(0, 9), VENCORD_REMOTE: OFFICIAL }
@@ -122,14 +123,14 @@ function runBuild(work: string, revision: string) {
     });
 }
 
-/** Builds Vencord with the custom plugins inside. Its own updater is off, because it would replace this build with one that lacks them. */
-export async function buildVencord(included: Included, edition: Edition, custom = CUSTOM_PLUGINS): Promise<Bundle> {
+/** Runs one of Vencord's build scripts on its source with the edition's and the person's own plugins inside, and hands over the result. */
+async function buildSource<T>(included: Included, edition: Edition, custom: string, script: string, flags: string[], use: (dist: string, version: string, source: ReturnType<typeof currentSource>) => T): Promise<T> {
     const source = currentSource(included), hasCustom = existsSync(custom);
     if (!existsSync(join(source.dir, "scripts/build/build.mjs"))) throw new Error("This copy of the app has no Vencord source to build from");
     mkdirSync(HOME, { recursive: true });
     const work = mkdtempSync(join(HOME, "build-"));
     try {
-        for (const part of ["src", "scripts", "packages", "package.json", "tsconfig.json"]) {
+        for (const part of ["src", "scripts", "browser", "packages", "package.json", "tsconfig.json"]) {
             if (existsSync(join(source.dir, part))) copyTree(join(source.dir, part), join(work, part));
         }
         copyTree(join(SOURCE, "ecosystem"), join(work, "ecosystem"));
@@ -142,15 +143,23 @@ export async function buildVencord(included: Included, edition: Edition, custom 
         const text = edition === "arabic" ? downloadedText() : null;
         if (text) copyFileSync(text.file, join(added, "arabicUi/locales/discord/en-text/_all.json"));
         if (hasCustom) copyTree(custom, userplugins);
-        const { code, errors } = await runBuild(work, source.revision);
+        const { code, errors } = await runBuild(work, source.revision, script, flags);
         if (code !== 0) {
             // Such as "src/userplugins/One/index.ts:1:7: ERROR: Could not resolve"
             const lines = [...new Set(errors.split(/\r?\n/).filter(l => /: ERROR: |Invalid plugin/.test(l)))].slice(0, 5);
             throw new Error(`Vencord could not be built, so nothing was changed.\n${lines.join("\n").replaceAll("src/userplugins/", "") || errors.slice(0, 500) || "The build did not finish"}`);
         }
         const version = `${source.vencordVersion}-${versionFor(included.version.split("-")[1], edition)}${text ? `.text${text.sha.slice(0, 7)}` : ""}${source.downloaded ? `.${source.revision.slice(0, 9)}` : ""}${hasCustom ? ".custom" : ""}`;
-        return createBundle(join(work, "dist"), { version, vencordRevision: source.revision, builtAt: new Date().toISOString() });
+        return use(join(work, "dist"), version, source);
     } finally {
         void discard(work);
     }
 }
+
+/** Builds Vencord with the custom plugins inside. Its own updater is off, because it would replace this build with one that lacks them. */
+export const buildVencord = (included: Included, edition: Edition, custom = CUSTOM_PLUGINS): Promise<Bundle> =>
+    buildSource(included, edition, custom, "scripts/build/build.mjs", ["--disable-updater"], (dist, version, { revision }) => createBundle(dist, { version, vencordRevision: revision, builtAt: new Date().toISOString() }));
+
+/** Builds Vencord's extension for browsers based on Chromium, under this project's name. Returns its files. */
+export const buildExtension = (included: Included, edition: Edition, custom = CUSTOM_PLUGINS) =>
+    buildSource(included, edition, custom, "scripts/build/buildWeb.mjs", [], (dist, version, { vencordVersion }) => readExtension(dist, version, vencordVersion, readFileSync(LICENSES, "utf8")));

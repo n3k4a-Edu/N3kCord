@@ -27,11 +27,12 @@ N3kCord is an independent project, built on [Vencord](https://github.com/Vencord
 | What | Status |
 | --- | --- |
 | Your own plugins, and Vencord's for Windows, in the normal Discord app, Discord PTB and Canary | ✅ Works today |
+| [Discord in the browser](docs/BROWSER.md): Chrome, Edge, Brave and Opera | ✅ New. Tested signed out in Chrome and Edge |
 | Discord Phoenix, Discord's new app | 🚧 Experimental. Do not use your real account there until it is known how Discord reacts to it |
 
 ## Start in a minute
 
-You need Windows 10 or 11 and the Discord desktop app. macOS, Linux and browsers are not supported for now, use [official Vencord](https://vencord.dev/download/) there. Client mods are against Discord's Terms of Service, so [read about the risk](#before-you-install) first.
+You need Windows 10 or 11 and the Discord desktop app. Use Discord in a browser, also on macOS or Linux? [There is an extension](docs/BROWSER.md). The Discord app on macOS and Linux is not supported, use [official Vencord](https://vencord.dev/download/) there. Client mods are against Discord's Terms of Service, so [read about the risk](#before-you-install) first.
 
 1. [Download the setup](https://github.com/n3k4a-Edu/N3kCord/releases/latest) and open it. Windows may warn you, because it is not code-signed. [Check your download](docs/INSTALLATION.md#check-your-download)
 2. Quit Discord, including its icon next to the clock.
@@ -74,7 +75,8 @@ You need Windows 10 or 11 and the Discord desktop app. macOS, Linux and browsers
 | Settings backup | Export, or cloud sync | The same, and automatic before you switch a Vencord plugin in the app |
 | Going back to an older build | By hand | One click |
 | Discord Phoenix | No | Experimental |
-| Windows, macOS, Linux, browsers | All | Windows only |
+| Discord app | Windows, macOS, Linux | Windows only |
+| Browsers | Chromium and Firefox, updates by itself | Chromium only, as an unpacked folder |
 | Support from the Vencord team | Yes | No |
 
 If you do not need the extras, use [official Vencord](https://vencord.dev).

@@ -10,6 +10,8 @@ N3kCord has no server, account, analytics or telemetry. In Discord Classic, Venc
 | Builds, your own plugins, backups and the log                                                                                          | `%LOCALAPPDATA%\N3kCordManager`         |
 | Settings and data of Phoenix plugins, such as API keys, names you gave people, pinned chats, and the names of your friends and servers | `%LOCALAPPDATA%\N3kCordManager\phoenix` |
 
+In a browser, Vencord's settings and themes are in the browser's own storage for discord.com.
+
 The log lists actions and errors. It does not contain messages, tokens or passwords.
 
 ## What connects to the internet

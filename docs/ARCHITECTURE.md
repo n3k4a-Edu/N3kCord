@@ -38,6 +38,10 @@ Vencord's own updater is off in these builds. It would replace them with one tha
 
 Discord loads `app.asar`. N3kCord puts a small one in its place that loads `%LOCALAPPDATA%\N3kCordManager\loader.js`, which names the active build. Changing versions only changes that file. The original, or the mod that was there before, is kept and comes back on uninstall.
 
+## The extension for browsers
+
+`ecosystem/lib/vencord-source.ts` runs Vencord's own script for browsers the same way, and `ecosystem/lib/browser-extension.ts` gives the result N3kCord's name, icon and version. It asks for no more permissions than Vencord's extension. The app keeps it in `%LOCALAPPDATA%\N3kCordManager\browser-extension`, always the same folder, because the browser remembers an unpacked extension by its folder. `ecosystem/stage.ts` packs the same files into the ZIP file of a release, and `ecosystem/browser-e2e.ts` tries that in Chrome or Edge.
+
 ## The Phoenix engine
 
 [How it works](PHOENIX.md#how-it-works)

@@ -39,6 +39,10 @@ export const PRODUCT_FILE = join(REPO, RES ? "product.json" : "ecosystem/product
 /** What was read of Vencord Arabic, see arabic-source.ts. */
 export const ARABIC_FILE = join(REPO, RES ? "arabic.json" : "ecosystem/arabic.json");
 export const MANAGER_ASSETS = join(REPO, RES ? "manager" : "ecosystem/manager");
+/** Written by ecosystem/stage.ts. */
+export const LICENSES = join(REPO, RES ? "" : "release/stage", "THIRD_PARTY_LICENSES.txt");
+/** The logo as a picture, for the extension: Chrome does not take an SVG. */
+export const LOGO_PNG = join(REPO, RES ? "manager/logo.png" : "docs/brand/n3kcord.png");
 export const LOGO = join(REPO, RES ? "manager/logo.svg" : "docs/brand/n3kcord.svg");
 export const INJECTOR = join(REPO, RES ? "sandbox/injector.js" : "ecosystem/sandbox/injector.js");
 export const WINDOW_SCRIPT = join(REPO, RES ? "window.ps1" : "ecosystem/lib/window.ps1");

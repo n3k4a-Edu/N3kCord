@@ -37,7 +37,7 @@
                     <button id="refresh"><i class="icon refresh"></i>Refresh</button>
                 </div>
                 <div id="installs" role="radiogroup" aria-label="Discord install"></div>
-                <fieldset id="editions" data-client="classic">
+                <fieldset id="editions" data-client="classic browser">
                     <legend>What to install</legend>
                     <label class="install-row">
                         <input type="radio" name="edition" value="vencord" />
@@ -75,6 +75,40 @@
                     </button>
                     <button id="open-classic">Open Discord</button>
                     <button id="uninstall"><i class="icon delete"></i>Uninstall N3kCord</button>
+                </div>
+                <div class="toolbar" data-client="browser" hidden>
+                    <button id="prepare-browser" class="install">
+                        <i class="icon extension"></i><span>Prepare the extension</span>
+                    </button>
+                    <button id="open-browser">Open its folder</button>
+                    <button id="remove-browser"><i class="icon delete"></i>Remove</button>
+                </div>
+                <div id="browser-steps" data-client="browser" hidden>
+                    <ol>
+                        <li>
+                            Open <code>chrome://extensions</code> in Chrome or Brave,
+                            <code>edge://extensions</code> in Edge, or
+                            <code>opera://extensions</code> in Opera.
+                        </li>
+                        <li>Turn on <strong>Developer mode</strong>.</li>
+                        <li>
+                            Choose <strong>Load unpacked</strong>, paste this folder into the
+                            <strong>Folder</strong> field of the window that opens, and choose
+                            <strong>Select Folder</strong>: <code id="browser-path"></code>
+                            <button id="copy-browser">Copy the folder</button>
+                        </li>
+                        <li>
+                            Turn off other Vencord extensions, then open
+                            <strong>discord.com/app</strong>.
+                        </li>
+                    </ol>
+                    <p class="meta">
+                        Updates here also update this folder. Press the reload arrow on the
+                        extension afterwards, or restart the browser. Plugins and settings in the
+                        browser are separate from the ones in the Discord app, so choose them in
+                        Discord's own settings there. With Vencord Arabic, ArabicUI is only on by
+                        itself when the browser is in Arabic.
+                    </p>
                 </div>
                 <div class="toolbar" data-client="phoenix" hidden>
                     <button id="open-phoenix" class="install">Open Phoenix with N3kCord</button>

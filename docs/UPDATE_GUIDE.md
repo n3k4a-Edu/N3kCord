@@ -12,9 +12,13 @@ N3kCord has separate update tracks, all on the **Updates** page. Nothing updates
 
 So you normally do not wait for N3kCord to get a Vencord fix. The exception is when Vencord starts to use a new package. Then the build fails, your current one stays, and you need a new N3kCord first.
 
+If you prepared [the extension for browsers](BROWSER.md#updates), each of these also updates its folder. Reload the extension afterwards.
+
 ## Go back
 
 Every version stays on your computer. If an update causes trouble, choose **Use this version** next to an older one and restart Discord. Adding or removing your own plugins replaces the build of the current version, so if a new plugin causes trouble, remove it.
+
+Going back changes the Discord app, not [the extension for browsers](BROWSER.md#updates).
 
 If a Vencord download or build fails, nothing changes. If your own plugins do not build after an N3kCord update, the new version runs without them, and the **Logs** page says why.
 

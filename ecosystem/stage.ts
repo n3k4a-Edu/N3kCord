@@ -11,6 +11,8 @@ import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { basename, dirname, join, relative, sep } from "node:path";
 
+import { zipSync } from "fflate";
+
 import { buildOverlay } from "../phoenix/overlay/build.ts";
 import { EDITIONS, versionFor } from "./lib/editions.ts";
 import { productInfo } from "./lib/product.ts";
@@ -47,9 +49,12 @@ function addLicense(dir: string) {
 }
 licenses.set("windows-sys, windows-link and the Rust standard library, in phoenix/ (MIT or Apache-2.0)", MIT("Microsoft Corporation, and The Rust Project Developers"));
 
+licenses.set("Monaco Editor, inside @vencord/monaco-editor (MIT). What it contains itself, such as DOMPurify and the Codicons font: https://github.com/microsoft/monaco-editor/blob/main/ThirdPartyNotices.txt", MIT("Microsoft Corporation"));
+licenses.set("The Apache License 2.0, for the parts that name it", readFileSync(join(REPO, "node_modules/typescript/LICENSE.txt"), "utf8"));
+
 // The source, for building Vencord again with a person's own plugins. Packages are copied without pnpm's links.
 const source = join(STAGE, "source"), copied = new Map<string, string>();
-for (const f of ["src", "scripts", "package.json", "tsconfig.json", "ecosystem/product.json", "ecosystem/builder"]) cpSync(join(REPO, f), join(source, f), { recursive: true, filter: p => !/[\\/]userplugins$/.test(p) });
+for (const f of ["src", "scripts", "browser", "package.json", "tsconfig.json", "ecosystem/product.json", "ecosystem/builder"]) cpSync(join(REPO, f), join(source, f), { recursive: true, filter: p => !/[\\/]userplugins$/.test(p) });
 function copyPackage(name: string, from: string) {
     const dir = realpathSync(findPackage(name, from)), { version: found, dependencies = {}, optionalDependencies = {} } = JSON.parse(readFileSync(join(dir, "package.json"), "utf8"));
     if (copied.has(name)) {
@@ -70,7 +75,7 @@ function findPackage(name: string, from: string): string {
         if (dirname(dir) === dir) throw new Error(`${name} is not installed`);
     }
 }
-for (const name of ["esbuild", "@vencord/discord-types", "@intrnl/xxhash64", "@vap/core", "@vap/shiki", "diff", "fflate", "gifenc", "p-limit", "ts-pattern"]) copyPackage(name, REPO);
+for (const name of ["esbuild", "@vencord/discord-types", "@intrnl/xxhash64", "@vap/core", "@vap/shiki", "diff", "fflate", "gifenc", "p-limit", "ts-pattern", "@vencord/monaco-editor"]) copyPackage(name, REPO);
 // One file each, instead of the many packages they depend on
 for (const [name, tool, entry] of [["html-minifier-terser", "minify", "html-minifier-terser"], ["svgo", "optimize", "svgo/browser"]]) {
     const { metafile } = await esbuild.build({ metafile: true, stdin: { contents: `export { ${tool} } from "${entry}";`, resolveDir: REPO }, bundle: true, minify: true, platform: "node", format: "cjs", target: "node22", outfile: join(source, "node_modules", name, "index.js"), legalComments: "eof" });
@@ -90,25 +95,28 @@ const seen = new Set<string>();
     for (const dependency of Object.keys(JSON.parse(readFileSync(join(dir, "package.json"), "utf8")).dependencies ?? {})) addDependencies(dependency, dir);
 })("svgo", REPO);
 writeFileSync(join(STAGE, "THIRD_PARTY_LICENSES.txt"), [...licenses].sort().map(([title, text]) => `${"=".repeat(80)}\n${title}\n${"=".repeat(80)}\n\n${text.trim()}\n`).join("\n\n"));
-// The build only reads the version of this one
-mkdirSync(join(source, "node_modules/@vencord/monaco-editor"), { recursive: true });
-cpSync(join(REPO, "node_modules/@vencord/monaco-editor/package.json"), join(source, "node_modules/@vencord/monaco-editor/package.json"));
 
 cpSync(join(REPO, "phoenix/engine/types.ts"), join(source, "phoenix/engine/types.ts"));
 
 // Built like on someone's computer, from the source above
 const temporary = process.env.VENCORD_FORK_HOME = mkdtempSync(join(tmpdir(), "n3kcord-stage-"));
-const { buildVencord } = await import("./lib/vencord-source.ts");
+const { buildExtension, buildVencord } = await import("./lib/vencord-source.ts");
+const included = { version, vencordVersion: product.vencordVersion, revision: vencordRevision, date: product.vencordDate };
 for (const edition of EDITIONS) {
-    const { files } = await buildVencord({ version, vencordVersion: product.vencordVersion, revision: vencordRevision, date: product.vencordDate }, edition);
+    const { files } = await buildVencord(included, edition);
     const target = join(STAGE, versionFor("build", edition));
     mkdirSync(target);
     for (const [name, content] of Object.entries(files)) writeFileSync(join(target, name), Buffer.from(content, "base64"));
 }
+// For computers that this app does not run on. Alone, Vencord has an official extension
+const extension = `N3kCord-Browser-${version}.zip`;
+mkdirSync(join(REPO, "release/out"), { recursive: true });
+writeFileSync(join(REPO, "release/out", extension), zipSync(await buildExtension(included, "arabic")));
 rmSync(temporary, { recursive: true, force: true });
 
 for (const f of ["index.html", "app.js", "style.css", "assets"]) cpSync(join(REPO, "ecosystem/manager", f), join(STAGE, "manager", f), { recursive: true });
 cpSync(join(REPO, "docs/brand/n3kcord.svg"), join(STAGE, "manager/logo.svg"));
+cpSync(join(REPO, "docs/brand/n3kcord.png"), join(STAGE, "manager/logo.png"));
 for (const f of ["n3kcord-phoenix.exe", "n3kcord_hook.dll"]) cpSync(join(REPO, "phoenix/target/release", f), join(STAGE, "phoenix", f));
 cpSync(join(REPO, "ecosystem/sandbox/injector.js"), join(STAGE, "sandbox/injector.js"));
 cpSync(join(REPO, "ecosystem/lib/window.ps1"), join(STAGE, "window.ps1"));
@@ -119,7 +127,7 @@ cpSync(join(REPO, "LICENSE"), join(STAGE, "LICENSE"));
 cpSync(join(REPO, "docs/UPSTREAM_CREDITS.md"), join(STAGE, "UPSTREAM_CREDITS.md"));
 writeFileSync(join(STAGE, "product.json"), JSON.stringify(product, null, 4));
 
-console.log(`Staged Vencord ${version} on official Vencord ${vencordRevision.slice(0, 9)}`);
+console.log(`Staged Vencord ${version} on official Vencord ${vencordRevision.slice(0, 9)}, and packed release/out/${extension}`);
 
 if (process.argv.includes("--installer")) {
     execFileSync("pnpm", ["exec", "electron-builder", "--win", "--publish", "never", `-c.extraMetadata.version=${version}`], { cwd: join(REPO, "ecosystem/desktop"), stdio: ["ignore", "ignore", "inherit"], shell: true });

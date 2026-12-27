@@ -40,6 +40,7 @@ jobs:
                   if-no-files-found: error
                   path: |
                       release/out/N3kCordManager-Setup-*.exe
+                      release/out/N3kCord-Browser-*.zip
                       docs/RELEASE_NOTES.md
 
     draft:
@@ -56,4 +57,4 @@ jobs:
                   GH_TOKEN: ${{ github.token }}
                   GH_REPO: ${{ github.repository }}
                   VERSION: ${{ needs.build.outputs.version }}
-              run: gh release create "v$VERSION" release/out/N3kCordManager-Setup-*.exe --draft --target "$GITHUB_SHA" --title "N3kCord $VERSION" --notes-file docs/RELEASE_NOTES.md
+              run: gh release create "v$VERSION" release/out/N3kCordManager-Setup-*.exe release/out/N3kCord-Browser-*.zip --draft --target "$GITHUB_SHA" --title "N3kCord $VERSION" --notes-file docs/RELEASE_NOTES.md

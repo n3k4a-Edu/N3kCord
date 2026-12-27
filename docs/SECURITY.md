@@ -18,6 +18,10 @@ Every build is checked again before it is activated.
 
 It listens on `127.0.0.1` only, checks the Host header, and every action needs a token that changes on every start. Its window has no access to Node. Backups in `%LOCALAPPDATA%\N3kCordManager\backups` are copies of your Vencord settings and can hold API keys that you gave to plugins. API keys that you give to Phoenix plugins are saved as plain text in `%LOCALAPPDATA%\N3kCordManager\phoenix\settings.json`.
 
+## The extension for browsers
+
+It has the same permissions as Vencord's own: reading and changing discord.com, and `raw.githubusercontent.com` for themes. As in Vencord's, it removes the content security policy of Discord's page, so that themes and plugins can load things from other sites. That policy is also a protection, so only use plugins and themes you trust. The extension only runs on discord.com, and has no part that updates itself. [How to use it](BROWSER.md)
+
 ## Discord Phoenix
 
 To have plugins there, N3kCord reads the connection between Phoenix and Discord. That connection carries your account's token, so this is what protects it:

@@ -2,7 +2,7 @@ Your own plugins on Vencord, in the normal Discord app, work today. **Discord Ph
 
 N3kCord is an independent project, built on [Vencord](https://github.com/Vencord/Vencord): a Windows app, and an engine of its own for Discord Phoenix. This version is on Vencord 1.15.23.
 
-**Download `N3kCordManager-Setup` below and open it.** Windows 10 or 11 only: macOS, Linux and browsers are not supported for now, use [official Vencord](https://vencord.dev/download/) there. The file is not code-signed, so Windows may warn about it.
+**Download `N3kCordManager-Setup` below and open it.** It is for the Discord app on Windows 10 or 11. For Discord in Chrome, Edge, Brave or Opera on macOS and Linux, download `N3kCord-Browser` instead. [How to add it](https://github.com/n3k4a-Edu/N3kCord/blob/main/docs/BROWSER.md). The setup is not code-signed, so Windows may warn about it.
 
 **Official downloads**
 
@@ -17,20 +17,15 @@ N3kCord brings Vencord with it, so you only need the first one. The others are s
 
 **New in this version**
 
-[<img src="https://raw.githubusercontent.com/n3k4a-Edu/N3kCord/main/docs/videos/1.15.23-n3k.7-en.jpg" alt="Vencord or Vencord Arabic, you choose. Click to watch the video" width="640">](https://n3k4a-edu.github.io/N3kCord/videos/1.15.23-n3k.7-en.mp4)
+- **Discord in the browser:** N3kCord now also runs on discord.com in Chrome, Edge, Brave and Opera. Select **Discord in the browser** on the Home page, and the app builds the extension with your own plugins inside. Updates still come straight from the official Vencord repository
+- **On macOS and Linux** the browser works too, with the ZIP file below. The Discord app there is not supported, use [official Vencord](https://vencord.dev/download/)
+- **Not in Firefox yet,** because it only keeps extensions that Mozilla signed. Discord Phoenix is a Windows program and cannot run in a browser
 
-[▶ Watch the video (50 seconds)](https://n3k4a-edu.github.io/N3kCord/videos/1.15.23-n3k.7-en.mp4) · [▶ اتفرّج بالعربي](https://n3k4a-edu.github.io/N3kCord/videos/1.15.23-n3k.7-ar.mp4)
-
-- **Choose what to install:** on the Home page there are now two, official **Vencord** alone, or **Vencord Arabic**. You can change it at any time, and your settings are kept
-- **Vencord Arabic** is Vencord with Discord in Arabic and eight more plugins from [the project of that name](https://github.com/viciouscal/Vencord) by viciouscal, such as a passcode lock and name colors. It is not a copy of the whole project. [What is in it, and what is left out](https://github.com/n3k4a-Edu/N3kCord/blob/main/docs/VENCORD_ARABIC.md)
-- **Updates of its own:** new Arabic text comes straight from their repository. New plugin code is announced, and comes with N3kCord after it was read
-- **Discord Phoenix:** HomeTyping and IRememberYou are there too
-
-The new plugins were tested in a signed-out Discord with invented people, not yet with a signed-in account. Please [report what goes wrong](https://github.com/n3k4a-Edu/N3kCord/issues).
+It was tested signed out in Chrome and Edge, not yet with a signed-in account, and not on macOS or Linux. Please [report what goes wrong](https://github.com/n3k4a-Edu/N3kCord/issues).
 
 <div dir="rtl">
 
-**بالعربي:** بقى فيه اختيارين في الصفحة الرئيسية: **Vencord** الرسمي لوحده، أو **Vencord Arabic (فينكورد العرب)**، وده Vencord ومعاه Discord بالعربي و8 إضافات تانية من [مشروعهم](https://github.com/viciouscal/Vencord). تقدر تبدّل بينهم في أي وقت، وفينكورد العرب ليه تحديثات لوحده في صفحة Updates. الإضافات اتجربت من غير تسجيل دخول، فلو حاجة مشتغلتش [قولنا](https://github.com/n3k4a-Edu/N3kCord/issues).
+**بالعربي:** N3kCord بقى شغّال كمان على Discord في المتصفح: Chrome وEdge وBrave وOpera. من الصفحة الرئيسية اختار **Discord in the browser**، والبرنامج هيجهّز الإضافة ويوريك تضيفها إزاي. على الماك ولينكس نزّل ملف `N3kCord-Browser` من تحت. Firefox لسه لأ، وPhoenix مش بيشتغل في المتصفح. الإضافة اتجرّبت من غير تسجيل دخول، فلو حاجة مشتغلتش [قولنا](https://github.com/n3k4a-Edu/N3kCord/issues).
 
 </div>
 

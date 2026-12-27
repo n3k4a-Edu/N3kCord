@@ -26,6 +26,7 @@ async function start() {
     useOverlay(createOverlay(join(import.meta.dirname, "overlay")));
     const manager = await startManager(0, {
         pickFolder: async title => (await dialog.showOpenDialog(window!, { title, properties: ["openDirectory"] })).filePaths[0] ?? null,
+        openFolder: async path => void await shell.openPath(path),
         notify: (title, body) => new Notification({ title, body }).show()
     });
     const { origin } = new URL(manager.url);
