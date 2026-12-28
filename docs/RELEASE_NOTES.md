@@ -1,4 +1,13 @@
-Your own plugins on Vencord, in the normal Discord app, work today. **Discord Phoenix is the experimental part:** do not use your real account there until it is known how Discord reacts to it.
+> [!CAUTION]
+> **Do not open Discord Phoenix with N3kCord, with any account.** On 28 December 2026 Discord closed a test account seconds after three messages were sent in Phoenix through N3kCord, and wrote that it saw suspicious activity and a broken rule. Discord did not name the exact reason, but N3kCord's engine for Phoenix is the likely one. If you used it: open Phoenix without N3kCord from now on, and look at **Settings > Account Standing**. If Discord closed your account, use **Forgot your password** in Discord. The next version will not run this engine. The normal Discord app and the browser do not use it.
+
+<div dir="rtl">
+
+**متفتحش Discord Phoenix من N3kCord، بأي حساب.** يوم 28 ديسمبر 2026 Discord قفل حساب تجربة بعد ثواني من تلات رسايل اتبعتوا من Phoenix عن طريق N3kCord، وكتب إنه شاف نشاط مشبوه ومخالفة للقواعد. Discord مقالش السبب بالظبط، بس الأغلب إنه محرّك N3kCord بتاع Phoenix. لو كنت بتستعمله، افتح Phoenix من غير N3kCord، وبص على **Settings > Account Standing**. ولو حسابك اتقفل، استعمل **Forgot your password** من Discord. النسخة الجاية مش هتشغّل المحرّك ده. برنامج Discord العادي والمتصفح مش بيستعملوه.
+
+</div>
+
+Your own plugins on Vencord, in the normal Discord app, work today. **Do not use Discord Phoenix with it,** see above.
 
 N3kCord is an independent project, built on [Vencord](https://github.com/Vencord/Vencord): a Windows app, and an engine of its own for Discord Phoenix. This version is on Vencord 1.15.23.
 

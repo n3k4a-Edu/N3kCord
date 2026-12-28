@@ -18,13 +18,16 @@
 
 </div>
 
+> [!CAUTION]
+> **متفتحش Discord Phoenix من N3kCord، بأي حساب.** يوم 28 ديسمبر 2026 Discord قفل حساب تجربة بعد ثواني من تلات رسايل اتبعتوا من Phoenix عن طريق N3kCord، وكتب إنه شاف نشاط مشبوه ومخالفة للقواعد. Discord مقالش السبب بالظبط، بس الأغلب إنه محرّك N3kCord بتاع Phoenix. لو كنت بتستعمله، افتح Phoenix من غير N3kCord، وبص على **Settings > Account Standing**. ولو حسابك اتقفل، استعمل **Forgot your password** من Discord. النسخة الجاية مش هتشغّل المحرّك ده. برنامج Discord العادي والمتصفح مش بيستعملوه.
+
 ده مشروع مستقل، مبني على [Vencord](https://github.com/Vencord/Vencord). فريق Vencord مش بيعمله، ولا معتمده، ولا بيدعمه.
 
 | إيه؟ | شغّال ولا لسه؟ |
 | --- | --- |
 | إضافاتك إنت، وإضافات Vencord بتاعة ويندوز، على Discord العادي وPTB وCanary | ✅ شغّالة من دلوقتي |
 | [Discord في المتصفح](BROWSER.md): Chrome وEdge وBrave وOpera | ✅ جديد. اتجرّب على Chrome وEdge من غير تسجيل دخول |
-| Discord Phoenix، برنامج Discord الجديد | 🚧 تحت التجربة. متجرّبوش على حسابك الحقيقي لحد ما نعرف Discord هيتعامل معاه إزاي |
+| Discord Phoenix، برنامج Discord الجديد | ⛔ متستعملوش. Discord قفل حساب تجربة |
 
 ## ابدأ في دقيقة
 

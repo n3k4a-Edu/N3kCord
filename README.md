@@ -22,13 +22,16 @@ English · [العربية](docs/README.ar.md)
 
 </div>
 
+> [!CAUTION]
+> **Do not open Discord Phoenix with N3kCord, with any account.** On 28 December 2026 Discord closed a test account seconds after three messages were sent in Phoenix through N3kCord, and wrote that it saw suspicious activity and a broken rule. Discord did not name the exact reason, but N3kCord's engine for Phoenix is the likely one. If you used it: open Phoenix without N3kCord from now on, and look at **Settings > Account Standing**. If Discord closed your account, use **Forgot your password** in Discord. The next version will not run this engine. The normal Discord app and the browser do not use it.
+
 N3kCord is an independent project, built on [Vencord](https://github.com/Vencord/Vencord). The Windows app and the engine for Discord Phoenix are N3kCord's own. What runs in the normal Discord app is Vencord's work, and that of Vencord Arabic if you choose it. The Vencord team does not make, endorse or support N3kCord.
 
 | What | Status |
 | --- | --- |
 | Your own plugins, and Vencord's for Windows, in the normal Discord app, Discord PTB and Canary | ✅ Works today |
 | [Discord in the browser](docs/BROWSER.md): Chrome, Edge, Brave and Opera | ✅ New. Tested signed out in Chrome and Edge |
-| Discord Phoenix, Discord's new app | 🚧 Experimental. Do not use your real account there until it is known how Discord reacts to it |
+| Discord Phoenix, Discord's new app | ⛔ Do not use it. Discord closed a test account |
 
 ## Start in a minute
 

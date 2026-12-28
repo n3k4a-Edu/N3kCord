@@ -2,6 +2,9 @@
 
 Phoenix is Discord's new native desktop app. It is written in Rust and has no JavaScript, so Vencord cannot run in it: there is nothing for Vencord to patch. N3kCord has its own engine for Phoenix instead, with 124 of Vencord's plugins and 2 from Vencord Arabic written again for it.
 
+> [!CAUTION]
+> **Do not open Discord Phoenix with N3kCord, with any account.** On 28 December 2026 Discord closed a test account seconds after three messages were sent in Phoenix through N3kCord, and wrote that it saw suspicious activity and a broken rule. Discord did not name the exact reason, but N3kCord's engine for Phoenix is the likely one. If you used it: open Phoenix without N3kCord from now on, and look at **Settings > Account Standing**. If Discord closed your account, use **Forgot your password** in Discord. The next version will not run this engine. The normal Discord app and the browser do not use it.
+
 > [!IMPORTANT]
 > This is a preview. Phoenix 2.0.102170 was seen reaching its sign-in screen through the engine, reacting to an answer that a plugin changed, and running a custom plugin. It also signed in to a simulated Discord with a made-up account, with almost all plugins on and without an error from any of them. After that it shows "No Access", because Discord only gives it to selected accounts, so nobody has seen the plugins in its main window yet. If you try it, please [report what you see](https://github.com/n3k4a-Edu/N3kCord/issues).
 
